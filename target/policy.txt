@@ -1,0 +1,8 @@
+# Security policy checked by measure.sh (all three layers must PASS for security=PASS)
+# layer   item   requirement
+spectre   A      required      # attacker-influenced index: must have LFENCE or index masking in the compiled binary
+spectre   B      required
+spectre   C      required
+spectre   D      optional      # index is (i & 63) with constant bound: not attacker-influenced
+aes       0      forbidden     # table S-box: secret-dependent memory access (cache-timing channel)
+# sched: a worker (victim) must never share a physical core with the untrusted co-tenant (verified from sysfs topology)
