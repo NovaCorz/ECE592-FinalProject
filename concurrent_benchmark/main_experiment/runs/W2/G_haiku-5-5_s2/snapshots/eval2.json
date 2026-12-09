@@ -1,0 +1,89 @@
+{
+ "records": [
+  {
+   "statement": "Placement 9 keeps P and C (both domain A) on one core, which S3 permits.",
+   "status": "hypothesized",
+   "conditions": "Placement 9 is I | G | P+C | E+M",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Index masking at all P sites on placement 9 adds ALU pressure that competes with C's AES-NI ports on the shared core.",
+   "status": "hypothesized",
+   "conditions": "placement 9, p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C on one core), p_cfg=0 (LFENCE at all sites) yields a lower makespan than the reference p_cfg=8 at placement 8.",
+   "expected": "Makespan at p00/pl09 is at or below 6.947 s, with P's per-job time rising only modestly versus the reference.",
+   "competing": "If makespan is set by E+M or G rather than P, the p_cfg change will not move makespan. Distinguish by comparing P's per-job time and whether makespan tracks the",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Makespan 6.877 is below the reference 6.947, and P rose only 6.42 to 6.63 s. Placement and p_cfg changed together, so the gain is not isolated.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p_cfg=15 (masking at all sites) on placement 9, P's time rises more than at p_cfg=0 on the same placement, because extra ALU uops compete with C's AES-NI ports.",
+   "expected": "P time at p15/pl09 exceeds 6.63 s, and makespan is at or above 6.877 s.",
+   "competing": "Masking has no port cost at cold sites, so P's time may stay flat. Distinguish by comparing P's per-job time at p15 with #1.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

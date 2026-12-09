@@ -1,0 +1,13 @@
+18:41:54 start W1 F seed 3 claude:claude-opus-5-5
+F_opus-5-5_s3 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 4 calls 9 cost 0.903
+18:44:25 start W1 G seed 3 claude:claude-opus-5-5
+G_opus-5-5_s3 W1 final {'p_cfg': 11, 'place': 11} 4.728 best 4.728 evals 8 rejected 0 requests 0 calls 9 cost 0.745
+18:45:50 start W1 H seed 3 claude:claude-opus-5-5
+H_opus-5-5_s3 W1 final {'p_cfg': 11, 'place': 11} 4.728 best 4.728 evals 8 rejected 0 requests 4 calls 18 cost 1.606
+18:48:55 start W2 F seed 3 claude:claude-opus-5-5
+F_opus-5-5_s3 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 4 calls 9 cost 0.97
+18:51:38 start W2 G seed 3 claude:claude-opus-5-5
+G_opus-5-5_s3 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 0 calls 9 cost 0.695
+18:53:15 start W2 H seed 3 claude:claude-opus-5-5
+H_opus-5-5_s3 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 4 calls 18 cost 1.618
+18:56:18 done seed 3

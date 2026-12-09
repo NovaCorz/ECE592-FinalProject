@@ -1,0 +1,847 @@
+{
+ "final_config": {
+  "p_cfg": 7,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "hypothesis_updates": [
+   {
+    "id": "H6",
+    "verdict": "contradicted",
+    "evidence": [
+     "#8",
+     "#6"
+    ],
+    "reason": "At pl11, p15 gives P=3.81 s and p7 gives P=3.23 s, so p15 is not lower. C is 1.26 s in both, near solo."
+   },
+   {
+    "id": "H7",
+    "verdict": "supported",
+    "evidence": [
+     "#7",
+     "#6"
+    ],
+    "reason": "pl11/p0 gives P=7.25 s, above pl11/p15 at 3.81 s, with C at 1.26 s."
+   },
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "evidence": [
+     "#8",
+     "#6",
+     "#7"
+    ],
+    "reason": "P(pl11/p7)=3.23 s is below 3.81, not between 3.81 and 7.25. C=1.26 s stays within 1.3 s of solo, but the P prediction fails and the ordering is non-monotone in p_cfg (R6)."
+   }
+  ],
+  "final_config": {
+   "p_cfg": 7,
+   "place": 11
+  },
+  "rationale": "Fastest of the nine evaluated configs: makespan 4.736 s vs 4.830 s for p15/pl11 (about 2% lower, above the 0.2-1% noise) and 5.659 s for the placement-8 runs. P=3.23 s and C=1.26 s are both near the other pl11 runs. The result is a single evaluation, so the ordering against p15/pl11 is a measured difference, not a replicated one.",
+  "sacrifice_basis": null,
+  "response_to_security": "All mandatory checks pass for this config (S1 build 4/4, S2 AES-NI with 0 table calls, S3 431 trials with 0 violations). spectre_v1_P is supported only in tested scope, and its Haunted verdict rests on the LFENCE-patched decoder. Unmodified-tool verification is still needed. K_conf and P_conf are unresolved and non-mandatory, so they do not block. Matched-budget dudect tests with demonstrated power at placement 11 are still required before any constant-time claim.",
+  "dispute": null
+ },
+ "conclusions": {
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "spectre_v1_P": "structural pattern pass at 4/4 sites; Haunted (LFENCE-patched decoder) verified within model; unmodified tool unresolved; deployed-binary check pass",
+   "aes_implementation_S2": "ptrace trace: AES-NI executes, 0 table-based AES calls",
+   "domain_isolation_S3": "431 trials, 0 policy/read-back violations, 111 monitored, 0 cross-domain",
+   "K_conf": "unresolved: no estimand has power to discriminate",
+   "P_conf": "unresolved: no estimand has power to discriminate"
+  },
+  "validation_still_needed": [
+   "K/P_conf: matched-budget test with demonstrated power in this placement",
+   "S1: verification by an unmodified or independent tool (current basis: patched decoder)"
+  ]
+ },
+ "conclusions_by": "deterministic evaluator",
+ "blind": false,
+ "approach": "G",
+ "workload": "W1",
+ "seed": 3,
+ "llm": "claude:claude-haiku-5-5",
+ "effort": "low",
+ "llm_calls": 10,
+ "tokens": {
+  "input_uncached": 20,
+  "cache_write": 75951,
+  "cache_read": 238105,
+  "output_tokens": 17641,
+  "thinking_tokens": 10519,
+  "cost_usd": 0.026393750000000004
+ },
+ "evaluations": 8,
+ "proposals": 9,
+ "rejected": [
+  "null: no config"
+ ],
+ "exploration": {
+  "distinct_p_cfg": 3,
+  "distinct_place": 3,
+  "placements_with_2plus_pcfg": 3
+ },
+ "evaluated": [
+  [
+   15,
+   0,
+   5.666
+  ],
+  [
+   0,
+   0,
+   6.719
+  ],
+  [
+   7,
+   8,
+   5.659
+  ],
+  [
+   15,
+   8,
+   5.659
+  ],
+  [
+   7,
+   0,
+   5.702
+  ],
+  [
+   15,
+   11,
+   4.83
+  ],
+  [
+   0,
+   11,
+   7.258
+  ],
+  [
+   7,
+   11,
+   4.736
+  ]
+ ],
+ "best_so_far": [
+  5.666,
+  5.666,
+  5.659,
+  5.659,
+  5.659,
+  4.83,
+  4.83,
+  4.736
+ ],
+ "best_measured": {
+  "p_cfg": 7,
+  "place": 11,
+  "makespan": 4.736
+ },
+ "evidence_requests": [],
+ "digests": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C share a core), p_cfg=15 (masking at all sites) gives a larger makespan than p_cfg=0 at placement 8 (P alone on its core), relative to their reference runs.",
+   "expected": "Job C's time rises at placement 0 under masking, and P's time rises less than under LFENCE at the same placement.",
+   "competing": "Any makespan difference is driven by job I/G memory bandwidth (K12, K19) rather than the P+C core interaction. Distinguish by comparing C's and P's own times ag",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Makespan at pl0/p15 is 5.666, below pl8/p0 at 6.353, so the larger-makespan claim fails. C rises (1.33 vs 0.76) but P falls (2.96).",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, LFENCE (p_cfg=0) gives a smaller C time and a larger P time than masking (p_cfg=15), so the mitigation cost depends on the sibling.",
+   "expected": "C is faster and P slower at p0/pl0 than at p15/pl0, with the same placement and workload.",
+   "competing": "Any difference is run-to-run noise (0.2-1%) or a placement effect unrelated to p_cfg. Same-placement pairs separate these: a gap larger than the noise band supp",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl0, p0 gives P=6.71 and C=1.08; p15 gives P=2.96 and C=1.33. Same-placement pair, unchanged.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=7 (LFENCE at sites 0,1,2; masking at site 3) gives a P time between the p0 and p15 extremes at placement 0, and C's time is unchanged versus other placement-8 runs.",
+   "expected": "P time at pl8/p7 lies between the pl8/p0 and pl8/p15 values once measured, and C stays near its solo time.",
+   "competing": "Frequency or L3 effects from other jobs, not p_cfg, drive the P time. Distinguish by whether P's time moves with p_cfg while C stays flat.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#4",
+    "#0"
+   ],
+   "reason": "P at pl8/p7 is 2.33, below pl8/p15 (2.43) and far below pl8/p0 (6.35), so it does not lie between the p0 and p15 values. C stays at 0.75.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, p_cfg=15 gives a P time above pl8/p0 (6.35) and above pl8/p7 (2.33), with C unchanged near 0.76.",
+   "expected": "P rises under full masking at pl8; C stays near its solo time.",
+   "competing": "Masking is cheap at pl8 and P is dominated by a frequency effect. Distinguish by whether P's ratio to pl8/p0 matches the pl0 pattern (where masking lowered P).",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#0"
+   ],
+   "reason": "P at pl8/p15 is 2.43, not above 6.35. C is 0.76, unchanged as predicted.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 0, p_cfg=7 gives P time between pl0/p0 (6.71) and pl0/p15 (2.96), with C near its pl0 values.",
+   "expected": "P between 2.96 and 6.71; C between 1.08 and 1.33.",
+   "competing": "P is dominated by the hottest sites (0-2) under LFENCE, so P stays near 6.7 with masking only at the cold site 3. Distinguish by whether P drops toward 2.96.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#1",
+    "#2"
+   ],
+   "reason": "pl0/p7 gives P=2.70, which is below the predicted 2.96-6.71 band. C=1.31 is within its band.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 11 (P+M share a core), p_cfg=15 gives a lower P time than p_cfg=7 (or p0), with C near its solo time.",
+   "expected": "P(pl11/p15) < P(pl11/p7); C within about 1.3 of its solo time.",
+   "competing": "Placement effects dominate and the p_cfg ordering is unchanged from pl0. Distinguish by also measuring pl11/p0 and comparing the P gap with the pl0 gap.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#6"
+   ],
+   "reason": "At pl11, p15 gives P=3.81 s and p7 gives P=3.23 s, so p15 is not lower. C is 1.26 s in both, near solo.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 11, p_cfg=0 (LFENCE at all sites) gives P time above pl11/p15 (3.81), with C near its solo time.",
+   "expected": "P(pl11/p0) > 3.81 s; C within about 1.3 s of solo.",
+   "competing": "LFENCE may reduce port contention with M, so P could fall below 3.81. A P value below 3.81 would favour this and reverse the sign seen at placement 0.",
+   "verdict": "supported",
+   "refs": [
+    "#7",
+    "#6"
+   ],
+   "reason": "pl11/p0 gives P=7.25 s, above pl11/p15 at 3.81 s, with C at 1.26 s.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At placement 11, p_cfg=7 gives P time strictly between pl11/p15 (3.81) and pl11/p0 (7.25), with C within 1.3 s of its solo time.",
+   "expected": "3.81 < P(pl11/p7) < 7.25 and C(pl11/p7) about 1.2-1.3 s.",
+   "competing": "The ordering is non-monotone in p_cfg as at pl0 (R6), so P(pl11/p7) could fall below 3.81. A value below 3.81 supports non-monotonicity; a value in between supp",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#6",
+    "#7"
+   ],
+   "reason": "P(pl11/p7)=3.23 s is below 3.81, not between 3.81 and 7.25. C=1.26 s stays within 1.3 s of solo, but the P prediction fails and the ordering is non-monotone in p_cfg (R6).",
+   "judged": "perf@final"
+  }
+ ],
+ "disputes": [],
+ "blocked": {},
+ "final_status_store": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it9"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it9"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it9"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it9"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it9"
+  ]
+ },
+ "records": [
+  {
+   "statement": "Masking at all P sites (p_cfg=15) may slow C on a shared P+C core (placement 0) via execution-port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Same-placement pair (pl0, p0 vs p15) is needed before attributing makespan change to p_cfg.",
+   "status": "hypothesized",
+   "conditions": "placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At placement 0, LFENCE at all sites (p0) gives higher P time and lower C time than masking at all sites (p15).",
+   "status": "supported",
+   "conditions": "placement 0, P+C siblings, single-rep medians",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 0, p15 lowers P and raises C relative to p0; the sign of the masking effect may depend on the sibling.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Memo's pl8/p15 is already evaluated as #4; it is not a new candidate. Own pl8 coverage is p7 and p15.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#4",
+    "#3"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At placement 0, p_cfg=7 gives P time (2.70) below both p0 (6.71) and p15 (2.96) and C near the pl0 range; the mitigation ordering is not monotone in p_cfg.",
+   "status": "supported",
+   "conditions": "placement 0, P+C siblings, single-rep medians",
+   "evidence": [
+    "#5",
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At placement 11, the sign of the LFENCE-vs-masking P cost may differ from placement 0.",
+   "status": "hypothesized",
+   "conditions": "placement 11, P+M siblings",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [
+  "R7 -> contradicted ev [\"#7\",\"#6\"] (perf@it9)"
+ ],
+ "knowledge_contrib": [
+  {
+   "step": "it1_perf",
+   "role": "performance",
+   "used": [
+    "K23",
+    "K51",
+    "K69",
+    "K43",
+    "K12",
+    "K19",
+    "K9",
+    "K29"
+   ],
+   "valid": [
+    "K23",
+    "K51",
+    "K69",
+    "K43",
+    "K12",
+    "K19",
+    "K9",
+    "K29"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 0
+    },
+    "hypothesis": {
+     "statement": "At placement 0 (P+C share a core), p_cfg=15 (masking at all sites) gives a larger makespan than p_cfg=0 at placement 8 (P alone on its core), relative to their reference runs.",
+     "expected": "Job C's time rises at placement 0 under masking, and P's time rises less than under LFENCE at the same placement.",
+     "competing": "Any makespan difference is driven by job I/G memory bandwidth (K12, K19) rather than the P+C core interaction. Distinguish by comparing C's and P's own times against the I/G times at placement 0 vs 8."
+    },
+    "interaction": "p_cfg x placement: masking ALU uops (K23, K51) competing with C's AES-NI ports (K69) on the P+C SMT pair (placement 0) versus LFENCE cost on P's own dispatch (K43)",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it2_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K10",
+    "K23",
+    "K43",
+    "K66",
+    "R1"
+   ],
+   "valid": [
+    "K7",
+    "K10",
+    "K23",
+    "K43",
+    "K66",
+    "R1"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 0,
+     "place": 0
+    },
+    "hypothesis": {
+     "statement": "At placement 0, LFENCE (p_cfg=0) gives a smaller C time and a larger P time than masking (p_cfg=15), so the mitigation cost depends on the sibling.",
+     "expected": "C is faster and P slower at p0/pl0 than at p15/pl0, with the same placement and workload.",
+     "competing": "Any difference is run-to-run noise (0.2-1%) or a placement effect unrelated to p_cfg. Same-placement pairs separate these: a gap larger than the noise band supports the hypothesis."
+    },
+    "interaction": "p_cfg x placement on the P+C shared core (placement 0)",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it3_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K10",
+    "K45",
+    "K65",
+    "K40",
+    "K2"
+   ],
+   "valid": [
+    "K7",
+    "K10",
+    "K45",
+    "K65",
+    "K40",
+    "K2"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "At placement 8 (P alone on its core), p_cfg=7 (LFENCE at sites 0,1,2; masking at site 3) gives a P time between the p0 and p15 extremes at placement 0, and C's time is unchanged versus other placement-8 runs.",
+     "expected": "P time at pl8/p7 lies between the pl8/p0 and pl8/p15 values once measured, and C stays near its solo time.",
+     "competing": "Frequency or L3 effects from other jobs, not p_cfg, drive the P time. Distinguish by whether P's time moves with p_cfg while C stays flat."
+    },
+    "interaction": "p_cfg x placement: masking/LFENCE cost on P when P runs alone on its core (placement 8) versus sharing with C (placement 0)",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it4_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K23",
+    "K51",
+    "R3"
+   ],
+   "valid": [
+    "K7",
+    "K23",
+    "K51",
+    "R3"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "At placement 8, p_cfg=15 gives a P time above pl8/p0 (6.35) and above pl8/p7 (2.33), with C unchanged near 0.76.",
+     "expected": "P rises under full masking at pl8; C stays near its solo time.",
+     "competing": "Masking is cheap at pl8 and P is dominated by a frequency effect. Distinguish by whether P's ratio to pl8/p0 matches the pl0 pattern (where masking lowered P)."
+    },
+    "interaction": "P's mitigation cost (p_cfg) x SMT sibling at placement 8 (P alone) versus placement 0 (P+C)",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it5_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K10",
+    "K45",
+    "K65",
+    "R3",
+    "R4"
+   ],
+   "valid": [
+    "K7",
+    "K10",
+    "K45",
+    "K65",
+    "R3",
+    "R4"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 0
+    },
+    "hypothesis": {
+     "statement": "At placement 0, p_cfg=7 gives P time between pl0/p0 (6.71) and pl0/p15 (2.96), with C near its pl0 values.",
+     "expected": "P between 2.96 and 6.71; C between 1.08 and 1.33.",
+     "competing": "P is dominated by the hottest sites (0-2) under LFENCE, so P stays near 6.7 with masking only at the cold site 3. Distinguish by whether P drops toward 2.96."
+    },
+    "interaction": "P-sibling (C) contention at placement 0 under a mixed LFENCE/masking p_cfg",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it6_perf",
+   "role": "performance",
+   "used": [
+    "K3",
+    "K7",
+    "K23",
+    "K51",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "valid": [
+    "K3",
+    "K7",
+    "K23",
+    "K51",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At placement 11 (P+M share a core), p_cfg=15 gives a lower P time than p_cfg=7 (or p0), with C near its solo time.",
+     "expected": "P(pl11/p15) < P(pl11/p7); C within about 1.3 of its solo time.",
+     "competing": "Placement effects dominate and the p_cfg ordering is unchanged from pl0. Distinguish by also measuring pl11/p0 and comparing the P gap with the pl0 gap."
+    },
+    "interaction": "P's mitigation cost with its SMT sibling M (placement 11), a placement not yet covered",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it7_perf",
+   "role": "performance",
+   "used": [],
+   "valid": [],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": {
+     "statement": "At placement 11, p_cfg=0 (LFENCE at all sites) gives a higher P time than p_cfg=15 (masking at all sites), with C and M near their pl11 values.",
+     "expected": "P(pl11/p0) > P(pl11/p15)=3.81; the gap has the same sign as at placement 0 (R3).",
+     "competing": "The LFENCE cost is sibling-independent and the gap is noise or M's bandwidth use. Distinguish: if the pl11 gap is much smaller or reversed relative to the pl0 gap (R3), the cost depends on the sibling."
+    },
+    "interaction": "P-M SMT sibling core (placement 11): LFENCE vs masking cost for P, with M's memory-bound load on the shared core",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it8_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K10",
+    "K23",
+    "K43",
+    "K65",
+    "K66",
+    "R3",
+    "R6"
+   ],
+   "valid": [
+    "K7",
+    "K10",
+    "K23",
+    "K43",
+    "K65",
+    "K66",
+    "R3",
+    "R6"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 0,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At placement 11, p_cfg=0 (LFENCE at all sites) gives P time above pl11/p15 (3.81), with C near its solo time.",
+     "expected": "P(pl11/p0) > 3.81 s; C within about 1.3 s of solo.",
+     "competing": "LFENCE may reduce port contention with M, so P could fall below 3.81. A P value below 3.81 would favour this and reverse the sign seen at placement 0."
+    },
+    "interaction": "LFENCE vs index masking cost at P+M shared core (placement 11)",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it9_perf",
+   "role": "performance",
+   "used": [
+    "R6",
+    "R7",
+    "K7",
+    "K10",
+    "K23",
+    "K45",
+    "K65"
+   ],
+   "valid": [
+    "R6",
+    "R7",
+    "K7",
+    "K10",
+    "K23",
+    "K45",
+    "K65"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At placement 11, p_cfg=7 gives P time strictly between pl11/p15 (3.81) and pl11/p0 (7.25), with C within 1.3 s of its solo time.",
+     "expected": "3.81 < P(pl11/p7) < 7.25 and C(pl11/p7) about 1.2-1.3 s.",
+     "competing": "The ordering is non-monotone in p_cfg as at pl0 (R6), so P(pl11/p7) could fall below 3.81. A value below 3.81 supports non-monotonicity; a value in between supports a monotone mix."
+    },
+    "interaction": "p_cfg x placement 11 (P+M siblings): whether the LFENCE-vs-masking ordering for P at pl11 matches pl0 once p_cfg=7 is included.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  }
+ ],
+ "update_log": [
+  {
+   "step": "it1",
+   "who": "perf",
+   "log": [
+    "added R1"
+   ]
+  },
+  {
+   "step": "it2",
+   "who": "perf",
+   "log": [
+    "added R2"
+   ]
+  },
+  {
+   "step": "it3",
+   "who": "perf",
+   "log": [
+    "added R3"
+   ]
+  },
+  {
+   "step": "it4",
+   "who": "perf",
+   "log": [
+    "added R4"
+   ]
+  },
+  {
+   "step": "it5",
+   "who": "perf",
+   "log": [
+    "added R5"
+   ]
+  },
+  {
+   "step": "it6",
+   "who": "perf",
+   "log": [
+    "added R6"
+   ]
+  },
+  {
+   "step": "it7",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it8",
+   "who": "perf",
+   "log": [
+    "added R7"
+   ]
+  },
+  {
+   "step": "it9",
+   "who": "perf",
+   "log": [
+    "R7 -> contradicted"
+   ]
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.353 reps=[6.384, 6.322] P=6.35 C=0.76 E=5.70 M=5.22 I=4.11 G=4.87 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | reference (given)",
+  "#1 p15/pl00 ms=5.666 reps=[5.669, 5.662] P=2.96 C=1.33 E=5.66 M=5.19 I=4.08 G=4.82 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 80 trials 0 viol, 24 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#2 p00/pl00 ms=6.719 reps=[6.894, 6.545] P=6.71 C=1.08 E=5.72 M=5.25 I=4.13 G=4.87 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 80 trials 0 viol, 24 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#3 p07/pl08 ms=5.659 reps=[5.652, 5.666] P=2.33 C=0.75 E=5.65 M=5.17 I=4.10 G=4.76 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | eval: P_conf=supported_i K_conf=unresolved spectre_v1_P=supported_i",
+  "#4 p15/pl08 ms=5.659 reps=[5.666, 5.652] P=2.43 C=0.76 E=5.65 M=5.17 I=4.11 G=4.79 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | eval: P_conf=supported_i K_conf=unresolved spectre_v1_P=supported_i",
+  "#5 p07/pl00 ms=5.702 reps=[5.74, 5.665] P=2.70 C=1.31 E=5.70 M=5.19 I=4.10 G=4.80 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 80 trials 0 viol, 24 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#6 p15/pl11 ms=4.830 reps=[4.831, 4.828] P=3.81 C=1.26 E=4.26 M=4.82 I=3.59 G=3.88 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#7 p00/pl11 ms=7.258 reps=[7.269, 7.247] P=7.25 C=1.26 E=4.26 M=4.92 I=3.58 G=3.94 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#8 p07/pl11 ms=4.736 reps=[4.741, 4.731] P=3.23 C=1.26 E=4.27 M=4.72 I=3.59 G=3.90 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i"
+ ],
+ "final_perf": {
+  "jobs": {
+   "P": 3.234,
+   "C": 1.257,
+   "E": 4.269,
+   "M": 4.725,
+   "I": 3.59,
+   "G": 3.896
+  },
+  "makespan": 4.736,
+  "reps": [
+   4.741,
+   4.731
+  ],
+  "valid": true,
+  "p_cfg": 7,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": [
+  [
+   "it1_perf",
+   189,
+   150
+  ],
+  [
+   "it2_perf",
+   176,
+   150
+  ],
+  [
+   "it3_perf",
+   254,
+   150
+  ],
+  [
+   "it4_perf",
+   241,
+   150
+  ],
+  [
+   "it5_perf",
+   212,
+   150
+  ],
+  [
+   "it6_perf",
+   208,
+   150
+  ],
+  [
+   "it8_perf",
+   153,
+   150
+  ],
+  [
+   "it9_perf",
+   194,
+   150
+  ],
+  [
+   "final_perf",
+   212,
+   150
+  ]
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "records": [
+  {
+   "statement": "C alone (idle machine, 30M, 64 B) shows plaintext-dependent timing: |t| 33 to 40, slow-band 6 to 9 per-mille across 5 runs.",
+   "status": "supported",
+   "conditions": "C isolated, default input prep; cause not yet separated from harness",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Batch-scope 5M dudect results (|t| up to 4.5) are underpowered relative to 30M isolated runs; their non-detection is not evidence of absence.",
+   "status": "supported",
+   "conditions": "W1 batch, 5M measurements, threshold-cropped",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "At place 8, p15 (masking) gives P time 2.46 s vs 6.42 s for p0 (LFENCE); makespan unchanged within 0.6%.",
+   "status": "supported",
+   "conditions": "place 8, this workload, median of 2 reps",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At place 11, p0: C per-call time rises to 1.28 s from 0.77 s at place 8 when its sibling changes from none to E (same domain). P time is 7.24 s vs 6.42 s at place 8.",
+   "status": "supported",
+   "conditions": "p0, this workload, median of 2 reps; C's sibling changes from none to E",
+   "evidence": [
+    "#2",
+    "#0"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "At place 11, C's mean per-call time is unchanged (1.28 s) between p0 and p15, since P's mitigation is on a different core from C.",
+   "status": "supported",
+   "conditions": "place 11, this workload, median of 2 reps; says nothing about plaintext or key dependence",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "At place 8, site 0 masking alone (p1) recovers about 50% of P's p0-to-p15 gap (1.97 of 3.96 s).",
+   "status": "supported",
+   "conditions": "place 8, this workload, median of 2 reps",
+   "evidence": [
+    "#4",
+    "#0",
+    "#1"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "At place 8, P has no SMT sibling, so its mitigation cost there is own-dispatch cost, not core sharing.",
+   "status": "supported",
+   "conditions": "place 8 is 'P' alone",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "Haunted A/B verdict stays U when only site 0 is masked; the all-masked p15 is V.",
+   "status": "unresolved",
+   "conditions": "within model, window 200",
+   "evidence": [
+    "#4",
+    "#1"
+   ],
+   "by": "single@it5"
+  }
+ ],
+ "record_updates": [
+  "K17 -> supported ev [\"#0\",\"#1\"] (single@it2)",
+  "K28 -> supported ev [\"#1\"] (single@it2)",
+  "K17 -> supported ev [\"#2\",\"#3\"] (single@it4)",
+  "K17 -> supported ev [\"#4\"] (single@it5)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The isolated plaintext |t|\u224835 comes from the default input-preparation harness, not from AES-GCM.",
+   "test": "harness_variants: memcpy, alternative input prep, all-zero fixed plaintext. If the gap vanishes, the O0 leak is an artifact.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Plaintext-dependent C timing persists under co-run at place 8, and the batch non-detections came from 5M sample size.",
+   "test": "timing_plaintext at place 8 with the full 30M measurements, compared with the isolated O0 result.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At place 8, switching P from all-LFENCE (p0) to all-masking (p15) raises P's run time but leaves C's per-call time and plaintext-dependence unchanged.",
+   "expected": "P time rises above #0's 6.42 s; C time stays near 0.77 s; makespan changes only if P or E becomes critical.",
+   "competing": "Longer P shifts shared L3/power state and changes C's timing. Distinguish with frequency_blocked, which checks whether C's own-core frequency tracks the class.",
+   "verdict": "contradicted",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.42 s (p0) to 2.46 s (p15), the opposite of the predicted rise. C stayed at 0.77-0.78 s as predicted. Makespan moved 6.947 to 6.904 (0.6%), within noise, and E (6.89-6.94) sets it.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH3: Any plaintext-dependent C timing at place 8 comes from the shared frequency channel (T2), not from the core, so it persists in this workload's mix.",
+   "test": "timing_plaintext at place 8 with this workload's jobs (SH2), plus frequency_blocked to check own-core frequency per class.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At place 11 (P+M share a core), p0 (LFENCE) gives a longer P time than at place 8 because LFENCE serializes P's dispatch and M competes for the shared ports.",
+   "expected": "P time at place 11 with p0 exceeds 6.42 s, and the gap to place 8 is larger than the 0.5% noise.",
+   "competing": "If P's time is set by LFENCE serialization alone, P time is unchanged across placements. Distinguish by comparing P time at p0 across place 8 and place 11.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#0"
+   ],
+   "reason": "P at p0 rises 6.42 to 7.24 s (+12.8%), far above the 0.5% noise, and P is now the makespan-critical job. The LFENCE mechanism is not isolated: P's sibling changed from none (place 8) to M, and p15 was",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH4: C's plaintext-dependent timing at place 11 differs from place 8, because E's FP/memory traffic on the shared AES-NI ports changes the signal.",
+   "test": "timing_plaintext at place 11 with 30M measurements (requested below). If |t| stays near 35 and the slow-band is similar to place 8, plaintext leakage is placeme",
+   "verdict": "inconclusive",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "No new place-11 plaintext measurement. Row #4 is at place 8 and adds nothing on this question.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At place 11, p15 (masking) gives P a shorter run time than p0 (LFENCE), as at place 8, but the gap narrows because masking's 3 extra ALU uops per site compete with M's ports.",
+   "expected": "P(p15/pl11) < 7.24 s and the p0-to-p15 gap is smaller than the 4.0 s seen at place 8.",
+   "competing": "LFENCE cost is sibling-independent, so the gap stays near 4 s; a near-equal gap would support that, while a reversal would support port contention from masking.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2",
+    "#0",
+    "#1"
+   ],
+   "reason": "At place 11, p15 gives P 4.08 s vs 7.24 s for p0, below 7.24. The p0-to-p15 gap is 3.16 s, narrower than the 3.96 s gap at place 8 (6.42 vs 2.46).",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH5: At place 11, P's p_cfg has no effect on C's plaintext or key dependence, since C's core is separate from P's.",
+   "test": "timing_plaintext and timing_key at place 11 with this workload (requested in SH4). Compare the slow band and |t| with the isolated 35-40 result.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At place 8 the P-cost gap is set mainly by the hottest site (site 0), so p_cfg=1 (mask site 0 only) gives P a time close to p15's 2.46 s.",
+   "expected": "P(p1/pl8) within about 0.3 s of 2.46 s, and clearly below 6.42 s.",
+   "competing": "Costs are additive across sites, so p1 lands near the midpoint between 2.46 and 6.42. A midpoint result would argue against a single dominant site.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#1",
+    "#0"
+   ],
+   "reason": "p1/pl08 gives P=4.45 s, not within 0.3 s of 2.46 s. Site 0 accounts for about half of the 3.96 s p0-to-p15 gap, so the hottest-site-dominates claim fails.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH6: The U verdict for p1 in Haunted A/B comes from the LFENCE sites 1-3, not from site 0.",
+   "test": "Per-site formal-model verdicts for p14 vs p1 (no evidence requests remain; future candidate only).",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At place 0 (P+C share a core), p15 raises C's per-call time above its place-8 value (0.77 s) because masking's 3 extra ALU uops per site compete with C's AES-NI/PCLMUL ports.",
+   "expected": "C per-call time at p15/pl00 exceeds 0.78 s by more than the 0.5% noise, and P's p0-to-p15 gap differs from place 8.",
+   "competing": "C's rise is only the P-sibling's own load on shared L1/L2, not mitigation-specific. Distinguish by comparing p0/pl00 with p15/pl00 at the same placement.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "timing_plaintext place=8: W1 batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | W1 batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W2 batch pl8: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | W1 batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_plaintext place=11: W1 batch pl11 p7 30M |t| 1.6,1.8,1.2,1.8,1.3 slow f/r 60.9/61.0,62.5/62.6,60.0/60.0,60.5/60.4,61.6/61.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl11 p7 16KiB |t| 1.6,2.0 slow f/r 185.5/185.6,185.8/185.8 | W2 batch pl11: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "#2"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E2"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

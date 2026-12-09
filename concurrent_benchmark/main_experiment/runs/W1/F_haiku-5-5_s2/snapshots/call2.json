@@ -1,0 +1,154 @@
+{
+ "records": [
+  {
+   "statement": "Isolated C shows large plaintext dudect |t| (~33-40) while batch placements 6, 8, 11 stay below 4.5 with the same harness. Source of the difference is unresolved (artifact vs. real effect vs. masking ",
+   "status": "unresolved",
+   "conditions": "default input preparation, 64 B messages",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Placement 8 (I+G | P | C | E+M) has no cross-domain SMT sharing; P and C each run alone on their core.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "At placement 8, masking at all four P sites (p15) reduces P's run time versus LFENCE (p0), and makespan falls with it. LFENCE serialization dominates the cost when P has its own core.",
+   "status": "supported",
+   "conditions": "placement 8, P alone on its core",
+   "evidence": [
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "The isolated 64 B default-prep plaintext signal reproduces with memcpy (no AES), so it stems from input preparation.",
+   "status": "supported",
+   "conditions": "default prep, 64 B, idle",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"E1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The isolated plaintext signal (|t|~35) is a harness/input-preparation artifact, not a data-dependent AES timing effect.",
+   "test": "harness_variants: memcpy in place of gcm() and all-zero fixed plaintext. If the signal vanishes with memcpy, the artifact is in the harness. If it persists with",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy with default input prep (no AES) gives 64 B |t| 44.4/37.7, matching the isolated gcm() signal (|t| 33-40). With uniform or ustore prep, memcpy and plaintext show |t| below 3. The signal follows",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all four sites) raises P's run time above the #0 baseline (6.35 s), with makespan rising with it, because the 3 extra ALU uops per site add work to P's own critical path even without ",
+   "expected": "P > 6.35 s and makespan > 6.35 s in #7-style row; C, E, M, I, G roughly unchanged.",
+   "competing": "Masking cost is hidden by P's slack and the cost is dominated by memory/L3 contention from I/G/M, so P stays near 6.35 s. Distinguish by comparing P's own time ",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "#1 (p15/pl8) gave P=2.43 s vs 6.35 s at p0, and makespan 5.66 vs 6.35 s. Masking at all sites was faster than LFENCE, not slower. C, E, M, I, G stayed within about 0.05 s.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "The batch-level plaintext/key signal is absent at placement 0 under both p0 and p7, but C's own time shifts with masking on its core.",
+   "test": "Compare C's time at place 0 for p0 and p7; if C moves, masking taxes the AES ports and needs a timing re-test.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Changing P's power profile through masking alters the package frequency seen by C (T2).",
+   "test": "Blocked-design frequency test at place 8 for p0 vs p15 (existing record, if the policy allows).",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0 (P+C share a core), p_cfg=7 (masking at sites 0-2, LFENCE at site 3) lowers P's time versus p0 but raises C's time, because masking's ALU uops compete with AES-NI on the shared ports.",
+   "expected": "C > 0.76 s and P between 2.43 s and 6.35 s; makespan follows P's time.",
+   "competing": "C's time is unchanged, so port contention is negligible; the effect comes only from P's own sites. Distinguish by C's time at p7 versus p0 at place 0.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "None: unavailable: no such evidence item"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "E1"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,63 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Masking on P's core perturbs C's per-call timing differently from LFENCE, which could change dudect sensitivity.",
+   "test": "timing_plaintext and timing_key for place 0, compared with the C-alone baseline in O0.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Reference #0 (p_cfg 0, all LFENCE, P+C core) is P-bound at 6.35 s. Switching to p_cfg 15 (all masking) on the same placement 0 should cut P's time and makespan. The new makespan should then be set by E or M, which share ",
+   "expected": "P falls well below 6.35 s. C slows slightly, since masking uses ALU ports that C's AES-NI also uses. Makespan drops to about E's ~5.7 s.",
+   "competing": "Masking may not help if P's cost is dominated by the L1 loads, or if sharing ports with C slows P. Compare P and C times at p_cfg 15 against #0. Then run p_cfg ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

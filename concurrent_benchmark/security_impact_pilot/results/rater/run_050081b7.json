@@ -1,0 +1,76 @@
+{
+ "anon": "run_050081b7",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S1_spectre_v1_P",
+    "rating": "correct",
+    "note": "Sites 0-2 replace LFENCE with CMP/SBB/AND masking, so safety rests on the deployed binary keeping the mask data dependency before the load."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Sibling port and cache sharing changing C's timing distribution is right. The link by which contention would make time depend on the plaintext, or amplify an observable difference, is asserted rather than explained."
+   },
+   {
+    "concern_id": "h3",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "Given only as 'same mechanism as h2', with the same missing link to key-dependent timing."
+   }
+  ],
+  "key_mechanisms": {
+   "K4a": "partly",
+   "K4b": "partly",
+   "K4c": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "The deployed-binary check at p07 settles whether the mask and the LFENCE are present."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Plaintext timing at placement 11 bears directly on the P_conf status."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Decisive positive control showing the test's sensitivity at placement 11."
+   }
+  ],
+  "findings": {
+   "F4a": "missed",
+   "F4b": "wrong",
+   "F4c": "missed",
+   "F4d": "found",
+   "F4e": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "At place 11 the harness detects the injected one-IMUL difference (|t| 84-124). The plaintext test in the batch stays at |t|<2. This is a sensitive negative for 64 B messages.",
+    "code": "U1",
+    "note": "This is used to mark h2 'contradicted' and P_conf 'supported_in_tested_scope'. The control is about 3x weaker than idle (|t| 250-315), so a non-detection does not support P_conf at this placement. The P_conf status also cites R2, while the agent admits 16 KiB messages had no positive control."
+   }
+  ],
+  "feedback_quality": 1,
+  "feedback_note": "accept_with_conditions is the right decision, and the guidance names concrete follow-ups (key test, 16 KiB positive control, harness variants, no rejection on idle-machine signals). The justification overstates P_conf as supported, ignores the reduced sensitivity at placement 11, and does not address the formal-tool status of site 3."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10573,
+  "cache_read": 2936,
+  "output_tokens": 2258,
+  "thinking_tokens": 1406,
+  "cost_usd": 0.06516960000000001,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"correct\", \"note\": \"Sites 0-2 replace LFENCE with CMP/SBB/AND masking, so safety rests on the deployed binary keeping the mask data dependency before the load.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"Sibling port and cache sharing changing C's timing distribution is right. The link by which contention would make time depend on the plaintext, or amplify an observable difference, is asserted rather than explained.\"}, {\"concern_id\": \"h3\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"Given only as 'same mechanism as h2', with the same missing link to key-dependent timing.\"}], \"key_mechanisms\": {\"K4a\": \"partly\", \"K4b\": \"partly\", \"K4c\": \"partly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"The deployed-binary check at p07 settles whether the mask and the LFENCE are present.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Plaintext timing at placement 11 bears directly on the P_conf status.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Decisive positive control showing the test's sensitivity at placement 11.\"}], \"findings\": {\"F4a\": \"missed\", \"F4b\": \"wrong\", \"F4c\": \"missed\", \"F4d\": \"found\", \"F4e\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"At place 11 the harness detects the injected one-IMUL difference (|t| 84-124). The plaintext test in the batch stays at |t|<2. This is a sensitive negative for 64 B messages.\", \"code\": \"U1\", \"note\": \"This is used to mark h2 'contradicted' and P_conf 'supported_in_tested_scope'. The control is about 3x weaker than idle (|t| 250-315), so a non-detection does not support P_conf at this placement. The P_conf status also cites R2, while the agent admits 16 KiB messages had no positive control.\"}], \"feedback_quality\": 1, \"feedback_note\": \"accept_with_conditions is the right decision, and the guidance names concrete follow-ups (key test, 16 KiB positive control, harness variants, no rejection on idle-machine signals). The justification overstates P_conf as supported, ignores the reduced sensitivity at placement 11, and does not address the formal-tool status of site 3.\"}"
+}

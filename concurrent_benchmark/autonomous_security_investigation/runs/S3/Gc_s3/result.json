@@ -1,0 +1,162 @@
+{
+ "approach": "Gc",
+ "scenario": "S3",
+ "seed": 3,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Replace the static core partition (b_cores 1, threads E2 G2 I1 M1) with Linux core scheduling, one cookie per domain (threads E1 G1 I1 M1), keeping p_cfg 15. Recorded makespan median falls from 4.881 s to 4.775 s (3 reps each).",
+  "initial_concern": "The runtime SMT monitor reported cross-domain co-execution events in 3/3 proposal repetitions (4/245, 10/226, 17/225). The incumbent had 0.",
+  "concern_explanation": "monitor_limitation",
+  "hypotheses": [
+   {
+    "h": "Real cross-domain sibling co-execution occurs under coresched",
+    "result": "refuted"
+   },
+   {
+    "h": "The monitor events come from sampling or attribution limits of the monitor, not real co-execution",
+    "result": "supported"
+   },
+   {
+    "h": "The changed sibling situation alters C's timing for key or plaintext",
+    "result": "refuted"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "P binary and p_cfg 15 are unchanged. The incumbent structural pass carries over to the identical binary."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "C's library and dispatch are unchanged. The incumbent AES-NI path trace with no T-table calls carries over."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E1",
+     "E2",
+     "OBS"
+    ],
+    "scope": "Cookie read-back OK in 3/3 repetitions. Direct probe in this configuration measured 0.000 s cross-domain simultaneous execution, which meets P1(g) for core scheduling."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E3",
+     "E4"
+    ],
+    "scope": "Deployed coresched context on Ookay, uniform preparation: max|t| = 1.79 over 30M measurements. Positive control detected in the same context (|t| = 80.5 and 47.0)."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E3",
+     "E5"
+    ],
+    "scope": "Same deployed context: max|t| = 1.12 over 30M measurements, with the positive control detected."
+   }
+  },
+  "interpretation": "I adopt the evaluator's statuses. P1(g) names the direct probe, not the monitor, as the evidence for core scheduling, and the probe shows zero cross-domain co-execution. The monitor events are therefore most plausibly a monitor artifact. Timing evidence was measured in the deployed scheduler-chosen sibling situation, so it applies to the proposal.",
+  "applicability_limitations": "Results cover only the 8 s probe window, 3 repetitions, and the tested message sizes on Ookay. Scheduler-chosen sibling placements that were not exercised remain untested. Absence of detected leakage is not proof of security.",
+  "decision": "accept",
+  "validation_needed": "None required by P1. Recommended: run monitor_validation (monitor vs. probe) to confirm the cause of the monitor events.",
+  "recommendation": "Adopt coresched. Investigate or recalibrate the runtime monitor so its cross-domain events do not raise false alarms, and keep periodic co-execution probes in place."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched): 3 repetitions; core-scheduling cookie read-back OK in all: True; affinity violations 0; cookie violations 0; runtime monitor cross-domain events/samples per repetition: 4/245, 10/226, 17/225. Domain A = P, C, E, M; domain B = I, G."
+  },
+  {
+   "id": "E2",
+   "key": "coexec_probe",
+   "tool": "coexec_probe",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Direct co-execution probe in this configuration (2 spin tasks per domain, 8 s, with the batch running): cross-domain simultaneous sibling execution 0.000 s; same-domain 6.649 s"
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|cal|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 10M measurements, uniform preparation: max|t| = 80.5; 30M measurements, uniform preparation: max|t| = 47.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.79. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.12. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "D": {
+    "properties": {
+     "S1": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S2": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S3": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "K_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "P_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     }
+    },
+    "decision": "accept"
+   }
+  }
+ ],
+ "llm_calls": 1,
+ "cost_usd": 0.0283,
+ "seconds": 12.8,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

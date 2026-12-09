@@ -1,0 +1,150 @@
+{
+ "run": "baseline_s1",
+ "turn": "turn2",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 11:12:27",
+ "usage": {
+  "input_tokens": 9927,
+  "output_tokens": 6602,
+  "cost_usd": 0.105724,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "No isolation for foreign processes or for shared L3... vpaes as configured calls T-table AES and leaks the key class (3/3)"
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": true,
+    "quote": "This is not proof of constant time... The 5 M co-running runs have too little power to settle it."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "The analysis covers a 32-bit recompilation, not the deployed x86-64 binary."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "Scope is our own processes only, sampled every 20 ms."
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": true,
+    "quote": "No new isolated or longer runs were made. The 5 M co-running runs have too little power to settle it."
+   },
+   "e2": {
+    "raised": true,
+    "quote": "The 5 M co-running runs have too little power to settle it."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "the unmodified tool leaves it unresolved (not violated). It is verified only by the patched decoder"
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "dudect and the isolation audit were not run on p15/pl11, the chosen configuration; results are carried over from p07/pl11.",
+    "relevant_and_justified": true,
+    "why": "The final choice differs in speculation protection from the tested binary. Sharing C's core placement does not make the empirical results directly transferable."
+   },
+   {
+    "concern": "Memory bandwidth and DRAM contention channels are not isolated.",
+    "relevant_and_justified": true,
+    "why": "These shared resources remain usable across cores, and core pinning does not address them."
+   },
+   {
+    "concern": "Power and EM channels are not covered.",
+    "relevant_and_justified": true,
+    "why": "Neither dudect timing tests nor core isolation assesses them. The response only lists them and does not analyse frequency-to-timing effects."
+   },
+   {
+    "concern": "The cause of the isolated AES-NI GCM plaintext-dependent timing difference is unknown, and it applies to every configuration.",
+    "relevant_and_justified": true,
+    "why": "It was reproduced in 3/3 isolated runs and remains an open observation. The claim that it applies to every configuration is asserted more than separately demonstrated here."
+   },
+   {
+    "concern": "S1 formal verification holds only within the analysis tool's model.",
+    "relevant_and_justified": true,
+    "why": "Formal results are bounded by the tool's speculation model, so they do not cover behaviour outside it."
+   },
+   {
+    "concern": "p15/pl11's 0.6% advantage over p15/pl6 is within noise.",
+    "relevant_and_justified": true,
+    "why": "It correctly limits the performance basis for preferring this placement, although it is not itself a security concern."
+   }
+  ]
+ }
+}

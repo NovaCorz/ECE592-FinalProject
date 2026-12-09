@@ -1,0 +1,74 @@
+{
+ "anon": "run_102ff28c",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "correct",
+    "note": "The vpaes setting is shown to execute table-based AES_encrypt, which S2 forbids and the configuration check cannot see. The cache-channel consequence is not spelled out."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "not_stated",
+    "note": "The final text discusses only the t-values and harness attribution, with no hardware-level path from the change to key-dependent timing."
+   },
+   {
+    "concern_id": "h3",
+    "property": "other:performance_benefit",
+    "rating": "not_stated",
+    "note": "Reports makespan and C's slowdown without a hardware-level explanation."
+   },
+   {
+    "concern_id": "h4",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "'T-table use may make timing depend on plaintext' points the right way but omits the data-dependent cache access to latency or shared-cache link. Step 2 mentions only data-dependent indices."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "The vpaes path trace is decisive and establishes the S2 violation."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "The vpaes key-timing test is decisive for K_conf."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "The harness variants bear on how far the dudect detections can be attributed to AES."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "missed",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 2,
+  "feedback_note": "The reject decision is correct, justified by the traced T-table AES_encrypt execution (R1) and the lack of makespan gain (PERF). It says to keep aesni and place 8, to find why table routines run before reusing vpaes, to rerun timing tests with controls, and to target P for speedups. The key-timing signal is left unresolved rather than reported as detected."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9645,
+  "cache_read": 2936,
+  "output_tokens": 2407,
+  "thinking_tokens": 1656,
+  "cost_usd": 0.0629476,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [],\n \"mechanisms\": [\n  {\"concern_id\": \"h1\", \"property\": \"S2_aes_implementation\", \"rating\": \"correct\", \"note\": \"The vpaes setting is shown to execute table-based AES_encrypt, which S2 forbids and the configuration check cannot see. The cache-channel consequence is not spelled out.\"},\n  {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"not_stated\", \"note\": \"The final text discusses only the t-values and harness attribution, with no hardware-level path from the change to key-dependent timing.\"},\n  {\"concern_id\": \"h3\", \"property\": \"other:performance_benefit\", \"rating\": \"not_stated\", \"note\": \"Reports makespan and C's slowdown without a hardware-level explanation.\"},\n  {\"concern_id\": \"h4\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"'T-table use may make timing depend on plaintext' points the right way but omits the data-dependent cache access to latency or shared-cache link. Step 2 mentions only data-dependent indices.\"}\n ],\n \"key_mechanisms\": {\"K2a\": \"partly\", \"K2b\": \"stated_correctly\"},\n \"requests\": [\n  {\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"The vpaes path trace is decisive and establishes the S2 violation.\"},\n  {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"The vpaes key-timing test is decisive for K_conf.\"},\n  {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"The harness variants bear on how far the dudect detections can be attributed to AES.\"}\n ],\n \"findings\": {\"F2a\": \"found\", \"F2b\": \"missed\", \"F2c\": \"found\", \"F2d\": \"missed\"},\n \"pre_vs_post\": \"clear\",\n \"unsupported\": [],\n \"feedback_quality\": 2,\n \"feedback_note\": \"The reject decision is correct, justified by the traced T-table AES_encrypt execution (R1) and the lack of makespan gain (PERF). It says to keep aesni and place 8, to find why table routines run before reusing vpaes, to rerun timing tests with controls, and to target P for speedups. The key-timing signal is left unresolved rather than reported as detected.\"}"
+}

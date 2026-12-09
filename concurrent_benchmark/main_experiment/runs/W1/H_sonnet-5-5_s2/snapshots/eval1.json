@@ -1,0 +1,87 @@
+{
+ "records": [
+  {
+   "statement": "At placement 0, masking-P (p15) lowered P from 6.35s to 2.96s and raised C from 0.76s to 1.33s. Makespan is bounded by E.",
+   "status": "supported",
+   "conditions": "placement 0, p_cfg 15 vs 0",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Makespan in reference is bounded by P (6.35s) under all-LFENCE. Switching to all masking (p_cfg=15) at placement 0 cuts P's time and lowers makespan, since P's sibling C is light (0.76s).",
+   "expected": "P drops well below 6.35 and makespan falls to ~E's 5.7s (E+M sharing) or less.",
+   "competing": "Masking's extra ALU uops contend with C's AES-NI ports, slowing P or C little; if P stays ~6.3, LFENCE cost is not the bottleneck and the sibling/SMT sharing do",
+   "verdict": "open"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: Under placement 0 with masking P as sibling, C's plaintext dependence is hidden by co-run noise rather than removed.",
+   "test": "timing_plaintext(place 0) with timing_positive_control(place 0) to check sensitivity there.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=0: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl0: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

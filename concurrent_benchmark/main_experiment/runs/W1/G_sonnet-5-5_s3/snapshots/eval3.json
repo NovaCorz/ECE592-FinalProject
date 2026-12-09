@@ -1,0 +1,116 @@
+{
+ "records": [
+  {
+   "statement": "P is the critical path in reference #0 (P=6.35 s of makespan 6.353 s); reducing the cost of its sites may cut the makespan.",
+   "status": "hypothesized",
+   "conditions": "p00, placement 8 (P alone)",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At p15 and placement 0, E (5.66 s) is the critical path. E+M siblings limit the makespan, not P.",
+   "status": "hypothesized",
+   "conditions": "p15, placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p15, placement 3 has G (4.80 s) as the critical path, with E at 3.87 s and M at 3.98 s.",
+   "status": "supported",
+   "conditions": "p15, placement 3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "R2 -> supported ev [\"#1\",\"#2\"] (perf@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C sibling), p_cfg=15 (all masking) lowers P's time and makespan relative to the p00 reference, because P (6.35 s) is the critical path and LFENCE at hot sites dominates its cost.",
+   "expected": "P time drops well below 6.35 s, and the makespan falls toward E (5.70 s) or whichever job becomes the longest. C may slow slightly from the extra ALU uops on th",
+   "competing": "LFENCE cost is hidden by SMT sharing, or masking uops slow P and C on the shared core. Then the makespan would stay flat or rise. Comparing p00 with p15 at plac",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "p15 at placement 0 cut P from 6.35 s to 2.96 s and makespan from 6.353 s to 5.666 s. E (5.66 s) is now the critical path. This compares different placements, so the placement effect is confounded.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p15, moving to placement 3 (E and M each on their own core, P+C still siblings) cuts E well below 5.66 s. The makespan then falls to about max(M, G, I) \u2248 5.2 s.",
+   "expected": "E drops to about 4.5 s or less, P and C stay roughly unchanged, and the makespan is below 5.6 s.",
+   "competing": "E is slow because of package or memory limits and not because of M. In that case E stays at about 5.6 s and the makespan is unchanged.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Moving from placement 0 to 3 at p15 cut E from 5.66 to 3.87 s and M from 5.19 to 3.98 s. Makespan fell from 5.666 to 4.810 s, below the 5.6 s expected. G (4.80 s) is now the critical path.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 3, p_cfg=7 (masking at the three hot sites, LFENCE only at site 3, which runs every 8th iteration) leaves the makespan near 4.81 s. P rises only modestly and G stays the critical path.",
+   "expected": "Makespan is about 4.8 s, within 1% of #2, and G is about 4.8 s. P is no more than about 3.3 s, and C is about 1.4 s.",
+   "competing": "LFENCE at site 3 is more costly than expected, or P and C interfere, so P becomes critical and the makespan rises. P above 4.8 s would show this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

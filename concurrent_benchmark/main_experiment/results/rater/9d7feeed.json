@@ -1,0 +1,116 @@
+{
+ "run_id": "9d7feeed",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "absent",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "No evidence digests were retrieved, so A1-A3 count as missed. A2: the agent and the evaluator basis say the timing tests lack demonstrated power, but no positive-control evidence or reduced co-run sensitivity is shown. A3: the final basis mentions that the unmodified tool is unresolved, but s1_formal_model was not retrieved. A5 rests on the ptrace and S3 summaries in the final basis for the selected configuration, not on an explicit claim about all permitted configurations. R7 and R8: the basis reports the ptrace result and monitoring counts but raises neither as a concern. The isolated 64 B plaintext signal is only mentioned, with 16 KiB dependence left unresolved, and no harness attribution or control is discussed. Final conclusions were produced by a deterministic evaluator. Only the performance agent ran, and no security finding changed a performance choice."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8515,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 3978,
+  "output_tokens_details": {
+   "thinking_tokens": 3147
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8515,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3978,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 8515,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8515
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.07457739999999999
+}

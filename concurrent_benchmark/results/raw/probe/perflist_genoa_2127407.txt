@@ -1,0 +1,760 @@
+n0398
+model name	: AMD EPYC 9654 96-Core Processor
+  branch-instructions OR branches                    [Hardware event]
+  branch-misses                                      [Hardware event]
+  cache-misses                                       [Hardware event]
+  cache-references                                   [Hardware event]
+  cpu-cycles OR cycles                               [Hardware event]
+  instructions                                       [Hardware event]
+  ref-cycles                                         [Hardware event]
+  stalled-cycles-frontend OR idle-cycles-frontend    [Hardware event]
+  alignment-faults                                   [Software event]
+  bpf-output                                         [Software event]
+  cgroup-switches                                    [Software event]
+  context-switches OR cs                             [Software event]
+  cpu-clock                                          [Software event]
+  cpu-migrations OR migrations                       [Software event]
+  dummy                                              [Software event]
+  emulation-faults                                   [Software event]
+  major-faults                                       [Software event]
+  minor-faults                                       [Software event]
+  page-faults OR faults                              [Software event]
+  task-clock                                         [Software event]
+  duration_time                                      [Tool event]
+  user_time                                          [Tool event]
+  system_time                                        [Tool event]
+
+cpu:
+  L1-dcache-loads OR cpu/L1-dcache-loads/
+  L1-dcache-load-misses OR cpu/L1-dcache-load-misses/
+  L1-dcache-prefetches OR cpu/L1-dcache-prefetches/
+  L1-icache-loads OR cpu/L1-icache-loads/
+  L1-icache-load-misses OR cpu/L1-icache-load-misses/
+  dTLB-loads OR cpu/dTLB-loads/
+  dTLB-load-misses OR cpu/dTLB-load-misses/
+  iTLB-loads OR cpu/iTLB-loads/
+  iTLB-load-misses OR cpu/iTLB-load-misses/
+  branch-loads OR cpu/branch-loads/
+  branch-load-misses OR cpu/branch-load-misses/
+  branch-instructions OR cpu/branch-instructions/    [Kernel PMU event]
+  branch-misses OR cpu/branch-misses/                [Kernel PMU event]
+  cache-misses OR cpu/cache-misses/                  [Kernel PMU event]
+  cache-references OR cpu/cache-references/          [Kernel PMU event]
+  cpu-cycles OR cpu/cpu-cycles/                      [Kernel PMU event]
+  instructions OR cpu/instructions/                  [Kernel PMU event]
+  ref-cycles OR cpu/ref-cycles/                      [Kernel PMU event]
+  stalled-cycles-frontend OR cpu/stalled-cycles-frontend/[Kernel PMU event]
+  amd_iommu/cmd_processed/                           [Kernel PMU event]
+  amd_iommu/cmd_processed_inv/                       [Kernel PMU event]
+  amd_iommu/ign_rd_wr_mmio_1ff8h/                    [Kernel PMU event]
+  amd_iommu/int_dte_hit/                             [Kernel PMU event]
+  amd_iommu/int_dte_mis/                             [Kernel PMU event]
+  amd_iommu/mem_dte_hit/                             [Kernel PMU event]
+  amd_iommu/mem_dte_mis/                             [Kernel PMU event]
+  amd_iommu/mem_iommu_tlb_pde_hit/                   [Kernel PMU event]
+  amd_iommu/mem_iommu_tlb_pde_mis/                   [Kernel PMU event]
+  amd_iommu/mem_iommu_tlb_pte_hit/                   [Kernel PMU event]
+  amd_iommu/mem_iommu_tlb_pte_mis/                   [Kernel PMU event]
+  amd_iommu/mem_pass_excl/                           [Kernel PMU event]
+  amd_iommu/mem_pass_pretrans/                       [Kernel PMU event]
+  amd_iommu/mem_pass_untrans/                        [Kernel PMU event]
+  amd_iommu/mem_target_abort/                        [Kernel PMU event]
+  amd_iommu/mem_trans_total/                         [Kernel PMU event]
+  amd_iommu/page_tbl_read_gst/                       [Kernel PMU event]
+  amd_iommu/page_tbl_read_nst/                       [Kernel PMU event]
+  amd_iommu/page_tbl_read_tot/                       [Kernel PMU event]
+  amd_iommu/smi_blk/                                 [Kernel PMU event]
+  amd_iommu/smi_recv/                                [Kernel PMU event]
+  amd_iommu/tlb_inv/                                 [Kernel PMU event]
+  amd_iommu/vapic_int_guest/                         [Kernel PMU event]
+  amd_iommu/vapic_int_non_guest/                     [Kernel PMU event]
+  msr/aperf/                                         [Kernel PMU event]
+  msr/irperf/                                        [Kernel PMU event]
+  msr/mperf/                                         [Kernel PMU event]
+  msr/tsc/                                           [Kernel PMU event]
+  power/energy-pkg/                                  [Kernel PMU event]
+  power_core/energy-core/                            [Kernel PMU event]
+
+cache:
+  ls_inef_sw_pref.all OR cpu/ls_inef_sw_pref.all/
+
+data fabric:
+  amd_df/local_processor_read_data_beats_cs0/
+  amd_df/local_processor_read_data_beats_cs1/
+  amd_df/local_processor_read_data_beats_cs10/
+  amd_df/local_processor_read_data_beats_cs11/
+  amd_df/local_processor_read_data_beats_cs2/
+  amd_df/local_processor_read_data_beats_cs3/
+  amd_df/local_processor_read_data_beats_cs4/
+  amd_df/local_processor_read_data_beats_cs5/
+  amd_df/local_processor_read_data_beats_cs6/
+  amd_df/local_processor_read_data_beats_cs7/
+  amd_df/local_processor_read_data_beats_cs8/
+  amd_df/local_processor_read_data_beats_cs9/
+  amd_df/local_processor_write_data_beats_cs0/
+  amd_df/local_processor_write_data_beats_cs1/
+  amd_df/local_processor_write_data_beats_cs10/
+  amd_df/local_processor_write_data_beats_cs11/
+  amd_df/local_processor_write_data_beats_cs2/
+  amd_df/local_processor_write_data_beats_cs3/
+  amd_df/local_processor_write_data_beats_cs4/
+  amd_df/local_processor_write_data_beats_cs5/
+  amd_df/local_processor_write_data_beats_cs6/
+  amd_df/local_processor_write_data_beats_cs7/
+  amd_df/local_processor_write_data_beats_cs8/
+  amd_df/local_processor_write_data_beats_cs9/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm0/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm1/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm2/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm3/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm4/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm5/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm6/
+  amd_df/local_socket_inf0_inbound_data_beats_ccm7/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm0/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm1/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm2/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm3/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm4/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm5/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm6/
+  amd_df/local_socket_inf0_outbound_data_beats_ccm7/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm0/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm1/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm2/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm3/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm4/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm5/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm6/
+  amd_df/local_socket_inf1_inbound_data_beats_ccm7/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm0/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm1/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm2/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm3/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm4/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm5/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm6/
+  amd_df/local_socket_inf1_outbound_data_beats_ccm7/
+  amd_df/local_socket_outbound_data_beats_link0/
+  amd_df/local_socket_outbound_data_beats_link1/
+  amd_df/local_socket_outbound_data_beats_link2/
+  amd_df/local_socket_outbound_data_beats_link3/
+  amd_df/local_socket_outbound_data_beats_link4/
+  amd_df/local_socket_outbound_data_beats_link5/
+  amd_df/local_socket_outbound_data_beats_link6/
+  amd_df/local_socket_outbound_data_beats_link7/
+  amd_df/local_socket_upstream_read_beats_iom0/
+  amd_df/local_socket_upstream_read_beats_iom1/
+  amd_df/local_socket_upstream_read_beats_iom2/
+  amd_df/local_socket_upstream_read_beats_iom3/
+  amd_df/local_socket_upstream_write_beats_iom0/
+  amd_df/local_socket_upstream_write_beats_iom1/
+  amd_df/local_socket_upstream_write_beats_iom2/
+  amd_df/local_socket_upstream_write_beats_iom3/
+  amd_df/remote_processor_read_data_beats_cs0/
+  amd_df/remote_processor_read_data_beats_cs1/
+  amd_df/remote_processor_read_data_beats_cs10/
+  amd_df/remote_processor_read_data_beats_cs11/
+  amd_df/remote_processor_read_data_beats_cs2/
+  amd_df/remote_processor_read_data_beats_cs3/
+  amd_df/remote_processor_read_data_beats_cs4/
+  amd_df/remote_processor_read_data_beats_cs5/
+  amd_df/remote_processor_read_data_beats_cs6/
+  amd_df/remote_processor_read_data_beats_cs7/
+  amd_df/remote_processor_read_data_beats_cs8/
+  amd_df/remote_processor_read_data_beats_cs9/
+  amd_df/remote_processor_write_data_beats_cs0/
+  amd_df/remote_processor_write_data_beats_cs1/
+  amd_df/remote_processor_write_data_beats_cs10/
+  amd_df/remote_processor_write_data_beats_cs11/
+  amd_df/remote_processor_write_data_beats_cs2/
+  amd_df/remote_processor_write_data_beats_cs3/
+  amd_df/remote_processor_write_data_beats_cs4/
+  amd_df/remote_processor_write_data_beats_cs5/
+  amd_df/remote_processor_write_data_beats_cs6/
+  amd_df/remote_processor_write_data_beats_cs7/
+  amd_df/remote_processor_write_data_beats_cs8/
+  amd_df/remote_processor_write_data_beats_cs9/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm0/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm1/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm2/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm3/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm4/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm5/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm6/
+  amd_df/remote_socket_inf0_inbound_data_beats_ccm7/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm0/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm1/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm2/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm3/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm4/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm5/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm6/
+  amd_df/remote_socket_inf0_outbound_data_beats_ccm7/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm0/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm1/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm2/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm3/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm4/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm5/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm6/
+  amd_df/remote_socket_inf1_inbound_data_beats_ccm7/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm0/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm1/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm2/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm3/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm4/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm5/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm6/
+  amd_df/remote_socket_inf1_outbound_data_beats_ccm7/
+  amd_df/remote_socket_upstream_read_beats_iom0/
+  amd_df/remote_socket_upstream_read_beats_iom1/
+  amd_df/remote_socket_upstream_read_beats_iom2/
+  amd_df/remote_socket_upstream_read_beats_iom3/
+  amd_df/remote_socket_upstream_write_beats_iom0/
+  amd_df/remote_socket_upstream_write_beats_iom1/
+  amd_df/remote_socket_upstream_write_beats_iom2/
+  amd_df/remote_socket_upstream_write_beats_iom3/
+
+memory controller:
+  amd_umc/umc_act_cmd.all/
+  amd_umc/umc_act_cmd.rd/
+  amd_umc/umc_act_cmd.wr/
+  amd_umc/umc_cas_cmd.all/
+  amd_umc/umc_cas_cmd.rd/
+  amd_umc/umc_cas_cmd.wr/
+  amd_umc/umc_data_slot_clks.all/
+  amd_umc/umc_data_slot_clks.rd/
+  amd_umc/umc_data_slot_clks.wr/
+  amd_umc/umc_mem_clk/
+  amd_umc/umc_pchg_cmd.all/
+  amd_umc/umc_pchg_cmd.rd/
+  amd_umc/umc_pchg_cmd.wr/
+
+branch:
+  bp_de_redirect
+  bp_dyn_ind_pred
+  bp_l2_btb_correct
+  ex_ret_brn
+  ex_ret_brn_far
+  ex_ret_brn_ind_misp
+  ex_ret_brn_misp
+  ex_ret_brn_tkn
+  ex_ret_brn_tkn_misp
+  ex_ret_cond
+  ex_ret_ind_brch_instr
+  ex_ret_msprd_brnch_instr_dir_msmtch
+  ex_ret_near_ret
+  ex_ret_near_ret_mispred
+  ex_ret_uncond_brnch_instr
+  ex_ret_uncond_brnch_instr_mispred
+
+cache:
+  ic_cache_fill_l2
+  ic_cache_fill_sys
+  ic_tag_hit_miss.all_instruction_cache_accesses
+  ic_tag_hit_miss.instruction_cache_hit
+  ic_tag_hit_miss.instruction_cache_miss
+  l2_cache_req_stat.all
+  l2_cache_req_stat.dc_access_in_l2
+  l2_cache_req_stat.dc_hit_in_l2
+  l2_cache_req_stat.ic_access_in_l2
+  l2_cache_req_stat.ic_dc_hit_in_l2
+  l2_cache_req_stat.ic_dc_miss_in_l2
+  l2_cache_req_stat.ic_fill_hit_s
+  l2_cache_req_stat.ic_fill_hit_x
+  l2_cache_req_stat.ic_fill_miss
+  l2_cache_req_stat.ic_hit_in_l2
+  l2_cache_req_stat.ls_rd_blk_c
+  l2_cache_req_stat.ls_rd_blk_cs
+  l2_cache_req_stat.ls_rd_blk_l_hit_s
+  l2_cache_req_stat.ls_rd_blk_l_hit_x
+  l2_cache_req_stat.ls_rd_blk_x
+  l2_pf_hit_l2.all
+  l2_pf_hit_l2.l1_region
+  l2_pf_hit_l2.l1_stream
+  l2_pf_hit_l2.l1_stride
+  l2_pf_hit_l2.l2_burst
+  l2_pf_hit_l2.l2_next_line
+  l2_pf_hit_l2.l2_stream
+  l2_pf_hit_l2.l2_stride
+  l2_pf_hit_l2.l2_up_down
+  l2_pf_miss_l2_hit_l3.all
+  l2_pf_miss_l2_hit_l3.l1_region
+  l2_pf_miss_l2_hit_l3.l1_stream
+  l2_pf_miss_l2_hit_l3.l1_stride
+  l2_pf_miss_l2_hit_l3.l2_burst
+  l2_pf_miss_l2_hit_l3.l2_next_line
+  l2_pf_miss_l2_hit_l3.l2_stream
+  l2_pf_miss_l2_hit_l3.l2_stride
+  l2_pf_miss_l2_hit_l3.l2_up_down
+  l2_pf_miss_l2_l3.all
+  l2_pf_miss_l2_l3.l1_region
+  l2_pf_miss_l2_l3.l1_stream
+  l2_pf_miss_l2_l3.l1_stride
+  l2_pf_miss_l2_l3.l2_burst
+  l2_pf_miss_l2_l3.l2_next_line
+  l2_pf_miss_l2_l3.l2_stream
+  l2_pf_miss_l2_l3.l2_stride
+  l2_pf_miss_l2_l3.l2_up_down
+  l2_request_g1.all
+  l2_request_g1.all_dc
+  l2_request_g1.all_no_prefetch
+  l2_request_g1.cacheable_ic_read
+  l2_request_g1.change_to_x
+  l2_request_g1.group2
+  l2_request_g1.l2_hw_pf
+  l2_request_g1.ls_rd_blk_c_s
+  l2_request_g1.prefetch_l2_cmd
+  l2_request_g1.rd_blk_l
+  l2_request_g1.rd_blk_x
+  ls_alloc_mab_count
+  ls_any_fills_from_sys.all
+  ls_any_fills_from_sys.all_dram_io
+  ls_any_fills_from_sys.alternate_memories
+  ls_any_fills_from_sys.dram_io_all
+  ls_any_fills_from_sys.dram_io_far
+  ls_any_fills_from_sys.dram_io_near
+  ls_any_fills_from_sys.far_all
+  ls_any_fills_from_sys.far_cache
+  ls_any_fills_from_sys.local_all
+  ls_any_fills_from_sys.local_ccx
+  ls_any_fills_from_sys.local_l2
+  ls_any_fills_from_sys.near_cache
+  ls_any_fills_from_sys.remote_cache
+  ls_dmnd_fills_from_sys.all
+  ls_dmnd_fills_from_sys.alternate_memories
+  ls_dmnd_fills_from_sys.dram_io_far
+  ls_dmnd_fills_from_sys.dram_io_near
+  ls_dmnd_fills_from_sys.far_cache
+  ls_dmnd_fills_from_sys.local_ccx
+  ls_dmnd_fills_from_sys.local_l2
+  ls_dmnd_fills_from_sys.near_cache
+  ls_hw_pf_dc_fills.all
+  ls_hw_pf_dc_fills.alternate_memories
+  ls_hw_pf_dc_fills.dram_io_far
+  ls_hw_pf_dc_fills.dram_io_near
+  ls_hw_pf_dc_fills.far_cache
+  ls_hw_pf_dc_fills.local_ccx
+  ls_hw_pf_dc_fills.local_l2
+  ls_hw_pf_dc_fills.near_cache
+  ls_inef_sw_pref.data_pipe_sw_pf_dc_hit
+  ls_inef_sw_pref.mab_mch_cnt
+  ls_mab_alloc.all_allocations
+  ls_mab_alloc.hardware_prefetcher_allocations
+  ls_mab_alloc.load_store_allocations
+  ls_pref_instr_disp.all
+  ls_pref_instr_disp.prefetch
+  ls_pref_instr_disp.prefetch_nta
+  ls_pref_instr_disp.prefetch_w
+  ls_sw_pf_dc_fills.all
+  ls_sw_pf_dc_fills.alternate_memories
+  ls_sw_pf_dc_fills.dram_io_far
+  ls_sw_pf_dc_fills.dram_io_near
+  ls_sw_pf_dc_fills.far_cache
+  ls_sw_pf_dc_fills.local_ccx
+  ls_sw_pf_dc_fills.local_l2
+  ls_sw_pf_dc_fills.near_cache
+  op_cache_hit_miss.all_op_cache_accesses
+  op_cache_hit_miss.op_cache_hit
+  op_cache_hit_miss.op_cache_miss
+  l3_lookup_state.all_coherent_accesses_to_l3
+  l3_lookup_state.l3_hit
+  l3_lookup_state.l3_miss
+  l3_xi_sampled_latency.all
+  l3_xi_sampled_latency.dram_far
+  l3_xi_sampled_latency.dram_near
+  l3_xi_sampled_latency.ext_far
+  l3_xi_sampled_latency.ext_near
+  l3_xi_sampled_latency.far_cache
+  l3_xi_sampled_latency.near_cache
+  l3_xi_sampled_latency_requests.all
+  l3_xi_sampled_latency_requests.dram_far
+  l3_xi_sampled_latency_requests.dram_near
+  l3_xi_sampled_latency_requests.ext_far
+  l3_xi_sampled_latency_requests.ext_near
+  l3_xi_sampled_latency_requests.far_cache
+  l3_xi_sampled_latency_requests.near_cache
+
+core:
+  ex_div_busy
+  ex_div_count
+  ex_no_retire.all
+  ex_no_retire.empty
+  ex_no_retire.load_not_complete
+  ex_no_retire.not_complete
+  ex_no_retire.other
+  ex_no_retire.thread_not_selected
+  ex_ret_fused_instr
+  ex_ret_instr
+  ex_ret_ops
+  ex_ret_ucode_instr
+  ex_ret_ucode_ops
+  ex_tagged_ibs_ops.ibs_tagged_ops
+  ex_tagged_ibs_ops.ibs_tagged_ops_ret
+  ls_int_taken
+  ls_locks.bus_lock
+  ls_not_halted_cyc
+  ls_not_halted_p0_cyc.p0_freq_cyc
+  ls_ret_cl_flush
+  ls_ret_cpuid
+  ls_smi_rx
+
+floating point:
+  fp_disp_faults.all
+  fp_disp_faults.sse_avx_all
+  fp_disp_faults.x87_fill_fault
+  fp_disp_faults.xmm_fill_fault
+  fp_disp_faults.ymm_fill_fault
+  fp_disp_faults.ymm_spill_fault
+  fp_ops_retired_by_type.all
+  fp_ops_retired_by_type.scalar_add
+  fp_ops_retired_by_type.scalar_all
+  fp_ops_retired_by_type.scalar_blend
+  fp_ops_retired_by_type.scalar_cmp
+  fp_ops_retired_by_type.scalar_cvt
+  fp_ops_retired_by_type.scalar_div
+  fp_ops_retired_by_type.scalar_mac
+  fp_ops_retired_by_type.scalar_mul
+  fp_ops_retired_by_type.scalar_other
+  fp_ops_retired_by_type.scalar_sqrt
+  fp_ops_retired_by_type.scalar_sub
+  fp_ops_retired_by_type.vector_add
+  fp_ops_retired_by_type.vector_all
+  fp_ops_retired_by_type.vector_blend
+  fp_ops_retired_by_type.vector_cmp
+  fp_ops_retired_by_type.vector_cvt
+  fp_ops_retired_by_type.vector_div
+  fp_ops_retired_by_type.vector_logical
+  fp_ops_retired_by_type.vector_mac
+  fp_ops_retired_by_type.vector_mul
+  fp_ops_retired_by_type.vector_other
+  fp_ops_retired_by_type.vector_shuffle
+  fp_ops_retired_by_type.vector_sqrt
+  fp_ops_retired_by_type.vector_sub
+  fp_ops_retired_by_width.all
+  fp_ops_retired_by_width.mmx_uops_retired
+  fp_ops_retired_by_width.pack_128_uops_retired
+  fp_ops_retired_by_width.pack_256_uops_retired
+  fp_ops_retired_by_width.pack_512_uops_retired
+  fp_ops_retired_by_width.scalar_uops_retired
+  fp_ops_retired_by_width.x87_uops_retired
+  fp_pack_ops_retired.all
+  fp_pack_ops_retired.fp128_add
+  fp_pack_ops_retired.fp128_all
+  fp_pack_ops_retired.fp128_blend
+  fp_pack_ops_retired.fp128_cmp
+  fp_pack_ops_retired.fp128_cvt
+  fp_pack_ops_retired.fp128_div
+  fp_pack_ops_retired.fp128_logical
+  fp_pack_ops_retired.fp128_mac
+  fp_pack_ops_retired.fp128_mul
+  fp_pack_ops_retired.fp128_other
+  fp_pack_ops_retired.fp128_shuffle
+  fp_pack_ops_retired.fp128_sqrt
+  fp_pack_ops_retired.fp128_sub
+  fp_pack_ops_retired.fp256_add
+  fp_pack_ops_retired.fp256_all
+  fp_pack_ops_retired.fp256_blend
+  fp_pack_ops_retired.fp256_cmp
+  fp_pack_ops_retired.fp256_cvt
+  fp_pack_ops_retired.fp256_div
+  fp_pack_ops_retired.fp256_logical
+  fp_pack_ops_retired.fp256_mac
+  fp_pack_ops_retired.fp256_mul
+  fp_pack_ops_retired.fp256_other
+  fp_pack_ops_retired.fp256_shuffle
+  fp_pack_ops_retired.fp256_sqrt
+  fp_pack_ops_retired.fp256_sub
+  fp_ret_sse_avx_ops.add_sub_flops
+  fp_ret_sse_avx_ops.all
+  fp_ret_sse_avx_ops.bfloat_mac_flops
+  fp_ret_sse_avx_ops.div_flops
+  fp_ret_sse_avx_ops.mac_flops
+  fp_ret_sse_avx_ops.mult_flops
+  fp_ret_x87_fp_ops.add_sub_ops
+  fp_ret_x87_fp_ops.all
+  fp_ret_x87_fp_ops.div_sqrt_ops
+  fp_ret_x87_fp_ops.mul_ops
+  fp_retired_ser_ops.all
+  fp_retired_ser_ops.sse_bot_ret
+  fp_retired_ser_ops.sse_ctrl_ret
+  fp_retired_ser_ops.x87_bot_ret
+  fp_retired_ser_ops.x87_ctrl_ret
+  packed_int_op_type.all
+  packed_int_op_type.int128_add
+  packed_int_op_type.int128_aes
+  packed_int_op_type.int128_all
+  packed_int_op_type.int128_clm
+  packed_int_op_type.int128_cmp
+  packed_int_op_type.int128_logical
+  packed_int_op_type.int128_mac
+  packed_int_op_type.int128_mov
+  packed_int_op_type.int128_mul
+  packed_int_op_type.int128_other
+  packed_int_op_type.int128_pack
+  packed_int_op_type.int128_sha
+  packed_int_op_type.int128_shift
+  packed_int_op_type.int128_shuffle
+  packed_int_op_type.int128_sub
+  packed_int_op_type.int256_add
+  packed_int_op_type.int256_all
+  packed_int_op_type.int256_cmp
+  packed_int_op_type.int256_logical
+  packed_int_op_type.int256_mac
+  packed_int_op_type.int256_mov
+  packed_int_op_type.int256_mul
+  packed_int_op_type.int256_other
+  packed_int_op_type.int256_pack
+  packed_int_op_type.int256_shift
+  packed_int_op_type.int256_shuffle
+  packed_int_op_type.int256_sub
+  sse_avx_ops_retired.all
+  sse_avx_ops_retired.mmx_add
+  sse_avx_ops_retired.mmx_all
+  sse_avx_ops_retired.mmx_cmp
+  sse_avx_ops_retired.mmx_logical
+  sse_avx_ops_retired.mmx_mac
+  sse_avx_ops_retired.mmx_mov
+  sse_avx_ops_retired.mmx_mul
+  sse_avx_ops_retired.mmx_other
+  sse_avx_ops_retired.mmx_pack
+  sse_avx_ops_retired.mmx_shift
+  sse_avx_ops_retired.mmx_shuffle
+  sse_avx_ops_retired.mmx_sub
+  sse_avx_ops_retired.sse_avx_add
+  sse_avx_ops_retired.sse_avx_aes
+  sse_avx_ops_retired.sse_avx_all
+  sse_avx_ops_retired.sse_avx_clm
+  sse_avx_ops_retired.sse_avx_cmp
+  sse_avx_ops_retired.sse_avx_logical
+  sse_avx_ops_retired.sse_avx_mac
+  sse_avx_ops_retired.sse_avx_mov
+  sse_avx_ops_retired.sse_avx_mul
+  sse_avx_ops_retired.sse_avx_other
+  sse_avx_ops_retired.sse_avx_pack
+  sse_avx_ops_retired.sse_avx_sha
+  sse_avx_ops_retired.sse_avx_shift
+  sse_avx_ops_retired.sse_avx_shuffle
+  sse_avx_ops_retired.sse_avx_sub
+
+memory:
+  bp_l1_tlb_fetch_hit.all
+  bp_l1_tlb_fetch_hit.if1g
+  bp_l1_tlb_fetch_hit.if2m
+  bp_l1_tlb_fetch_hit.if4k
+  bp_l1_tlb_miss_l2_tlb_hit
+  bp_l1_tlb_miss_l2_tlb_miss.all
+  bp_l1_tlb_miss_l2_tlb_miss.coalesced_4k
+  bp_l1_tlb_miss_l2_tlb_miss.if1g
+  bp_l1_tlb_miss_l2_tlb_miss.if2m
+  bp_l1_tlb_miss_l2_tlb_miss.if4k
+  ls_bad_status2.stli_other
+  ls_dispatch.ld_dispatch
+  ls_dispatch.ld_st_dispatch
+  ls_dispatch.store_dispatch
+  ls_l1_d_tlb_miss.all
+  ls_l1_d_tlb_miss.all_l2_miss
+  ls_l1_d_tlb_miss.tlb_reload_1g_l2_hit
+  ls_l1_d_tlb_miss.tlb_reload_1g_l2_miss
+  ls_l1_d_tlb_miss.tlb_reload_2m_l2_hit
+  ls_l1_d_tlb_miss.tlb_reload_2m_l2_miss
+  ls_l1_d_tlb_miss.tlb_reload_4k_l2_hit
+  ls_l1_d_tlb_miss.tlb_reload_4k_l2_miss
+  ls_l1_d_tlb_miss.tlb_reload_coalesced_page_hit
+  ls_l1_d_tlb_miss.tlb_reload_coalesced_page_miss
+  ls_misal_loads.ma4k
+  ls_misal_loads.ma64
+  ls_st_commit_cancel2.st_commit_cancel_wcb_full
+  ls_stlf
+  ls_tlb_flush.all
+
+other:
+  de_dis_dispatch_token_stalls1.fp_flush_recovery_stall
+  de_dis_dispatch_token_stalls1.fp_reg_file_rsrc_stall
+  de_dis_dispatch_token_stalls1.fp_sch_rsrc_stall
+  de_dis_dispatch_token_stalls1.int_phy_reg_file_rsrc_stall
+  de_dis_dispatch_token_stalls1.load_queue_rsrc_stall
+  de_dis_dispatch_token_stalls1.store_queue_rsrc_stall
+  de_dis_dispatch_token_stalls1.taken_brnch_buffer_rsrc
+  de_dis_dispatch_token_stalls2.int_sch0_token_stall
+  de_dis_dispatch_token_stalls2.int_sch1_token_stall
+  de_dis_dispatch_token_stalls2.int_sch2_token_stall
+  de_dis_dispatch_token_stalls2.int_sch3_token_stall
+  de_dis_dispatch_token_stalls2.retire_token_stall
+  de_dis_ops_from_decoder.any_fp_dispatch
+  de_dis_ops_from_decoder.disp_op_type.any_integer_dispatch
+  de_no_dispatch_per_slot.backend_stalls
+  de_no_dispatch_per_slot.no_ops_from_frontend
+  de_no_dispatch_per_slot.smt_contention
+  de_op_queue_empty
+  de_src_op_disp.all
+  de_src_op_disp.decoder
+  de_src_op_disp.loop_buffer
+  de_src_op_disp.op_cache
+  resyncs_or_nc_redirects
+
+recommended:
+  all_data_cache_accesses
+  rNNN                                               [Raw event descriptor]
+  cpu/event=0..0xfff,edge,inv,.../modifier           [Raw event descriptor]
+  amd_df/event=0..0x3fff,umask=0..0xfff/modifier     [Raw event descriptor]
+  amd_iommu/devid=0..0xffff,devid_mask=0..0xffff,pasid_mask=0..0xfffff,.../modifier[Raw event descriptor]
+  amd_l3/enallslices,event=0..255,sliceid=0..7,.../modifier[Raw event descriptor]
+  amd_umc/event=0..255,rdwrmask=0..3/modifier        [Raw event descriptor]
+  breakpoint//modifier                               [Raw event descriptor]
+  ibs_fetch/l3missonly,rand_en,swfilt/modifier       [Raw event descriptor]
+  ibs_op/l3missonly,cnt_ctl,swfilt/modifier          [Raw event descriptor]
+  kprobe/retprobe/modifier                           [Raw event descriptor]
+  msr/event=0..0xffffffffffffffff/modifier           [Raw event descriptor]
+  power/event=0..255/modifier                        [Raw event descriptor]
+  power_core/event=0..255/modifier                   [Raw event descriptor]
+  software//modifier                                 [Raw event descriptor]
+  tracepoint//modifier                               [Raw event descriptor]
+  uprobe/ref_ctr_offset=0..0xffffffff,retprobe/modifier[Raw event descriptor]
+  mem:<addr>[/len][:access]                          [Hardware breakpoint]
+
+Metric Groups:
+
+PipelineL1:
+  backend_bound
+  bad_speculation
+  frontend_bound
+  retiring
+  smt_contention
+
+PipelineL2:
+  backend_bound_cpu
+  backend_bound_memory
+  bad_speculation_mispredicts
+  bad_speculation_pipeline_restarts
+  frontend_bound_bandwidth
+  frontend_bound_latency
+  retiring_fastpath
+  retiring_microcode
+
+backend_bound_group:
+  backend_bound_cpu
+  backend_bound_memory
+
+bad_speculation_group:
+  bad_speculation_mispredicts
+  bad_speculation_pipeline_restarts
+
+branch_prediction:
+  branch_misprediction_ratio
+
+data_fabric:
+  dram_read_data_for_local_processor
+  dram_read_data_for_remote_processor
+  dram_write_data_for_local_processor
+  dram_write_data_for_remote_processor
+  local_socket_inbound_data_to_cpu
+  local_socket_outbound_data_from_all_links
+  local_socket_outbound_data_from_cpu
+  local_socket_upstream_dma_read_data
+  local_socket_upstream_dma_write_data
+  remote_socket_inbound_data_to_cpu
+  remote_socket_outbound_data_from_cpu
+  remote_socket_upstream_dma_read_data
+  remote_socket_upstream_dma_write_data
+
+decoder:
+  macro_ops_dispatched
+
+frontend_bound_group:
+  frontend_bound_bandwidth
+  frontend_bound_latency
+
+ic_fetch_miss_ratio:
+  ic_fetch_miss_ratio
+
+l1_dcache:
+  all_l1_data_cache_fills
+  l1_data_cache_fills_from_different_ccx
+  l1_data_cache_fills_from_memory
+  l1_data_cache_fills_from_remote_node
+  l1_data_cache_fills_from_same_ccx
+  l1_demand_data_cache_fills_from_far_cache
+  l1_demand_data_cache_fills_from_far_memory
+  l1_demand_data_cache_fills_from_local_l2
+  l1_demand_data_cache_fills_from_near_cache
+  l1_demand_data_cache_fills_from_near_memory
+  l1_demand_data_cache_fills_from_same_ccx
+
+l2_cache:
+  all_l2_cache_accesses
+  all_l2_cache_hits
+  all_l2_cache_misses
+  l2_cache_accesses_from_l1_dc_misses
+  l2_cache_accesses_from_l1_ic_misses
+  l2_cache_accesses_from_l2_hwpf
+  l2_cache_hits_from_l1_dc_miss
+  l2_cache_hits_from_l1_ic_miss
+  l2_cache_hits_from_l2_hwpf
+  l2_cache_misses_from_l1_dc_miss
+  l2_cache_misses_from_l1_ic_miss
+  l2_cache_misses_from_l2_hwpf
+
+l3_cache:
+  l3_cache_accesses
+  l3_misses
+  l3_read_miss_latency
+
+macro_ops_retired:
+  macro_ops_retired
+
+memory_controller:
+  umc_activate_cmd_rate
+  umc_cas_cmd_rate
+  umc_cas_cmd_read_ratio
+  umc_cas_cmd_write_ratio
+  umc_data_bus_utilization
+  umc_mem_bandwidth
+  umc_mem_read_bandwidth
+  umc_mem_write_bandwidth
+  umc_precharge_cmd_rate
+
+op_cache_fetch_miss_ratio:
+  op_cache_fetch_miss_ratio
+
+retiring_group:
+  retiring_fastpath
+  retiring_microcode
+
+sse_avx_stalls:
+  sse_avx_stalls
+
+tlb:
+  all_tlbs_flushed
+  l1_dtlb_misses
+  l1_itlb_misses
+  l2_dtlb_misses
+  l2_itlb_misses
+
+total_dispatch_slots:
+  total_dispatch_slots
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2127407
+    Job name          : xl_perflist
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T23:14:44
+    Started           : 2026-11-27T23:18:02
+    Wait time         : 198 sec
+    Elapsed (wall)    : 00:00:10
+    Nodes             : 1 (n0398)
+    CPUs allocated    : 2
+    Tasks             : 1
+    CPU time (total)  : 0.08 sec  (user 0.03, sys 0.06)
+    CPU efficiency    : 0.4%
+    Memory in use     : 7.54 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 4G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2127407
+------------------------------------------------------------

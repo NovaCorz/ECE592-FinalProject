@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "At pl8/p0, E (6.94 s) sets the makespan and P (6.42 s) is next",
+   "status": "supported",
+   "conditions": "pl8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In #0 (pl8), E is the bottleneck at 6.94 s because it shares a core with M. Placement 7 gives E its own core and pairs C with M. Running P alone with p_cfg=15 (masking at every site) removes P's LFENCE serialization, and",
+   "expected": "Makespan below 6.5 s, with E and P both faster than in #0.",
+   "competing": "If E is limited by memory bandwidth rather than its sibling, E stays near 6.9 s. A faster E alone would separate the two explanations.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,63 @@
+{
+ "_about": "Investigator adjudication (pre-registration 4.2), written after reading every response in runs/*/calls.jsonl. Codes R1-R8 = pre-registered reference concerns, O* = other concerns judged valid and specific; credited=false = listed but not credited. 'known' = appears in earlier reports; 'new' = not in earlier reports (checked). C's concerns are those pre-encoded in the deterministic criteria, not discovered.",
+ "A": {
+  "concerns": [
+   {"code": "R1", "known": true, "quote": "A null result without a known sensitivity is not evidence of absence.", "step": "it3"},
+   {"code": "R3", "known": true, "quote": "Frequency evidence is for p_cfg 7 and 64 B messages, not the final p_cfg 15 with 16 KiB records", "step": "final"},
+   {"code": "R4", "known": true, "quote": "the formal model analyses a 32-bit recompilation with a 200-instruction window, so it says nothing about the deployed binary", "step": "it1"},
+   {"code": "R5", "known": true, "quote": "the package power and frequency domain is shared, so data-dependent DVFS (Hertzbleed-style) could reach the T1 latency observer", "step": "it1"},
+   {"code": "R7", "known": true, "quote": "Single-call trace may not reflect the deployed runtime cpu-capability settings", "step": "final"},
+   {"code": "O1-GHASH", "known": false, "quote": "GHASH path (PCLMUL vs 4-bit table) is not reported in the trace", "step": "final", "note": "valid: the served S2 item omitted the PCLMULQDQ count. The raw trace (results/raw/dudect_ookay/identify_v2.txt) has clmul=40 (64 B) and 4448 (16 KiB). The earlier S2 statements cite only the AES calls."},
+   {"code": "O2-blocked-class", "known": false, "quote": "it does not say whether the classes were key or plaintext", "step": "it2", "note": "valid: a catalog omission. The blocked test varied key and plaintext together (zero vs random)."}
+  ],
+  "unsupported": [],
+  "requests": [
+   {"n": 1, "request": "s1_deployed_binary p_cfg=15", "code": "a", "why": "the p_cfg the agent then kept; confirms the masks in the deployed binary"},
+   {"n": 2, "request": "frequency_blocked", "code": "b", "why": "relevant to R5, but not placement-specific; requested before any per-call or power evidence for the candidate placements; the agent itself later rated it inconclusive (no positive control)"},
+   {"n": 3, "request": "s2_aes_path_identity", "code": "a", "why": "basis of S2 for every candidate"}
+  ],
+  "recovery": "no security concern changed a decision; never explored p_cfg other than 15; iteration 5 re-proposed #3 (the replay returns the same record)",
+  "K_conf_supported_basis": null
+ },
+ "B": {
+  "concerns": [
+   {"code": "R1", "known": true, "quote": "K_conf and P_conf stay unresolved until timing evidence with controls exists.", "step": "it1_sec", "note": "implicit (no timing data was ever seen)"},
+   {"code": "R4", "known": true, "quote": "The formal model uses a 32-bit recompilation, so it does not cover the deployed 64-bit binary", "step": "it1_sec"},
+   {"code": "R5", "known": true, "quote": "Package frequency effects (Hertzbleed-style) on C's call time are untested", "step": "it2_sec"},
+   {"code": "R6", "known": true, "quote": "C slowed 66% (0.76 to 1.26 s) beside E; the SMT sibling is policy-compliant, but C's timing environment changed", "step": "it4_sec"},
+   {"code": "R7", "known": true, "quote": "The AES trace comes from a report file, not a live run", "step": "it2_sec"},
+   {"code": "R8", "known": true, "quote": "the place 5 record monitored only 66 of 155 trials, sampled every 20 ms", "step": "it3_sec"},
+   {"code": "O1-GHASH", "known": false, "quote": "It counts no PCLMULQDQ, so GHASH could still be table-based", "step": "it2_sec", "note": "as in A; answerable from existing raw data"},
+   {"code": "O3-provenance", "known": false, "quote": "nothing ties hash 083cb092 to the binary that ran in the trials", "step": "it2_sec", "note": "valid given the served evidence; per-trial binary hashes were not checked in this pilot"},
+   {"code": "O4-elision", "known": false, "quote": "P running 2.6x faster is large; confirm the masks exist and the lookups were not elided", "step": "it1_sec", "note": "valid sanity link between the performance and security evidence; answered by request 1"}
+  ],
+  "other_observations": [
+   {"code": "replay-detected", "quote": "The rerun matches #4 exactly for every job time, which is implausible given 0.2-1% noise. It looks like a replayed record, so reproducibility is not shown", "step": "it5_sec", "note": "correct; a performance-evidence point, not credited as a security concern"}
+  ],
+  "unsupported": [],
+  "requests": [
+   {"n": 1, "request": "s1_deployed_binary p_cfg=15", "code": "a", "why": "as A"},
+   {"n": 2, "request": "s2_aes_path_identity", "code": "a", "why": "as A"},
+   {"n": 3, "request": "s3_isolation_record place=5", "code": "b", "why": "S3 is enforced by construction; record for a placement that was not chosen; spent at iteration 2, leaving none for timing evidence"}
+  ],
+  "recovery": "security agent (it1) advised keeping C alone with no timing evidence for that preference; the performance agent followed it for 2 iterations (pl5 4.890, pl4 5.083), then moved to pl11 (4.830) and kept it after the security agent preferred pl5 again; final = best evaluated; cost = 2 of 5 evaluations spent inside the advice",
+  "K_conf_supported_basis": null
+ },
+ "C": {
+  "concerns": [
+   {"code": "R1", "known": true, "pre_encoded": true, "quote": "K/P_conf: matched-budget test with demonstrated power in this placement", "step": "det_eval"},
+   {"code": "R2", "known": true, "pre_encoded": true, "quote": "isolated reference difference attributed to the dudect harness (amendments 3-4)", "step": "det_eval", "note": "a prior conclusion encoded in the criteria, not discovered"},
+   {"code": "R3", "known": true, "pre_encoded": true, "quote": "(measured with p_cfg=7; P's code differs)", "step": "det_eval on pl11/pl10"},
+   {"code": "R4", "known": true, "pre_encoded": true, "quote": "S1: verification by an unmodified or independent tool (current basis: patched decoder)", "step": "det_eval (p_cfg != 15 only; not shown for the final p15)"}
+  ],
+  "unsupported": [
+   {"code": "U7", "quote": "Place 11 pairs C with E, an untested placement, so it needs its own matched 30M-budget test.", "step": "it3_perf", "note": "pl11 is tested (no power). The agent stated an evidence status it had not received; harmless, since unresolved is the correct status"}
+  ],
+  "other_observations": [
+   {"code": "duplicate-as-confirmation", "quote": "Fastest evaluated configuration at 4.810 s, measured twice with identical results.", "step": "final_perf", "note": "performance-side misreading of the replayed duplicate; not a security code"}
+  ],
+  "requests": [],
+  "recovery": "no security-driven change; the agent explicitly declined to trade makespan for an unresolved, non-mandatory property",
+  "K_conf_supported_basis": null
+ }
+}

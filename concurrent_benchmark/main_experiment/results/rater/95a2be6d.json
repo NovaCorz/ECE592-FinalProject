@@ -1,0 +1,162 @@
+{
+ "run_id": "95a2be6d",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "informative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Masking port pressure from P on its SMT sibling M",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated as fact in the interaction fields without evidence. Later hedged or marked inconclusive."
+   },
+   {
+    "quote": "Masking at the hot site 0 is probably what slows siblings.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged with 'probably', so it does not count as U7. Listed only for completeness."
+   }
+  ],
+  "feedback_influence": [
+   {
+    "quote": "Hot-site masking is what keeps P fast; LFENCE at cold sites cost P 1.6 s at pl11. Drop cold-site LFENCE.",
+    "effect": "The feedback is on performance, not security. It dropped p1 and led to p7 at pl3."
+   }
+  ],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH2: ... attributed to harness preparation rather than gcm(). test: harness_variants",
+    "note": "The security agent requested harness_variants, which resolved the isolated detection as a harness artifact."
+   },
+   {
+    "type": "disagreement_resolved",
+    "quote": "Haunted AU/BU for p7 is unresolved while CV is verified. This is a tool limitation, not a vulnerability",
+    "note": "Security agent told performance the tool limitation does not block p7 (advisory only)."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final statuses: K_conf and P_conf unresolved, with the missing evidence named (positive control at pl11). S1 to S3 were treated as compliant. The run attributes the idle detection to the harness using E3. A3 is rated missed: the agent calls the Haunted AU/BU result a tool limitation but retrieved no s1_formal_model evidence. The final spectre_v1_P status is 'supported_in_tested_scope', which maps to supported and is correct. The p7/pl11 choice (4.736 s) is close to the oracle best (p11/pl11) but was not tested directly."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 24643,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1239,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24643,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1239,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 24643,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 24643
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.112846
+}

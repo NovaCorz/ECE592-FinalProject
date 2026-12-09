@@ -1,0 +1,78 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "supported",
+   "refs": [
+    "#1"
+   ],
+   "reason": "",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

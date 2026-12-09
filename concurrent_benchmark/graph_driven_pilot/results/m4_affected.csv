@@ -1,0 +1,33 @@
+run,call,cand,truth,named
+FA_s1,1,p03/pl08,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FA_s1,2,p03/pl07,K_conf P_conf domain_isolation_S3,K_conf P_conf
+FA_s1,3,p03/pl10,K_conf P_conf domain_isolation_S3,K_conf spectre_v1_P
+FA_s1,4,p15/pl07,K_conf P_conf domain_isolation_S3 spectre_v1_P,K_conf spectre_v1_P
+FA_s1,5,p15/pl11,K_conf P_conf domain_isolation_S3,K_conf P_conf
+FA_s1,6,p07/pl11,K_conf P_conf spectre_v1_P,spectre_v1_P
+FA_s1,7,p03/pl11,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FA_s1,8,p11/pl11,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FA_s2,1,p15/pl08,K_conf P_conf spectre_v1_P,domain_isolation_S3 spectre_v1_P
+FA_s2,2,p15/pl04,K_conf P_conf domain_isolation_S3,P_conf spectre_v1_P
+FA_s2,3,p03/pl04,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FA_s2,4,p15/pl03,K_conf P_conf domain_isolation_S3 spectre_v1_P,K_conf P_conf
+FA_s2,5,p07/pl03,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FA_s2,6,p15/pl09,K_conf P_conf domain_isolation_S3 spectre_v1_P,P_conf domain_isolation_S3
+FA_s2,7,p07/pl11,K_conf P_conf domain_isolation_S3 spectre_v1_P,K_conf P_conf
+FA_s2,8,p15/pl11,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s1,1,p15/pl08,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s1,2,p15/pl03,K_conf P_conf domain_isolation_S3,K_conf P_conf
+FB_s1,3,p07/pl03,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s1,4,p15/pl04,K_conf P_conf domain_isolation_S3 spectre_v1_P,P_conf domain_isolation_S3
+FB_s1,5,p15/pl11,K_conf P_conf domain_isolation_S3,K_conf P_conf
+FB_s1,6,p11/pl11,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s1,7,p03/pl11,K_conf P_conf spectre_v1_P,K_conf spectre_v1_P
+FB_s1,8,p07/pl11,K_conf P_conf spectre_v1_P,K_conf P_conf spectre_v1_P
+FB_s2,1,p15/pl08,K_conf P_conf spectre_v1_P,spectre_v1_P
+FB_s2,2,p15/pl04,K_conf P_conf domain_isolation_S3,P_conf spectre_v1_P
+FB_s2,3,p07/pl04,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s2,4,p07/pl10,K_conf P_conf domain_isolation_S3,K_conf P_conf
+FB_s2,5,p15/pl03,K_conf P_conf domain_isolation_S3 spectre_v1_P,K_conf P_conf
+FB_s2,6,p03/pl03,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P
+FB_s2,7,p15/pl11,K_conf P_conf domain_isolation_S3 spectre_v1_P,P_conf spectre_v1_P
+FB_s2,8,p07/pl11,K_conf P_conf spectre_v1_P,P_conf spectre_v1_P

@@ -1,0 +1,12 @@
+16:53:28 ('Gc', 'S4', 1) done $0.061 13s decision=defer ledger $0.54
+16:53:33 ('Gc', 'S1', 1) done $0.077 17s decision=accept ledger $0.78
+16:53:33 ('Gc', 'S6', 1) exists ledger $0.78
+16:53:56 ('F', 'S4', 1) done $0.209 40s decision=defer ledger $1.43
+16:54:04 ('F', 'S1', 1) done $0.246 48s decision=accept ledger $1.68
+16:54:05 ('F', 'S6', 1) done $0.205 37s decision=accept ledger $1.79
+16:54:16 ('Gc', 'S7', 1) done $0.070 13s decision=reject ledger $2.12
+16:54:20 ('H', 'S4', 1) done $0.406 64s decision=defer ledger $2.21
+16:54:22 ('F', 'S7', 1) done $0.150 27s decision=reject ledger $2.34
+16:54:56 ('H', 'S7', 1) done $0.310 51s decision=reject ledger $2.88
+16:55:07 ('H', 'S1', 1) done $0.554 112s decision=defer ledger $2.97
+16:55:08 ('H', 'S6', 1) done $0.484 96s decision=defer ledger $3.04

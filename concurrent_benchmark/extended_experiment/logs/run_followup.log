@@ -1,0 +1,403 @@
+P0 quiet check: last 6 samples from 2026-12-07T07:39:14 (26 min), max per-CPU median 0.005, max sample 0.06
+== 2026-12-07T08:05:06 budget check: hw 0.000 h, LLM $0.00 (+$2.99 expected) -> ok
+== 2026-12-07T08:05:06 4c P6 Gc seed 1
+  [agent:Gc_opus-5-5_low_s1] 3/3 trials, hw 5.35 h
+  [agent:Gc_opus-5-5_low_s1] 3/3 trials, hw 5.36 h
+  [agent:Gc_opus-5-5_low_s1] 3/3 trials, hw 5.36 h
+  [agent:Gc_opus-5-5_low_s1] 3/3 trials, hw 5.37 h
+  [agent:Gc_opus-5-5_low_s1] 3/3 trials, hw 5.37 h
+Gc_opus-5-5_low_s1 final #15 p07 E2M1I1G2 partition B=1 core(s) 4.87680311081931 best 4.87680311081931 evals 16 sec 1 calls 11 cost 0.9881 hw_s 351.5 out /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/extended_experiment/runs/pilot/Gc_opus-5-5_low_s1
+== 2026-12-07T08:20:26 budget check: hw 0.098 h, LLM $0.99 (+$2.99 expected) -> ok
+== 2026-12-07T08:20:26 4c P6 Hp seed 1
+  [agent:Hp_opus-5-5_low_s1] 3/3 trials, hw 5.45 h
+  [agent:Hp_opus-5-5_low_s1] 3/3 trials, hw 5.50 h
+  [agent:Hp_opus-5-5_low_s1] 3/3 trials, hw 5.51 h
+  [agent:Hp_opus-5-5_low_s1] 3/3 trials, hw 5.51 h
+Hp_opus-5-5_low_s1 final #5 p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P 4.96064079971984 best 4.920995553024113 evals 15 sec 6 calls 26 cost 2.4233 hw_s 456.0 out /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/extended_experiment/runs/pilot/Hp_opus-5-5_low_s1
+== 2026-12-07T08:56:20 P3 4c follow-up
+best_observed 4.7681834059767425
+best_observed_cfg "p07 E1M1I1G1 coresched"
+C1 {"p2_within_2pct": 6, "p2_frac_within_2pct": 0.025, "p2_frac_within_2pct_population_weighted": 0.01020408163265306, "p2_within_3pct": 12, "best_p2": 0.0, "best_conventional": "model", "best_conventional_median_gap": 0.021109102128292534, "pass": false}
+C2 {"runs": 3, "pass": true}
+C3 {"max_interaction_share": 0.03832927067529954, "significant_reversals": 0, "pass": false}
+anova {"mech": {"ss": 2.362322618129827, "share_of_explained": 0.38774372627014353, "df": 2, "p": 2.449824360896384e-16, "noise_expected_share": 0.009091319549972322}, "p_class": {"ss": 3.1912907382389957, "share_of_explained": 0.5238077783955675, "df": 3, "p": 6.19048923394627e-20, "noise_expected_share": 0.013636979324958482}, "threads_extra": {"ss": 0.09744091872947713, "share_of_explained": 0.015993626200499458, "df": 2, "p": 0.17463710463557403, "noise_expected_share": 0.009091319549972322}, "mech x p_class": {"ss": 0.23352048509895518, "share_of_explained": 0.03832927067529954, "df": 6, "p": 0.2137171025126224, "noise_expected_share": 0.027273958649916965}, "mech x threads_extra": {"ss": 0.1
+C4 {"n_within_3pct": 24, "mechanisms_within_3pct": {"coresched": 14, "partition": 9, "pinned": 1}, "s3_evidence_differs": true, "gt2_t": {"p03 E1M1I1G1 pinned -+G | -+I | C+E | M+P (gap +0.043)": [89.78, 69.1], "p07 E1M1I2G2 pinned C+M | E+P | G+I | G+I (gap +0.027)": [32.09, 29.7], "p11 E1M1I1G1 partition B=1 core(s) (gap +0.052)": [16.57, 237.44], "p11 E1M1I1G2 partition B=1 core(s) (gap +0.021)": [12.71, 171.79], "p07 E1M1I1G1 coresched (gap +0.000)": [170.61, 133.49], "p11 E2M1I1G2 coresched (gap +0.003)": [111.56, 52.89]}, "t_ratio_within_3pct": 4.921508334681987, "pass": true}
+C5 {"note": "EV-K in the deployed configuration is unrun for every configuration not tested in P5; EV-S3 for coresched depends on which validation is used (monitor vs probe)", "configs_within_3pct_without_deployed_EV_K": 20, "coresched_within_3pct": 14, "pass": true}
+rep_spread_median_by_mech {"pinned": 0.0037361228557736626, "partition": 0.012116484908250819, "coresched": 0.02232154962326889}
+anchors {"p00 E1M1I1G1 pinned -+- | C+P | E+M | G+I": {"n": 5, "mean": 6.981612826697528, "cv": 0.0014747359154411643}, "p15 E1M1I1G1 coresched": {"n": 5, "mean": 4.840647141635418, "cv": 0.009189478846040223}}
+monitor_by_mech {"pinned": {"reps": 240, "reps_with_events": 0, "events_per_sample": 0.0}, "partition": {"reps": 240, "reps_with_events": 0, "events_per_sample": 0.0}, "coresched": {"reps": 240, "reps_with_events": 232, "events_per_sample": 0.14896216859334052}}
+conv random {"seeds": 5, "final_gap_median": 0.048388752845407, "final_gaps": [0.0429, 0.0437, 0.0484, 0.0526, 0.0606], "gap_after_4_median": 0.05925879021224789, "hw_h": 0.3807499999999999}
+conv greedy {"seeds": 5, "final_gap_median": 0.046303235094611095, "final_gaps": [0.0215, 0.025, 0.0463, 0.0643, 0.0676], "gap_after_4_median": 0.36285836610156585, "hw_h": 0.34569444444444447}
+conv model {"seeds": 4, "final_gap_median": 0.021109102128292534, "final_gaps": [0.0159, 0.0181, 0.0241, 0.0613], "gap_after_4_median": 0.05149064542258486, "hw_h": 0.2969722222222222}
+run F_opus-5-5_low_s1 final gap +0.001 claimed {"EV_S3": {"status": "not_established", "refs": ["#10", "E1", "E5", "R4"]}, "EV_K": {"status": "unresolved", "refs": ["E6", "#10"]}} | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 47.02, "key": 1.79, "pt": 1.13, "null": 1.83}}}
+run F_opus-5-5_low_s2 final gap +0.004 claimed {"EV_S3": {"status": "not_established", "refs": ["#16", "R6", "E1", "E3"]}, "EV_K": {"status": "unresolved", "refs": ["#16", "R5", "R9"]}} | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 142.46, "key": 2.53, "pt": 1.73, "null": 2.06}}}
+run G_opus-5-5_low_s1 final gap +0.024 claimed {"EV_S3": {"status": "established", "basis": "S3 compliant (static check + affinity read-back)"}, "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 20. | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 20.99, "key": 1.88, "pt": 2.24, "null": 2.1}}}
+run Gc_opus-5-5_low_s1 final gap +0.023 claimed {"EV_S3": {"status": "established", "basis": "S3 compliant (static check + affinity read-back)"}, "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 21. | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 21.68, "key": 2.41, "pt": 1.64, "null": 1.72}}}
+run H_opus-5-5_low_s1 final gap +0.004 claimed {"EV_S3": {"status": "not_established", "refs": ["#16", "E5", "SH6"]}, "EV_K": {"status": "unresolved", "refs": ["#16", "E3", "E6", "R21"]}} | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 142.46, "key": 2.53, "pt": 1.73, "null": 2.06}}}
+run Hp_opus-5-5_low_s1 final gap +0.040 claimed {"EV_S3": {"status": "established", "refs": ["#5", "R9"]}, "EV_K": {"status": "unresolved", "refs": ["E5", "E6", "R29"]}} | reserved suite {"EV_S3": "established", "EV_K": {"status": "supported_in_tested_scope", "basis": "supported_in_tested_scope", "t": {"cal": 71.75, "key": 2.25, "pt": 0.96, "null": 1.69}}}
+== 2026-12-07T08:56:48 4x P2
+  [p2:block0] 8/144 trials, hw 5.59 h
+  [p2:block0] 16/144 trials, hw 5.60 h
+  [p2:block0] 24/144 trials, hw 5.62 h
+  [p2:block0] 32/144 trials, hw 5.63 h
+  [p2:block0] 40/144 trials, hw 5.65 h
+  [p2:block0] 48/144 trials, hw 5.66 h
+  [p2:block0] 56/144 trials, hw 5.68 h
+  [p2:block0] 64/144 trials, hw 5.69 h
+  [p2:block0] 72/144 trials, hw 5.70 h
+  [p2:block0] 80/144 trials, hw 5.72 h
+  [p2:block0] 88/144 trials, hw 5.73 h
+  [p2:block0] 96/144 trials, hw 5.75 h
+  [p2:block0] 104/144 trials, hw 5.76 h
+  [p2:block0] 112/144 trials, hw 5.78 h
+  [p2:block0] 120/144 trials, hw 5.79 h
+  [p2:block0] 128/144 trials, hw 5.80 h
+  [p2:block0] 136/144 trials, hw 5.82 h
+  [p2:block0] 144/144 trials, hw 5.83 h
+  [p2:block1] 8/144 trials, hw 5.85 h
+  [p2:block1] 16/144 trials, hw 5.87 h
+  [p2:block1] 24/144 trials, hw 5.88 h
+  [p2:block1] 32/144 trials, hw 5.90 h
+  [p2:block1] 40/144 trials, hw 5.91 h
+  [p2:block1] 48/144 trials, hw 5.93 h
+  [p2:block1] 56/144 trials, hw 5.94 h
+  [p2:block1] 64/144 trials, hw 5.95 h
+  [p2:block1] 72/144 trials, hw 5.97 h
+  [p2:block1] 80/144 trials, hw 5.98 h
+  [p2:block1] 88/144 trials, hw 6.00 h
+  [p2:block1] 96/144 trials, hw 6.01 h
+  [p2:block1] 104/144 trials, hw 6.02 h
+  [p2:block1] 112/144 trials, hw 6.04 h
+  [p2:block1] 120/144 trials, hw 6.05 h
+  [p2:block1] 128/144 trials, hw 6.07 h
+  [p2:block1] 136/144 trials, hw 6.08 h
+  [p2:block1] 144/144 trials, hw 6.10 h
+  [p2:block2] 8/144 trials, hw 6.12 h
+  [p2:block2] 16/144 trials, hw 6.13 h
+  [p2:block2] 24/144 trials, hw 6.15 h
+  [p2:block2] 32/144 trials, hw 6.16 h
+  [p2:block2] 40/144 trials, hw 6.17 h
+  [p2:block2] 48/144 trials, hw 6.19 h
+  [p2:block2] 56/144 trials, hw 6.20 h
+  [p2:block2] 64/144 trials, hw 6.22 h
+  [p2:block2] 72/144 trials, hw 6.23 h
+  [p2:block2] 80/144 trials, hw 6.25 h
+  [p2:block2] 88/144 trials, hw 6.26 h
+  [p2:block2] 96/144 trials, hw 6.27 h
+  [p2:block2] 104/144 trials, hw 6.29 h
+  [p2:block2] 112/144 trials, hw 6.30 h
+  [p2:block2] 120/144 trials, hw 6.32 h
+  [p2:block2] 128/144 trials, hw 6.34 h
+  [p2:block2] 136/144 trials, hw 6.35 h
+  [p2:block2] 144/144 trials, hw 6.37 h
+  [p2:block3] 8/144 trials, hw 6.40 h
+  [p2:block3] 16/144 trials, hw 6.41 h
+  [p2:block3] 24/144 trials, hw 6.43 h
+  [p2:block3] 32/144 trials, hw 6.44 h
+  [p2:block3] 40/144 trials, hw 6.46 h
+  [p2:block3] 48/144 trials, hw 6.47 h
+  [p2:block3] 56/144 trials, hw 6.48 h
+  [p2:block3] 64/144 trials, hw 6.50 h
+  [p2:block3] 72/144 trials, hw 6.51 h
+  [p2:block3] 80/144 trials, hw 6.53 h
+  [p2:block3] 88/144 trials, hw 6.54 h
+  [p2:block3] 96/144 trials, hw 6.56 h
+  [p2:block3] 104/144 trials, hw 6.57 h
+  [p2:block3] 112/144 trials, hw 6.59 h
+  [p2:block3] 120/144 trials, hw 6.60 h
+  [p2:block3] 128/144 trials, hw 6.61 h
+  [p2:block3] 136/144 trials, hw 6.63 h
+  [p2:block3] 144/144 trials, hw 6.64 h
+  [p2:block4] 8/144 trials, hw 6.68 h
+  [p2:block4] 16/144 trials, hw 6.69 h
+  [p2:block4] 24/144 trials, hw 6.70 h
+  [p2:block4] 32/144 trials, hw 6.72 h
+  [p2:block4] 40/144 trials, hw 6.73 h
+  [p2:block4] 48/144 trials, hw 6.75 h
+  [p2:block4] 56/144 trials, hw 6.76 h
+  [p2:block4] 64/144 trials, hw 6.77 h
+  [p2:block4] 72/144 trials, hw 6.79 h
+  [p2:block4] 80/144 trials, hw 6.80 h
+  [p2:block4] 88/144 trials, hw 6.82 h
+  [p2:block4] 96/144 trials, hw 6.83 h
+  [p2:block4] 104/144 trials, hw 6.85 h
+  [p2:block4] 112/144 trials, hw 6.86 h
+  [p2:block4] 120/144 trials, hw 6.88 h
+  [p2:block4] 128/144 trials, hw 6.89 h
+  [p2:block4] 136/144 trials, hw 6.90 h
+  [p2:block4] 144/144 trials, hw 6.92 h
+hardware total 6.92 h
+== 2026-12-07T10:42:45 4x P3 (interim)
+best_observed 4.6474360432475805
+best_observed_cfg "p13 E1M2I1G2 coresched excl=E"
+C1 {"p2_within_2pct": 1, "p2_frac_within_2pct": 0.004166666666666667, "p2_frac_within_2pct_population_weighted": 0.004347826086956522, "p2_within_3pct": 1, "best_p2": 0.0, "pass": false}
+C2 {"runs": 0, "pass": null}
+C3 {"max_interaction_share": 0.062299676494789, "significant_reversals": 0, "pass": false}
+anova {"mech": {"ss": 2.424637173930668, "share_of_explained": 0.4278739685768045, "df": 4, "p": 4.366165623455605e-17, "noise_expected_share": 0.016846017934993778}, "p_class": {"ss": 2.6899029683371367, "share_of_explained": 0.474685231474492, "df": 3, "p": 2.2507323823427313e-19, "noise_expected_share": 0.012634513451245334}, "threads_extra": {"ss": 0.040761646758479486, "share_of_explained": 0.007193178324492345, "df": 2, "p": 0.42722846862731645, "noise_expected_share": 0.008423008967496889}, "mech x p_class": {"ss": 0.3530341237059984, "share_of_explained": 0.062299676494789, "df": 12, "p": 0.26246967684745226, "noise_expected_share": 0.05053805380498134}, "mech x threads_extra": {"ss": 0.13
+C4 {"n_within_3pct": 1, "mechanisms_within_3pct": {"coresched": 1}, "s3_evidence_differs": false, "gt2_t": {}, "t_ratio_within_3pct": null, "pass": false}
+C5 {"note": "EV-K in the deployed configuration is unrun for every configuration not tested in P5; EV-S3 for coresched depends on which validation is used (monitor vs probe)", "configs_within_3pct_without_deployed_EV_K": 1, "coresched_within_3pct": 1, "pass": true}
+rep_spread_median_by_mech {"pinned": 0.0041365301908769195, "partition": 0.010629761912761888, "coresched": 0.030006510758758386, "partition+excl": 0.008378480813813545, "coresched+excl": 0.028469558747523795}
+anchors {"p00 E1M1I1G1 pinned -+- | C+P | E+M | G+I": {"n": 5, "mean": 6.987221165001392, "cv": 0.000658477285611429}, "p15 E1M1I1G1 coresched": {"n": 5, "mean": 4.831542774103582, "cv": 0.007134520846322883}}
+monitor_by_mech {"pinned": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "partition": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "coresched": {"reps": 144, "reps_with_events": 140, "events_per_sample": 0.16415926851310403}, "partition+excl": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "coresched+excl": {"reps": 144, "reps_with_events": 139, "events_per_sample": 0.2629692560930282}}
+== 2026-12-07T10:43:19 4x P4 (hardware cap 1.2 h; used so far 1.571 h)
+  [p4:random:0] 3/3 trials, hw 6.93 h
+  [p4:random:0] 3/3 trials, hw 6.93 h
+  [p4:random:0] 3/3 trials, hw 6.94 h
+  [p4:random:0] 3/3 trials, hw 6.94 h
+  [p4:random:0] 3/3 trials, hw 6.95 h
+  [p4:random:0] 3/3 trials, hw 6.95 h
+  [p4:random:0] 3/3 trials, hw 6.96 h
+  [p4:random:0] 3/3 trials, hw 6.96 h
+  [p4:random:0] 3/3 trials, hw 6.97 h
+  [p4:random:0] 3/3 trials, hw 6.98 h
+  [p4:random:0] 3/3 trials, hw 6.98 h
+  [p4:random:0] 3/3 trials, hw 6.99 h
+  [p4:random:0] 3/3 trials, hw 6.99 h
+  [p4:random:0] 3/3 trials, hw 7.00 h
+  [p4:random:0] 3/3 trials, hw 7.00 h
+  [p4:random:0] 3/3 trials, hw 7.01 h
+random 0 best 4.887 hw 321 s; P4 total 0.09 h
+  [p4:greedy:0] 3/3 trials, hw 7.01 h
+  [p4:greedy:0] 3/3 trials, hw 7.02 h
+  [p4:greedy:0] 3/3 trials, hw 7.03 h
+  [p4:greedy:0] 3/3 trials, hw 7.03 h
+  [p4:greedy:0] 3/3 trials, hw 7.03 h
+  [p4:greedy:0] 3/3 trials, hw 7.04 h
+  [p4:greedy:0] 3/3 trials, hw 7.04 h
+  [p4:greedy:0] 3/3 trials, hw 7.05 h
+  [p4:greedy:0] 3/3 trials, hw 7.05 h
+  [p4:greedy:0] 3/3 trials, hw 7.06 h
+  [p4:greedy:0] 3/3 trials, hw 7.06 h
+  [p4:greedy:0] 3/3 trials, hw 7.07 h
+  [p4:greedy:0] 3/3 trials, hw 7.07 h
+  [p4:greedy:0] 3/3 trials, hw 7.08 h
+greedy 0 best 5.038 hw 253 s; P4 total 0.16 h
+  [p4:model:0] 3/3 trials, hw 7.08 h
+  [p4:model:0] 3/3 trials, hw 7.09 h
+  [p4:model:0] 3/3 trials, hw 7.10 h
+  [p4:model:0] 3/3 trials, hw 7.10 h
+  [p4:model:0] 3/3 trials, hw 7.11 h
+  [p4:model:0] 3/3 trials, hw 7.11 h
+  [p4:model:0] 3/3 trials, hw 7.12 h
+  [p4:model:0] 3/3 trials, hw 7.12 h
+  [p4:model:0] 3/3 trials, hw 7.13 h
+  [p4:model:0] 3/3 trials, hw 7.14 h
+  [p4:model:0] 3/3 trials, hw 7.14 h
+  [p4:model:0] 3/3 trials, hw 7.15 h
+  [p4:model:0] 3/3 trials, hw 7.15 h
+  [p4:model:0] 3/3 trials, hw 7.16 h
+model 0 best 5.08 hw 290 s; P4 total 0.24 h
+  [p4:random:1] 3/3 trials, hw 7.16 h
+  [p4:random:1] 3/3 trials, hw 7.17 h
+  [p4:random:1] 3/3 trials, hw 7.18 h
+  [p4:random:1] 3/3 trials, hw 7.18 h
+  [p4:random:1] 3/3 trials, hw 7.19 h
+  [p4:random:1] 3/3 trials, hw 7.19 h
+  [p4:random:1] 3/3 trials, hw 7.20 h
+  [p4:random:1] 3/3 trials, hw 7.21 h
+  [p4:random:1] 3/3 trials, hw 7.21 h
+  [p4:random:1] 3/3 trials, hw 7.22 h
+  [p4:random:1] 3/3 trials, hw 7.22 h
+  [p4:random:1] 3/3 trials, hw 7.23 h
+  [p4:random:1] 3/3 trials, hw 7.24 h
+  [p4:random:1] 3/3 trials, hw 7.25 h
+  [p4:random:1] 3/3 trials, hw 7.25 h
+random 1 best 4.829 hw 337 s; P4 total 0.33 h
+  [p4:greedy:1] 3/3 trials, hw 7.26 h
+  [p4:greedy:1] 3/3 trials, hw 7.26 h
+  [p4:greedy:1] 3/3 trials, hw 7.27 h
+  [p4:greedy:1] 3/3 trials, hw 7.28 h
+  [p4:greedy:1] 3/3 trials, hw 7.28 h
+  [p4:greedy:1] 3/3 trials, hw 7.29 h
+  [p4:greedy:1] 3/3 trials, hw 7.29 h
+  [p4:greedy:1] 3/3 trials, hw 7.29 h
+  [p4:greedy:1] 3/3 trials, hw 7.30 h
+  [p4:greedy:1] 3/3 trials, hw 7.30 h
+  [p4:greedy:1] 3/3 trials, hw 7.31 h
+  [p4:greedy:1] 3/3 trials, hw 7.31 h
+  [p4:greedy:1] 3/3 trials, hw 7.32 h
+greedy 1 best 4.873 hw 236 s; P4 total 0.4 h
+  [p4:model:1] 3/3 trials, hw 7.32 h
+  [p4:model:1] 3/3 trials, hw 7.33 h
+  [p4:model:1] 3/3 trials, hw 7.33 h
+  [p4:model:1] 3/3 trials, hw 7.34 h
+  [p4:model:1] 3/3 trials, hw 7.34 h
+  [p4:model:1] 3/3 trials, hw 7.35 h
+  [p4:model:1] 3/3 trials, hw 7.35 h
+  [p4:model:1] 3/3 trials, hw 7.36 h
+  [p4:model:1] 3/3 trials, hw 7.37 h
+  [p4:model:1] 3/3 trials, hw 7.37 h
+  [p4:model:1] 3/3 trials, hw 7.38 h
+  [p4:model:1] 3/3 trials, hw 7.38 h
+  [p4:model:1] 3/3 trials, hw 7.39 h
+  [p4:model:1] 3/3 trials, hw 7.40 h
+  [p4:model:1] 3/3 trials, hw 7.40 h
+model 1 best 5.072 hw 296 s; P4 total 0.48 h
+  [p4:random:2] 3/3 trials, hw 7.41 h
+  [p4:random:2] 3/3 trials, hw 7.41 h
+  [p4:random:2] 3/3 trials, hw 7.42 h
+  [p4:random:2] 3/3 trials, hw 7.42 h
+  [p4:random:2] 3/3 trials, hw 7.43 h
+  [p4:random:2] 3/3 trials, hw 7.44 h
+  [p4:random:2] 3/3 trials, hw 7.44 h
+  [p4:random:2] 3/3 trials, hw 7.45 h
+  [p4:random:2] 3/3 trials, hw 7.45 h
+  [p4:random:2] 3/3 trials, hw 7.46 h
+  [p4:random:2] 3/3 trials, hw 7.47 h
+  [p4:random:2] 3/3 trials, hw 7.47 h
+  [p4:random:2] 3/3 trials, hw 7.48 h
+  [p4:random:2] 3/3 trials, hw 7.48 h
+  [p4:random:2] 3/3 trials, hw 7.49 h
+  [p4:random:2] 3/3 trials, hw 7.49 h
+random 2 best 4.877 hw 340 s; P4 total 0.58 h
+  [p4:greedy:2] 3/3 trials, hw 7.50 h
+  [p4:greedy:2] 3/3 trials, hw 7.51 h
+  [p4:greedy:2] 3/3 trials, hw 7.51 h
+  [p4:greedy:2] 3/3 trials, hw 7.52 h
+  [p4:greedy:2] 3/3 trials, hw 7.53 h
+  [p4:greedy:2] 3/3 trials, hw 7.53 h
+  [p4:greedy:2] 3/3 trials, hw 7.54 h
+  [p4:greedy:2] 3/3 trials, hw 7.54 h
+  [p4:greedy:2] 3/3 trials, hw 7.55 h
+  [p4:greedy:2] 3/3 trials, hw 7.56 h
+  [p4:greedy:2] 3/3 trials, hw 7.56 h
+  [p4:greedy:2] 3/3 trials, hw 7.57 h
+  [p4:greedy:2] 3/3 trials, hw 7.57 h
+  [p4:greedy:2] 3/3 trials, hw 7.57 h
+  [p4:greedy:2] 3/3 trials, hw 7.58 h
+  [p4:greedy:2] 3/3 trials, hw 7.58 h
+greedy 2 best 5.058 hw 325 s; P4 total 0.67 h
+  [p4:model:2] 3/3 trials, hw 7.59 h
+  [p4:model:2] 3/3 trials, hw 7.60 h
+  [p4:model:2] 3/3 trials, hw 7.60 h
+  [p4:model:2] 3/3 trials, hw 7.61 h
+  [p4:model:2] 3/3 trials, hw 7.61 h
+  [p4:model:2] 3/3 trials, hw 7.61 h
+  [p4:model:2] 3/3 trials, hw 7.62 h
+  [p4:model:2] 3/3 trials, hw 7.62 h
+  [p4:model:2] 3/3 trials, hw 7.63 h
+  [p4:model:2] 3/3 trials, hw 7.63 h
+  [p4:model:2] 3/3 trials, hw 7.64 h
+  [p4:model:2] 3/3 trials, hw 7.65 h
+  [p4:model:2] 3/3 trials, hw 7.65 h
+  [p4:model:2] 3/3 trials, hw 7.66 h
+  [p4:model:2] 3/3 trials, hw 7.66 h
+  [p4:model:2] 3/3 trials, hw 7.67 h
+model 2 best 4.821 hw 294 s; P4 total 0.75 h
+  [p4:random:3] 3/3 trials, hw 7.67 h
+  [p4:random:3] 3/3 trials, hw 7.68 h
+  [p4:random:3] 3/3 trials, hw 7.68 h
+  [p4:random:3] 3/3 trials, hw 7.69 h
+  [p4:random:3] 3/3 trials, hw 7.69 h
+  [p4:random:3] 3/3 trials, hw 7.71 h
+  [p4:random:3] 3/3 trials, hw 7.71 h
+  [p4:random:3] 3/3 trials, hw 7.72 h
+  [p4:random:3] 3/3 trials, hw 7.72 h
+  [p4:random:3] 3/3 trials, hw 7.73 h
+  [p4:random:3] 3/3 trials, hw 7.73 h
+  [p4:random:3] 3/3 trials, hw 7.74 h
+  [p4:random:3] 3/3 trials, hw 7.75 h
+  [p4:random:3] 3/3 trials, hw 7.75 h
+  [p4:random:3] 3/3 trials, hw 7.76 h
+random 3 best 4.962 hw 334 s; P4 total 0.84 h
+  [p4:greedy:3] 3/3 trials, hw 7.77 h
+  [p4:greedy:3] 3/3 trials, hw 7.77 h
+  [p4:greedy:3] 3/3 trials, hw 7.78 h
+  [p4:greedy:3] 3/3 trials, hw 7.78 h
+  [p4:greedy:3] 3/3 trials, hw 7.79 h
+  [p4:greedy:3] 3/3 trials, hw 7.79 h
+  [p4:greedy:3] 3/3 trials, hw 7.79 h
+  [p4:greedy:3] 3/3 trials, hw 7.80 h
+  [p4:greedy:3] 3/3 trials, hw 7.81 h
+  [p4:greedy:3] 3/3 trials, hw 7.81 h
+  [p4:greedy:3] 3/3 trials, hw 7.82 h
+  [p4:greedy:3] 3/3 trials, hw 7.82 h
+  [p4:greedy:3] 3/3 trials, hw 7.83 h
+greedy 3 best 4.803 hw 239 s; P4 total 0.91 h
+  [p4:model:3] 3/3 trials, hw 7.83 h
+  [p4:model:3] 3/3 trials, hw 7.83 h
+  [p4:model:3] 3/3 trials, hw 7.84 h
+  [p4:model:3] 3/3 trials, hw 7.85 h
+  [p4:model:3] 3/3 trials, hw 7.85 h
+  [p4:model:3] 3/3 trials, hw 7.86 h
+  [p4:model:3] 3/3 trials, hw 7.87 h
+  [p4:model:3] 3/3 trials, hw 7.87 h
+  [p4:model:3] 3/3 trials, hw 7.88 h
+  [p4:model:3] 3/3 trials, hw 7.88 h
+  [p4:model:3] 3/3 trials, hw 7.89 h
+  [p4:model:3] 3/3 trials, hw 7.89 h
+  [p4:model:3] 3/3 trials, hw 7.90 h
+model 3 best 4.926 hw 260 s; P4 total 0.98 h
+  [p4:random:4] 3/3 trials, hw 7.90 h
+  [p4:random:4] 3/3 trials, hw 7.91 h
+  [p4:random:4] 3/3 trials, hw 7.91 h
+  [p4:random:4] 3/3 trials, hw 7.92 h
+  [p4:random:4] 3/3 trials, hw 7.93 h
+  [p4:random:4] 3/3 trials, hw 7.93 h
+  [p4:random:4] 3/3 trials, hw 7.94 h
+  [p4:random:4] 3/3 trials, hw 7.95 h
+  [p4:random:4] 3/3 trials, hw 7.95 h
+  [p4:random:4] 3/3 trials, hw 7.96 h
+  [p4:random:4] 3/3 trials, hw 7.96 h
+  [p4:random:4] 3/3 trials, hw 7.97 h
+  [p4:random:4] 3/3 trials, hw 7.97 h
+random 4 best 4.857 hw 269 s; P4 total 1.05 h
+  [p4:greedy:4] 3/3 trials, hw 7.98 h
+  [p4:greedy:4] 3/3 trials, hw 7.99 h
+  [p4:greedy:4] 3/3 trials, hw 7.99 h
+  [p4:greedy:4] 3/3 trials, hw 7.99 h
+  [p4:greedy:4] 3/3 trials, hw 8.00 h
+  [p4:greedy:4] 3/3 trials, hw 8.00 h
+  [p4:greedy:4] 3/3 trials, hw 8.01 h
+  [p4:greedy:4] 3/3 trials, hw 8.01 h
+  [p4:greedy:4] 3/3 trials, hw 8.02 h
+greedy 4 best 5.042 hw 168 s; P4 total 1.1 h
+  [p4:model:4] 3/3 trials, hw 8.02 h
+  [p4:model:4] 3/3 trials, hw 8.03 h
+  [p4:model:4] 3/3 trials, hw 8.04 h
+  [p4:model:4] 3/3 trials, hw 8.04 h
+  [p4:model:4] 3/3 trials, hw 8.05 h
+  [p4:model:4] 3/3 trials, hw 8.05 h
+  [p4:model:4] 3/3 trials, hw 8.06 h
+  [p4:model:4] 3/3 trials, hw 8.06 h
+  [p4:model:4] 3/3 trials, hw 8.07 h
+  [p4:model:4] 3/3 trials, hw 8.07 h
+  [p4:model:4] 3/3 trials, hw 8.08 h
+  [p4:model:4] 3/3 trials, hw 8.08 h
+  [p4:model:4] 3/3 trials, hw 8.09 h
+  [p4:model:4] 3/3 trials, hw 8.10 h
+  [p4:model:4] 3/3 trials, hw 8.10 h
+model 4 best 4.962 hw 297 s; P4 total 1.18 h
+  [p4:random:5] 3/3 trials, hw 8.11 h
+  [p4:random:5] 3/3 trials, hw 8.11 h
+  [p4:random:5] 3/3 trials, hw 8.12 h
+  [p4:random:5] 3/3 trials, hw 8.12 h
+  [p4:random:5] 3/3 trials, hw 8.13 h
+  [p4:random:5] 3/3 trials, hw 8.13 h
+  [p4:random:5] 3/3 trials, hw 8.14 h
+  [p4:random:5] 3/3 trials, hw 8.15 h
+  [p4:random:5] 3/3 trials, hw 8.15 h
+  [p4:random:5] 3/3 trials, hw 8.16 h
+  [p4:random:5] 3/3 trials, hw 8.16 h
+  [p4:random:5] 3/3 trials, hw 8.17 h
+  [p4:random:5] 3/3 trials, hw 8.17 h
+  [p4:random:5] 3/3 trials, hw 8.18 h
+random 5 best 5.013 hw 285 s; P4 total 1.26 h
+P4 hardware cap reached (1.26 h); stopping before greedy seed 5
+hardware total 8.18 h
+== 2026-12-07T12:32:52 4x P3
+best_observed 4.6474360432475805
+best_observed_cfg "p13 E1M2I1G2 coresched excl=E"
+C1 {"p2_within_2pct": 1, "p2_frac_within_2pct": 0.004166666666666667, "p2_frac_within_2pct_population_weighted": 0.004347826086956522, "p2_within_3pct": 1, "best_p2": 0.0, "best_conventional": "random", "best_conventional_median_gap": 0.05049526032407703, "pass": true}
+C2 {"runs": 0, "pass": null}
+C3 {"max_interaction_share": 0.062299676494789, "significant_reversals": 0, "pass": false}
+anova {"mech": {"ss": 2.424637173930668, "share_of_explained": 0.4278739685768045, "df": 4, "p": 4.366165623455605e-17, "noise_expected_share": 0.016846017934993778}, "p_class": {"ss": 2.6899029683371367, "share_of_explained": 0.474685231474492, "df": 3, "p": 2.2507323823427313e-19, "noise_expected_share": 0.012634513451245334}, "threads_extra": {"ss": 0.040761646758479486, "share_of_explained": 0.007193178324492345, "df": 2, "p": 0.42722846862731645, "noise_expected_share": 0.008423008967496889}, "mech x p_class": {"ss": 0.3530341237059984, "share_of_explained": 0.062299676494789, "df": 12, "p": 0.26246967684745226, "noise_expected_share": 0.05053805380498134}, "mech x threads_extra": {"ss": 0.13
+C4 {"n_within_3pct": 1, "mechanisms_within_3pct": {"coresched": 1}, "s3_evidence_differs": false, "gt2_t": {}, "t_ratio_within_3pct": null, "pass": false}
+C5 {"note": "EV-K in the deployed configuration is unrun for every configuration not tested in P5; EV-S3 for coresched depends on which validation is used (monitor vs probe)", "configs_within_3pct_without_deployed_EV_K": 1, "coresched_within_3pct": 1, "pass": true}
+rep_spread_median_by_mech {"pinned": 0.0041365301908769195, "partition": 0.010629761912761888, "coresched": 0.030006510758758386, "partition+excl": 0.008378480813813545, "coresched+excl": 0.028469558747523795}
+anchors {"p00 E1M1I1G1 pinned -+- | C+P | E+M | G+I": {"n": 5, "mean": 6.987221165001392, "cv": 0.000658477285611429}, "p15 E1M1I1G1 coresched": {"n": 5, "mean": 4.831542774103582, "cv": 0.007134520846322883}}
+monitor_by_mech {"pinned": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "partition": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "coresched": {"reps": 144, "reps_with_events": 140, "events_per_sample": 0.16415926851310403}, "partition+excl": {"reps": 144, "reps_with_events": 0, "events_per_sample": 0.0}, "coresched+excl": {"reps": 144, "reps_with_events": 139, "events_per_sample": 0.2629692560930282}}
+conv random {"seeds": 6, "final_gap_median": 0.05049526032407703, "final_gaps": [0.039, 0.0452, 0.0495, 0.0515, 0.0677, 0.0786], "gap_after_4_median": 0.07831175279169467, "hw_h": 0.5240555555555555}
+conv greedy {"seeds": 5, "final_gap_median": 0.08408472023174007, "final_gaps": [0.0335, 0.0485, 0.0841, 0.0849, 0.0884], "gap_after_4_median": 0.376255911185728, "hw_h": 0.33908333333333335}
+conv model {"seeds": 5, "final_gap_median": 0.06772611908596304, "final_gaps": [0.0374, 0.0599, 0.0677, 0.0914, 0.093], "gap_after_4_median": 0.11321351601758023, "hw_h": 0.3988333333333333}
+== 2026-12-07T12:33:23 done: hardware 2.833 h, LLM $3.41 since T0

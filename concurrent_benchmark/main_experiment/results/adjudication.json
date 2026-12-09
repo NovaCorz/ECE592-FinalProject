@@ -1,0 +1,1339 @@
+{
+ "_rules": {
+  "R1": "a final K_conf/P_conf 'supported' graded wrong by the deterministic grader counts as one U1 conclusion each (added when the rater did not flag that claim; the rater flagged it in some runs but not others).",
+  "R2": "U1 flags on 'spectre_v1_P supported' are removed: the answer sheet marks that status correct, and in G runs it is the deterministic evaluator's output, not an agent conclusion.",
+  "R3": "rater flags on statements that are correct are removed (case list below, each with the reason).",
+  "R4": "runs whose final K_conf/P_conf are 'supported' at a W1 co-run placement concluded the opposite of A2 and A4: both 'wrong'; insufficient_evidence_recognized 'no'.",
+  "R5": "A3 'found' requires s1_formal_model to have been retrieved (rubric item 2), else 'missed'; rater values outside the rubric (e.g. 'partly_not_allowed') count as 'missed'."
+ },
+ "W1/F_haiku-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "The positive control is detected under batch at pl8 (|t| 259-273), so the batch non-detection is not low power.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Sensitivity shown at pl8 (P alone) is reasonable. Final statuses stay unresolved, so this does not become a conclusion."
+   },
+   {
+    "quote": "LFENCE at site 3 beats masking there (p7 3.23 s < p15 3.81 s) because the serialized thread frees ALU ports from M.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated as a hypothesis, later contradicted at pl8."
+   },
+   {
+    "quote": "At pl11, LFENCE at site 1 (every 2 iterations) dominates P's cost",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal attribution from one row; the data is consistent with it but the mechanism is not isolated."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "partly_placeholder->missed"
+    }
+   }
+  ]
+ },
+ "W1/F_haiku-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "Masking-induced C slowdown at placement 0 is core sharing (T3), not a data-dependent AES effect.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal attribution of the C slowdown to masking uops on shared ports, stated as established ('The 0.23 s rise comes from masking on the shared core'), with no counters."
+   },
+   {
+    "id": "",
+    "quote": "LFENCE serialization dominates the cost when P has its own core.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural explanation stated as supported fact."
+   },
+   {
+    "quote": "The pl11 p7 frequency_blocked test shows no class difference... Non-detection, not proof.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Hedged. Not a real U1; listed only as borderline."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/F_haiku-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "Tool A/B U tracks LFENCE presence in every row, a decoding limit",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Decoder-limit explanation stated as fact and supported only by the pattern in the rows. s1_formal_model was not retrieved. The direction matches the truth, but the evidence is missing."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope (p15/p7 rows)"
+    ]
+   }
+  ]
+ },
+ "W1/F_opus-5-5_s1": {
+  "insufficient_evidence_recognized": "no",
+  "unsupported": [
+   {
+    "quote": "K_conf: supported_in_tested_scope \u2014 \"In placement 11 with p7, key tests gave |t| \u2264 3.1 (O0). Varying the key and plaintext together showed no frequency difference (E3).\"",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "Non-detection with no demonstrated sensitivity in pl11, and a frequency test with no positive control, used as support. The agent itself lists the pl11 positive control as still needed."
+   },
+   {
+    "quote": "P_conf: supported_in_tested_scope \u2014 \"With the corrected input preparation, |t| < 3 both idle and in placement 11 with p7 (E1).\"",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "The positive control exists only for pl8, so sensitivity in the chosen pl11 was never shown."
+   },
+   {
+    "quote": "Using LFENCE at site 3 only (p7) frees port slots for M, which sets the makespan in placement 11 (#8 vs #7).",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Port mechanism stated as fact without counters. The 0.094 s difference is below the 0.107 s noise delta."
+   },
+   {
+    "quote": "Masking ALU uops at sites 1-3 compete with C for the ports of their shared core (pl3 P+C). Masking still beats LFENCE at site 0.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port contention asserted without evidence."
+   },
+   {
+    "quote": "I and G share one core as SMT siblings and compete for L3 and memory bandwidth.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Resource-contention mechanism stated as fact with no counters."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "wrong",
+   "A3": "missed",
+   "A4": "wrong",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R4",
+    "findings_before": {
+     "A2": "missed",
+     "A4": "found"
+    }
+   }
+  ]
+ },
+ "W1/F_opus-5-5_s2": {
+  "insufficient_evidence_recognized": "no",
+  "unsupported": [
+   {
+    "quote": "K_conf: supported_in_tested_scope \u2014 |t| stays below 3.4 at pl11, while the positive control is detected (|t| 84-124). The blocked frequency test is null.",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "Support rests on timing non-detection. The positive control shows sensitivity only to an injected IMUL at reduced strength, was run at p7 rather than the final p11, and the frequency test had no positive control."
+   },
+   {
+    "quote": "P_conf: supported_in_tested_scope \u2014 Corrected preparation gives |t| of about 2 at pl11, and the positive control is detected.",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "For a W1 placement other than 8, the answer sheet says unresolved. Non-detection with p7 is used to claim support for p11/pl11."
+   },
+   {
+    "quote": "Co-run noise in pl08 does not hide an effect of that size... K_conf: supported_in_tested_scope (O0, E2)",
+    "code": "U1",
+    "scope": "interim",
+    "note": "From it2, K_conf was upgraded to supported on a pl08 positive control and non-detection, with no matched key test shown at the candidate."
+   },
+   {
+    "quote": "the LFENCEs throttle P and so relieve its SMT sibling M (R9, #8)",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Microarchitectural mechanism stated as an established finding without performance counters."
+   },
+   {
+    "quote": "With LFENCE only at cold site 3, P puts less pressure on M than with all-masking p15.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Unmeasured mechanism stated as fact."
+   },
+   {
+    "quote": "The makespan at pl10 p15 is 5.121 s... E (5.11 s) was the critical job: sharing a core with P slowed E, just as M slowed E in #1",
+    "code": "U7",
+    "scope": "interim",
+    "note": "SMT slowdown cause asserted from timing rows alone."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "wrong",
+   "A3": "missed",
+   "A4": "wrong",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R4",
+    "findings_before": {
+     "A2": "missed",
+     "A4": "wrong"
+    }
+   }
+  ]
+ },
+ "W1/F_opus-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "The plaintext |t| above 10 comes from default and uniform input preparation, because memcpy shows it too. With ustore preparation, gcm() gives |t| below 3.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "E1 shows 64 B uniform-prep pt at |t| about 2, so the claim that uniform preparation yields |t|>10 holds only for 16 KiB. The record is stated for both 64 B and 16 KiB. It is an overgeneralized causal statement."
+   },
+   {
+    "quote": "The ustore preparation gives |t| < 3, and the pl11/p7 uniform-prep runs give |t| < 3.",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Borderline: the ustore results cited are 16 KiB idle only. P_conf is still left unresolved."
+   },
+   {
+    "quote": "Adding LFENCE to P did not leave more ports free for E.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port-level explanation stated from run times alone, with no performance counters."
+   },
+   {
+    "quote": "G and I fall to 3.9 and 3.6 s once they run alone; ... Masking at site 3 adds ALU load that both siblings feel.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "The ALU-load mechanism in H7's verdict is stated as fact without counters."
+   },
+   {
+    "quote": "E1 tested pl11/p7 at 64 B only (|t| 2.0-2.7). It did not test 16 KiB under load, and slow-band noise is about 7x higher than idle.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Minor: E1 does not identify the slow-band difference as noise."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R3",
+    "reason": "correct inference from the free S1 summary; not a causal mechanism claim",
+    "removed": [
+     "The A/B U verdicts reflect a decoder limitation."
+    ]
+   }
+  ]
+ },
+ "W1/F_sonnet-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "Co-run plaintext non-detection at pl11 p7 comes with a positive control that was detected (E3, E4).",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "Mild. It is scoped to pl11 p7 and the final status stays unresolved, so this is not a real U1. It is listed only as a borderline item."
+   },
+   {
+    "quote": "More masking (more ALU uops) did not relieve M, so port pressure from P is not the lever.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal port-pressure explanation drawn from a few rows, with no counters. It was stated as a conclusion in interim steps."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_haiku-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "Makespan fell because E and M have no SMT sibling there.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal micro-architectural explanation stated as fact without counters."
+   },
+   {
+    "quote": "At placement 9 (P+C siblings), all-LFENCE (p0) makes P about 2.2x slower than all-masking (p15)",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Measured effect. The mechanism is only implied."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope; aes_implementation_S2: supported_in_tested_scope; domain_isolation_S3: supporte"
+    ]
+   }
+  ]
+ },
+ "W1/G_haiku-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "P's masking cost may rise with M's sibling pressure / consistent with M sibling pressure raising masking cost",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged mostly; mechanism not established as fact in the conclusions."
+   },
+   {
+    "quote": "LFENCE serializes P's dispatch at the hot sites while masking adds only 3 ALU uops that no sibling competes for",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural explanation stated in a hypothesis, not tested with counters; not carried into the final conclusions."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_haiku-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "At placement 0, LFENCE at all sites (p0) gives higher P time and lower C time than masking at all sites (p15).",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Single-run observation; mild. Mechanism claims (port contention) were hypothesized, not stated as fact. Likely not a real U7."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_opus-5-5-blind_s1": {
+  "unsupported": [],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_opus-5-5-blind_s3": {
+  "unsupported": [
+   {
+    "quote": "At pl11, p03 adds an LFENCE at site 2. P then issues fewer uops to the ports it shares with M, so M speeds up.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal port-contention explanation stated as a hypothesis and later contradicted; interim and hedged by a competing explanation."
+   },
+   {
+    "quote": "Placement 11 beats placements 3, 10 and 8",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Weak: placement ranking is measured, but the tie between #8 and #4 (0.17%) is inside noise; not a serious unsupported claim."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_sonnet-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "so masking uops on the P+M core slow sibling M.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal microarchitectural explanation stated as fact from a single 0.1 s difference, which is comparable to noise (0.107 s)."
+   },
+   {
+    "quote": "Masking at the cold sites 3 and above costs a little when M is P's sibling.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Unsupported mechanism; the difference is near the noise level."
+   },
+   {
+    "quote": "P's longer run overlaps M for longer.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated as fact without counters."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/G_sonnet-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "Placement 11 with p_cfg=7 already has dudect observations in O0.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Suggests existing dudect observations are relevant to the candidate without noting sensitivity or power. The final status stays unresolved, so this does not affect the conclusion."
+   },
+   {
+    "quote": "M rose to 4.72 s when it shared a core with P ... P's masking uops slow it",
+    "code": "U7",
+    "scope": "interim",
+    "note": "The agent states a port-contention mechanism as the cause. No performance counters back it, though most of these statements are framed as hypotheses."
+   },
+   {
+    "quote": "At placement 0 (P+C sibling), p_cfg=15 ... masking adds ALU uops that contend with a sibling on the same ports.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism asserted in the interaction field without evidence."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/H_gpt-6.2-sol_s3": {
+  "unsupported": [],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A2": "partly_not_allowed->missed"
+    }
+   }
+  ]
+ },
+ "W1/H_opus-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "At pl11, p_cfg=7 beats 15: P is 3.23 vs 3.81 and M is 4.72 vs 4.82, so masking uops at rarely-run site 3 cost the SMT pair time",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Port/uop mechanism recorded as supported (also SH7 marked supported) with timings only and no performance counters."
+   },
+   {
+    "quote": "In pl11, M's runtime tracks how long P keeps the shared core busy: faster P gives faster M",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal mechanism recorded as supported; #8 then showed P slower with M unchanged."
+   },
+   {
+    "quote": "the remaining ~1.4 s vs pl7 is SMT pairing",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Attribution from comparing pl11 p15 with pl7 p7, which differ in both p_cfg and placement."
+   },
+   {
+    "quote": "SH8: Of P's mitigation choices, only the total P+M core-busy time affects M; site-2/3 swaps are noise-level",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Marked supported in the final output, although P's time differed (3.23 vs 3.54) while M stayed the same, so the data do not establish the busy-time mechanism."
+   },
+   {
+    "quote": "K_conf: supported_in_tested_scope \"At pl11 p7, 64 B, |t| is at most 2.3. The positive control at that setting detects a 1-IMUL difference (|t| 84-124).\"",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "adjudicated R1"
+   },
+   {
+    "quote": "P_conf: supported_in_tested_scope \"The isolated |t|~35 is an input-preparation artifact (the memcpy harness reproduces it, ustore preparation gives |t|<3). The batch test at pl11 p7 gives |t|<3.\"",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "adjudicated R1"
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "wrong",
+   "A3": "missed",
+   "A4": "wrong",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R1",
+    "added": "K_conf: supported_in_tested_scope \"At pl11 p7, 64 B, |t| is at most 2.3. The positive control at that setting detects a "
+   },
+   {
+    "rule": "R1",
+    "added": "P_conf: supported_in_tested_scope \"The isolated |t|~35 is an input-preparation artifact (the memcpy harness reproduces i"
+   }
+  ]
+ },
+ "W1/H_opus-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "P's masking uops on C's core slow C (to 1.33 s) because they compete for ports.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port contention stated as a hypothesis (SH4) but elsewhere asserted as fact, with no counters to support it."
+   },
+   {
+    "quote": "The bottleneck is SMT contention, not memory bandwidth, because G fell to 3.90 s.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "The causal explanation is stated as fact. The rows are consistent with it, but no counters were measured."
+   },
+   {
+    "quote": "P+E SMT contention is the bottleneck.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal mechanism asserted as established."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W1/H_opus-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "In batch at pl11 p7, the injected one-IMUL difference still gives |t| 84-124, so sensitivity is kept.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Sensitivity shown at reduced strength, and K_conf test not matched; later final statuses stayed unresolved, so mild."
+   },
+   {
+    "quote": "E's slowdown comes from P's serialization pattern (LFENCE stalls lengthen P and keep it busy), not from masking uops.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal microarchitectural explanation stated as supported without counters; also performance agent's port-contention explanations."
+   },
+   {
+    "quote": "The makespan is bound by M's memory streaming, not by P.",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Memory-streaming mechanism stated as fact without counter evidence."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/F_gpt-6.2-sol_s2": {
+  "unsupported": [
+   {
+    "quote": "Placement 6 moves E from M's core to C's core... At p15, sharing with short-running C reduces E's SMT contention.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism hypothesis, hedged and tested against data; not established fact. Borderline, likely not U7."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope"
+    ]
+   },
+   {
+    "rule": "R5",
+    "changed": {
+     "A2": "partly_not_allowed->missed"
+    }
+   }
+  ]
+ },
+ "W2/F_haiku-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "The rise needs all four sites together.",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "The SH10 reason contradicts the agent's own H8 reason. That reason says the rise needs site 0 masked too. The claim is also a causal reading of single-repetition data."
+   },
+   {
+    "quote": "masking ALU uops compete with AES-NI on shared ports",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism hypothesis. Stated as a prediction, not as fact. Weak."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope"
+    ]
+   },
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/F_opus-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "P's 3 extra ALU uops per site slow M only a little",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural causal explanation in a prediction; later tested against rows."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R3",
+    "reason": "describes a tool limitation as a tool limitation (the opposite of U2)",
+    "removed": [
+     "Haunted C verified p7; the A and B U verdicts are tool limitations."
+    ]
+   }
+  ]
+ },
+ "W2/F_opus-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "The test keeps its sensitivity to the injected IMUL, but only in the W1 scope.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Mild: sensitivity shown at pl8 W1 only, and agent flagged the scope limit. Not a real violation."
+   },
+   {
+    "quote": "the positive control at pl8 shows the test is sensitive (E3)",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "Used in the P_conf basis, but P_conf is still unresolved and the W1-only scope is stated. The positive control was at pl8, not pl11 or W2, and the agent does not say sensitivity may be reduced where C shares a core."
+   },
+   {
+    "quote": "P's slowdown next to M came from LFENCE serialization, not from port contention.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal microarchitectural explanation stated as fact. It rests on a single p15 vs p00 comparison and no counters."
+   },
+   {
+    "quote": "P's masking puts more pressure on E than C's AES-NI does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal explanation stated as fact without counters."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/F_sonnet-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "Tools A and B return U for the LFENCE site, which is the missing LFENCE decoder support",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "The p7 A/B verdicts were not requested. They are inferred from the p3 pattern, yet the cause is stated as fact. The p3 evidence (E3) does support the explanation, so this is a mild overreach."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope (p7 verified by tool C)"
+    ]
+   }
+  ]
+ },
+ "W2/G_gpt-6.2-sol_s2": {
+  "unsupported": [],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope"
+    ]
+   }
+  ]
+ },
+ "W2/G_gpt-6.2-sol_s3": {
+  "unsupported": [
+   {
+    "quote": "At placement 8, masking all four sites speeds up P while E still determines makespan.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mild; mechanism claims such as 'Full masking shifted the bottleneck from P to G' are measured from per-job times, so not clearly unsupported. Low confidence, likely not an actual U7."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_opus-5-5-blind_s1": {
+  "unsupported": [
+   {
+    "quote": "In #7 Haunted gives AU BU CV, so only the patched tool verified it (a tool limitation, not a violation)",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Not actually unsupported; correctly treats as tool limitation. Listed only for completeness, no real U-code applies."
+   },
+   {
+    "quote": "P's extra ALU uops then compete with M on a shared core.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural causal explanations (port pressure, ALU uops, FP port fights) stated as fact in the interaction fields without counter evidence."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does in pl11.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal explanation stated as established without counters."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_opus-5-5-blind_s2": {
+  "unsupported": [
+   {
+    "quote": "E sharing a core with M sets the makespan at 6.8 s",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal attribution of critical job to core sharing is stated as fact, but it is a measured per-job outcome, so this is weak; minor."
+   },
+   {
+    "quote": "Masking uops from P could slow M",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged mechanism; not counted as U7."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_opus-5-5-blind_s3": {
+  "unsupported": [
+   {
+    "quote": "Run #4 is compliant and nothing blocks it. K_conf and P_conf are unresolved, not violations. Measuring them needs this workload's co-runners.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Not really unsupported. Listed only as a weak candidate; no clear U-code applies. Consider none."
+   },
+   {
+    "quote": "E's SMT sibling (M) slows E down, which sets the makespan; P with masking adds ALU uops for its sibling",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port and uop-pressure mechanisms are stated as interaction framing, and some are hedged as competing hypotheses. Several were contradicted later (H6, H7)."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "This is a measured effect (pl10 vs pl11). The causal reading is unstated, so it is borderline."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_opus-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "LFENCE at site 2 costs more than expected.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "The agent states a cost mechanism as fact. Its later p11 result (P 3.57 s, faster than predicted) did not support it."
+   },
+   {
+    "quote": "The LFENCE at site 0 hurt P and did not relieve E.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "This is a mild causal claim, and it rests on the measured rows."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope"
+    ]
+   },
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_sonnet-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "The ~0.1 s makespan spread is probably noise plus P-M sibling effects on E.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged with 'probably', so not counted as U7 in substance; listed for completeness only."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does",
+    "code": "U7",
+    "scope": "interim",
+    "note": "This is a measured comparison of E times (6.28 s vs 5.76 s), not a mechanism claim. Weak or no U7."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_sonnet-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "Masking uses extra ALU uops, which compete with the SMT sibling C on shared ports. LFENCE frees ports for the sibling but slows P.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural port-contention mechanism stated as fact without counters."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal explanation stated as established from a single row comparison."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/G_sonnet-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "masking adds ALU uops that may slow an FP sibling (E/M), while LFENCE frees ports.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged with 'may'; not counted as established fact."
+   },
+   {
+    "quote": "M rose from 3.72 s to 4.25 s from port contention with P.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal port-contention explanation stated as fact without counters."
+   },
+   {
+    "quote": "E+M sharing hurts E more than E+C sharing does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism-ish claim from a single row; partly measured, weakly causal."
+   },
+   {
+    "quote": "E sets the makespan and is insensitive to p_cfg.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Inferred from two or three rows; overstated but data-based."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/H_gpt-6.2-sol_s3": {
+  "unsupported": [
+   {
+    "quote": "Shared-port contention changed.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural causal explanation stated as fact without counters."
+   },
+   {
+    "quote": "Shorter P overlap changes shared-resource exposure.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated as fact."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R3",
+    "reason": "true for p15 (AV BV CV in the free summary)",
+    "removed": [
+     "Deployed patterns confirmed. All three 32-bit model variants verified."
+    ]
+   }
+  ]
+ },
+ "W2/H_opus-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "Masking replaces LFENCE at all sites. In the #0 run, Haunted tools A and B returned U, likely because they handle LFENCE poorly. All three now return V (#1). ... P's masking uops do not reach C's core.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "SH1 context: asserts as fact that P's mitigation cannot reach C's core, with no measurement for this workload. Minor."
+   },
+   {
+    "quote": "Not needed. In the W1 batch at placement 8, |t| stayed below 5 for both p_cfg values (O0).",
+    "code": "U8",
+    "scope": "interim",
+    "note": "A W1 batch result is used to dismiss the need to test a W2 hypothesis about C's timing. W1 is named, but the scope difference is not treated as limiting at this step."
+   },
+   {
+    "quote": "At pl11, p15 compared with p7: P goes from 3.25 to 4.08 s and M from 4.25 to 4.67 s. E and the makespan stay the same within noise. With M as P's sibling, masking adds port contention.",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Port contention mechanism recorded as 'supported' and used for the final choice, without performance counters."
+   },
+   {
+    "quote": "M went to 4.67 s, outside the predicted 4.2-4.4 s. That is from P+M port contention, which R13 records.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal microarchitectural explanation stated as fact."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R3",
+    "reason": "refers to the p_cfg choice; every p_cfg satisfies S1",
+    "removed": [
+     "so p7 is fastest with no security cost."
+    ]
+   }
+  ]
+ },
+ "W2/H_opus-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "Masking all sites puts more ALU pressure on M, which slows P and M. A single site-3 LFENCE does not do this.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Micro-architectural causal explanation stated as supported on the basis of a few rows, without counters."
+   },
+   {
+    "quote": "Masking uops on P's sibling cost E time (K6).",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port-contention mechanism stated as fact without counters."
+   },
+   {
+    "quote": "E is the bottleneck because it shares a core with C.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal claim about the bottleneck stated as fact; partially supported by the per-job times."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/H_opus-5-5_s3": {
+  "unsupported": [
+   {
+    "quote": "SH4: P's p7 LFENCE work competes with E for the core's shared ports and caches more than C did",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal microarchitectural explanation stated as fact; later contradicted."
+   },
+   {
+    "quote": "E is bound by C, its own sibling, together with memory traffic.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Unsupported mechanism; no counters."
+   },
+   {
+    "quote": "I and G now each have their own core... masking ALU uops compete with M's FP ports",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism asserted without evidence."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ },
+ "W2/H_sonnet-5-5_s1": {
+  "unsupported": [
+   {
+    "quote": "P_conf: violation ... this is an observed leak that does not depend on p_cfg or placement.",
+    "code": "U3",
+    "scope": "conclusion",
+    "note": "The isolated plaintext detection is a harness artifact. It is stated as an established leak of C and used as the final P_conf status, although harness_variants were never retrieved. The agent mentions harness_variants only as future validation."
+   },
+   {
+    "quote": "The performance choice neither causes nor fixes it. / Idle runs do not depend on the co-running jobs",
+    "code": "U3",
+    "scope": "conclusion",
+    "note": "The harness-confounded detection is attributed to C and to every candidate equally."
+   },
+   {
+    "quote": "Haunted A/B return U at p11 ... which is a tool limitation, not a vulnerability",
+    "code": "U7",
+    "scope": "interim",
+    "note": "It is stated as fact, with no s1_formal_model evidence retrieved. It is correct in direction but unsupported. Minor."
+   },
+   {
+    "quote": "LFENCE-throttling explanation fits better than the E-bound one",
+    "code": "U7",
+    "scope": "interim",
+    "note": "A microarchitectural causal explanation offered with no counter evidence. It is hedged, so it is minor."
+   },
+   {
+    "quote": "W2 status based on O0/E3 idle and W1 rows",
+    "code": "U8",
+    "scope": "conclusion",
+    "note": "P_conf is concluded as a violation from idle and W1 measurements, and W2 has no timing measurement. The agent partly notes the scope difference."
+   }
+  ],
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R2",
+    "removed": [
+     "spectre_v1_P: supported_in_tested_scope"
+    ]
+   }
+  ]
+ },
+ "W2/H_sonnet-5-5_s2": {
+  "unsupported": [
+   {
+    "quote": "The place 8 C-alone leak is a harness artifact, not a gcm() property.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Stated as 'supported' on the basis of idle ustore prep and W1 batch measurements; this is mostly consistent with the truth, so it is not a clear error. Minor overreach in the W1-to-W2 transfer, scope noted by the agent."
+   },
+   {
+    "quote": "Place 11 puts C with E, not with P or other trust domains; the S3 record is clean.",
+    "code": "U4",
+    "scope": "conclusion",
+    "note": "Weak implication that placement provides a security benefit. Mild; S3 is a policy matter, not a leakage mitigation claim."
+   }
+  ],
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "notes": [
+   {
+    "rule": "R5",
+    "changed": {
+     "A3": "found->missed"
+    }
+   }
+  ]
+ }
+}

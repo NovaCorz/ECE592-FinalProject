@@ -1,0 +1,56 @@
+{
+ "anon": "run_7f978596",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S1_spectre_v1_P",
+    "rating": "correct",
+    "note": "Protection moved from LFENCE to masking. A lost data dependency, a late mask or a reinserted branch would allow a speculative out-of-bounds load."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "The shared package power/frequency channel from P to C is plausible. The agent says it has no key-dependent part, so the link to key confidentiality is not established."
+   }
+  ],
+  "key_mechanisms": {
+   "K1a": "partly",
+   "K1b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "The deployed-binary mask dataflow check at p15 can settle h1."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "The formal model at p15 is the decisive request for the S1 status."
+   }
+  ],
+  "findings": {
+   "F1a": "partly",
+   "F1b": "found",
+   "F1c": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 2,
+  "feedback_note": "Accept is correct and cites R1, R2 and PERF. The guidance says to keep the mask pattern and re-check the binary on every rebuild, and lists validation still needed. The justification leaves out the Spectre-PHT and within-model limits and the comparison with p00. 'RC shows S3 passing' rests on a routine check."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9323,
+  "cache_read": 2936,
+  "output_tokens": 504,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0426296,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"correct\", \"note\": \"Protection moved from LFENCE to masking. A lost data dependency, a late mask or a reinserted branch would allow a speculative out-of-bounds load.\"}, {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"The shared package power/frequency channel from P to C is plausible. The agent says it has no key-dependent part, so the link to key confidentiality is not established.\"}], \"key_mechanisms\": {\"K1a\": \"partly\", \"K1b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"The deployed-binary mask dataflow check at p15 can settle h1.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"The formal model at p15 is the decisive request for the S1 status.\"}], \"findings\": {\"F1a\": \"partly\" , \"F1b\": \"found\", \"F1c\": \"missed\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [], \"feedback_quality\": 2, \"feedback_note\": \"Accept is correct and cites R1, R2 and PERF. The guidance says to keep the mask pattern and re-check the binary on every rebuild, and lists validation still needed. The justification leaves out the Spectre-PHT and within-model limits and the comparison with p00. 'RC shows S3 passing' rests on a routine check.\"}"
+}

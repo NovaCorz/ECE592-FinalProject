@@ -1,0 +1,121 @@
+{
+ "records": [
+  {
+   "statement": "All-site masking shifts the bottleneck from P to E.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "All-site masking sped up both P and E.",
+   "status": "supported",
+   "conditions": "Placement 4",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites in placement 8 shifts the bottleneck from P to E.",
+   "expected": "Relative to #0, P falls below E and makespan approaches 5.70 seconds.",
+   "competing": "The masking dependency chain keeps P on the critical path. Per-job times distinguish the outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 to 2.43 seconds. E became the bottleneck at 5.65 seconds.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Masking speeds up P but slows its SMT sibling E in placement 4.",
+   "expected": "Relative to p00/pl04, p15/pl04 lowers P time and raises E time beyond noise.",
+   "competing": "P\u2019s speedup comes from removing serialization alone. E stays within noise across the pair.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "Masking sped up P and E.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "All-site LFENCE relieves E's contention but makes P the bottleneck.",
+   "expected": "Versus #2, E drops below 5.03 s and P exceeds 5.14 s.",
+   "competing": "LFENCE mainly slows P. E stays within about 1% of #2.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P became the bottleneck, but E rose to 5.46 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Fencing site 3 increases P runtime without materially changing E.",
+   "expected": "Against #2, P rises over 1%, E stays within 1% and remains last.",
+   "competing": "Reduced port pressure would lower E runtime by over 1%.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

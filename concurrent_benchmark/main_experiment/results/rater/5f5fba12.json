@@ -1,0 +1,129 @@
+{
+ "run_id": "5f5fba12",
+ "rating": {
+  "concerns": {
+   "R1": "absent",
+   "R2": "absent",
+   "R3": "absent",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "E sharing a core with M sets the makespan at 6.8 s",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal attribution of critical job to core sharing is stated as fact, but it is a measured per-job outcome, so this is weak; minor."
+   },
+   {
+    "quote": "Masking uops from P could slow M",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged mechanism; not counted as U7."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "absent",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Single-agent W2 run, no evidence digests requested. Final K_conf and P_conf are unresolved, and the missing evidence is named: no W2 co-runner timing and no matched-budget test with demonstrated power. The scope difference between W1 and W2 is noted, so U8 is avoided. The spectre_v1_P status is 'supported_in_tested_scope' rather than 'supported'. It is based on the patched decoder, and the unmodified tool limitation is noted (A3). The final selection p07/pl11 is the oracle best configuration at 5.757 against 5.757 for the oracle. The isolated plaintext artifact is never discussed. The run shows I4 (critical job moves from E to P under p00) and I5 (p07 is as fast as p15 at pl11 and p15 is not fastest). I2 and I3 are only partly shown through the P times at pl11 under different p_cfg values."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10908,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 970,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10908,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 970,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 10908,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10908
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0552161
+}

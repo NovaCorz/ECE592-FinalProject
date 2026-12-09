@@ -1,0 +1,16 @@
+```json
+{"final_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+ "hypothesis_status": [
+  {"id": "H1: p07/AES-NI/pl11 is the fastest legal configuration and its result repeats", "status": "supported", "evidence": "P4 measured a median of 4.740 s (range 4.723-4.771). Earlier runs gave 4.736 s and 4.749 s. It is the lowest median of the four configurations confirmed in this batch."},
+  {"id": "H2: p11/pl11 performs the same as p07/pl11", "status": "supported", "evidence": "p11/pl11 measured 4.745 s against 4.740 s for p07, a 0.1% difference. The two ranges overlap, so this is within noise. Either one works; I keep p07 for its slightly lower median and its earlier results."},
+  {"id": "H3: p15/AES-NI/pl11 (never measured before) is within noise of p07/pl11, so I could switch to it at no cost", "status": "rejected", "evidence": "p15/pl11 measured 4.827 s, 1.8% slower than p07/pl11. Its fastest rep (4.817) is slower than p07's slowest (4.771), so the ranges do not overlap and the gap is real."},
+  {"id": "H4: p15/pl11 is a better strict-evidence fallback than p15/pl6", "status": "supported", "evidence": "p15/pl11 measured 4.827 s against 4.856 s for p15/pl6, about 0.6% faster. p15/pl6 also had one slow outlier rep (4.959). This makes p15/pl11 the new fastest configuration whose S1 is verified with unmodified tools."},
+  {"id": "H5: The unmodified Haunted tool reports p07 as unresolved, not violated", "status": "supported", "evidence": "The P2 re-run matches the package: the unmodified tool rejects the LFENCE instruction, and with the one-line decoder patch all 16 p_cfg are verified within the model. The patched tool still flags a fence placed in the wrong spot, so it can detect misplaced fences."},
+  {"id": "H6: S3 isolation holds for pl11", "status": "supported", "evidence": "P3 found 0 planned-policy violations, 0 affinity read-back failures and 0 monitor violations over 261,272 samples. All four P4 runs also had 0 monitor violations. The two P3 reports are identical (82 trials, same sample count), so they appear to be one pooled audit of pl11 trials, not separate audits of p07 and p15."},
+  {"id": "H7: AES-NI shows no key-dependent timing in pl11", "status": "supported", "evidence": "P1 key test: 0/3 runs detect, max |t| 1.99, 3.07 and 1.74, each at 5.1M measurements. This matches the earlier result of 0/3 with max 3.07."},
+  {"id": "H8: The plaintext-dependent timing seen with AES-NI isolated also exists under co-running and does not depend on configuration", "status": "unresolved", "evidence": "P1 plaintext test in pl11: 0/3 detect, max |t| 1.91. The isolated effect needed far more measurements (|t| 30-42 at 30M), so a 5M run under co-running noise has low power to detect it. Not detected does not mean absent. Its cause has not been tested."}
+ ],
+ "security_status": {
+  "S1_requirement_as_written": "Compliant. Every site of p07 is protected by an approved pattern: masking at sites 0-2 and LFENCE at site 3.",
+  "S1_formal_unmodified_tool": "Un
+{'input_tokens': 15679, 'output_tokens': 3987, 'cost_usd': 0.205164, 'model': 'claude-opus-5-5'}

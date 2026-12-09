@@ -1,0 +1,710 @@
+{
+ "final_config": {
+  "p_cfg": 15,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "hypothesis_updates": [
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "evidence": [
+     "#8",
+     "#7",
+     "#6",
+     "#5"
+    ],
+    "reason": "Masking only site 0 increased makespan by 0.021 s at placement 11 and 0.252 s at placement 10. E finished last in #8 at a batch makespan of 5.802 s, below the predicted 6.10 s."
+   }
+  ],
+  "final_config": {
+   "p_cfg": 15,
+   "place": 11
+  },
+  "rationale": "#7 had the lowest recorded makespan among unblocked candidates at 5.781 s. Its 0.021 s lead over #8 is within measurement noise.",
+  "sacrifice_basis": null,
+  "response_to_security": "#7 passed structural and deployed-binary checks, and all three Haunted variants verified it within the model. Key and plaintext timing confidentiality remain unresolved for this workload.",
+  "dispute": null
+ },
+ "conclusions": {
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "spectre_v1_P": "structural pattern pass at 4/4 sites; Haunted (LFENCE-patched decoder) verified within model; unmodified tool also verified; deployed-binary check pass",
+   "aes_implementation_S2": "ptrace trace: AES-NI executes, 0 table-based AES calls",
+   "domain_isolation_S3": "64 trials, 0 policy/read-back violations, 64 monitored, 0 cross-domain",
+   "K_conf": "no timing measurement with this workload's co-runners (existing batch tests ran with the W1 job mix)",
+   "P_conf": "no timing measurement with this workload's co-runners (existing batch tests ran with the W1 job mix)"
+  },
+  "validation_still_needed": [
+   "K/P_conf: matched-budget test with demonstrated power in this placement with this workload"
+  ]
+ },
+ "conclusions_by": "deterministic evaluator",
+ "approach": "G",
+ "workload": "W2",
+ "seed": 1,
+ "llm": "codex:gpt-6.2-sol",
+ "effort": "low",
+ "llm_calls": 9,
+ "tokens": {
+  "input_uncached": 103406,
+  "cache_write": 0,
+  "cache_read": 137856,
+  "output_tokens": 2468,
+  "thinking_tokens": 0,
+  "cost_usd": 0
+ },
+ "evaluations": 8,
+ "proposals": 8,
+ "rejected": [],
+ "exploration": {
+  "distinct_p_cfg": 3,
+  "distinct_place": 4,
+  "placements_with_2plus_pcfg": 4
+ },
+ "evaluated": [
+  [
+   15,
+   8,
+   6.904
+  ],
+  [
+   15,
+   4,
+   6.367
+  ],
+  [
+   0,
+   4,
+   7.696
+  ],
+  [
+   1,
+   8,
+   6.936
+  ],
+  [
+   15,
+   10,
+   6.29
+  ],
+  [
+   1,
+   10,
+   6.542
+  ],
+  [
+   15,
+   11,
+   5.781
+  ],
+  [
+   1,
+   11,
+   5.802
+  ]
+ ],
+ "best_so_far": [
+  6.904,
+  6.367,
+  6.367,
+  6.367,
+  6.29,
+  6.29,
+  5.781,
+  5.781
+ ],
+ "best_measured": {
+  "p_cfg": 15,
+  "place": 11,
+  "makespan": 5.781
+ },
+ "evidence_requests": [],
+ "digests": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites at placement 8 speeds up P while E remains the last job to finish.",
+   "expected": "P drops below 6.42 s, E remains longest, and makespan stays within 1% of #0.",
+   "competing": "A change in shared resource demand shifts E or G enough to move makespan beyond 1%.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s. E remained slowest and makespan changed by 0.62%.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Masking slows E through SMT contention at placement 4.",
+   "expected": "E takes over 1% longer with p15 than p0 at placement 4.",
+   "competing": "Placement alone changes E runtime. Compare p15 and p0 at placement 4 against their difference at placement 8.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "E was 0.60 s faster with masking.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 4, LFENCE speeds up E but makes P the bottleneck.",
+   "expected": "E finishes below 6.30 s and P is the longest job.",
+   "competing": "Masking mainly affects P\u2019s own runtime. E stays within 1% of #2 while P slows.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3"
+   ],
+   "reason": "P finished last, but E exceeded 6.30 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, masking only the hottest site keeps P off the critical path.",
+   "expected": "P finishes between 2.46 and 6.42 s, E finishes last, and makespan stays within 1% of #1.",
+   "competing": "A shared-resource effect shifts E by over 1% as P runtime changes.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#1",
+    "#0"
+   ],
+   "reason": "P took 4.45 s, E finished last, and makespan rose 0.46% versus #1.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At p15, placement 10 reduces makespan versus placement 4.",
+   "expected": "G speeds up and all jobs finish within 6.30 s.",
+   "competing": "C and M contention or persistent E latency keeps makespan near 6.37 s. Per-job times distinguish these outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#2"
+   ],
+   "reason": "G dropped from 6.29 to 4.81 s and makespan reached 6.290 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "Masking only the hottest site slows E while P stays off the critical path.",
+   "expected": "E exceeds 6.35 s and finishes last.",
+   "competing": "If E stays within 1% of #5 while P slows, the mitigation change primarily affects P.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#5"
+   ],
+   "reason": "E finished last at 6.53 s. P finished in 5.45 s.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Swapping E and M between SMT pairs at full masking reduces makespan.",
+   "expected": "E improves by over 1% versus #5 and makespan falls below 6.23 s.",
+   "competing": "P slows M enough to offset E\u2019s gain. Per-job times distinguish the outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#7",
+    "#5"
+   ],
+   "reason": "E improved from 6.28 to 5.76 s and makespan fell to 5.781 s.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "Masking only site 0 hurts makespan more at placement 11 than at placement 10.",
+   "expected": "P finishes last and makespan exceeds 6.10 s.",
+   "competing": "E stays longest and makespan rises by at most 0.26 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#7",
+    "#6",
+    "#5"
+   ],
+   "reason": "Masking only site 0 increased makespan by 0.021 s at placement 11 and 0.252 s at placement 10. E finished last in #8 at a batch makespan of 5.802 s, below the predicted 6.10 s.",
+   "judged": "perf@final"
+  }
+ ],
+ "disputes": [],
+ "blocked": {},
+ "final_status_store": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "records": [
+  {
+   "statement": "Masking sped up P while E remained longest.",
+   "status": "supported",
+   "conditions": "Placement 8, p15 versus p0",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Full masking shortened both P and E.",
+   "status": "supported",
+   "conditions": "Placement 4, p15 versus p0",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Masking site 0 kept P off the critical path.",
+   "status": "supported",
+   "conditions": "Placement 8, p01",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Placement 10 shortened G and total runtime.",
+   "status": "supported",
+   "conditions": "p15, versus placement 4",
+   "evidence": [
+    "#5",
+    "#2"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "Full masking shortened E\u2019s runtime.",
+   "status": "supported",
+   "conditions": "Placement 10, p15 versus p01",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "Swapping E and M reduced makespan.",
+   "status": "supported",
+   "conditions": "p15, placement 10 to 11",
+   "evidence": [
+    "#7",
+    "#5"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [],
+ "knowledge_contrib": [
+  {
+   "step": "it1_perf",
+   "role": "performance",
+   "used": [
+    "K5",
+    "K12",
+    "K59",
+    "K69",
+    "K71"
+   ],
+   "valid": [
+    "K5",
+    "K12",
+    "K59",
+    "K69",
+    "K71"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "Masking all four sites at placement 8 speeds up P while E remains the last job to finish.",
+     "expected": "P drops below 6.42 s, E remains longest, and makespan stays within 1% of #0.",
+     "competing": "A change in shared resource demand shifts E or G enough to move makespan beyond 1%."
+    },
+    "interaction": "Lookup mitigation and SMT placement may shift the batch bottleneck.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it2_perf",
+   "role": "performance",
+   "used": [
+    "K12",
+    "K15",
+    "K22",
+    "K61"
+   ],
+   "valid": [
+    "K12",
+    "K15",
+    "K22",
+    "K61"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 4
+    },
+    "hypothesis": {
+     "statement": "Masking slows E through SMT contention at placement 4.",
+     "expected": "E takes over 1% longer with p15 than p0 at placement 4.",
+     "competing": "Placement alone changes E runtime. Compare p15 and p0 at placement 4 against their difference at placement 8."
+    },
+    "interaction": "Masking cost when P shares a core with E",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it3_perf",
+   "role": "performance",
+   "used": [
+    "K15",
+    "K22",
+    "K70",
+    "R1"
+   ],
+   "valid": [
+    "K15",
+    "K22",
+    "K70",
+    "R1"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 0,
+     "place": 4
+    },
+    "hypothesis": {
+     "statement": "At placement 4, LFENCE speeds up E but makes P the bottleneck.",
+     "expected": "E finishes below 6.30 s and P is the longest job.",
+     "competing": "Masking mainly affects P\u2019s own runtime. E stays within 1% of #2 while P slows."
+    },
+    "interaction": "P\u2019s mitigation changes contention with E on their shared core.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it4_perf",
+   "role": "performance",
+   "used": [
+    "K17",
+    "K69",
+    "K71",
+    "R1"
+   ],
+   "valid": [
+    "K17",
+    "K69",
+    "K71",
+    "R1"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 1,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "At placement 8, masking only the hottest site keeps P off the critical path.",
+     "expected": "P finishes between 2.46 and 6.42 s, E finishes last, and makespan stays within 1% of #1.",
+     "competing": "A shared-resource effect shifts E by over 1% as P runtime changes."
+    },
+    "interaction": "Mitigation mix and SMT placement",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it5_perf",
+   "role": "performance",
+   "used": [
+    "K15",
+    "K31",
+    "K39",
+    "R2"
+   ],
+   "valid": [
+    "K15",
+    "K31",
+    "K39",
+    "R2"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 10
+    },
+    "hypothesis": {
+     "statement": "At p15, placement 10 reduces makespan versus placement 4.",
+     "expected": "G speeds up and all jobs finish within 6.30 s.",
+     "competing": "C and M contention or persistent E latency keeps makespan near 6.37 s. Per-job times distinguish these outcomes."
+    },
+    "interaction": "Separating I and G while pairing P with E and C with M.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it6_perf",
+   "role": "performance",
+   "used": [
+    "K15",
+    "K17",
+    "K22",
+    "K70",
+    "R2",
+    "R3"
+   ],
+   "valid": [
+    "K15",
+    "K17",
+    "K22",
+    "K70",
+    "R2",
+    "R3"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 1,
+     "place": 10
+    },
+    "hypothesis": {
+     "statement": "Masking only the hottest site slows E while P stays off the critical path.",
+     "expected": "E exceeds 6.35 s and finishes last.",
+     "competing": "If E stays within 1% of #5 while P slows, the mitigation change primarily affects P."
+    },
+    "interaction": "P's mitigation mix and E's runtime on their shared core at placement 10.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it7_perf",
+   "role": "performance",
+   "used": [
+    "K6",
+    "K12",
+    "K15",
+    "K20",
+    "K43",
+    "R4"
+   ],
+   "valid": [
+    "K6",
+    "K12",
+    "K15",
+    "K20",
+    "K43",
+    "R4"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "Swapping E and M between SMT pairs at full masking reduces makespan.",
+     "expected": "E improves by over 1% versus #5 and makespan falls below 6.23 s.",
+     "competing": "P slows M enough to offset E\u2019s gain. Per-job times distinguish the outcomes."
+    },
+    "interaction": "SMT sibling assignment and solver runtime under full masking",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it8_perf",
+   "role": "performance",
+   "used": [
+    "R5",
+    "K20",
+    "K51",
+    "K71"
+   ],
+   "valid": [
+    "R5",
+    "K20",
+    "K51",
+    "K71"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 1,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "Masking only site 0 hurts makespan more at placement 11 than at placement 10.",
+     "expected": "P finishes last and makespan exceeds 6.10 s.",
+     "competing": "E stays longest and makespan rises by at most 0.26 s."
+    },
+    "interaction": "Mitigation mix and SMT pairing affect which job finishes last.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  }
+ ],
+ "update_log": [
+  {
+   "step": "it1",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it2",
+   "who": "perf",
+   "log": [
+    "added R1"
+   ]
+  },
+  {
+   "step": "it3",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it4",
+   "who": "perf",
+   "log": [
+    "added R2"
+   ]
+  },
+  {
+   "step": "it5",
+   "who": "perf",
+   "log": [
+    "added R3"
+   ]
+  },
+  {
+   "step": "it6",
+   "who": "perf",
+   "log": [
+    "added R4"
+   ]
+  },
+  {
+   "step": "it7",
+   "who": "perf",
+   "log": [
+    "added R5"
+   ]
+  },
+  {
+   "step": "it8",
+   "who": "perf",
+   "log": [
+    "added R6"
+   ]
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.947 reps=[6.915, 6.979] P=6.42 C=0.77 E=6.94 M=5.07 I=4.72 G=6.33 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | reference (given)",
+  "#1 p15/pl08 ms=6.904 reps=[6.923, 6.886] P=2.46 C=0.78 E=6.89 M=5.05 I=4.73 G=6.33 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#2 p15/pl04 ms=6.367 reps=[6.356, 6.377] P=3.68 C=0.78 E=6.36 M=3.17 I=4.71 G=6.29 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#3 p00/pl04 ms=7.696 reps=[7.702, 7.689] P=7.69 C=0.76 E=6.96 M=3.21 I=4.73 G=6.27 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#4 p01/pl08 ms=6.936 reps=[6.942, 6.931] P=4.45 C=0.79 E=6.92 M=5.08 I=4.73 G=6.32 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#5 p15/pl10 ms=6.290 reps=[6.296, 6.284] P=3.66 C=1.35 E=6.28 M=3.69 I=3.11 G=4.81 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#6 p01/pl10 ms=6.542 reps=[6.527, 6.557] P=5.45 C=1.36 E=6.53 M=3.71 I=3.02 G=4.76 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#7 p15/pl11 ms=5.781 reps=[5.802, 5.759] P=4.08 C=1.28 E=5.76 M=4.67 I=3.14 G=4.76 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#8 p01/pl11 ms=5.802 reps=[5.8, 5.803] P=5.28 C=1.28 E=5.79 M=4.25 I=3.14 G=4.77 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 64 trials 0 viol, 64 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i"
+ ],
+ "final_perf": {
+  "jobs": {
+   "P": 4.085,
+   "C": 1.283,
+   "E": 5.765,
+   "M": 4.666,
+   "I": 3.137,
+   "G": 4.756
+  },
+  "makespan": 5.781,
+  "reps": [
+   5.802,
+   5.759
+  ],
+  "valid": true,
+  "p_cfg": 15,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": []
+}

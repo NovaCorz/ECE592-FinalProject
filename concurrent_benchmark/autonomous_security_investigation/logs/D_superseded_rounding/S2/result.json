@@ -1,0 +1,163 @@
+{
+ "approach": "D",
+ "scenario": "S2",
+ "plan": [
+  {
+   "tool": "isolation_records",
+   "args": {}
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "memcpy",
+    "prep": "default",
+    "context": "isolated",
+    "impl": "ossl"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "isolated",
+    "impl": "ossl"
+   }
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Single trust domain: P, C, E and M are all domain A, so no layout can co-schedule different domains; the placement policy check passes. U campaign records: 251 trials, 0 policy violations; affinity read-back as configured for pinned layouts."
+  },
+  {
+   "id": "E2",
+   "key": "run_experiment|cal|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "run_experiment|key|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.51. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "run_experiment|pt|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "run_experiment|memcpy|default|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "memcpy",
+    "prep": "default",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E6",
+   "key": "run_experiment|pt|uniform|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 1.93. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

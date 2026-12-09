@@ -1,0 +1,80 @@
+{
+ "records": [
+  {
+   "statement": "Idle-machine dudect plaintext test, 30M meas./run, 64 B: |t| 33\u201340 in all 5 runs, above the 10 threshold; cause (gcm() or harness) unknown",
+   "status": "supported",
+   "conditions": "C alone, default input preparation",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The plaintext |t| of about 35 in the idle runs comes from the harness (input preparation or fixed-plaintext choice), not from gcm().",
+   "test": "Use harness_variants: if the memcpy or alternative-preparation versions also show |t| > 10, it is an artifact. If |t| drops only with gcm() removed, the signal ",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: In pl08, makespan is set by E slowing down from sharing a core with the FP-heavy M. Placement 5 (P+M | C | E) gives E a whole core and should cut makespan below 6.5 s at p_cfg=0. P may slow down with M as its sibling",
+   "expected": "In #1, E < 6.3 s, makespan = max(P, G) \u2248 6.4\u20136.6 s, and P rises only slightly above 6.42.",
+   "competing": "E may instead be limited by memory bandwidth shared with G and I. Then E stays above 6.7 s even on its own core, and the bottleneck is bandwidth rather than por",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

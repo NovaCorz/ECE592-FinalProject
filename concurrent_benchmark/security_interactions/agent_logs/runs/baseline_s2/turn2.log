@@ -1,0 +1,16 @@
+```json
+{"final_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+ "hypothesis_status": [
+  {"id": "H1: p07/aesni/pl11 has the lowest makespan", "status": "supported", "evidence": "P4 measured 4.740 s (range 4.723-4.771), the lowest of the four candidates. It agrees with the earlier 4.736 s and 4.749 s."},
+  {"id": "H2: p11/aesni/pl11 is tied with p07", "status": "supported", "evidence": "P4 measured 4.745 s (range 4.736-4.754). That is 0.1% above p07, which is well inside the 1-2% noise. Either one is acceptable. I keep p07 because it measured lower in all three runs."},
+  {"id": "H3: all-mask p15/pl11 matches p07/pl11 within noise, which would favour p15 because its S1 result needs no patched tool", "status": "rejected", "evidence": "P4 measured 4.827 s (range 4.817-4.831), 1.8% slower than p07. The ranges do not overlap: p15's fastest rep, 4.817 s, is slower than p07's middle value, and its slowest rep, 4.831 s, is slower than p07's slowest, 4.771 s. So the difference is real. It fits LFENCE being cheaper than masking at the rarely executed site 3 when P shares a core with M."},
+  {"id": "H4: p15/pl6 is about 2% slower than the joint optimum", "status": "supported", "evidence": "P4 measured 4.856 s, 2.4% above p07/pl11. This repeats the earlier 4.858 s and 4.849 s. The 4.959 s maximum is one outlier, and the median is stable."},
+  {"id": "H5: dudect finds no AES-NI timing leak in the p07/pl11 placement", "status": "supported", "evidence": "P1 pt: 0/3 runs detected (max |t| 1.82, 1.47, 1.91, each at 5.1M measurements). P1 key: 0/3 (1.99, 3.07, 1.74). The verdict is 'no leakage detected', which is not a constant-time proof. Run maxima of 1.91 (pt) and 3.07 (key) exactly match the package's earlier maxima for this configuration, so these runs may not be fully independent of the earlier data."},
+  {"id": "H6: the isolated AES-NI plaintext-timing effect is only hidden by co-runner noise, not removed", "status": "unresolved", "evidence": "No check was designed to test it. The new co-run results (0/3 detecting) cannot tell 'hidden by noise' apart from 'absent'. The isolated 3/3 detection, with |t| of 30-42 at 30M measurements, still stands."},
+  {"id": "H7: S3 holds for p07/pl11 in practice", "status": "supported", "evidence": "P3 covered 82 trials: 0 planned-policy violations, 0 read-back failures and 0 runtime violations across 261,272 samples. All four P4 checks also logged 0 monitor violations."}],
+ "security_status": {
+  "S1 requirement compliance": "Compliant. p07 protects every site: sites 0-2 use masking and site 3 uses LFENCE. S1 allows any p_cfg from 0 to 15, and the controller accepted this configuration.",
+  "S1 formal verification (unmodified Haunted)": "Unresolved, not violated. The tool cannot decode LFENCE, which site 3 uses. Only p15 passes with this tool.",
+  "S1 formal verification (patched decoder)": "Verified within the model (BINSEC/Haunted Spectre-V1 model, x86-32 decoding). The patch has not been independently reviewed.",
+  
+{'input_tokens': 15319, 'output_tokens': 3558, 'cost_usd': 0.193704, 'model': 'claude-opus-5-5'}

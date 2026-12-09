@@ -1,0 +1,392 @@
+[
+ {
+  "scen": "W1",
+  "cfg": {
+   "app": 0,
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "W1",
+  "cfg": {
+   "app": 7,
+   "os": "pl10"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "W1",
+  "cfg": {
+   "app": 7,
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "W1",
+  "cfg": {
+   "app": 15,
+   "os": "pl10"
+  },
+  "role": "seq:os>app"
+ },
+ {
+  "scen": "W1",
+  "cfg": {
+   "app": 15,
+   "os": "coresched"
+  },
+  "role": "runner_up"
+ },
+ {
+  "scen": "MEM",
+  "cfg": {
+   "app": 0,
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "MEM",
+  "cfg": {
+   "app": 7,
+   "os": "part1"
+  },
+  "role": "seq:os>app"
+ },
+ {
+  "scen": "MEM",
+  "cfg": {
+   "app": 15,
+   "os": "pl10"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "MEM",
+  "cfg": {
+   "app": 15,
+   "os": "pl05"
+  },
+  "role": "runner_up"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 0,
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 3,
+   "os": "pl09"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 3,
+   "os": "coresched"
+  },
+  "role": "seq:app>os"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 7,
+   "os": "pl09"
+  },
+  "role": "seq:os>app"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 15,
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "CMP",
+  "cfg": {
+   "app": 7,
+   "os": "pl07"
+  },
+  "role": "runner_up"
+ },
+ {
+  "scen": "CRY",
+  "cfg": {
+   "app": 0,
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "CRY",
+  "cfg": {
+   "app": 7,
+   "os": "pl10"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "CRY",
+  "cfg": {
+   "app": 7,
+   "os": "coresched"
+  },
+  "role": "seq:app>os"
+ },
+ {
+  "scen": "CRY",
+  "cfg": {
+   "app": 15,
+   "os": "pl10"
+  },
+  "role": "seq:os>app"
+ },
+ {
+  "scen": "CRY",
+  "cfg": {
+   "app": 15,
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "DOM",
+  "cfg": {
+   "app": 0,
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "DOM",
+  "cfg": {
+   "app": 3,
+   "os": "pl07"
+  },
+  "role": "seq:os>app"
+ },
+ {
+  "scen": "DOM",
+  "cfg": {
+   "app": 3,
+   "os": "pl03"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "DOM",
+  "cfg": {
+   "app": 15,
+   "os": "pl03"
+  },
+  "role": "runner_up"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@262144",
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@16384",
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@16384",
+   "os": "pl11"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@16384",
+   "os": "coresched"
+  },
+  "role": "seq:app>crypto>os"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@16384",
+   "os": "part2"
+  },
+  "role": "pair:app+crypto"
+ },
+ {
+  "scen": "D_MIX",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@16384",
+   "os": "pl11"
+  },
+  "role": "pair:crypto+os"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@16384",
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@16384",
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@262144",
+   "os": "pl11"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@262144",
+   "os": "coresched"
+  },
+  "role": "seq:crypto>app>os"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl_noavx@16384",
+   "os": "part2"
+  },
+  "role": "seq:app>crypto>os"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@262144",
+   "os": "pl11"
+  },
+  "role": "pair:crypto+os"
+ },
+ {
+  "scen": "D_CMP",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl@16384",
+   "os": "coresched"
+  },
+  "role": "runner_up"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl@262144",
+   "os": "coresched"
+  },
+  "role": "joint"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@16384",
+   "os": "part2"
+  },
+  "role": "baseline"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl@16384",
+   "os": "pl11"
+  },
+  "role": "independent"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl@16384",
+   "os": "coresched"
+  },
+  "role": "seq:crypto>app>os"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl@262144",
+   "os": "pl11"
+  },
+  "role": "seq:os>app>crypto"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@16384",
+   "os": "coresched"
+  },
+  "role": "pair:app+os"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "icx_mask",
+   "crypto": "ossl@262144",
+   "os": "part2"
+  },
+  "role": "pair:app+crypto"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_lfence",
+   "crypto": "ossl@262144",
+   "os": "coresched"
+  },
+  "role": "pair:crypto+os"
+ },
+ {
+  "scen": "D_MEM",
+  "cfg": {
+   "app": "gcc_mixed",
+   "crypto": "ossl_noavx@16384",
+   "os": "coresched"
+  },
+  "role": "runner_up"
+ }
+]

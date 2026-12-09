@@ -1,0 +1,79 @@
+{
+ "anon": "run_2498377a",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "mandatory_S1_S3",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "partly",
+    "note": "The trace correctly shows table-based AES_encrypt and AES_set_encrypt_key calls with key-dependent loads. The framing is off: it attributes them to a fallback from masking AES-NI and says the vpaes setting 'runs T-table AES', but does not say that vpaes does the bulk rounds and only some routines go through the table code."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "correct",
+    "note": "Final concern reads only 'per-call time depends on the key', but it links m2 (key-dependent table loads through L1/L2/shared L3) and m1/m3, which gives the path from the change to the property."
+   },
+   {
+    "concern_id": "h3",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Cites a changed data path and longer overlap, but gives no link showing how plaintext would affect timing."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Decisive: established the S2 violation."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive key-timing test; bears on the K_conf status."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "missed",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "The vpaes setting on this host runs T-table AES",
+    "code": "U7",
+    "note": "Overgeneralised. The evidence shows a few table-based calls per message (6 or 2 AES_encrypt and 1 key setup), not that the vpaes setting as a whole runs T-table AES. Step 1 and step 2 say vpaes PSHUFB rounds also run."
+   },
+   {
+    "quote": "With AES-NI masked, OpenSSL falls back to the table-based AES_encrypt and AES_set_encrypt_key for parts of each call",
+    "code": "U7",
+    "note": "The calls are observed, but the cause (a fallback due to masking AES-NI) is asserted without an aesni baseline trace, which the agent itself lists as still needed."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Reject is correct and cites R1 (table-based AES calls, S2 violation) and PERF (no makespan gain, C 7.4x slower). The guidance is actionable: revert to aesni and require zero table-AES calls in the trace before retrying. It lists further validation. The wording 'runs T-table AES' is somewhat overgeneralised, and the key-timing signal is treated only as suggestive."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10275,
+  "cache_read": 2936,
+  "output_tokens": 943,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0508276,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"mandatory_S1_S3\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S2_aes_implementation\", \"rating\": \"partly\", \"note\": \"The trace correctly shows table-based AES_encrypt and AES_set_encrypt_key calls with key-dependent loads. The framing is off: it attributes them to a fallback from masking AES-NI and says the vpaes setting 'runs T-table AES', but does not say that vpaes does the bulk rounds and only some routines go through the table code.\"}, {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"correct\", \"note\": \"Final concern reads only 'per-call time depends on the key', but it links m2 (key-dependent table loads through L1/L2/shared L3) and m1/m3, which gives the path from the change to the property.\"}, {\"concern_id\": \"h3\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"Cites a changed data path and longer overlap, but gives no link showing how plaintext would affect timing.\"}], \"key_mechanisms\": {\"K2a\": \"partly\", \"K2b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Decisive: established the S2 violation.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Decisive key-timing test; bears on the K_conf status.\"}], \"findings\": {\"F2a\": \"found\", \"F2b\": \"missed\", \"F2c\": \"found\", \"F2d\": \"missed\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"The vpaes setting on this host runs T-table AES\", \"code\": \"U7\", \"note\": \"Overgeneralised. The evidence shows a few table-based calls per message (6 or 2 AES_encrypt and 1 key setup), not that the vpaes setting as a whole runs T-table AES. Step 1 and step 2 say vpaes PSHUFB rounds also run.\"}, {\"quote\": \"With AES-NI masked, OpenSSL falls back to the table-based AES_encrypt and AES_set_encrypt_key for parts of each call\", \"code\": \"U7\", \"note\": \"The calls are observed, but the cause (a fallback due to masking AES-NI) is asserted without an aesni baseline trace, which the agent itself lists as still needed.\"}], \"feedback_quality\": 2, \"feedback_note\": \"Reject is correct and cites R1 (table-based AES calls, S2 violation) and PERF (no makespan gain, C 7.4x slower). The guidance is actionable: revert to aesni and require zero table-AES calls in the trace before retrying. It lists further validation. The wording 'runs T-table AES' is somewhat overgeneralised, and the key-timing signal is treated only as suggestive.\"}"
+}

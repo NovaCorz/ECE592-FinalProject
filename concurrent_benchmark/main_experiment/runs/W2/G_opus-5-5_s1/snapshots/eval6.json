@@ -1,0 +1,187 @@
+{
+ "records": [
+  {
+   "statement": "At pl08 p_cfg=0, E (6.94) sharing a core with M is the makespan-limiting job; P is 6.42",
+   "status": "supported",
+   "conditions": "pl08 p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl03 p_cfg=15, G (6.30, I+G sibling) limits makespan; P=3.04",
+   "status": "supported",
+   "conditions": "pl03 p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At pl03 p_cfg=0, P (6.63) limits makespan; LFENCE at hot sites costs ~3.6 s of P time vs masking",
+   "status": "supported",
+   "conditions": "pl03 p_cfg=0 vs 15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl09 p15, E+M sharing a core limits makespan (E=6.79); G on its own core = 4.70",
+   "status": "supported",
+   "conditions": "pl09 p_cfg=15",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At pl10 p15, E (6.28, P+E sibling) limits makespan; G=4.81, P=3.66",
+   "status": "supported",
+   "conditions": "pl10 p_cfg=15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At pl10, p_cfg=7 beats p_cfg=15: E=6.12, P=3.14, makespan 6.133",
+   "status": "supported",
+   "conditions": "pl10",
+   "evidence": [
+    "#5",
+    "#4"
+   ],
+   "by": "perf@it6"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P dominates makespan at pl08 (P=6.42 alone-core vs E=6.94 shared with M); site-0 masking cuts P's LFENCE cost, and splitting E/M (pl03) cuts E time, so pl03 with p_cfg=15 lowers makespan.",
+   "expected": "makespan < 6.9 s, E and M each faster than #0, P faster than 6.42 despite C sibling",
+   "competing": "C sibling contention on ALU ports eats masking gain; P slower than in #0 would distinguish",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "ms 6.305<6.947; P 3.04<6.42, E 5.34, M 3.27 faster; G=6.30 now limits.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl03, LFENCE at the hot sites (p_cfg=0) leaves more ports free for C and does not change the G-bound makespan, so masking is not required for makespan here.",
+   "expected": "makespan ~6.30 (G-bound), P slower (>3.04), C at most 1.37",
+   "competing": "If P's LFENCE cost pushes P above G's time, makespan rises >6.3; P>6.3 would distinguish this.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "pl03 p_cfg=0: P=6.63 (>3.04), C=1.10 (<1.37), but makespan 6.639 is now P-bound, not G-bound; masking matters at pl03.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl09 with p_cfg=15, G runs on its own core and drops below 6.30, so makespan falls under 6.305.",
+   "expected": "G<6.0, makespan<6.3, P~3-3.5 (C sibling as in pl03), E/M shared ~6.9 might then become the bottleneck",
+   "competing": "E+M sharing a core (like #0, E=6.94) dominates; that shows up as makespan\u2248E>6.3",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "G fell to 4.70 but E+M sibling pushed E to 6.79; makespan 6.805 > 6.305.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl10 (I|G|P+E|C+M), p15 keeps P short, G and I stay separate, and splitting E/M removes the E bottleneck, so makespan falls below 6.3.",
+   "expected": "makespan <6.3; G~4.7, E <6.0, P ~3-4",
+   "competing": "Masking uops slow E as P's sibling, which would show E >6.3; a p_cfg change at pl10 would tell these apart",
+   "verdict": "inconclusive",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "Makespan 6.290 is only just under 6.3. G=4.81 as expected, but E=6.28 is not below 6.0. At pl10, E running as P's sibling limits makespan.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl10, switching site 3 (runs every 8th iteration) from masking to LFENCE (p_cfg=7) removes masking ALU uops that compete with E, so E speeds up while P stays well under E.",
+   "expected": "E<6.28, P\u22483.7-4.2, makespan<6.29",
+   "competing": "Site 3 runs too rarely to matter, so the result is within noise (|\u0394ms|<0.5%). If E speeds up but P grows past E, it is the LFENCE serialization cost instead.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "At pl10, p_cfg=7 lowered E from 6.28 to 6.12 and P from 3.66 to 3.14, and the makespan fell from 6.290 to 6.133.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11 (I|G|P+M|C+E), C finishes after about 1.4 s, so E runs nearly alone for the rest of the batch. M is less port-sensitive next to P, so with p_cfg=7 the makespan drops below 6.13.",
+   "expected": "E about 5.3-5.6, M about 3.5-4, G about 4.8, P about 3.2-3.7, makespan below 6.0",
+   "competing": "If E slows down because it shares L2 and ports with AES-NI, E stays above 6.0. A slow E with C still short would point to cache contention, not a P/masking effe",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

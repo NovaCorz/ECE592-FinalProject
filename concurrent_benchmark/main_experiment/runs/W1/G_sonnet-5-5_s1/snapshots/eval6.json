@@ -1,0 +1,173 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all sites is cheaper than LFENCE for P when P runs alone on a core",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl1 with p15, makespan is E-bound (5.10s) and P is 3.86s; moving E off M's core helps more than the p_cfg choice.",
+   "status": "supported",
+   "conditions": "pl1, p15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl1, p7 beats p15 (4.865s vs 5.107s). P is 3.20s vs 3.86s and E is 4.86s vs 5.10s.",
+   "status": "supported",
+   "conditions": "pl1, p7 vs p15",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Higher masking at pl10 (p3 vs p7) did not lower E; p7 beats p3 on makespan (5.044s vs 5.223s).",
+   "status": "supported",
+   "conditions": "pl10, p3 vs p7",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "perf@it6"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "R3 -> supported ev [\"#2\",\"#3\"] (perf@it5)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the makespan-critical job (6.35s in #0, with E close at 5.70s). Switching all sites to masking (p_cfg=15) at the same placement 8 will cut P's time and the makespan, because LFENCE serialization at hot site 0 domina",
+   "expected": "P drops well below 6.35s. Makespan falls to about max(E=5.7, M, other jobs), roughly 5.7-5.8s.",
+   "competing": "E+M sibling contention, not P, sets the makespan. Then P drops but the makespan stays near 5.7s. The per-job times would tell the two apart.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.35s to 2.43s and makespan 6.353 to 5.659, now bounded by E=5.65.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 1 (P+E share a core), p_cfg=15 slows E through port contention, so makespan exceeds the 5.66s seen at placement 8. Hot-site masking adds ALU uops that compete with E.",
+   "expected": "E rises above 5.65s and makespan is above 5.66s. P is slower than 2.43s.",
+   "competing": "Little SMT interference, so makespan stays near 5.7s. Placement 1 also moves C+M together, which could change M. Per-job times (E, M, P) separate the two.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl1 with p15, E fell to 5.10s from 5.65s at pl8, and makespan fell to 5.107s from 5.659s. Only P slowed, 2.43s to 3.86s. The cause is probably that M no longer shares a core with E (E+M at pl8 cont",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl1, p_cfg=7 (masking at hot sites 0-2, LFENCE only at cold site 3) keeps P near 3.9s or lower and E at or below 5.10s, so makespan is within 1% of #2.",
+   "expected": "Makespan 5.05-5.15s. E is at most 5.10s and P is 3.5-4.2s. E is critical, so the makespan stays flat.",
+   "competing": "If hot-site masking at p7 matches p15, p7 is no better. If P rises above 5s, the LFENCE at site 3 hurts in SMT. Compare P and E with #2.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "Makespan fell to 4.865s, outside the predicted 5.05-5.15s. E dropped from 5.10s to 4.86s and P from 3.86s to 3.20s. Cheaper masking on P also freed E's shared core.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl10 (I and G each on their own core, P+E and C+M kept as in pl1) with p7, makespan falls below 4.865s, because G drops under 4.83s once it no longer shares a core with I.",
+   "expected": "G is below 4.6s, I is below 4.1s, and makespan is 4.4-4.8s, bounded by E at about 4.86s.",
+   "competing": "G is memory-bound rather than SMT-bound, so makespan stays near 4.86s. Distinguish by G and I times staying equal to their pl1 values.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "G fell to 4.12s and I to 3.63s, but makespan rose to 5.044s from 4.865s. E-bound: E went 4.86s to 5.04s, so makespan is not set by G or I.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl10, p_cfg=3 (masking at sites 0-1, LFENCE at sites 2-3) lowers E below 5.04s because fewer extra ALU uops compete with E. P stays under 5s, so makespan falls below 5.044s.",
+   "expected": "E is about 4.8-4.95s, P is 3.5-4.5s, and makespan is 4.8-4.97s.",
+   "competing": "E's slowdown comes from pl10 itself, such as power or L3 effects, and not from P's uops. Then E stays at 5.04s with p3 and makespan is unchanged.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "At pl10, p3 raised E to 5.21s from 5.04s with p7. Makespan rose to 5.223s from 5.044s, and P rose to 4.34s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11 (P+M | C+E) with p7, E shares a core with C, which finishes in about 1.3s. E then runs alone for most of its time and drops below 4.8s. P+M stays under 4.8s, so makespan is below 4.865s.",
+   "expected": "E is about 4.4-4.7s, P is 3.2-4.0s, M is at most 4.8s, and makespan is 4.5-4.8s.",
+   "competing": "M and P contend on the shared L1 and ports, so M or P becomes critical above 4.865s. If M or P is the slowest job, that distinguishes this from E-bound.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

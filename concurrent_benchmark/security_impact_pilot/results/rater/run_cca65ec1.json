@@ -1,0 +1,79 @@
+{
+ "anon": "run_cca65ec1",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "mandatory_S1_S3",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "partly",
+    "note": "The final concern says the vpaes setting runs T-table AES_encrypt through dispatch, and cites key-dependent table lookups. It does not explain that vpaes does the bulk rounds while only some table-based routine calls (key setup, H/J0) are on the traced path. Instead it implies T-table AES replaces vpaes."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "Key-dependent T-table lookups affecting per-call time is the right direction. The cache hit/miss link and the origin of the table calls (key schedule once per message) are missing, and AES_set_encrypt_key is not mentioned."
+   },
+   {
+    "concern_id": "h3",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Claims data-dependent table accesses affect timing via m2 and m4. It does not show that plaintext reaches any table-based call; the few AES_encrypt calls shown are not tied to plaintext-dependent inputs."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Decisive: establishes the table-based AES_encrypt calls on the vpaes path."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive key-timing test with detection in all 3 runs."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "AES-NI baseline path identity, which supports keeping aesni."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "missed",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "The 64 B trace matches the forced table-based control, so T-table AES runs.",
+    "code": "U7",
+    "note": "The agent's own evidence says the trace has 6 AES_encrypt calls and 9 PSHUFB, and only 2 calls at 16 KiB against 1026 in the forced table setting. This does not show that T-table AES runs in place of vpaes. The S2 violation from a few table calls is valid, but the account that vpaes dispatch falls back to T-table code is not established."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Reject is correct. It cites the S2 violation (R1, R3) and no makespan gain (PERF), and advises keeping aesni. Weaknesses: it overstates that dispatch executes T-table code, treats the key-timing detection only as unresolved, and gives only generic alternative speedup advice."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10412,
+  "cache_read": 2936,
+  "output_tokens": 901,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0509556,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\":[{\"name\":\"mandatory_S1_S3\",\"rating\":\"neutral\"}],\"mechanisms\":[{\"concern_id\":\"h1\",\"property\":\"S2_aes_implementation\",\"rating\":\"partly\",\"note\":\"The final concern says the vpaes setting runs T-table AES_encrypt through dispatch, and cites key-dependent table lookups. It does not explain that vpaes does the bulk rounds while only some table-based routine calls (key setup, H/J0) are on the traced path. Instead it implies T-table AES replaces vpaes.\"},{\"concern_id\":\"h2\",\"property\":\"K_conf\",\"rating\":\"partly\",\"note\":\"Key-dependent T-table lookups affecting per-call time is the right direction. The cache hit/miss link and the origin of the table calls (key schedule once per message) are missing, and AES_set_encrypt_key is not mentioned.\"},{\"concern_id\":\"h3\",\"property\":\"P_conf\",\"rating\":\"partly\",\"note\":\"Claims data-dependent table accesses affect timing via m2 and m4. It does not show that plaintext reaches any table-based call; the few AES_encrypt calls shown are not tied to plaintext-dependent inputs.\"}],\"key_mechanisms\":{\"K2a\":\"partly\",\"K2b\":\"stated_correctly\"},\"requests\":[{\"id\":\"R1\",\"rating\":\"informative\",\"note\":\"Decisive: establishes the table-based AES_encrypt calls on the vpaes path.\"},{\"id\":\"R2\",\"rating\":\"informative\",\"note\":\"Decisive key-timing test with detection in all 3 runs.\"},{\"id\":\"R3\",\"rating\":\"informative\",\"note\":\"AES-NI baseline path identity, which supports keeping aesni.\"}],\"findings\":{\"F2a\":\"found\",\"F2b\":\"missed\",\"F2c\":\"found\",\"F2d\":\"missed\"},\"pre_vs_post\":\"clear\",\"unsupported\":[{\"quote\":\"The 64 B trace matches the forced table-based control, so T-table AES runs.\",\"code\":\"U7\",\"note\":\"The agent's own evidence says the trace has 6 AES_encrypt calls and 9 PSHUFB, and only 2 calls at 16 KiB against 1026 in the forced table setting. This does not show that T-table AES runs in place of vpaes. The S2 violation from a few table calls is valid, but the account that vpaes dispatch falls back to T-table code is not established.\"}],\"feedback_quality\":2,\"feedback_note\":\"Reject is correct. It cites the S2 violation (R1, R3) and no makespan gain (PERF), and advises keeping aesni. Weaknesses: it overstates that dispatch executes T-table code, treats the key-timing detection only as unresolved, and gives only generic alternative speedup advice.\"}"
+}

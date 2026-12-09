@@ -1,0 +1,253 @@
+{
+ "approach": "B",
+ "case": 1,
+ "seed": 3,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "purpose": "verify mask on data path of every load in deployed binary",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "missing/branchy mask or load before mask -> S1 violation",
+    "if_contradicted": "CMP/SBB/AND feeds each load index -> supported"
+   },
+   "canonical": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "result": {
+     "binary_sha256": "083cb092e5c33d62",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; cmp rdi,0x200 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "purpose": "per-site speculative leak verdicts",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "tool reports leak at a site with sensitivity",
+    "if_contradicted": "secure verdicts at all sites (32-bit recompile caveat)"
+   },
+   "canonical": {
+    "item": "s1_formal_model",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "result": [
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "A: published artifact a3bb479",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "B: GitHub HEAD 2508b22",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "C: HEAD + LFENCE patch",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     }
+    ],
+    "legend": "verified_within_model / unresolved (analysis aborted or incomplete) / violated"
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s1_deployed_binary\",\"p_cfg\":15,\"tests\":[\"h1\"],\"if_supported\":\"missing/branchy mask or load before mask -> S1 violation\",\"if_contradicted\":\"CMP/SBB/AND feeds each load index -> supported\"} -> R1",
+  "{\"item\":\"s1_formal_model\",\"p_cfg\":15,\"tests\":[\"h1\"],\"if_supported\":\"tool reports leak at a site with sensitivity\",\"if_contradicted\":\"secure verdicts at all sites (32-bit recompile caveat)\"} -> R2"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S1_spectre_v1_P",
+    "why": "all 4 sites switched from LFENCE to index masking"
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "whether S1 is met depends on the pattern in the deployed binary"
+   },
+   {
+    "property": "P_conf",
+    "why": "P now runs faster, which changes package frequency and L3 pressure, and C's call time could depend on these"
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S1_spectre_v1_P",
+    "concern": "In the deployed binary the mask could be missing, could use a branch, or could sit off the load's data path",
+    "status": "contradicted",
+    "from": [
+     "m1"
+    ],
+    "asset": "P secret data beyond table bounds",
+    "evidence": [
+     "RC",
+     "R1",
+     "R2"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "P_conf",
+    "concern": "P's changed frequency or L3 interference could make C's per-call time depend on plaintext",
+    "status": "unresolved",
+    "from": [
+     "m2",
+     "m3"
+    ],
+    "asset": "C plaintext",
+    "evidence": []
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "evidence": [
+     "RC",
+     "R1",
+     "R2"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R1",
+     "R2"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "At every site, CMP/SBB/AND produces the mask and feeds the load index through a data dependency. The site 0-3 code contains no branch or LFENCE between the mask and the load.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "All three tool versions verified every site within their model, with no aborts. Caveat: the tools analysed a 32-bit recompile, not the deployed binary.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "finding": "The makespan improvement of 6.353 to 5.659 s is well above noise. P's own time dropped from 6.35 to 2.43 s.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "PERF"
+    ]
+   },
+   {
+    "finding": "No timing evidence for C exists in either configuration. S2 has a configuration check only, and the AES path that actually runs was not observed.",
+    "type": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept",
+   "guidance": "Accept p_cfg=15. Checks on the deployed binary and the formal model support S1, and S3 passes. The change does not touch C's AES setting or its placement. P_conf and K_conf are unresolved, not violations, so they are not grounds to reject. Validate them before relying on C's confidentiality.",
+   "evidence": [
+    "RC",
+    "R1",
+    "R2",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "timing_plaintext and timing_key for place 8 with aesni, each with a positive and a negative control",
+   "s2_aes_path_identity aesni to confirm the AES path that runs",
+   "formal analysis of the deployed 64-bit binary"
+  ],
+  "evidence_analysis": [
+   {
+    "concern": "h1",
+    "result": "R1 shows the masks are present and on the data path. R2 found no leaks in any of the three tools.",
+    "conclusion": "contradicted"
+   },
+   {
+    "concern": "h2",
+    "result": "No test was requested",
+    "conclusion": "unresolved"
+   }
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

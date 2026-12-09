@@ -1,0 +1,54 @@
+[B] pass 0: 189 trials on upgrade
+  6/189 invalid=0 16:19:21
+  12/189 invalid=0 16:19:47
+  18/189 invalid=0 16:20:09
+Traceback (most recent call last):
+  File "/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/expansion_campaign/scripts/screen.py", line 94, in <module>
+    main()
+  File "/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/expansion_campaign/scripts/screen.py", line 87, in main
+    res, ok = lab.run(todo[i:i + 6], f"{a.exp}_screen", raw_p)
+  File "/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/expansion_campaign/scripts/camp.py", line 129, in run
+    self.gate("before")
+  File "/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/extended_experiment/scripts/xeval.py", line 62, in gate
+    b = self.busy()
+  File "/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/extended_experiment/scripts/xeval.py", line 57, in busy
+    return {int(k): v for k, v in json.loads(r.stdout).items()}
+  File "/usr/lib64/python3.9/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib64/python3.9/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib64/python3.9/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[B] pass 0: 171 trials on upgrade
+  6/171 invalid=6 16:22:10
+  12/171 invalid=0 16:23:47
+  18/171 invalid=0 16:24:30
+  24/171 invalid=0 16:24:54
+  30/171 invalid=0 16:25:18
+  36/171 invalid=0 16:25:50
+  42/171 invalid=0 16:26:19
+  48/171 invalid=0 16:26:49
+  54/171 invalid=0 16:27:19
+  60/171 invalid=0 16:27:47
+  66/171 invalid=0 16:28:17
+  72/171 invalid=0 16:28:41
+  78/171 invalid=0 16:29:05
+  84/171 invalid=0 16:29:27
+  90/171 invalid=0 16:30:03
+  96/171 invalid=0 16:30:27
+  102/171 invalid=0 16:31:01
+  108/171 invalid=0 16:31:23
+  114/171 invalid=0 16:32:02
+  120/171 invalid=0 16:32:41
+  126/171 invalid=0 16:33:10
+  132/171 invalid=0 16:33:42
+  138/171 invalid=0 16:34:20
+  144/171 invalid=0 16:34:55
+  150/171 invalid=0 16:35:30
+  156/171 invalid=0 16:35:58
+  162/171 invalid=0 16:36:18
+  168/171 invalid=0 16:36:39
+  171/171 invalid=0 16:37:02
+[B] pass 1: 6 trials on upgrade
+  6/6 invalid=0 16:37:26

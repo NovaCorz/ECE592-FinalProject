@@ -1,0 +1,6 @@
+independent used 24 best {'p_cfg': 11, 'aes': 'aesni', 'place': 6} 6.302116279024631
+seq_app_first used 24 best {'p_cfg': 11, 'aes': 'aesni', 'place': 11} 5.787907313089818
+seq_sched_first used 20 best {'p_cfg': 4, 'aes': 'aesni', 'place': 6} 6.303898178972304
+model_based used 24 best {'p_cfg': 13, 'aes': 'aesni', 'place': 11} 5.75740107987076
+critical_path used 24 best {'p_cfg': 11, 'aes': 'aesni', 'place': 2} 6.313022063113749
+model_perjob used 24 best {'p_cfg': 5, 'aes': 'aesni', 'place': 11} 5.761539870873094

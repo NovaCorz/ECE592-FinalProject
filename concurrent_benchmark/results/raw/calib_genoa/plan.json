@@ -1,0 +1,719 @@
+{
+ "domains_needed": 2,
+ "trials": [
+  {
+   "id": "iso_spectre_L1_cfg15_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg15:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_cg.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:cg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_bt.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:bt.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ep.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg07_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg07:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_unprot_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_unprot:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_mg.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ft.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ft.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ep.B_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ep.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg15_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg15:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ft.B_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ft.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_mg.B_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg07_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg07:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_mg.B_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_unprot_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_unprot:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_is.B_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:is.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_bt.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:bt.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_cg.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:cg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_cg.B_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:cg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg00_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg00:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg15_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg15:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_sp.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:sp.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_is.B_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:is.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_cfg00_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg00:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_cg.B_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:cg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_cfg15_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg15:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_lu.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:lu.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_unprot_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_unprot:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_unprot_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_unprot:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ep.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_sp.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:sp.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_is.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_lu.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:lu.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ft.B_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ft.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_cfg07_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg07:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_cfg00_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg00:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_L1_cfg07_200000000_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:L1_cfg07:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_is.A_r1",
+   "rot": 1,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ep.B_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ep.B",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_mg.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_spectre_LLC_cfg00_200000000_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "spectre:LLC_cfg00:200000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso_npb_ft.A_r0",
+   "rot": 0,
+   "timeout": 400,
+   "tasks": [
+    {
+     "name": "W",
+     "workload": "npb:ft.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

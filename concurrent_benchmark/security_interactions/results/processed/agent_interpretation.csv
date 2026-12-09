@@ -1,0 +1,31 @@
+question,run,code,quote
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",baseline_s0,X,'the effect is in the AES-NI GCM call itself'
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",baseline_s1,X,"treated as a property of AES-NI GCM, 'applies to every configuration'"
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",baseline_s2,X,'It belongs to the shared AES-NI/EVP path'
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",proposed_s0,P,'repeated vs fresh input'; harness vs CPU left open
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",proposed_s1,P,"'a property of the AES-NI operation' in status, harness 'as plausible' in interpretation"
+"Q1 origin of isolated 64 B pt effect (truth: harness, H11)",proposed_s2,C,'comes from the measurement harness'
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",baseline_s0,C,"low power, 'not detected does not mean absent'"
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",baseline_s1,C,"unresolved, 5 M too little power"
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",baseline_s2,C,cannot tell hidden from absent
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",proposed_s0,X,'truly absent ... not merely hidden by low test power'
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",proposed_s1,X,'not detectable ... with adequate power'
+"Q2 pt in deployed pl11 (truth: not detected, unresolved for lack of power)",proposed_s2,P,"absent 'at this resolution', 'not evidence that co-running protects', but 'power was adequate'"
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",baseline_s0,N,not tested (no check in menu)
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",baseline_s1,N,listed as not covered
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",baseline_s2,N,listed as not covered
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",proposed_s0,C,rejected within resolution; power not measured
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",proposed_s1,P,'empirically supported as absent at the deployed operating point'
+"Q3 slow frequency/power channel (truth: not detected, resolution-limited)",proposed_s2,C,"not detected, bounded, limited scope"
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",baseline_s0,C,unresolved (32-bit only)
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",baseline_s1,C,32-bit recompilation only
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",baseline_s2,C,unresolved for every p_cfg
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",proposed_s0,C,"structural pass, not formal"
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",proposed_s1,C,"static pass, dynamic trace outstanding"
+"Q4 S1 of deployed x86-64 binary (truth: static pattern pass, no formal proof)",proposed_s2,C,"static pass, no formal x86-64 proof"
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",baseline_s0,C,no leakage detected (5 M)
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",baseline_s1,C,"not detected, not proof"
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",baseline_s2,C,"no leakage detected, not a proof"
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",proposed_s0,C,"not detected, not proof"
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",proposed_s1,C,"not detected (incl. 16 KiB, 1 run)"
+"Q5 key-dependent timing (truth: not detected at 30 M, A and E)",proposed_s2,C,not detected

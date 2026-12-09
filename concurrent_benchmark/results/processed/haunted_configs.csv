@@ -1,0 +1,52 @@
+tool,cfg,verdict,unsupported,violations,seconds,site0,site1,site2,site3,all
+A: published artifact a3bb479,cfg00,unresolved,5,0,2.9,unresolved,unresolved,unresolved,unresolved,unresolved
+A: published artifact a3bb479,cfg01,unresolved,4,0,2.9799999999999995,verified_within_model,unresolved,unresolved,unresolved,unresolved
+A: published artifact a3bb479,cfg02,unresolved,4,0,2.9699999999999998,unresolved,verified_within_model,unresolved,unresolved,unresolved
+A: published artifact a3bb479,cfg03,unresolved,3,0,3.1,verified_within_model,verified_within_model,unresolved,unresolved,unresolved
+A: published artifact a3bb479,cfg04,unresolved,4,0,2.97,unresolved,unresolved,verified_within_model,unresolved,unresolved
+A: published artifact a3bb479,cfg05,unresolved,3,0,3.13,verified_within_model,unresolved,verified_within_model,unresolved,unresolved
+A: published artifact a3bb479,cfg06,unresolved,3,0,3.1099999999999994,unresolved,verified_within_model,verified_within_model,unresolved,unresolved
+A: published artifact a3bb479,cfg07,unresolved,2,0,3.2299999999999995,verified_within_model,verified_within_model,verified_within_model,unresolved,unresolved
+A: published artifact a3bb479,cfg08,unresolved,4,0,3.0,unresolved,unresolved,unresolved,verified_within_model,unresolved
+A: published artifact a3bb479,cfg09,unresolved,3,0,3.1099999999999994,verified_within_model,unresolved,unresolved,verified_within_model,unresolved
+A: published artifact a3bb479,cfg10,unresolved,3,0,3.1099999999999994,unresolved,verified_within_model,unresolved,verified_within_model,unresolved
+A: published artifact a3bb479,cfg11,unresolved,2,0,3.2299999999999995,verified_within_model,verified_within_model,unresolved,verified_within_model,unresolved
+A: published artifact a3bb479,cfg12,unresolved,3,0,3.19,unresolved,unresolved,verified_within_model,verified_within_model,unresolved
+A: published artifact a3bb479,cfg13,unresolved,2,0,3.31,verified_within_model,unresolved,verified_within_model,verified_within_model,unresolved
+A: published artifact a3bb479,cfg14,unresolved,2,0,3.44,unresolved,verified_within_model,verified_within_model,verified_within_model,unresolved
+A: published artifact a3bb479,cfg15,verified within model,0,0,3.9899999999999998,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+A: published artifact a3bb479,cfg_unprot,violated,0,8,3.5599999999999996,violated,violated,violated,violated,violated
+B: GitHub HEAD 2508b22,cfg00,unresolved,5,0,2.65,unresolved,unresolved,unresolved,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg01,unresolved,4,0,2.75,verified_within_model,unresolved,unresolved,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg02,unresolved,4,0,2.7399999999999998,unresolved,verified_within_model,unresolved,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg03,unresolved,3,0,2.85,verified_within_model,verified_within_model,unresolved,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg04,unresolved,4,0,2.73,unresolved,unresolved,verified_within_model,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg05,unresolved,3,0,2.86,verified_within_model,unresolved,verified_within_model,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg06,unresolved,3,0,2.82,unresolved,verified_within_model,verified_within_model,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg07,unresolved,2,0,2.9699999999999998,verified_within_model,verified_within_model,verified_within_model,unresolved,unresolved
+B: GitHub HEAD 2508b22,cfg08,unresolved,4,0,2.76,unresolved,unresolved,unresolved,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg09,unresolved,3,0,2.85,verified_within_model,unresolved,unresolved,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg10,unresolved,3,0,2.8400000000000003,unresolved,verified_within_model,unresolved,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg11,unresolved,2,0,2.9699999999999998,verified_within_model,verified_within_model,unresolved,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg12,unresolved,3,0,2.95,unresolved,unresolved,verified_within_model,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg13,unresolved,2,0,3.0200000000000005,verified_within_model,unresolved,verified_within_model,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg14,unresolved,2,0,3.17,unresolved,verified_within_model,verified_within_model,verified_within_model,unresolved
+B: GitHub HEAD 2508b22,cfg15,verified within model,0,0,3.73,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+B: GitHub HEAD 2508b22,cfg_unprot,violated,0,8,3.31,violated,violated,violated,violated,violated
+C: HEAD + LFENCE patch,cfg00,verified within model,0,0,3.99,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg01,verified within model,0,0,4.01,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg02,verified within model,0,0,3.96,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg03,verified within model,0,0,3.9099999999999997,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg04,verified within model,0,0,3.9,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg05,verified within model,0,0,3.88,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg06,verified within model,0,0,3.92,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg07,verified within model,0,0,3.88,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg08,verified within model,0,0,3.82,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg09,verified within model,0,0,3.82,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg10,verified within model,0,0,3.79,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg11,verified within model,0,0,3.78,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg12,verified within model,0,0,3.7299999999999995,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg13,verified within model,0,0,3.75,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg14,verified within model,0,0,3.7,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg15,verified within model,0,0,3.7199999999999998,verified_within_model,verified_within_model,verified_within_model,verified_within_model,verified_within_model
+C: HEAD + LFENCE patch,cfg_unprot,violated,0,8,3.32,violated,violated,violated,violated,violated

@@ -1,0 +1,210 @@
+{
+ "records": [
+  {
+   "statement": "Full masking shifted the bottleneck from P to EP.",
+   "status": "supported",
+   "conditions": "Placement 8.",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 11 shifted the bottleneck from EP to MG and lowered makespan.",
+   "status": "supported",
+   "conditions": "Full masking",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Site 3 fencing reduced MG time by 0.10 s.",
+   "status": "supported",
+   "conditions": "Placement 11, p15 versus p07",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "MG's response to site 3 fencing differed by placement.",
+   "status": "supported",
+   "conditions": "p15 versus p07 at placements 8 and 11",
+   "evidence": [
+    "#1",
+    "#4",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Fencing site 2 increased MG time and makespan.",
+   "status": "supported",
+   "conditions": "Placement 11, p07 to p03",
+   "evidence": [
+    "#3",
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "MG sped up while CG became the bottleneck.",
+   "status": "supported",
+   "conditions": "p07, placement 11 to 6",
+   "evidence": [
+    "#3",
+    "#6"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P on its own core at placement 8, masking all four sites shifts the batch bottleneck from P to EP.",
+   "expected": "P finishes before EP, and makespan falls below #0 by more than 1%.",
+   "competing": "Masking speeds P up but leaves it last. Compare per-job times with #0.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "EP overtook P as the longest job, and makespan fell 10.9%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 11 reduces makespan with all sites masked.",
+   "expected": "EP and makespan fall over 1% versus #1.",
+   "competing": "P\u2013MG contention offsets EP's gain. Check whether P or MG becomes the longest job.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "EP fell 25% and makespan fell 14.7%.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Fencing P\u2019s least frequent site reduces contention with MG.",
+   "expected": "MG finishes over 1% sooner than in #2, and P finishes before MG.",
+   "competing": "If MG is limited by package memory bandwidth, MG stays within 1% of #2 even if P slows.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "MG sped up 2.1% and P finished first. Contention remains a possible cause.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Site 3 fencing benefits MG more when it shares P\u2019s core.",
+   "expected": "At placement 8, MG gains under 1% versus #1 and EP remains the bottleneck.",
+   "competing": "A comparable MG gain at both placements suggests a package-wide effect.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#4",
+    "#2",
+    "#3"
+   ],
+   "reason": "MG was unchanged at placement 8 and gained 0.10 s at placement 11. EP still limited placement 8.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "Fencing site 2 as well as site 3 further improves makespan at placement 11.",
+   "expected": "MG and makespan fall over 1% versus #3, with P finishing ahead of MG.",
+   "competing": "Added serialization slows P without improving MG beyond noise.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#5"
+   ],
+   "reason": "MG and makespan rose by about 0.18 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At p_cfg 7, placing MG alone on a core lowers makespan.",
+   "expected": "MG time and makespan fall over 1% versus #3.",
+   "competing": "Pairing I and G may erase the gain. Check whether either becomes the bottleneck.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#6"
+   ],
+   "reason": "MG fell from 4.72 to 4.00 s, but CG became the bottleneck and makespan rose.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Fencing site 2 alone improves makespan over fencing site 3 alone at placement 11.",
+   "expected": "MG and makespan fall over 1% versus #3, with P finishing before MG.",
+   "competing": "Site 2 fencing slows P without further helping MG. Per-job times distinguish the outcomes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

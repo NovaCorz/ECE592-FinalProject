@@ -1,0 +1,195 @@
+{
+ "records": [
+  {
+   "statement": "Masking (p_cfg bits=1) cost on P may depend on whether P's SMT sibling is C (placement 0).",
+   "status": "hypothesized",
+   "conditions": "placement 0 vs 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 masking is verified in all three Haunted tools, versus p00 unresolved in two.",
+   "status": "supported",
+   "conditions": "within model, window 200",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Placement 0 has no timing evidence for K_conf/P_conf; keep only if checked.",
+   "status": "unresolved",
+   "conditions": "p15/pl00",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "p15 at place 8 leaves C alone on its core; P-side speedup (2.43 s) is masking cost, not a C-side change.",
+   "status": "supported",
+   "conditions": "place 8, p15 vs p00; C time 0.76 s unchanged",
+   "evidence": [
+    "#2",
+    "#0"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Masking (p15) costs P less than LFENCE (p00) at place 8: 2.43 s vs 6.35 s.",
+   "status": "supported",
+   "conditions": "place 8, 30M-iteration batch",
+   "evidence": [
+    "#2",
+    "#0"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "P's LFENCE serialization at placement 0 may change port pressure on C; C's timing effect there is unmeasured.",
+   "status": "hypothesized",
+   "conditions": "placement 0, p00 vs p15, same-domain sibling (T3 out of scope)",
+   "evidence": [
+    "#3",
+    "E1"
+   ],
+   "by": "sec@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At p_cfg=15, P's makespan-relevant run time rises more at placement 0 (P shares a core with C) than at placement 8 (P runs alone on its core, versus the reference p00/pl08).",
+   "expected": "Delta(P time, p15 vs p00) at place 0 exceeds the same delta at place 8, and C's time also rises at place 0.",
+   "competing": "Masking cost is per-executed-site and sibling-independent (K7), so deltas match across placements. Distinguish by comparing the P-minus-reference delta across p",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "C rises 0.76\u21921.33 s at place 0 (supports sibling effect), but the p00/pl00 cell needed for the P delta is still missing.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "P+C at placement 0 adds no key- or plaintext-dependent timing to C beyond contention; the only effect is cost.",
+   "test": "timing_plaintext and timing_key at place 0 with p15.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At place 8, p15 raises P's time over p00 by a smaller margin than at place 0, and C's time is unchanged.",
+   "expected": "P(p15,pl08) between 2.96 and 6.35 s, with C near 0.76 s.",
+   "competing": "If P's cost is set by its own masking uops, P(p15,pl08) matches P(p15,pl00) and placement does not matter. Only the place-8 run separates these.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2"
+   ],
+   "reason": "P(p15,pl08)=2.43 s falls below the predicted 2.96-6.35 s band; C=0.76 s unchanged as predicted.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: At place 8 with p15, C's per-call timing does not depend on plaintext or key beyond the idle baseline, because P is not on C's core.",
+   "test": "timing_plaintext and timing_key at place 8; compare with idle C baseline and the injected positive control.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At place 0, p0 (LFENCE at all sites) raises P's time more than p15 does, and the p0-minus-p15 gap exceeds the place-8 gap (6.35-2.43 = 3.92 s).",
+   "expected": "P(p00,pl00) well above P(p15,pl00)=2.96 s, with C at pl00 near or above 1.33 s.",
+   "competing": "If the gap matches 3.92 s, the interaction is additive and sibling sharing adds no P-specific cost. A gap far from 3.92 s, or C falling below 1.33 s, points to ",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: Placement 0 with a sibling-resident P has lower dudect detection power for C's key or plaintext effects than placement 8, so non-detection there is weak evidence.",
+   "test": "timing_positive_control at place 0; a detection of the injected difference shows power there.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=8: batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=8: no rows beyond the initial observations O0"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it3",
+   "text": "timing_positive_control place=0: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl0: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "#2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

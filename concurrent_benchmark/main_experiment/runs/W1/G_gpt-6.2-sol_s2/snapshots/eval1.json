@@ -1,0 +1,55 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites in placement 8 shifts the bottleneck from P to E.",
+   "expected": "Relative to #0, P falls below E and makespan approaches 5.70 seconds.",
+   "competing": "The masking dependency chain keeps P on the critical path. Per-job times distinguish the outcomes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

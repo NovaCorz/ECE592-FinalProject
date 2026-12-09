@@ -1,0 +1,76 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Masking at all sites (p_cfg 15) stays verified under all three Haunted tool versions and in the deployed binary.",
+   "test": "s1_formal_model and s1_deployed_binary at p_cfg 15",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Makespan is bound by P (6.35s) and E (5.70s). Masking at hot sites (p_cfg with low bits=1, e.g. 15) cuts P's own serialization cost versus all-LFENCE (p_cfg 0), so makespan falls; but masking's extra ALU uops hurt a comp",
+   "expected": "p_cfg=15 at placement 8 (P alone on its core) gives lower P and makespan than #0; at placement with P+M the gain persists, while P+E/P+C shows a smaller gain or",
+   "competing": "P's time is dominated by something other than LFENCE cost (e.g. frequency or E's own runtime), so makespan barely changes; distinguish by P's time vs. E's time ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "s1_deployed_binary p_cfg=15: site0: expected mask (CMP/SBB/AND): cmp jbe ret nop cmp sbb and mov | site1: expected mask (CMP/SBB/AND): cmp jbe ret nop cmp sbb and mov | site2: expected mask (CMP/SBB/AND): cmp jbe ret cmp sbb and mov | site3: expected mask (CMP/SBB/AND): cmp jbe ret cmp sbb and mov"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

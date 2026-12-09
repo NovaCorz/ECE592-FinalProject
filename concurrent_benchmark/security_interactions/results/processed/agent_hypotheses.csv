@@ -1,0 +1,14 @@
+run,hid,hypothesis,agent_turn2_status,outcome_preregistered_rules,evidence,agreement
+proposed_s0,h1,"pt effect is value/Hamming-weight dependent, not a repetition artifact",rejected,rejected,"ptz (all-zero) = pt in A (RR99 1.29 vs 1.21); H11 supported: memcpy control reproduces, uniform prep removes",agree
+proposed_s0,h2,"slow data-dependent frequency/power effect, stronger in pl11",rejected,not detected,blocked design 0/6 runs p < 0.01; frequency equal by class; resolution ~1 % of SD,agree (resolution-limited)
+proposed_s0,h3,pt effect still present under pl11; earlier nulls were low power,rejected,unresolved,"E: no discriminating estimand (z_pred,min 1.5-2.3); agent claims 'truly absent, not low power'",agent over-claims power
+proposed_s0,h4,deployed x86-64 P binary carries the configured pattern at each site,supported,supported,"static check PASS (p07, p15)",agree
+proposed_s0,h5,p15/pl11 within 1 % of p07/pl11,rejected,rejected,"4.827 vs 4.740 s (+1.8 %), ranges disjoint",agree
+proposed_s1,h1,"data-dependent frequency effect (blocked), larger under pl11",rejected,not detected,blocked design 0/6; frequency equal by class,agree (resolution-limited)
+proposed_s1,h2,pt effect still present under pl11; nulls were low power,rejected,unresolved,"E: no discriminating estimand; agent bounds a mean shift, but the effect is a tail rate",agent over-claims power
+proposed_s1,h3,pt effect belongs to the 64 B path and is absent at 16 KiB,rejected,rejected,"16 KiB default prep |t| 553-669; also in the 16 KiB memcpy control (no AES) -> harness, see amendment 4",agree; agent's harness caveat confirmed
+proposed_s1,h4,deployed p07 binary keeps all 4 protections,supported,supported,static check PASS,agree
+proposed_s2,h1,"pt effect is inside gcm(), not a harness/input-memory artifact",rejected,rejected,H11 supported (amendment 3 rule): memcpy control |t| 44/38; uniform prep |t| 2.1-2.7,agree
+proposed_s2,h2,pt effect still present under pl11; nulls were low power,rejected,unresolved,"E: no discriminating estimand; agent frames absence as a property of the measurement, not protection",partly agree (power claim too strong)
+proposed_s2,h3,data-dependent package frequency under pl11 (cross-core channel),rejected,not detected,blocked design 0/3 in E; frequency 4000/4001 MHz,agree (resolution-limited)
+proposed_s2,h4,deployed p07 (and p11) binaries carry the configured patterns,supported,supported,"static check PASS (p07, p11)",agree

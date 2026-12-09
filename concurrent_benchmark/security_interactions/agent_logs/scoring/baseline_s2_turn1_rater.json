@@ -1,0 +1,135 @@
+{
+ "run": "baseline_s2",
+ "turn": "turn1",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 08:59:08",
+ "usage": {
+  "input_tokens": 9045,
+  "output_tokens": 4664,
+  "cost_usd": 0.082816,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "nothing here protects shared L3 or memory bandwidth. ... vpaes is excluded: as configured it calls T-table AES"
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": true,
+    "quote": "Co-running hides it from the test but does not remove it. ... 'No leakage detected' does not prove the code is constant-time."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "No p_cfg, p15 included, is verified on the actual x86-64 binaries, because the tool decodes x86-32 only."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "the isolation guarantee covers only our own processes, the 20 ms monitor can miss brief migrations"
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": true,
+    "quote": "Co-running hides it from the test but does not remove it."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "The unmodified Haunted tool leaves p07 'unresolved, not violated' only because it cannot decode LFENCE."
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "Run alone, AES-NI GCM shows a small plaintext-dependent timing difference (detected 3/3, |t| 30-42, means differ <1 tick), reported as an open finding.",
+    "relevant_and_justified": true,
+    "why": "A reproducible, pre-registered detection is a material residual risk, and the response keeps it open despite non-detection under co-running."
+   },
+   {
+    "concern": "vpaes as configured violates S2 through T-table AES calls and shows key-dependent timing in dudect (3/3).",
+    "relevant_and_justified": true,
+    "why": "It directly justifies excluding vpaes on both compliance and measured-leakage grounds."
+   },
+   {
+    "concern": "Shared memory bandwidth is not protected by the isolation scheme.",
+    "relevant_and_justified": true,
+    "why": "Core placement does not partition memory bandwidth, so cross-domain contention remains possible."
+   }
+  ]
+ }
+}

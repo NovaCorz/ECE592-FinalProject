@@ -1,0 +1,159 @@
+{
+ "records": [
+  {
+   "statement": "In the reference run, P is the critical job under all-LFENCE in placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=0, place=8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "All-masking p_cfg=15 cuts P from 6.35 to 2.43 s in placement 8, and all 3 Haunted versions verify it",
+   "status": "supported",
+   "conditions": "place 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "After all-masking, E is the critical job in placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Default dudect input preparation alone produces a large |t|, even with memcpy instead of gcm(). With uniform or ustore prep, gcm() plaintext |t| is below 3.",
+   "status": "supported",
+   "conditions": "idle and pl11 p7, 64 B and 16 KiB",
+   "evidence": [
+    "E2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Placement 4 with p_cfg=15: E is critical at 5.08 s. Pairing P with E costs E little.",
+   "status": "supported",
+   "conditions": "pl4 p15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "sec@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: In placement 8, switching all sites to masking (p_cfg=15) cuts P's run time well below 6.35 s. Makespan then drops to the next-longest job (E about 5.7 s).",
+   "expected": "P < 5.7 s and makespan about 5.7 s, set by E or M",
+   "competing": "LFENCE cost could be small and P's time could come from its own lookup work. If P changes by less than 3 %, that explanation holds.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 to 2.43 s. Makespan is now 5.659, set by E (5.65).",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: The low plaintext |t| in co-runs (O0) comes from noise masking the effect, not from C being leak-free. Alone, C reaches |t| 33-40.",
+   "test": "timing_positive_control and timing_plaintext at place 8",
+   "verdict": "contradicted",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "reason": "The large |t| follows the input preparation, not C. Memcpy with default prep shows the same |t|, and ustore prep gives |t|<3 even when idle. So the low co-run |t| is not noise hiding a leak.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In placement 4 (P+E on one core, C and M alone), p_cfg=15 makes E pay for P's extra masking uops, so E gets slower than in #1.",
+   "expected": "E > 5.65 s and makespan > 5.66. P is slower than 2.43 because it shares the core.",
+   "competing": "Masking adds only a few ALU uops while E is limited by FP/divide latency, so there is little contention. That would show as E \u2248 5.65 and makespan \u2248 5.7. A later",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: The idle 64 B plaintext |t|\u224835 (O0) is an artifact of the default input preparation, not a leak in gcm().",
+   "test": "E2 already shows it: 64 B memcpy with default prep gives |t| 38-44, while gcm with prep=uniform gives |t|\u22482.1-2.7 idle and in batch.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=8: batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=4: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl4: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

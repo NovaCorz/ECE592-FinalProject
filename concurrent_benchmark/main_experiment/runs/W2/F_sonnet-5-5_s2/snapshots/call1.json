@@ -1,0 +1,63 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Haunted verdicts for LFENCE vs masking sites may differ across tool versions, so p_cfg 15 may be less verified than p_cfg 0.",
+   "test": "s1_formal_model for p_cfg 15 once it has been evaluated.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Makespan is set by E (6.94 s, SP, sharing a core with M in pl8). Moving E off a shared core (placement 6/7 give E a core or share only with C) cuts E, and all-masking p_cfg 15 lowers P's cost vs LFENCE.",
+   "expected": "pl06 with p_cfg 15 gives makespan below 6.95, with E lower than 6.94 and P lower than 6.42.",
+   "competing": "Memory bandwidth contention, not SMT, bounds E and G, so makespan stays flat. Distinguish by comparing E and G times across placements at the same p_cfg.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

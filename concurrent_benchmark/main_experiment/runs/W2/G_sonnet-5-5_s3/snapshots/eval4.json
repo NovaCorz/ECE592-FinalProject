@@ -1,0 +1,123 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all sites (p_cfg 15) is cheaper for P than LFENCE, but the makespan gain is bounded by E and G.",
+   "status": "hypothesized",
+   "conditions": "placement 1, to be tested against #0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Placement 10 (I and G on separate cores) cuts the makespan versus placement 1 at p15; E is now the critical path.",
+   "status": "supported",
+   "conditions": "p15",
+   "evidence": [
+    "#3",
+    "#1"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [
+  "R1 -> hypothesized ev [\"#1\"] (perf@it2)",
+  "R1 -> supported ev [\"#1\",\"#2\"] (perf@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P+E sharing a core (placement 1), switching p_cfg from 0 (all LFENCE) to 15 (all masking) lowers P's time and the makespan, because P is the critical path or close to it and LFENCE stalls hurt more than masking's ex",
+   "expected": "P drops well below 6.42 s with p_cfg=15; E rises slightly from port contention; makespan falls or is limited by E (~6.9 s).",
+   "competing": "Makespan is set by E or G (6.9 s and 6.3 s), not P, so p_cfg barely changes it. This would show as P falling while makespan stays flat.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "At placement 1, p15 cuts P from 7.70 s to 3.69 s. Makespan falls from 7.708 s to 6.476 s. E (6.38 s) and G (6.41 s) now bound the makespan.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 1 (P+E siblings), p_cfg 0 gives a higher P time than p_cfg 15, so the p_cfg 15 gain in #1 is due to masking and not to placement.",
+   "expected": "P at pl1/p0 is well above 3.69 s, near 6 s. E stays about 6.4 s. Makespan is at least 6.5 s, limited by P or E.",
+   "competing": "Placement 1 alone, with P's sibling being E, explains the drop. Then P at p0 would also be near 3.7 s. That would distinguish the two.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "With placement fixed at 1, p0 gives P=7.70 s and p15 gives P=3.69 s. The gain comes from masking. P at p0 was higher than the 6 s I expected, so LFENCE costs more when P shares a core with E.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: Placement 10 with p15 gives a lower makespan than #1. Separating I and G speeds up G, and E becomes the critical path at about 6.4 s or less.",
+   "expected": "G drops well below 6.41 s and I drops below 4.74 s. Makespan is near E, about 6.0-6.4 s. P stays near 3.7 s.",
+   "competing": "G is memory-bandwidth bound, not SMT bound, so G stays near 6.4 s and the makespan does not change. If G stays flat, memory bandwidth is the cause.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "pl10/p15 makespan 6.290 vs 6.476; G fell 6.41 to 4.81, I fell 4.74 to 3.11. E (6.28) is now the critical path.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 10, p_cfg 7 (masking at hot sites 0-2, LFENCE at cold site 3) gives P about the same time as p15 and a makespan near 6.29 s, since site 3 runs only every 8 iterations.",
+   "expected": "P about 3.7-3.9 s, E about 6.3 s, makespan 6.28-6.32 s.",
+   "competing": "Masking contention with E is lower at p7, so E speeds up and the makespan drops below 6.28 s. Distinguish by E's time: if E is clearly under 6.28 s, that explai",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

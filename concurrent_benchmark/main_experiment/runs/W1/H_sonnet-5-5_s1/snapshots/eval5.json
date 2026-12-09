@@ -1,0 +1,297 @@
+{
+ "records": [
+  {
+   "statement": "Masking at the hot sites is cheaper than LFENCE for P when P runs alone on its core.",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p_cfg 15 at placement 8 cut P from 6.35 to 2.43 s and makespan from 6.353 to 5.659 s, so E is now the bottleneck. Haunted verdict for site 0 changed from AU to AV.",
+   "status": "supported",
+   "conditions": "placement 8 only",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Placement 8 E+M sharing makes E the bottleneck at 5.65 s; separating E and M may lower makespan.",
+   "status": "hypothesized",
+   "conditions": "p_cfg 15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 3 with p15 cut makespan to 4.810 s. P rose to 3.02 s and C to 1.37 s as siblings, and G is now critical.",
+   "status": "supported",
+   "conditions": "p15, placement 3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At placement 3, p15 makespan is bound by G (4.80 s), not by P or C.",
+   "status": "supported",
+   "conditions": "p15, placement 3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "p7 at placement 3 gave makespan 4.836 s vs 4.810 s for p15. P and C improved slightly, and G still bounds the makespan. Haunted verdicts moved to AU BU CV.",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "p7 gave no makespan gain over p15 at placement 3, since G binds. Separating I and G is the next lever.",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Pl10 p15: ms 5.121, E (5.11) is the longest job and G fell to 4.21. Separating I and G helps G but costs E next to P.",
+   "status": "supported",
+   "conditions": "pl10, p15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "Pl10 p15 is slower than pl3 p15 (5.121 vs 4.810 s) because E next to P becomes the bottleneck.",
+   "status": "supported",
+   "conditions": "p15",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At pl3, p3, p7 and p15 give makespan 4.834, 4.836 and 4.810 s, all G-bound. Choosing among them is a security-evidence question, not a performance one.",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#2",
+    "#3",
+    "#5"
+   ],
+   "by": "sec@it5"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is makespan-critical. Switching to masking at the hot sites (p_cfg=15, all masking) cuts P's time versus the all-LFENCE reference, and the makespan falls from 6.35 s.",
+   "expected": "At placement 8 (P alone on its core), p_cfg=15 gives P<6.35 s and makespan about equal to max(P, E+M). E (5.70) becomes the next bottleneck.",
+   "competing": "E+M sibling contention or the package frequency could dominate, leaving the makespan unchanged. If P drops but the makespan does not, contention is the cause.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "At placement 8, p_cfg 15 cut P 6.35\u21922.43 s and makespan 6.353\u21925.659 s; E (5.65) now critical.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: p_cfg 15 at placement 8 keeps spectre_v1_P supported, since the all-masking pattern is present in the build and the deployed binary and the model verdicts are verified.",
+   "test": "s1_formal_model p_cfg=15, then s1_deployed_binary p_cfg=15",
+   "verdict": "supported_in_tested_scope",
+   "refs": [
+    "#4",
+    "E1",
+    "E2"
+   ],
+   "reason": "p15 verified again at pl10.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 3 (P+C siblings, E and M alone), p_cfg 15 gives makespan \u2248 max(E alone, M alone) lower than 5.659 s, since E and M no longer share a core.",
+   "expected": "E\u22485.4-5.6 s, M\u22485.0 s, P slightly above 2.43 s due to C sharing ports; makespan \u22485.5 s.",
+   "competing": "Masking's extra ALU uops slow C/P as siblings, making P or C critical; distinguish by P and C times in the row.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Makespan fell from 5.659 to 4.810 s once E and M were separated.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: C's timing at placement 3 shows no key or plaintext dependence under P's masking load.",
+   "test": "timing_plaintext place=3 and timing_positive_control place=3 to establish sensitivity.",
+   "verdict": "unresolved",
+   "refs": [
+    "E3",
+    "E4"
+   ],
+   "reason": "No batch pl3 measurement.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 3, p_cfg 7 (masking at sites 0-2, LFENCE at the cold site 3) cuts P's uops on C's core. C and P will slow less than under p15, while G (4.80 s) still sets the makespan.",
+   "expected": "C is below 1.37 s and P is within 0.3 s of 3.02 s. Makespan is about 4.80 s, within 1 % of G.",
+   "competing": "LFENCE at site 3 hurts P more than it helps C. Then P rises above 3.3 s, which distinguishes it from the first case.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "C fell from 1.37 to 1.33 s and P from 3.02 to 2.76 s. Makespan was 4.836 s, within 1% of G (4.83 s).",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: p7 and p15 at placement 3 give the same C timing leakage status, because masking vs LFENCE changes only the port load and not any key or plaintext dependence.",
+   "test": "timing_plaintext place=3",
+   "verdict": "unresolved",
+   "refs": [
+    "E4"
+   ],
+   "reason": "E4 has no batch pl3 data, and the idle |t| of 550-670 is above 500 (a harness or plaintext effect, not tied to p_cfg).",
+   "judged": "sec@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 10, with I and G on separate cores, G drops below 4.8 s. P+E and C+M siblings with p15 keep E under 5 s. Makespan falls below 4.81 s.",
+   "expected": "G about 4.3-4.6 s, E about 4.0-4.8 s, makespan about 4.6 s.",
+   "competing": "E slows badly next to P's masking uops, or shared memory bandwidth keeps G at 4.8 s. A makespan of 4.8 s or more with E as the longest job would show the first;",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "G fell to 4.21 s, but E rose to 5.11 s next to P and makespan was 5.121 s, above 4.81 s. The bottleneck moved to E.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: C's timing leakage status at pl10 is not inferable from pl3 or idle results, since the sibling M changes noise and port load.",
+   "test": "timing_plaintext/timing_key place=10 plus negative control (requests exhausted, so unavailable)",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 3, p_cfg 3 (masking at the hot sites 0-1, LFENCE at the cold sites 2-3) leaves makespan G-bound near 4.83 s. P and C should be slightly slower or equal to p7.",
+   "expected": "Makespan is within 1 % of 4.81-4.84 s and G is about 4.8 s. P is at or below 3.0 s and C is between 1.30 and 1.40 s.",
+   "competing": "Cold-site LFENCE costs could raise P above 3.2 s. If so, P and C would change while makespan stays at G's value. Only P or C changing would show this.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: p3 leaves C's timing status at pl3 unchanged from p7/p15, because only P's port load changes.",
+   "test": "timing_plaintext place=3 (budget exhausted, so unavailable)",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "s1_deployed_binary p_cfg=15: site0: expected mask (CMP/SBB/AND): cmp jbe ret nop cmp sbb and mov | site1: expected mask (CMP/SBB/AND): cmp jbe ret nop cmp sbb and mov | site2: expected mask (CMP/SBB/AND): cmp jbe ret cmp sbb and mov | site3: expected mask (CMP/SBB/AND): cmp jbe ret cmp sbb and mov"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it3",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl3: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#5",
+    "E1"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E4",
+    "O0"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

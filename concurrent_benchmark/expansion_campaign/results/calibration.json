@@ -1,0 +1,2 @@
+{"rule": "MEM scenario: P = LLC variant (15 MB tables, 8 MB index stream). Iterations chosen so that LLC_cfg00 solo matches L1_cfg00 solo at 600M iterations (6.07 s, results/raw/opt_ookay/isolated.jsonl); rounded to 10M. Measured 2026-12-07 on Ookay CPU 0: LLC_cfg00 100M = 5.07/5.08 s, LLC_cfg15 100M = 1.33/1.33 s (raw/calibration.jsonl).",
+ "params": {"llc_iters": 120000000}}

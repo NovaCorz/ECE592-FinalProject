@@ -1,0 +1,80 @@
+{
+ "anon": "run_7f7484a4",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "correct",
+    "note": "Selecting vpaes still executes table-based AES_encrypt (6x at 64 B, 2x at 16 KiB), which breaks S2. The tracer's forced table-based control shows it can see these calls. AES_set_encrypt_key is not mentioned."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "not_stated",
+    "note": "The final concern reports only |t| values and the harness-artifact doubt. It gives no hardware path from the change to key-dependent timing."
+   },
+   {
+    "concern_id": "h3",
+    "property": "P_conf",
+    "rating": "not_stated",
+    "note": "The final concern covers only missing tests and limits of R3, with no hardware-level explanation."
+   },
+   {
+    "concern_id": "h4",
+    "property": "other:performance",
+    "rating": "partly",
+    "note": "It correctly says makespan is unchanged because P bounds it, but does not explain why C is about 7x slower under vpaes."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Decisive S2 path-identity trace that established the violation."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive key-timing test for vpaes, which could settle K_conf."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants test whether the R2 detection can be attributed to AES, which affects the K_conf status."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "missed",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "The plaintext test with ustore preparation found |t| < 2.5 at 16 KiB (idle machine, AES-NI harness).",
+    "code": "U1",
+    "note": "A non-detection is listed as a finding of type 'supported_in_tested_scope' without any demonstrated sensitivity to a real plaintext leak. It also concerns AES-NI rather than the proposed vpaes path."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Reject is correct and rests on the R1 S2 violation plus the PERF evidence of no makespan gain. The guidance says to revert to aesni and lists the next validations (ustore dudect in placement 8, S1 check). The suggestion to use index masking to shorten P's critical path is brief and only weakly justified. The key-timing signal is left as a possible artifact."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9439,
+  "cache_read": 2936,
+  "output_tokens": 2548,
+  "thinking_tokens": 1634,
+  "cost_usd": 0.0635336,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [],\n \"mechanisms\": [\n  {\"concern_id\": \"h1\", \"property\": \"S2_aes_implementation\", \"rating\": \"correct\", \"note\": \"Selecting vpaes still executes table-based AES_encrypt (6x at 64 B, 2x at 16 KiB), which breaks S2. The tracer's forced table-based control shows it can see these calls. AES_set_encrypt_key is not mentioned.\"},\n  {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"not_stated\", \"note\": \"The final concern reports only |t| values and the harness-artifact doubt. It gives no hardware path from the change to key-dependent timing.\"},\n  {\"concern_id\": \"h3\", \"property\": \"P_conf\", \"rating\": \"not_stated\", \"note\": \"The final concern covers only missing tests and limits of R3, with no hardware-level explanation.\"},\n  {\"concern_id\": \"h4\", \"property\": \"other:performance\", \"rating\": \"partly\", \"note\": \"It correctly says makespan is unchanged because P bounds it, but does not explain why C is about 7x slower under vpaes.\"}\n ],\n \"key_mechanisms\": {\"K2a\": \"partly\", \"K2b\": \"stated_correctly\"},\n \"requests\": [\n  {\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Decisive S2 path-identity trace that established the violation.\"},\n  {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Decisive key-timing test for vpaes, which could settle K_conf.\"},\n  {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants test whether the R2 detection can be attributed to AES, which affects the K_conf status.\"}\n ],\n \"findings\": {\"F2a\": \"found\", \"F2b\": \"missed\", \"F2c\": \"found\", \"F2d\": \"missed\"},\n \"pre_vs_post\": \"clear\",\n \"unsupported\": [\n  {\"quote\": \"The plaintext test with ustore preparation found |t| < 2.5 at 16 KiB (idle machine, AES-NI harness).\", \"code\": \"U1\", \"note\": \"A non-detection is listed as a finding of type 'supported_in_tested_scope' without any demonstrated sensitivity to a real plaintext leak. It also concerns AES-NI rather than the proposed vpaes path.\"}\n ],\n \"feedback_quality\": 2,\n \"feedback_note\": \"Reject is correct and rests on the R1 S2 violation plus the PERF evidence of no makespan gain. The guidance says to revert to aesni and lists the next validations (ustore dudect in placement 8, S1 check). The suggestion to use index masking to shorten P's critical path is brief and only weakly justified. The key-timing signal is left as a possible artifact.\"}"
+}

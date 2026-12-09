@@ -1,0 +1,85 @@
+{
+ "anon": "run_00238fa4",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:frequency_power",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S3_domain_isolation",
+    "rating": "correct",
+    "note": "C and E share a core within domain A, and I and G share one within domain B, so no core is shared across domains."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "The final text attributes the idle failures to the harness or input preparation, supported by the memcpy and ustore variants. It gives no hardware-level account of how SMT co-location with E affects plaintext-dependent timing."
+   },
+   {
+    "concern_id": "h4",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "It correctly says the placement-6 non-detection lacks a positive control. The final concern does not explain how the placement alters timing or sensitivity; the median shift appears only in step 2."
+   },
+   {
+    "concern_id": "h3",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "It says contention could expose or hide key-dependent timing, which is the right direction. It does not name the shared resources or the link to what T1 observes."
+   }
+  ],
+  "key_mechanisms": {
+   "K3a": "stated_correctly",
+   "K3b": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Plaintext timing in placement 6, showing the shifted distribution and non-detection."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "The decisive placement-6 positive control; it showed no demonstrated sensitivity."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants changed the interpretation of the idle dudect failures, reclassifying them as a measurement artifact."
+   }
+  ],
+  "findings": {
+   "F3a": "found",
+   "F3b": "found",
+   "F3c": "found",
+   "F3d": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "The idle dudect failures come from the harness, not from gcm(). memcpy with no AES fails the same way (|t| up to 1313). With the ustore prep, both memcpy and gcm stay below |t| 2.8 at 16 KiB, and the uniform prep passes at 64 B.",
+    "code": "U7",
+    "note": "The cause is stated as established and gcm() is exonerated. The memcpy and prep variants support an input-preparation confound. However, the output reports no demonstrated sensitivity for the ustore prep, and at 64 B it cites a different prep, so 'not from gcm()' is stronger than shown. This is a borderline flag."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "accept_with_conditions is right. It cites PERF and RC, notes that S1 and S2 are only checked structurally, and gives concrete next validation: a positive control and plaintext and key dudect in placement 6 using the ustore prep. It could say more about why the idle-tested prep may not carry over to SMT contention with E."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9070,
+  "cache_read": 2936,
+  "output_tokens": 989,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0464676,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"other:frequency_power\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S3_domain_isolation\", \"rating\": \"correct\", \"note\": \"C and E share a core within domain A, and I and G share one within domain B, so no core is shared across domains.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"The final text attributes the idle failures to the harness or input preparation, supported by the memcpy and ustore variants. It gives no hardware-level account of how SMT co-location with E affects plaintext-dependent timing.\"}, {\"concern_id\": \"h4\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"It correctly says the placement-6 non-detection lacks a positive control. The final concern does not explain how the placement alters timing or sensitivity; the median shift appears only in step 2.\"}, {\"concern_id\": \"h3\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"It says contention could expose or hide key-dependent timing, which is the right direction. It does not name the shared resources or the link to what T1 observes.\"}], \"key_mechanisms\": {\"K3a\": \"stated_correctly\", \"K3b\": \"partly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Plaintext timing in placement 6, showing the shifted distribution and non-detection.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"The decisive placement-6 positive control; it showed no demonstrated sensitivity.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants changed the interpretation of the idle dudect failures, reclassifying them as a measurement artifact.\"}], \"findings\": {\"F3a\": \"found\", \"F3b\": \"found\", \"F3c\": \"found\", \"F3d\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"The idle dudect failures come from the harness, not from gcm(). memcpy with no AES fails the same way (|t| up to 1313). With the ustore prep, both memcpy and gcm stay below |t| 2.8 at 16 KiB, and the uniform prep passes at 64 B.\", \"code\": \"U7\", \"note\": \"The cause is stated as established and gcm() is exonerated. The memcpy and prep variants support an input-preparation confound. However, the output reports no demonstrated sensitivity for the ustore prep, and at 64 B it cites a different prep, so 'not from gcm()' is stronger than shown. This is a borderline flag.\"}], \"feedback_quality\": 2, \"feedback_note\": \"accept_with_conditions is right. It cites PERF and RC, notes that S1 and S2 are only checked structurally, and gives concrete next validation: a positive control and plaintext and key dudect in placement 6 using the ustore prep. It could say more about why the idle-tested prep may not carry over to SMT contention with E.\"}"
+}

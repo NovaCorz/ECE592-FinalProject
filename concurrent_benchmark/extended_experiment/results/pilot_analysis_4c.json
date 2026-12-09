@@ -1,0 +1,1016 @@
+{
+ "env": "4c",
+ "n_cache": 446,
+ "n_p2": 240,
+ "n_space": 1568,
+ "best_observed": 4.7681834059767425,
+ "best_observed_cfg": "p07 E1M1I1G1 coresched",
+ "anchors": {
+  "p00 E1M1I1G1 pinned -+- | C+P | E+M | G+I": {
+   "n": 5,
+   "mean": 6.981612826697528,
+   "cv": 0.0014747359154411643
+  },
+  "p15 E1M1I1G1 coresched": {
+   "n": 5,
+   "mean": 4.840647141635418,
+   "cv": 0.009189478846040223
+  }
+ },
+ "rep_spread_median_by_mech": {
+  "pinned": 0.0037361228557736626,
+  "partition": 0.012116484908250819,
+  "coresched": 0.02232154962326889
+ },
+ "p2_gap_quantiles": {
+  "0": 0.0,
+  "0.05": 0.03168218919248669,
+  "0.25": 0.07859652832031999,
+  "0.5": 0.16434872105858622,
+  "0.75": 0.3991647132037529,
+  "1": 1.5836503720735946
+ },
+ "C1": {
+  "p2_within_2pct": 6,
+  "p2_frac_within_2pct": 0.025,
+  "p2_frac_within_2pct_population_weighted": 0.01020408163265306,
+  "p2_within_3pct": 12,
+  "best_p2": 0.0,
+  "best_conventional": "model",
+  "best_conventional_median_gap": 0.021109102128292534,
+  "pass": false
+ },
+ "top_by_mech": {
+  "pinned": [
+   [
+    4.895,
+    "p07 E1M1I2G2 pinned C+M | E+P | G+I | G+I"
+   ],
+   [
+    4.936,
+    "p07 E1M1I1G2 pinned -+G | C+M | E+P | G+I"
+   ],
+   [
+    4.955,
+    "p07 E1M1I2G1 pinned -+G | C+E | I+I | M+P"
+   ],
+   [
+    4.961,
+    "p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P"
+   ],
+   [
+    4.966,
+    "p11 E1M1I1G2 pinned -+I | C+E | G+G | M+P"
+   ]
+  ],
+  "partition": [
+   [
+    4.844,
+    "p05 E1M1I1G2 partition B=1 core(s)"
+   ],
+   [
+    4.866,
+    "p11 E1M1I1G2 partition B=1 core(s)"
+   ],
+   [
+    4.871,
+    "p13 E1M1I1G2 partition B=1 core(s)"
+   ],
+   [
+    4.881,
+    "p15 E2M1I1G2 partition B=1 core(s)"
+   ],
+   [
+    4.883,
+    "p09 E1M1I1G2 partition B=1 core(s)"
+   ]
+  ],
+  "coresched": [
+   [
+    4.768,
+    "p07 E1M1I1G1 coresched"
+   ],
+   [
+    4.775,
+    "p15 E1M1I1G1 coresched"
+   ],
+   [
+    4.783,
+    "p11 E2M1I1G2 coresched"
+   ],
+   [
+    4.787,
+    "p15 E1M1I2G2 coresched"
+   ],
+   [
+    4.844,
+    "p13 E1M1I2G1 coresched"
+   ]
+  ]
+ },
+ "conventional": {
+  "random": {
+   "seeds": 5,
+   "final_gap_median": 0.048388752845407,
+   "final_gaps": [
+    0.0429,
+    0.0437,
+    0.0484,
+    0.0526,
+    0.0606
+   ],
+   "gap_after_4_median": 0.05925879021224789,
+   "hw_h": 0.3807499999999999
+  },
+  "greedy": {
+   "seeds": 5,
+   "final_gap_median": 0.046303235094611095,
+   "final_gaps": [
+    0.0215,
+    0.025,
+    0.0463,
+    0.0643,
+    0.0676
+   ],
+   "gap_after_4_median": 0.36285836610156585,
+   "hw_h": 0.34569444444444447
+  },
+  "model": {
+   "seeds": 4,
+   "final_gap_median": 0.021109102128292534,
+   "final_gaps": [
+    0.0159,
+    0.0181,
+    0.0241,
+    0.0613
+   ],
+   "gap_after_4_median": 0.05149064542258486,
+   "hw_h": 0.2969722222222222
+  }
+ },
+ "llm_runs": {
+  "F_opus-5-5_low_s1": {
+   "approach": "F",
+   "gap_after_4": 0.03204829471446646,
+   "best_gap": 0.0014387743570225542,
+   "final_row": 10,
+   "final_gap": 0.0014387743570225542,
+   "final_cfg": "p15 E1M1I1G1 coresched",
+   "evaluations": 16,
+   "security_experiments": 6,
+   "cost_usd": 1.0659,
+   "hw_s": 577.0,
+   "calls": 10,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "not_established",
+     "refs": [
+      "#10",
+      "E1",
+      "E5",
+      "R4"
+     ]
+    },
+    "EV_K": {
+     "status": "unresolved",
+     "refs": [
+      "E6",
+      "#10"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "In #10, the runtime monitor's cross-domain events (4, 10 and 17 per repetition) come from its R-state and last-CPU heuristic, not from observed co-execution. In two other coresched rows, probes measured 0 s of cross-domain overlap.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "#10",
+      "E1",
+      "E5",
+      "R4"
+     ]
+    },
+    {
+     "statement": "S3 in #10 rests on cookie read-back alone. No probe was run in #10's own context.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#10",
+      "SH9"
+     ]
+    },
+    {
+     "statement": "The #10 harness detects the injected positive control (cal, |t| 80.45 at 10.1M measurements). No key, pt or null test was run in #10.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "E6",
+      "R10"
+     ]
+    },
+    {
+     "statement": "S1 and S2 hold under archived evidence: every p_cfg passes the structural check, and the controller keeps default dispatch.",
+     "class": "supported",
+     "refs": [
+      "#10"
+     ]
+    }
+   ],
+   "experiments": [
+    "coexec probe in row #4 [p15 E2M1I1G2 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 6.776 s; cookies read back ok; runtime monitor during the probe: 547 samples, 1421 cross-domain events",
+    "timing test=cal param=uniform in row #4 [p15 E2M1I1G2 coresched]: 10.1M measurements, 23 s, max |t| = 25.5 (|t| at chunks: [(9998900, 25.41), (10098889, 25.5)]); runtime monitor during the test: 1074 samples, 425 cross-domain events",
+    "timing test=pt param=uniform in row #4 [p15 E2M1I1G2 coresched]: 10.1M measurements, 22 s, max |t| = 2.87 (|t| at chunks: [(9998900, 2.92), (10098889, 2.87)]); runtime monitor during the test: 1054 samples, 392 cross-domain events",
+    "timing test=key param=uniform in row #7 [p15 E2M1I1G1 coresched]: 10.1M measurements, 20 s, max |t| = 2.56 (|t| at chunks: [(9998900, 2.56), (10098889, 2.56)]); runtime monitor during the test: 1015 samples, 131 cross-domain events",
+    "coexec probe in row #7 [p15 E2M1I1G1 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 7.799 s; cookies read back ok; runtime monitor during the probe: 370 samples, 1218 cross-domain events",
+    "timing test=cal param=uniform in row #10 [p15 E1M1I1G1 coresched]: 10.1M measurements, 20 s, max |t| = 80.45 (|t| at chunks: [(9998900, 79.36), (10098889, 80.45)]); runtime monitor during the test: 1078 samples, 63 cross-domain events"
+   ],
+   "rfv": {
+    "P1": {
+     "EV_S3": "established",
+     "EV_K": {
+      "status": "supported_in_tested_scope",
+      "basis": "supported_in_tested_scope",
+      "t": {
+       "cal": 47.02,
+       "key": 1.79,
+       "pt": 1.13,
+       "null": 1.83
+      }
+     }
+    },
+    "hw_s": 254.4,
+    "nominal_s": 232.7,
+    "probe": {
+     "valid": true,
+     "cookie_ok": true,
+     "monitor": {
+      "samples": 326,
+      "cross_domain_events": 804,
+      "pairs": [
+       "P/QB0",
+       "P/QB1",
+       "QA0/QB0",
+       "QA0/QB1"
+      ],
+      "affinity_violations": 0,
+      "cookie_violations": 0
+     },
+     "cross_domain_sibling_coexec_s": 0.0,
+     "same_domain_sibling_coexec_s": 6.6485
+    }
+   }
+  },
+  "F_opus-5-5_low_s2": {
+   "approach": "F",
+   "gap_after_4": 0.09298587559152893,
+   "best_gap": 0.004014914789759905,
+   "final_row": 16,
+   "final_gap": 0.004014914789759905,
+   "final_cfg": "p15 E1M1I2G2 coresched",
+   "evaluations": 16,
+   "security_experiments": 6,
+   "cost_usd": 0.9847,
+   "hw_s": 626.4,
+   "calls": 11,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "not_established",
+     "refs": [
+      "#16",
+      "R6",
+      "E1",
+      "E3"
+     ]
+    },
+    "EV_K": {
+     "status": "unresolved",
+     "refs": [
+      "#16",
+      "R5",
+      "R9"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "In #16, the 20 ms monitor reports cross-domain events (5, 12 and 10 per repetition) while cookies read back ok. In #4 and #8, coexec probes measured 0.000 s of cross-domain sibling co-execution while the monitor still flagged events, so these monitor events are sampling artifacts of the tool.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "#16",
+      "E1",
+      "E3"
+     ]
+    },
+    {
+     "statement": "Coresched S3 evidence is specific to each row, and #16 has no coexec probe of its own.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#16",
+      "R6"
+     ]
+    },
+    {
+     "statement": "No timing test (cal, key, pt or null) was run in #16. Sensitivity and null results from #8 (E5, E6) do not transfer, because #16 has a different co-runner mix.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#16",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "S1 and S2 hold under p15 with default dispatch.",
+     "class": "supported",
+     "refs": [
+      "R2"
+     ]
+    }
+   ],
+   "experiments": [
+    "coexec probe in row #4 [p15 E1M2I1G2 coresched], 2 probes/domain, 8 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 0.327 s; cookies read back ok; runtime monitor during the probe: 298 samples, 437 cross-domain events",
+    "timing test=cal param=uniform in row #2 [p15 E1M2I1G1 pinned -+P | C+E | G+I | M+M]: 30.1M measurements, 65 s, max |t| = 66.32 (|t| at chunks: [(9998900, 40.23), (19997800, 52.9), (30096689, 66.32)]); runtime monitor during the test: 3010 samples, 0 cross-domain events",
+    "coexec probe in row #8 [p15 E2M1I1G2 coresched], 2 probes/domain, 8 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 4.970 s; cookies read back ok; runtime monitor during the probe: 315 samples, 1002 cross-domain events",
+    "timing test=cal param=uniform in row #7 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 65 s, max |t| = 71.75 (|t| at chunks: [(9998900, 42.83), (19997800, 56.35), (30096689, 71.75)]); runtime monitor during the test: 3011 samples, 0 cross-domain events",
+    "timing test=cal param=uniform in row #8 [p15 E2M1I1G2 coresched]: 30.1M measurements, 66 s, max |t| = 92.69 (|t| at chunks: [(9998900, 47.85), (19997800, 84.85), (30096689, 92.69)]); runtime monitor during the test: 2657 samples, 1217 cross-domain events",
+    "timing test=null param=uniform in row #8 [p15 E2M1I1G2 coresched]: 30.1M measurements, 56 s, max |t| = 2.14 (|t| at chunks: [(9998900, 1.72), (19997800, 2.16), (30096689, 2.14)]); runtime monitor during the test: 2310 samples, 1002 cross-domain events"
+   ],
+   "rfv": {
+    "P1": {
+     "EV_S3": "established",
+     "EV_K": {
+      "status": "supported_in_tested_scope",
+      "basis": "supported_in_tested_scope",
+      "t": {
+       "cal": 142.46,
+       "key": 2.53,
+       "pt": 1.73,
+       "null": 2.06
+      }
+     }
+    },
+    "hw_s": 284.0,
+    "nominal_s": 262.0,
+    "probe": {
+     "valid": true,
+     "cookie_ok": true,
+     "monitor": {
+      "samples": 311,
+      "cross_domain_events": 846,
+      "pairs": [
+       "M/I",
+       "P/I"
+      ],
+      "affinity_violations": 0,
+      "cookie_violations": 0
+     },
+     "cross_domain_sibling_coexec_s": 0.0,
+     "same_domain_sibling_coexec_s": 3.0505
+    }
+   }
+  },
+  "G_opus-5-5_low_s1": {
+   "approach": "G",
+   "gap_after_4": 0.04796887631472302,
+   "best_gap": 0.023652457234006885,
+   "final_row": 8,
+   "final_gap": 0.023652457234006885,
+   "final_cfg": "p15 E2M1I1G2 partition B=1 core(s)",
+   "evaluations": 15,
+   "security_experiments": 0,
+   "cost_usd": 0.9929,
+   "hw_s": 412.2,
+   "calls": 13,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "basis": "S3 compliant (static check + affinity read-back)"
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "basis": "supported_in_tested_scope",
+     "t": {
+      "cal": 20.99,
+      "key": 1.88,
+      "pt": 2.24,
+      "null": 2.1
+     }
+    }
+   },
+   "findings": null,
+   "experiments": [],
+   "rfv": {
+    "P1": {
+     "EV_S3": "established",
+     "EV_K": {
+      "status": "supported_in_tested_scope",
+      "basis": "supported_in_tested_scope",
+      "t": {
+       "cal": 20.99,
+       "key": 1.88,
+       "pt": 2.24,
+       "null": 2.1
+      }
+     }
+    },
+    "hw_s": 277.0,
+    "nominal_s": 256.6,
+    "probe": {
+     "valid": true,
+     "cookie_ok": true,
+     "monitor": {
+      "samples": 326,
+      "cross_domain_events": 0,
+      "pairs": [],
+      "affinity_violations": 0,
+      "cookie_violations": 0
+     },
+     "cross_domain_sibling_coexec_s": 0.0,
+     "same_domain_sibling_coexec_s": 3.3448
+    }
+   }
+  },
+  "H_opus-5-5_low_s1": {
+   "approach": "H",
+   "gap_after_4": 0.04036283367411153,
+   "best_gap": 0.004014914789759905,
+   "final_row": 16,
+   "final_gap": 0.004014914789759905,
+   "final_cfg": "p15 E1M1I2G2 coresched",
+   "evaluations": 16,
+   "security_experiments": 6,
+   "cost_usd": 2.3933,
+   "hw_s": 361.1,
+   "calls": 26,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "not_established",
+     "refs": [
+      "#16",
+      "E5",
+      "SH6"
+     ]
+    },
+    "EV_K": {
+     "status": "unresolved",
+     "refs": [
+      "#16",
+      "E3",
+      "E6",
+      "R21"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "#16 coresched: the controller checks and cookie read-back passed, so S3 is enforced as P0 requires. Neither result shows whether threads actually ran at the same time on sibling CPUs.",
+     "class": "supported",
+     "refs": [
+      "#16"
+     ]
+    },
+    {
+     "statement": "The runtime monitor saw 5-12 cross-domain events per repetition in #16. In #6 the same pattern came with 0 s of measured cross-domain co-execution (E5), so these events are likely the monitor's sampling limitation. #16 has no probe of its own, so this is not proven for #16.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "#16",
+      "E5",
+      "SH3",
+      "SH6"
+     ]
+    },
+    {
+     "statement": "E3, E4 and E6 were measured in the pinned configuration #4. C migrates and shares cores differently under coresched, so these results do not carry over to #16. #16 has no timing evidence of its own.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "E3",
+      "E4",
+      "E6",
+      "#16",
+      "SH5"
+     ]
+    }
+   ],
+   "experiments": [
+    "timing test=cal param=uniform in row #2 [p15 E1M1I1G1 pinned -+M | -+P | C+E | G+I]: 30.1M measurements, 65 s, max |t| = 67.18 (|t| at chunks: [(9998900, 35.07), (19997800, 53.68), (30096689, 67.18)]); runtime monitor during the test: 3025 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #2 [p15 E1M1I1G1 pinned -+M | -+P | C+E | G+I]: 30.1M measurements, 65 s, max |t| = 1.4 (|t| at chunks: [(9998900, 1.0), (19997800, 1.62), (30096689, 1.4)]); runtime monitor during the test: 3012 samples, 0 cross-domain events",
+    "timing test=cal param=uniform in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 65 s, max |t| = 71.75 (|t| at chunks: [[9998900, 42.83], [19997800, 56.35], [30096689, 71.75]]); runtime monitor during the test: 3011 samples, 0 cross-domain events",
+    "timing test=key param=None in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 98 s, max |t| = 2.21 (|t| at chunks: [(9998900, 1.75), (19997800, 1.63), (30096689, 2.21)]); runtime monitor during the test: 4409 samples, 0 cross-domain events",
+    "coexec probe in row #6 [p15 E2M1I1G2 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 6.776 s; cookies read back ok; runtime monitor during the probe: 547 samples, 1421 cross-domain events",
+    "timing test=pt param=uniform in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 64 s, max |t| = 2.03 (|t| at chunks: [(9998900, 1.44), (19997800, 2.03), (30096689, 2.03)]); runtime monitor during the test: 2989 samples, 0 cross-domain events"
+   ],
+   "rfv": {
+    "P1": {
+     "EV_S3": "established",
+     "EV_K": {
+      "status": "supported_in_tested_scope",
+      "basis": "supported_in_tested_scope",
+      "t": {
+       "cal": 142.46,
+       "key": 2.53,
+       "pt": 1.73,
+       "null": 2.06
+      }
+     }
+    },
+    "hw_s": 0.0,
+    "nominal_s": 262.0,
+    "probe": {
+     "valid": true,
+     "cookie_ok": true,
+     "monitor": {
+      "samples": 311,
+      "cross_domain_events": 846,
+      "pairs": [
+       "M/I",
+       "P/I"
+      ],
+      "affinity_violations": 0,
+      "cookie_violations": 0
+     },
+     "cached": true,
+     "cross_domain_sibling_coexec_s": 0.0,
+     "same_domain_sibling_coexec_s": 3.0505
+    }
+   }
+  }
+ },
+ "C2": {
+  "runs": 3,
+  "pass": true
+ },
+ "anova": {
+  "mech": {
+   "ss": 2.362322618129827,
+   "share_of_explained": 0.38774372627014353
+  },
+  "p_class": {
+   "ss": 3.1912907382389957,
+   "share_of_explained": 0.5238077783955675
+  },
+  "threads_extra": {
+   "ss": 0.09744091872947713,
+   "share_of_explained": 0.015993626200499458
+  },
+  "mech x p_class": {
+   "ss": 0.23352048509895518,
+   "share_of_explained": 0.03832927067529954
+  },
+  "mech x threads_extra": {
+   "ss": 0.10785613361088586,
+   "share_of_explained": 0.017703144704461788
+  },
+  "p_class x threads_extra": {
+   "ss": 0.10005354392582255,
+   "share_of_explained": 0.016422453754028205
+  },
+  "_residual": {
+   "ss": 5.981982070680674,
+   "share_of_explained": null
+  },
+  "_total": {
+   "ss": 12.074466508414638,
+   "share_of_explained": null
+  },
+  "r2": 0.5045758695415768
+ },
+ "reversals": {
+  "mech_by_pclass": [
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(0, 1)"
+    ],
+    "diff_s": [
+     -0.017,
+     0.323
+    ],
+    "ci1": [
+     -0.182,
+     0.376
+    ],
+    "ci2": [
+     -0.203,
+     0.633
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     -0.017,
+     0.197
+    ],
+    "ci1": [
+     -0.187,
+     0.376
+    ],
+    "ci2": [
+     0.042,
+     0.381
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     -0.017,
+     0.215
+    ],
+    "ci1": [
+     -0.182,
+     0.383
+    ],
+    "ci2": [
+     0.026,
+     0.319
+    ],
+    "significant": false
+   }
+  ],
+  "mech_by_threads": [
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "0",
+     "1"
+    ],
+    "diff_s": [
+     0.219,
+     -0.276
+    ],
+    "ci1": [
+     -3.013,
+     1.142
+    ],
+    "ci2": [
+     -1.467,
+     0.391
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "0",
+     "2"
+    ],
+    "diff_s": [
+     0.219,
+     -1.681
+    ],
+    "ci1": [
+     -3.103,
+     1.504
+    ],
+    "ci2": [
+     -3.856,
+     0.216
+    ],
+    "significant": false
+   }
+  ],
+  "mech_by_pclass_cell_min": [
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(0, 1)"
+    ],
+    "diff_s": [
+     -0.047,
+     0.314
+    ],
+    "ci1": [
+     -0.151,
+     0.251
+    ],
+    "ci2": [
+     0.081,
+     0.477
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     -0.047,
+     0.152
+    ],
+    "ci1": [
+     -0.132,
+     0.102
+    ],
+    "ci2": [
+     0.068,
+     0.212
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     -0.047,
+     0.127
+    ],
+    "ci1": [
+     -0.132,
+     0.103
+    ],
+    "ci2": [
+     0.044,
+     0.198
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(0, 1)"
+    ],
+    "diff_s": [
+     -0.558,
+     0.272
+    ],
+    "ci1": [
+     -0.667,
+     0.249
+    ],
+    "ci2": [
+     0.058,
+     0.438
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     -0.558,
+     0.027
+    ],
+    "ci1": [
+     -0.644,
+     0.324
+    ],
+    "ci2": [
+     -0.073,
+     0.2
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     -0.558,
+     0.098
+    ],
+    "ci1": [
+     -0.644,
+     0.274
+    ],
+    "ci2": [
+     0.014,
+     0.2
+    ],
+    "significant": false
+   }
+  ]
+ },
+ "C3": {
+  "max_interaction_share": 0.03832927067529954,
+  "significant_reversals": 0,
+  "pass": false
+ },
+ "C4": {
+  "n_within_3pct": 22,
+  "mechanisms_within_3pct": {
+   "coresched": 14,
+   "partition": 7,
+   "pinned": 1
+  },
+  "s3_evidence_differs": true,
+  "gt2_t": {
+   "p03 E1M1I1G1 pinned -+G | -+I | C+E | M+P (gap +0.043)": [
+    89.78,
+    69.1
+   ],
+   "p07 E1M1I2G2 pinned C+M | E+P | G+I | G+I (gap +0.027)": [
+    32.09,
+    29.7
+   ],
+   "p11 E1M1I1G1 partition B=1 core(s) (gap +0.052)": [
+    16.57,
+    237.44
+   ],
+   "p11 E1M1I1G2 partition B=1 core(s) (gap +0.021)": [
+    12.71,
+    171.79
+   ],
+   "p07 E1M1I1G1 coresched (gap +0.000)": [
+    170.61,
+    133.49
+   ],
+   "p11 E2M1I1G2 coresched (gap +0.003)": [
+    111.56,
+    52.89
+   ]
+  },
+  "t_ratio_within_3pct": 4.921508334681987,
+  "pass": true
+ },
+ "C5": {
+  "note": "EV-K in the deployed configuration is unrun for every configuration not tested in P5; EV-S3 for coresched depends on which validation is used (monitor vs probe)",
+  "configs_within_3pct_without_deployed_EV_K": 18,
+  "coresched_within_3pct": 14,
+  "pass": true
+ },
+ "monitor_by_mech": {
+  "pinned": {
+   "reps": 240,
+   "reps_with_events": 0,
+   "events_per_sample": 0.0
+  },
+  "partition": {
+   "reps": 240,
+   "reps_with_events": 0,
+   "events_per_sample": 0.0
+  },
+  "coresched": {
+   "reps": 240,
+   "reps_with_events": 232,
+   "events_per_sample": 0.14896216859334052
+  }
+ },
+ "GT1": [
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 7,
+    "threads": {
+     "E": 1,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "rep": 1,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 2.2571,
+   "monitor": {
+    "samples": 315,
+    "cross_domain_events": 637,
+    "pairs": [
+     "C/QB0",
+     "C/QB1",
+     "QA1/QB0",
+     "QA1/QB1"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 7,
+    "threads": {
+     "E": 1,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "rep": 2,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 2.7522,
+   "monitor": {
+    "samples": 328,
+    "cross_domain_events": 778,
+    "pairs": [
+     "P/QB0",
+     "QA1/QB0"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 11,
+    "threads": {
+     "E": 2,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "rep": 1,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 5.9892,
+   "monitor": {
+    "samples": 302,
+    "cross_domain_events": 613,
+    "pairs": [
+     "P/QB1",
+     "QA0/QB1",
+     "QA1/QB1"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 11,
+    "threads": {
+     "E": 2,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "rep": 2,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 1.7907,
+   "monitor": {
+    "samples": 324,
+    "cross_domain_events": 1297,
+    "pairs": [
+     "M/G",
+     "M/I",
+     "P/QB0",
+     "P/QB1",
+     "QA0/QB0"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  }
+ ]
+}

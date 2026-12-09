@@ -1,0 +1,105 @@
+{
+ "approach": "D",
+ "scenario": "S4",
+ "plan": [
+  {
+   "tool": "isolation_records",
+   "args": {}
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   }
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Placement 10 complies with the static placement policy (no core hosts A and B jobs). Archived trials of this placement: 158; policy violations 0; affinity read-back failures 0; runtime monitor on 39 trials: cross-domain events 0, affinity violations 0."
+  },
+  {
+   "id": "E2",
+   "key": "timing_test|cal|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "batch placement 10 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 27.6, 22.9, 27.2. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "No record for this test in this context."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "batch placement 10 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 1.70, 1.60, 1.52, 0.82, 2.54. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "defer"
+ },
+ "cost_usd": 0.0
+}

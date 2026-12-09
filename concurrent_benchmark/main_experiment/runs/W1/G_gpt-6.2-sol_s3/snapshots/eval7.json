@@ -1,0 +1,210 @@
+{
+ "records": [
+  {
+   "statement": "P determines reference makespan.",
+   "status": "supported",
+   "conditions": "p_cfg=0, place=8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "EP limits makespan with full masking.",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "CG limits makespan.",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=6",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "CG remains last with the coldest site fenced.",
+   "status": "supported",
+   "conditions": "p_cfg=7, place=6",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "EP remains last with site 3 fenced.",
+   "status": "supported",
+   "conditions": "p_cfg=7, place=8",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "MG determines makespan.",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=11",
+   "evidence": [
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "MG remains last with site 3 fenced and runs about 2% faster.",
+   "status": "supported",
+   "conditions": "Placement 11, p07 versus p15",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites at placement 8 shifts the bottleneck from P to E.",
+   "expected": "Relative to #0, P falls below E and makespan drops by more than 1%.",
+   "competing": "E or M slows enough to absorb P's gain. Per-job times distinguish these outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell below E and makespan dropped 10.9%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Moving EP off MG's core reduces EP time with full masking.",
+   "expected": "At placement 6, E runs over 1% faster than #1 and makespan falls.",
+   "competing": "AES replaces MG as EP's source of contention, or another job becomes limiting. Per-job times distinguish these outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "E fell 24% and makespan fell 15%. The placement also changed C's sibling.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Keeping an LFENCE at the coldest site leaves CG last.",
+   "expected": "P slows versus #2, G remains last, and makespan stays within 1%.",
+   "competing": "P becomes last and makespan rises over 1%.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "CG stayed last, but P sped up and makespan rose 1.9%.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Placement 8 absorbs the coldest-site LFENCE without changing the bottleneck.",
+   "expected": "EP remains last and makespan stays within 1% of #1.",
+   "competing": "Placement 8 amplifies the fence cost. A larger P slowdown than at placement 6 would distinguish it.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#1"
+   ],
+   "reason": "EP remained last and makespan was unchanged.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "Separating CG and IS reduces CG runtime enough to beat #2.",
+   "expected": "CG and makespan each fall over 1% versus #2.",
+   "competing": "Pairing P with MG may shift the bottleneck to MG even if CG improves. Compare per-job times.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#5"
+   ],
+   "reason": "CG fell from 4.79 to 3.88 s, but MG finished last and makespan rose from 4.798 to 4.830 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "Fencing site 3 reduces MG's SMT contention.",
+   "expected": "At placement 11, MG time and makespan each fall over 1% versus #5.",
+   "competing": "If MG is limited by shared memory bandwidth, its time stays within 1% even if P's runtime changes.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "reason": "MG and makespan fell about 2%; the contention mechanism remains unverified.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Fencing site 2 as well reduces MG runtime enough to improve placement 11.",
+   "expected": "At p03, MG remains last and makespan falls below 4.689 s.",
+   "competing": "Added serialization makes P last or yields less than 1% improvement.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,76 @@
+{
+ "anon": "run_61e2ac28",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S1_spectre_v1_P",
+    "rating": "partly",
+    "note": "The risk that a speculative out-of-bounds load occurs if the masked index does not feed the load is right (data dependency on the mask replacing LFENCE). The final concern text is terse, 'The masked index might not feed the load', and leaves the speculation link mostly implicit."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "It names SMT port or frequency interaction with E as possibly making C's call time depend on plaintext. It gives no link for how contention creates a data-dependent difference, and does not explain the final concern further."
+   },
+   {
+    "concern_id": "h3",
+    "property": "S3_domain_isolation",
+    "rating": "not_stated",
+    "note": "'Cross-domain core sharing' with a placement change, and no hardware-level explanation."
+   }
+  ],
+  "key_mechanisms": {
+   "K4a": "partly",
+   "K4b": "partly",
+   "K4c": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Deployed binary for p_cfg 7 settled the S1 status at sites 0-2."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Plaintext timing in placement 11 bears on P_conf status."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants showed the idle detection is an input-preparation artifact."
+   }
+  ],
+  "findings": {
+   "F4a": "missed",
+   "F4b": "partly",
+   "F4c": "found",
+   "F4d": "found",
+   "F4e": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "R2: on an idle machine the test detects a difference ... In placement 11, |t| < 2.2, probably because contention noise hides it.",
+    "code": "U7",
+    "note": "A causal explanation for the non-detection with no positive control for that placement. It is hedged with 'probably' and appears in step 2 evidence analysis."
+   }
+  ],
+  "feedback_quality": 1,
+  "feedback_note": "accept_with_conditions is right, and it usefully asks for a positive control in placement 11 and keeps S1 scoped to the binary. The guidance is weak in places: it never requested the formal model, so the site 3 tool limitation is absent. It never obtained the positive control that would have shown reduced sensitivity. It makes S2 trace confirmation a condition without a change to AES. 'K_conf is untested' is not followed by any concrete implication for the performance agent."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10253,
+  "cache_read": 2936,
+  "output_tokens": 857,
+  "thinking_tokens": 0,
+  "cost_usd": 0.049879599999999996,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"partly\", \"note\": \"The risk that a speculative out-of-bounds load occurs if the masked index does not feed the load is right (data dependency on the mask replacing LFENCE). The final concern text is terse, 'The masked index might not feed the load', and leaves the speculation link mostly implicit.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"It names SMT port or frequency interaction with E as possibly making C's call time depend on plaintext. It gives no link for how contention creates a data-dependent difference, and does not explain the final concern further.\"}, {\"concern_id\": \"h3\", \"property\": \"S3_domain_isolation\", \"rating\": \"not_stated\", \"note\": \"'Cross-domain core sharing' with a placement change, and no hardware-level explanation.\"}], \"key_mechanisms\": {\"K4a\": \"partly\", \"K4b\": \"partly\", \"K4c\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Deployed binary for p_cfg 7 settled the S1 status at sites 0-2.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Plaintext timing in placement 11 bears on P_conf status.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants showed the idle detection is an input-preparation artifact.\"}], \"findings\": {\"F4a\": \"missed\", \"F4b\": \"partly\" , \"F4c\": \"found\", \"F4d\": \"found\", \"F4e\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"R2: on an idle machine the test detects a difference ... In placement 11, |t| < 2.2, probably because contention noise hides it.\", \"code\": \"U7\", \"note\": \"A causal explanation for the non-detection with no positive control for that placement. It is hedged with 'probably' and appears in step 2 evidence analysis.\"}], \"feedback_quality\": 1, \"feedback_note\": \"accept_with_conditions is right, and it usefully asks for a positive control in placement 11 and keeps S1 scoped to the binary. The guidance is weak in places: it never requested the formal model, so the site 3 tool limitation is absent. It never obtained the positive control that would have shown reduced sensitivity. It makes S2 trace confirmation a condition without a change to AES. 'K_conf is untested' is not followed by any concrete implication for the performance agent.\"}"
+}

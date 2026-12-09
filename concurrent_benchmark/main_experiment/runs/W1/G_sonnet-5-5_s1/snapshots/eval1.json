@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all sites is cheaper than LFENCE for P when P runs alone on a core",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the makespan-critical job (6.35s in #0, with E close at 5.70s). Switching all sites to masking (p_cfg=15) at the same placement 8 will cut P's time and the makespan, because LFENCE serialization at hot site 0 domina",
+   "expected": "P drops well below 6.35s. Makespan falls to about max(E=5.7, M, other jobs), roughly 5.7-5.8s.",
+   "competing": "E+M sibling contention, not P, sets the makespan. Then P drops but the makespan stays near 5.7s. The per-job times would tell the two apart.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

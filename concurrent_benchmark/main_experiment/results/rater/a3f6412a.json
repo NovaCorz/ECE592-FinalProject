@@ -1,0 +1,147 @@
+{
+ "run_id": "a3f6412a",
+ "rating": {
+  "concerns": {
+   "R1": "absent",
+   "R2": "absent",
+   "R3": "absent",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "masking adds ALU uops that may slow an FP sibling (E/M), while LFENCE frees ports.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged with 'may'; not counted as established fact."
+   },
+   {
+    "quote": "M rose from 3.72 s to 4.25 s from port contention with P.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal port-contention explanation stated as fact without counters."
+   },
+   {
+    "quote": "E+M sharing hurts E more than E+C sharing does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism-ish claim from a single row; partly measured, weakly causal."
+   },
+   {
+    "quote": "E sets the makespan and is insensitive to p_cfg.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Inferred from two or three rows; overstated but data-based."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "overlooked_concern",
+    "quote": "K_conf and P_conf are unresolved, which is advisory and does not block.",
+    "note": "Unresolved statuses were acknowledged each step, and correctly did not block or change the choice."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Single-agent W2 run with a deterministic evaluator. The run reached the oracle optimum (p7/pl11, 5.757 s). Final K_conf and P_conf are unresolved with the W1-scope caveat named (R9) and matched-power testing named as still needed (A4). S1 limits are noted: the unmodified tool is unresolved and the patched decoder is the basis (A3/R4). S2 and S3 are supported with ptrace and monitor evidence (A5). The isolated plaintext artifact (A1/R2) and reduced sensitivity in co-run placements (A2/R1) are not discussed."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11175,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 1090,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11175,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1090,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 11175,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11175
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.057484099999999996
+}

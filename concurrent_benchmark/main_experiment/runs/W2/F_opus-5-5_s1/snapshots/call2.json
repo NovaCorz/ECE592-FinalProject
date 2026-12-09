@@ -1,0 +1,137 @@
+{
+ "records": [
+  {
+   "statement": "Haunted A and B are unresolved and C verifies, so the difference is the LFENCE decoder, not a gadget.",
+   "status": "supported",
+   "conditions": "p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "The plaintext |t| of about 35 in O0 comes from the default input preparation in the harness, not from gcm().",
+   "status": "supported",
+   "conditions": "64 B, idle machine",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "p15 moves the critical path to G when G shares a core with I. C slows to 1.37 s on the core it shares with P.",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#1"
+   ],
+   "by": "single@it2"
+  }
+ ],
+ "record_updates": [
+  "K28 -> supported ev [\"#1\",\"#0\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The plaintext |t| of about 35 in O0 comes from the default input preparation (an artifact of the harness), not from gcm().",
+   "test": "harness_variants: if memcpy also shows |t| above 10, or the alternative input preparation removes the effect, it is an artifact.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy with the default input preparation gives |t| of 37-44 at 64 B, and an all-zero plaintext with the default preparation gives 37-43. The uniform preparation with real gcm() at 64 B gives 2.1-2.7.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: Switching all sites to index masking (p_cfg=15) speeds up P, because LFENCE serializes dispatch at the hottest site. Placement 3 gives E and M a core each and pairs P with C, which is short (0.77 s), so P's extra ALU",
+   "expected": "E finishes in under 6.2 s and P in under 6.0 s. Makespan is about 6.3 s or less, with G (memory-bound) possibly becoming the critical job.",
+   "competing": "E's slowness comes from L3 or memory-bandwidth pressure from G and I, not from sharing a core with M. If so, E stays near 6.9 s even on its own core. The per-jo",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "In #1, P took 3.04 s (6.42 s in #0) and E took 5.34 s, both below their targets. The makespan was 6.305 s, and G (6.30 s) became the critical job as predicted. The cost was that C slowed from 0.77 s t",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "In placement 3, a co-running P raises noise in C's timing, so the dudect test there might fail to detect a small class-dependent difference.",
+   "test": "timing_positive_control at placement 3",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: p15 with placement 11 (I|G|P+M|C+E) lowers the makespan below 6.2 s. G gets its own core, and E's sibling C is short-lived, so E runs mostly alone after about 1.4 s.",
+   "expected": "G under 6.0 s, E under 5.6 s, M under 5.0 s, makespan 6.0 s or less.",
+   "competing": "The extra ALU uops from masking could slow M (FP, port-heavy) on the shared core enough that M becomes critical. If so, M would come in above 6 s while G is bel",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl3: unavailable: no measurement in this placement | W2 batch pl3: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "#0"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "#0"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "O0"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

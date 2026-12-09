@@ -1,0 +1,105 @@
+{
+ "records": [
+  {
+   "statement": "Masking-vs-LFENCE makespan delta may depend on whether P shares its core with C (placement 9 vs 8).",
+   "status": "hypothesized",
+   "conditions": "p_cfg 0 vs 15; placements 8 and 9",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At placement 9 (P+C siblings), all-LFENCE (p0) makes P about 2.2x slower than all-masking (p15): 6.56 vs 3.00.",
+   "status": "supported",
+   "conditions": "placement 9; batch trial; median of 2 reps",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C siblings), makespan with p_cfg=15 (masking at all sites) rises more over p_cfg=0 than the same change does at placement 8 (P alone on its core).",
+   "expected": "makespan(p15,pl9) - makespan(p0,pl9) exceeds makespan(p15,pl8) - makespan(p0,pl8) by a margin above the 0.2-1% noise.",
+   "competing": "Cost is placement-independent (only per-site uop count matters). That predicts similar deltas at pl8 and pl9; the p0 baseline at pl9 must be measured to separat",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "At placement 9, makespan falls from 6.566 (p0) to 5.681 (p15), a delta of -0.885. H1 needs the placement-8 delta to be lower still, which requires the p15/pl8 measurement.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 9, p_cfg=0 gives a lower P time than p_cfg=15 by more than the same gap at placement 8, so the masking cost is larger when C is the SMT sibling.",
+   "expected": "P(p0,pl9) < P(p15,pl9) with a gap exceeding the gap at placement 8, which requires the p0/pl9 measurement.",
+   "competing": "The P drop in #1 is caused by placement alone (no sibling-driven masking cost). Distinguish by comparing p0/pl9 with p15/pl9 at the same placement.",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "P(p0,pl9)=6.56 is higher than P(p15,pl9)=3.00, the opposite of the predicted order.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=15 gives a lower P time than p_cfg=0 (6.35), and makespan drops to about the E time (~5.7).",
+   "expected": "P(p15,pl8) well below 6.35 and makespan(p15,pl8) below 6.353, near E's 5.70.",
+   "competing": "If LFENCE costs little when P is alone, P(p15,pl8) stays near 6.35 and the placement-9 gain is due to C's interaction. Distinguish by the P time at pl8 versus p",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

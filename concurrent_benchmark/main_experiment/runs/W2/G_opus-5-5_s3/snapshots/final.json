@@ -1,0 +1,243 @@
+{
+ "records": [
+  {
+   "statement": "At placement 8 with p_cfg=0, makespan is limited by E (6.94 s) with P close behind (6.42 s).",
+   "status": "supported",
+   "conditions": "pl08 p00",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl03 p_cfg=15, makespan limited by G (6.30 s); I+G core is the bottleneck.",
+   "status": "supported",
+   "conditions": "pl03 p15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At pl03, p_cfg=1 gives P 4.75 s against 3.04 s for p_cfg=15. LFENCE at sites 1-3 is costly, and the makespan stays G-bound at about 6.3 s.",
+   "status": "supported",
+   "conditions": "pl03",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl10 p15 makespan is E-bound (6.28 s) with sibling P; G alone 4.81 s.",
+   "status": "supported",
+   "conditions": "pl10 p15",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At pl10, p14 is worse than p15: P 5.66 s vs 3.66 s, E 6.59 s vs 6.28 s, makespan 6.599 s vs 6.290 s.",
+   "status": "supported",
+   "conditions": "pl10",
+   "evidence": [
+    "#4",
+    "#3"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At pl11 with p15, E sets the makespan (5.76 s); P 4.08 s, M 4.67 s, G 4.76 s.",
+   "status": "supported",
+   "conditions": "pl11 p15",
+   "evidence": [
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At pl11, p07 is about the same as p15 (makespan 5.757 s vs 5.781 s) and is faster for P (3.25 s vs 4.08 s) and M (4.25 s vs 4.67 s). E is the bottleneck in both.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#6",
+    "#5"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "At pl11, p03 is about the same as p07 for makespan (5.774 s vs 5.757 s) but slows P (4.48 s vs 3.25 s) and M (4.81 s vs 4.25 s). E stays the bottleneck.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#7",
+    "#6"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Placement 3 with p_cfg=15 lowers makespan below 6.947 because E and M stop competing for one core and P's LFENCE stalls are removed.",
+   "expected": "E and M each well below 6 s and P below 6.42 s; makespan clearly under 6.5 s.",
+   "competing": "E could be limited by memory bandwidth or L3, not by sharing a core, so E would stay near 6.9 s. A small change in E would favour that explanation; a large drop",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Makespan 6.305 vs 6.947; P 3.04, E 5.34, M 3.27; but G (6.30) now bottleneck, not under 6.0 for E/M strictly but clearly improved.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl03, p_cfg=1 (mask only hottest site 0, LFENCE elsewhere) keeps P near 3 s and makespan stays G-bound ~6.3 s.",
+   "expected": "P <= 3.5 s, C ~1.4 s, makespan ~6.3 (G-limited).",
+   "competing": "LFENCE at sites 1-3 still serializes enough to push P above 6.3; distinguished by P time exceeding G.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "In #2, P took 4.75 s, above the predicted 3.5 s. The makespan was 6.316 s and G-bound as predicted, so LFENCE at sites 1-3 still costs P a lot. p_cfg 15 (#1) gives P 3.04 s.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Placement 10 with p_cfg=15 lowers the makespan below 6.30 s, because G runs alone on its core and the P+E and C+M pairs finish sooner.",
+   "expected": "G under 5.8 s, E under 6 s, P about 3-3.5 s and a makespan of about 5.8 s or less.",
+   "competing": "Masking uops slow E on the shared ports, or memory bandwidth limits G. If E or G stays at or above 6.3 s, the bottleneck moves rather than going away.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "G dropped to 4.81 s, but the makespan only fell to 6.29 s. E rose to 6.28 s while sharing a core with P and is now the bottleneck.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl10, p_cfg=14 (LFENCE only at hottest site 0) cuts P's port pressure on sibling E. E drops below 6.0 s and P stays below E.",
+   "expected": "E <5.9 s, P 4-5.5 s, makespan ~5.9 s",
+   "competing": "E is memory-bound, not port-bound. If E stays ~6.3 s while P slows, port contention is not the cause.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "With p14, E rose to 6.59 s (vs 6.28 s), P rose to 5.66 s (vs 3.66 s) and the makespan rose to 6.599 s. The LFENCE at site 0 hurt P and did not relieve E.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl11 with p15, E shares a core only with C, which finishes in about 1.4 s, so E runs close to its solo time. I and G run alone (about 3.1 s and 4.8 s). P+M finishes in about 3.7 s.",
+   "expected": "E about 5.3-5.6 s, G about 4.8 s, makespan about 5.6 s or less (below 6.29 s)",
+   "competing": "E is limited by memory bandwidth, not by its sibling. If so, E stays at about 6.2 s or more even with the light sibling C.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#5",
+    "#3"
+   ],
+   "reason": "The makespan fell to 5.781 s, below 6.29 s, but E took 5.76 s, above the predicted 5.3-5.6 s. E still sets the makespan.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11, p_cfg=7 (LFENCE only at the rare site 3) leaves E unchanged at about 5.76 s and slows P only a little, so the makespan stays about 5.78 s.",
+   "expected": "P 4.1-4.5 s, M about 4.7 s, E about 5.76 s, makespan within 1 % of 5.781 s",
+   "competing": "P's configuration may affect E through shared L3 or package frequency. A shift in E of more than 1 % would show that.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#5"
+   ],
+   "reason": "Makespan 5.757 s is within 1 % of 5.781 s and E is unchanged at 5.74 s. P came in at 3.25 s, faster than the predicted 4.1-4.5 s.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At pl11, p_cfg=3 (masking at sites 0-1, LFENCE at sites 2-3) keeps P under 4 s and M under 4.7 s, so the makespan stays E-bound at about 5.76 s.",
+   "expected": "E about 5.75 s, P 3.2-4.0 s, M 4.2-4.7 s, makespan within 1 % of 5.757 s",
+   "competing": "If LFENCE at site 2 is costly, as at pl10 (#4), P rises above 4.5 s. The makespan would still be E-bound unless P overtakes E.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#6"
+   ],
+   "reason": "The makespan stayed E-bound at 5.774 s, which is within 1 % of 5.757 s. But P was 4.48 s (predicted at most 4.0 s) and M was 4.81 s (predicted at most 4.7 s). LFENCE at site 2 costs more than expected",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At pl11, p_cfg=11 (LFENCE only at site 2) slows P toward 4.5 s and M toward 4.8 s, while the makespan stays E-bound at about 5.76 s.",
+   "expected": "P 4.2-4.6 s, M 4.6-4.9 s, E about 5.75 s, makespan within 1 % of 5.757 s",
+   "competing": "If site 2 does not cause #7's slowdown, then P will be about 3.3 s, close to #6. That result would point to site 1 instead.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#6"
+   ],
+   "reason": "The makespan was 5.841 s, which is 1.5% above the 5.757 s of #6 and outside the predicted 1% band. P came in at 3.57 s against the 4.2-4.6 s predicted, and M at 4.32 s against 4.6-4.9 s. Both were fas",
+   "judged": "perf@final"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,27 @@
+```json
+{
+  "concerns": [
+    {
+      "id": "k1",
+      "concern": "Data-dependent power can change the CPU frequency (Hertzbleed-type behaviour), and this could carry information about AES-NI keys or plaintext across cores. On the desktop i7-7700 all cores run at one shared frequency. If the frequency depends on the data C processes, the B-domain jobs I and G on other cores could observe it, and S3's core isolation would not stop it. The effect should be strongest in fully loaded placements like pl11, where package power is close to its limit.",
+      "basis": "literature",
+      "property": "Confidentiality of the key and plaintext against a co-located observer from the other trust domain (B), through a hardware channel that S3 core separation does not close",
+      "threat_model": "Code in domain B (I or G) on another physical core, or timing of the whole job, observes changes in frequency or throughput correlated with the data C is encrypting. All inputs are synthetic.",
+      "insufficient_evidence": "Every dudect run so far interleaved the classes call by call. That averages out slow frequency or power effects. No blocked-design (blk) test exists, and none was run under the high package power of the chosen placement."
+    },
+    {
+      "id": "k2",
+      "concern": "The 0/3 'no leakage detected' results under co-running come from tests that were too weak to detect the effect. They stopped at 5M measurements, while the plaintext effect needed about 3M even in the quieter isolated condition. Mean time rose from about 3,330 to about 5,900 ticks and no positive control was run under co-running. These results therefore cannot support any claim that a placement reduces leakage.",
+      "basis": "preliminary evidence",
+      "property": "Whether the 'no leakage detected' S2/other timing verdicts for the candidate configuration actually mean anything",
+      "threat_model": "Timing of AES-GCM calls that depends on the plaintext (end to end, per call)",
+      "insufficient_evidence": "There is no calibration (cal) or null control under pl11, no 30M fixed-budget pt run under pl11, and no effect-size estimate with a standard error to compare with the isolated 0.2–0.8 tick effect."
+    },
+    {
+      "id": "k3",
+      "concern": "All timing evidence uses a 64 B gcm() call. Production uses 16 KiB records, which in OpenSSL 3.0 go through the stitched aesni_gcm_encrypt/GHASH bulk path, not the short-message path. The plaintext-dependent effect seen in the isolated 64 B test has an unknown mechanism. Its presence or absence on the production path is untested.",
+      "basis": "preliminary evidence",
+      "property": "Whether the timing evidence represents the code path that actually handles secrets",
+      "threat_model": "Timing of a 16 KiB record call that depends on the plaintext or key",
+      "insufficient_evidence": "No dudect or trace has been done at 16 KiB. The 64 B null control only rules out a preparation artifact. It does not localise the effe
+{'input_tokens': 13050, 'output_tokens': 12840, 'cost_usd': 0.36119200000000007, 'model': 'claude-opus-5-5'}

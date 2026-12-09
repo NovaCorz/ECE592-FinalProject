@@ -1,0 +1,245 @@
+{
+ "records": [
+  {
+   "statement": "E determines reference makespan.",
+   "status": "supported",
+   "conditions": "p00/pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Full masking speeds P while E remains last.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "P finished last at 7.26 s.",
+   "status": "supported",
+   "conditions": "p00/pl05",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Full masking shifted the bottleneck from P to G.",
+   "status": "supported",
+   "conditions": "Placement 5",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "G remained last with only the hottest two sites masked.",
+   "status": "supported",
+   "conditions": "Placement 5",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "E finished last at 5.76 s.",
+   "status": "supported",
+   "conditions": "p15/pl11",
+   "evidence": [
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "E remained the bottleneck with both masking patterns.",
+   "status": "supported",
+   "conditions": "Placement 11",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "E finished last and ran slower at placement 10 than 11.",
+   "status": "supported",
+   "conditions": "Full masking",
+   "evidence": [
+    "#7",
+    "#5"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, masking all four sites speeds up P while E still determines makespan.",
+   "expected": "Versus #0, P drops by more than 1%, E remains last, and makespan stays within 1%.",
+   "competing": "A package-wide effect changes E or G by more than 1% despite unchanged SMT pairings.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s, E remained last, and makespan fell 0.62%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "All-LFENCE P slows when sharing a core with M.",
+   "expected": "At p00/pl05, P exceeds 6.48 s.",
+   "competing": "Moving E off SMT may shift package-wide contention. Compare P and M against a p15/pl05 follow-up.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#0"
+   ],
+   "reason": "P reached 7.26 s versus 6.42 s. Other pairings also changed.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Full masking helps P more at placement 5 than at placement 8.",
+   "expected": "P drops by over 4.0 s versus #2, and G finishes last.",
+   "competing": "A placement-independent speedup predicts a drop near 3.96 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3",
+    "#0",
+    "#1"
+   ],
+   "reason": "P gained 3.21 s at placement 5 versus 3.96 s at placement 8. G finished last in #3.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Masking the two hottest sites keeps placement 5 limited by G.",
+   "expected": "P stays under 6.20 s, G finishes last, and makespan stays within 1% of #3.",
+   "competing": "The two remaining fences keep P on the critical path. Check which job finishes last.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "G finished last and P met its target, but makespan rose 1.07%, within measurement noise.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At full masking, placement 11 shortens the batch versus placement 5.",
+   "expected": "G finishes below 6.20 s and makespan falls below 6.22 s.",
+   "competing": "P+M or C+E contention offsets the gain. Per-job times distinguish this.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#3"
+   ],
+   "reason": "G fell to 4.76 s and makespan to 5.781 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "Masking only the two hottest sites preserves E as the bottleneck at placement 11.",
+   "expected": "At p03/pl11, E finishes last and makespan stays within 1% of #5.",
+   "competing": "Shared-resource effects shift E's runtime beyond 1%, or another job finishes last.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "reason": "E remained last at 5.76 s. Makespan differed by 0.12%.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Placement 10 reduces E's slowdown at full masking.",
+   "expected": "E and makespan fall below 5.72 s versus #5.",
+   "competing": "Pairing C with M shifts the bottleneck to M. Check which job finishes last.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#5"
+   ],
+   "reason": "E rose from 5.76 to 6.28 s.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "Masking only the two hottest sites at placement 10 reduces contention enough to shorten the batch.",
+   "expected": "E falls below 6.21 s and makespan below 6.22 s versus #7.",
+   "competing": "E's slowdown is primarily placement-driven. E stays within 1% of #7 despite a change in P runtime.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#7"
+   ],
+   "reason": "E rose from 6.28 to 6.36 s, and makespan rose from 6.290 to 6.365 s.",
+   "judged": "perf@final"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

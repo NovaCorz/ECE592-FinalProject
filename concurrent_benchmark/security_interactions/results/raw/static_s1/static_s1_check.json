@@ -1,0 +1,342 @@
+[
+ {
+  "p_cfg": 0,
+  "sha256": "0c2461ee6bba0fe02f1e514069ba2eb13c2d72b79b8323967444767250346f22",
+  "structural_check": [
+   {
+    "site": 0,
+    "mitigation": "lfence",
+    "status": "pass"
+   },
+   {
+    "site": 1,
+    "mitigation": "lfence",
+    "status": "pass"
+   },
+   {
+    "site": 2,
+    "mitigation": "lfence",
+    "status": "pass"
+   },
+   {
+    "site": 3,
+    "mitigation": "lfence",
+    "status": "pass"
+   }
+  ],
+  "error": null,
+  "sites": [
+   {
+    "site": 0,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x3f",
+     "jbe 4019c0 <protected_site0+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x424ea0]"
+    ]
+   },
+   {
+    "site": 1,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x7f",
+     "jbe 4019e0 <protected_site1+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x424ca0]"
+    ]
+   },
+   {
+    "site": 2,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0xff",
+     "jbe 401a00 <protected_site2+0x10>",
+     "ret",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x4248a0]"
+    ]
+   },
+   {
+    "site": 3,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x1ff",
+     "jbe 401a20 <protected_site3+0x10>",
+     "ret",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x4240a0]"
+    ]
+   }
+  ],
+  "run_workload_calls_protected_sites": 4
+ },
+ {
+  "p_cfg": 7,
+  "sha256": "0c884eec955846862744d8fba8e61870018df666f5b3e3a6304caac4865b3229",
+  "structural_check": [
+   {
+    "site": 0,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 1,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 2,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 3,
+    "mitigation": "lfence",
+    "status": "pass"
+   }
+  ],
+  "error": null,
+  "sites": [
+   {
+    "site": 0,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x3f",
+     "jbe 4019c0 <protected_site0+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x40",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ea0]"
+    ]
+   },
+   {
+    "site": 1,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x7f",
+     "jbe 4019f0 <protected_site1+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x80",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ca0]"
+    ]
+   },
+   {
+    "site": 2,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0xff",
+     "jbe 401a20 <protected_site2+0x10>",
+     "ret",
+     "cmp rdi,0x100",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x4248a0]"
+    ]
+   },
+   {
+    "site": 3,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x1ff",
+     "jbe 401a50 <protected_site3+0x10>",
+     "ret",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x4240a0]"
+    ]
+   }
+  ],
+  "run_workload_calls_protected_sites": 4
+ },
+ {
+  "p_cfg": 11,
+  "sha256": "b73c93ba79a30dc8806ba6c4fffe4168d58b4e5e9a2733344a9e493f03bc698b",
+  "structural_check": [
+   {
+    "site": 0,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 1,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 2,
+    "mitigation": "lfence",
+    "status": "pass"
+   },
+   {
+    "site": 3,
+    "mitigation": "mask",
+    "status": "pass"
+   }
+  ],
+  "error": null,
+  "sites": [
+   {
+    "site": 0,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x3f",
+     "jbe 4019c0 <protected_site0+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x40",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ea0]"
+    ]
+   },
+   {
+    "site": 1,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x7f",
+     "jbe 4019f0 <protected_site1+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x80",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ca0]"
+    ]
+   },
+   {
+    "site": 2,
+    "bit": 0,
+    "expected": "LFENCE",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0xff",
+     "jbe 401a20 <protected_site2+0x10>",
+     "ret",
+     "lfence",
+     "mov eax,DWORD PTR [rdi*4+0x4248a0]"
+    ]
+   },
+   {
+    "site": 3,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x1ff",
+     "jbe 401a40 <protected_site3+0x10>",
+     "ret",
+     "cmp rdi,0x200",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x4240a0]"
+    ]
+   }
+  ],
+  "run_workload_calls_protected_sites": 4
+ },
+ {
+  "p_cfg": 15,
+  "sha256": "083cb092e5c33d621ccbe1389636ecdb3ebfe282a286c0bf4bfaa92470e8d012",
+  "structural_check": [
+   {
+    "site": 0,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 1,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 2,
+    "mitigation": "mask",
+    "status": "pass"
+   },
+   {
+    "site": 3,
+    "mitigation": "mask",
+    "status": "pass"
+   }
+  ],
+  "error": null,
+  "sites": [
+   {
+    "site": 0,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x3f",
+     "jbe 4019c0 <protected_site0+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x40",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ea0]"
+    ]
+   },
+   {
+    "site": 1,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x7f",
+     "jbe 4019f0 <protected_site1+0x10>",
+     "ret",
+     "nop DWORD PTR [rax]",
+     "cmp rdi,0x80",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x424ca0]"
+    ]
+   },
+   {
+    "site": 2,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0xff",
+     "jbe 401a20 <protected_site2+0x10>",
+     "ret",
+     "cmp rdi,0x100",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x4248a0]"
+    ]
+   },
+   {
+    "site": 3,
+    "bit": 1,
+    "expected": "mask (CMP/SBB/AND)",
+    "sequence_cmp_to_load": [
+     "cmp rdi,0x1ff",
+     "jbe 401a50 <protected_site3+0x10>",
+     "ret",
+     "cmp rdi,0x200",
+     "sbb rax,rax",
+     "and rdi,rax",
+     "mov eax,DWORD PTR [rdi*4+0x4240a0]"
+    ]
+   }
+  ],
+  "run_workload_calls_protected_sites": 4
+ }
+]

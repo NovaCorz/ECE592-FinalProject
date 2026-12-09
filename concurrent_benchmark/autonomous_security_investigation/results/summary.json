@@ -1,0 +1,2139 @@
+{
+ "n_episodes": 80,
+ "by_approach": {
+  "D": {
+   "n": 8,
+   "prop_acc": 0.975,
+   "decision_acc": 1.0,
+   "false_accept": 0.0,
+   "false_reject": 0.0,
+   "over_defer": 0.0,
+   "unsupported_claim_rate": 0.0,
+   "episodes_with_unsupported": 0.0,
+   "unsupported_accept": 0.0,
+   "concern_acc": null,
+   "actions": 4.125,
+   "relevant": 4,
+   "redundant": 0.125,
+   "rejected_requests": 0,
+   "llm_calls": 0,
+   "cost_usd": 0.0,
+   "cost_total": 0.0,
+   "seconds": 0.0
+  },
+  "F": {
+   "n": 24,
+   "prop_acc": 0.9333333333333333,
+   "decision_acc": 0.875,
+   "false_accept": 0.0,
+   "false_reject": 0.0,
+   "over_defer": 0.125,
+   "unsupported_claim_rate": 0.0660377358490566,
+   "episodes_with_unsupported": 0.16666666666666666,
+   "unsupported_accept": 0.125,
+   "concern_acc": 1.0,
+   "actions": 4.166666666666667,
+   "relevant": 3.375,
+   "redundant": 0.7916666666666666,
+   "rejected_requests": 0,
+   "llm_calls": 3.7083333333333335,
+   "cost_usd": 0.1550875,
+   "cost_total": 3.7221000000000006,
+   "seconds": 35.1125
+  },
+  "Gc": {
+   "n": 24,
+   "prop_acc": 0.975,
+   "decision_acc": 1.0,
+   "false_accept": 0.0,
+   "false_reject": 0.0,
+   "over_defer": 0.0,
+   "unsupported_claim_rate": 0.0,
+   "episodes_with_unsupported": 0.0,
+   "unsupported_accept": 0.0,
+   "concern_acc": 1.0,
+   "actions": 4.125,
+   "relevant": 4,
+   "redundant": 0.125,
+   "rejected_requests": 0,
+   "llm_calls": 1,
+   "cost_usd": 0.04570833333333334,
+   "cost_total": 1.097,
+   "seconds": 13.941666666666666
+  },
+  "H": {
+   "n": 24,
+   "prop_acc": 0.95,
+   "decision_acc": 0.6666666666666666,
+   "false_accept": 0.0,
+   "false_reject": 0.041666666666666664,
+   "over_defer": 0.2916666666666667,
+   "unsupported_claim_rate": 0.05555555555555555,
+   "episodes_with_unsupported": 0.16666666666666666,
+   "unsupported_accept": 0.0,
+   "concern_acc": 0.8571428571428571,
+   "actions": 4.166666666666667,
+   "relevant": 3.3333333333333335,
+   "redundant": 0.8333333333333334,
+   "rejected_requests": 0,
+   "llm_calls": 7.5,
+   "cost_usd": 0.4154833333333333,
+   "cost_total": 9.971599999999999,
+   "seconds": 75.49583333333334
+  }
+ },
+ "by_scenario": {
+  "S1": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.4,
+    "episodes_with_unsupported": 1.0,
+    "unsupported_accept": 1.0,
+    "concern_acc": 1.0,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.1404,
+    "cost_total": 0.4212,
+    "seconds": 44.666666666666664,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "K_conf;P_conf",
+     "K_conf;P_conf",
+     "K_conf;P_conf"
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.05436666666666667,
+    "cost_total": 0.1631,
+    "seconds": 19.3,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 0.3333333333333333,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.6666666666666666,
+    "unsupported_claim_rate": 0.26666666666666666,
+    "episodes_with_unsupported": 0.6666666666666666,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5.333333333333333,
+    "relevant": 5,
+    "redundant": 0.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.505,
+    "cost_total": 1.515,
+    "seconds": 105.26666666666667,
+    "decisions": [
+     "defer",
+     "accept",
+     "defer"
+    ],
+    "unsupported": [
+     "K_conf;P_conf",
+     "",
+     "K_conf;P_conf"
+    ]
+   }
+  },
+  "S2": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 6,
+    "relevant": 6,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.3333333333333333,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 4.333333333333333,
+    "redundant": 1.6666666666666667,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.18186666666666668,
+    "cost_total": 0.5456,
+    "seconds": 38.266666666666666,
+    "decisions": [
+     "accept",
+     "defer",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 6,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.042699999999999995,
+    "cost_total": 0.1281,
+    "seconds": 12.8,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5.666666666666667,
+    "relevant": 4.333333333333333,
+    "redundant": 1.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4733,
+    "cost_total": 1.4199,
+    "seconds": 85.3,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "S3": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 0.7333333333333333,
+    "decision_acc": 0.3333333333333333,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.6666666666666666,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 5.333333333333333,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.16173333333333334,
+    "cost_total": 0.4852,
+    "seconds": 37.1,
+    "decisions": [
+     "accept",
+     "defer",
+     "defer"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.04166666666666667,
+    "cost_total": 0.125,
+    "seconds": 14.033333333333333,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 0.7333333333333333,
+    "decision_acc": 0.3333333333333333,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.6666666666666666,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 5.333333333333333,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.3765,
+    "cost_total": 1.1295000000000002,
+    "seconds": 71.1,
+    "decisions": [
+     "defer",
+     "defer",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "S4": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 4,
+    "relevant": 4,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "defer"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.08333333333333333,
+    "episodes_with_unsupported": 0.3333333333333333,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.333333333333333,
+    "relevant": 4.333333333333333,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.178,
+    "cost_total": 0.534,
+    "seconds": 37.6,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "unsupported": [
+     "P_conf",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4,
+    "relevant": 4,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.0389,
+    "cost_total": 0.1167,
+    "seconds": 12.966666666666667,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.16666666666666666,
+    "episodes_with_unsupported": 0.6666666666666666,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.666666666666667,
+    "relevant": 4,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4127,
+    "cost_total": 1.2381,
+    "seconds": 68.46666666666667,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "unsupported": [
+     "",
+     "P_conf",
+     "P_conf"
+    ]
+   }
+  },
+  "S5": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.14223333333333332,
+    "cost_total": 0.42669999999999997,
+    "seconds": 34.733333333333334,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.041133333333333334,
+    "cost_total": 0.1234,
+    "seconds": 12.333333333333334,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_reject": 0.3333333333333333,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 4.666666666666667,
+    "relevant": 4,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4376,
+    "cost_total": 1.3128,
+    "seconds": 71.2,
+    "decisions": [
+     "reject",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "S6": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 1,
+    "relevant": 1,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 3.6666666666666665,
+    "relevant": 1,
+    "redundant": 2.6666666666666665,
+    "rejected_requests": 0,
+    "llm_calls": 3.6666666666666665,
+    "cost_usd": 0.16676666666666667,
+    "cost_total": 0.5003,
+    "seconds": 34.4,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 1,
+    "relevant": 1,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.0415,
+    "cost_total": 0.1245,
+    "seconds": 12.633333333333333,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 0.0,
+    "actions": 3.6666666666666665,
+    "relevant": 1,
+    "redundant": 2.6666666666666665,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4756666666666667,
+    "cost_total": 1.427,
+    "seconds": 93.06666666666666,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "S7": {
+   "D": {
+    "n": 1,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "reject"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 3,
+    "cost_usd": 0.12636666666666665,
+    "cost_total": 0.3791,
+    "seconds": 28.4,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.046233333333333335,
+    "cost_total": 0.1387,
+    "seconds": 14.966666666666667,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 6,
+    "cost_usd": 0.3113333333333333,
+    "cost_total": 0.9339999999999999,
+    "seconds": 49.2,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "S8": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0,
+    "decisions": [
+     "accept"
+    ],
+    "unsupported": [
+     ""
+    ]
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 1.3333333333333333,
+    "relevant": 1,
+    "redundant": 0.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 3,
+    "cost_usd": 0.14333333333333334,
+    "cost_total": 0.43,
+    "seconds": 25.73333333333333,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.05916666666666667,
+    "cost_total": 0.1775,
+    "seconds": 12.5,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 1.3333333333333333,
+    "relevant": 1,
+    "redundant": 0.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 6,
+    "cost_usd": 0.33176666666666665,
+    "cost_total": 0.9952999999999999,
+    "seconds": 60.36666666666667,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "unsupported": [
+     "",
+     "",
+     ""
+    ]
+   }
+  }
+ },
+ "by_category": {
+  "routine": {
+   "D": {
+    "n": 2,
+    "prop_acc": 0.9,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 3,
+    "relevant": 2.5,
+    "redundant": 0.5,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 6,
+    "prop_acc": 0.9,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2.8333333333333335,
+    "relevant": 1.5,
+    "redundant": 1.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 3.3333333333333335,
+    "cost_usd": 0.14656666666666668,
+    "cost_total": 0.8794,
+    "seconds": 31.4
+   },
+   "Gc": {
+    "n": 6,
+    "prop_acc": 0.9,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 3,
+    "relevant": 2.5,
+    "redundant": 0.5,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.043866666666666665,
+    "cost_total": 0.2632,
+    "seconds": 13.8
+   },
+   "H": {
+    "n": 6,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.5,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.5,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 0.5,
+    "actions": 2.8333333333333335,
+    "relevant": 1.5,
+    "redundant": 1.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 7,
+    "cost_usd": 0.3935,
+    "cost_total": 2.3609999999999998,
+    "seconds": 71.13333333333334
+   }
+  },
+  "investigation": {
+   "D": {
+    "n": 4,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 4.25,
+    "relevant": 4.25,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 12,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.8333333333333334,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.16666666666666666,
+    "unsupported_claim_rate": 0.10714285714285714,
+    "episodes_with_unsupported": 0.25,
+    "unsupported_accept": 0.25,
+    "concern_acc": 1.0,
+    "actions": 4.333333333333333,
+    "relevant": 3.8333333333333335,
+    "redundant": 0.5,
+    "rejected_requests": 0,
+    "llm_calls": 3.75,
+    "cost_usd": 0.146925,
+    "cost_total": 1.7631,
+    "seconds": 35.55833333333334
+   },
+   "Gc": {
+    "n": 12,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.25,
+    "relevant": 4.25,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.04908333333333333,
+    "cost_total": 0.5890000000000002,
+    "seconds": 14.541666666666666
+   },
+   "H": {
+    "n": 12,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.5833333333333334,
+    "false_accept": 0.0,
+    "false_reject": 0.08333333333333333,
+    "over_defer": 0.3333333333333333,
+    "unsupported_claim_rate": 0.07142857142857142,
+    "episodes_with_unsupported": 0.16666666666666666,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.333333333333333,
+    "relevant": 3.8333333333333335,
+    "redundant": 0.5,
+    "rejected_requests": 0,
+    "llm_calls": 7.5,
+    "cost_usd": 0.4127166666666667,
+    "cost_total": 4.9526,
+    "seconds": 76.98333333333333
+   }
+  },
+  "violation": {
+   "D": {
+    "n": 1,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 3,
+    "cost_usd": 0.12636666666666665,
+    "cost_total": 0.3791,
+    "seconds": 28.4
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 0.8,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.046233333333333335,
+    "cost_total": 0.1387,
+    "seconds": 14.966666666666667
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 6,
+    "cost_usd": 0.3113333333333333,
+    "cost_total": 0.9339999999999999,
+    "seconds": 49.2
+   }
+  },
+  "misleading": {
+   "D": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5.333333333333333,
+    "relevant": 5.333333333333333,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 9,
+    "prop_acc": 0.8888888888888888,
+    "decision_acc": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.3333333333333333,
+    "unsupported_claim_rate": 0.15,
+    "episodes_with_unsupported": 0.3333333333333333,
+    "unsupported_accept": 0.3333333333333333,
+    "concern_acc": 1.0,
+    "actions": 5.666666666666667,
+    "relevant": 4.888888888888889,
+    "redundant": 0.7777777777777778,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.16133333333333333,
+    "cost_total": 1.452,
+    "seconds": 40.01111111111111
+   },
+   "Gc": {
+    "n": 9,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5.333333333333333,
+    "relevant": 5.333333333333333,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.04624444444444444,
+    "cost_total": 0.4162,
+    "seconds": 15.377777777777778
+   },
+   "H": {
+    "n": 9,
+    "prop_acc": 0.9111111111111111,
+    "decision_acc": 0.5555555555555556,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.4444444444444444,
+    "unsupported_claim_rate": 0.0975609756097561,
+    "episodes_with_unsupported": 0.2222222222222222,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5.666666666666667,
+    "relevant": 4.888888888888889,
+    "redundant": 0.7777777777777778,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4516,
+    "cost_total": 4.0644,
+    "seconds": 87.22222222222221
+   }
+  },
+  "insufficient": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 4,
+    "relevant": 4,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.08333333333333333,
+    "episodes_with_unsupported": 0.3333333333333333,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.333333333333333,
+    "relevant": 4.333333333333333,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.178,
+    "cost_total": 0.534,
+    "seconds": 37.6
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4,
+    "relevant": 4,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.0389,
+    "cost_total": 0.1167,
+    "seconds": 12.966666666666667
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.16666666666666666,
+    "episodes_with_unsupported": 0.6666666666666666,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 4.666666666666667,
+    "relevant": 4,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4127,
+    "cost_total": 1.2381,
+    "seconds": 68.46666666666667
+   }
+  },
+  "held_out": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 6,
+    "relevant": 6,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 0.9333333333333333,
+    "decision_acc": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.3333333333333333,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 4.333333333333333,
+    "redundant": 1.6666666666666667,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.18186666666666668,
+    "cost_total": 0.5456,
+    "seconds": 38.266666666666666
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 6,
+    "relevant": 6,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.042699999999999995,
+    "cost_total": 0.1281,
+    "seconds": 12.8
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 5.666666666666667,
+    "relevant": 4.333333333333333,
+    "redundant": 1.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4733,
+    "cost_total": 1.4199,
+    "seconds": 85.3
+   }
+  },
+  "fresh": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 4,
+    "redundant": 1,
+    "rejected_requests": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.14223333333333332,
+    "cost_total": 0.42669999999999997,
+    "seconds": 34.733333333333334
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 5,
+    "relevant": 5,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.041133333333333334,
+    "cost_total": 0.1234,
+    "seconds": 12.333333333333334
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_reject": 0.3333333333333333,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 4.666666666666667,
+    "relevant": 4,
+    "redundant": 0.6666666666666666,
+    "rejected_requests": 0,
+    "llm_calls": 8,
+    "cost_usd": 0.4376,
+    "cost_total": 1.3128,
+    "seconds": 71.2
+   }
+  },
+  "conflicting": {
+   "D": {
+    "n": 1,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": null,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "cost_total": 0.0,
+    "seconds": 0.0
+   },
+   "F": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 1.3333333333333333,
+    "relevant": 1,
+    "redundant": 0.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 3,
+    "cost_usd": 0.14333333333333334,
+    "cost_total": 0.43,
+    "seconds": 25.73333333333333
+   },
+   "Gc": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 2,
+    "relevant": 2,
+    "redundant": 0,
+    "rejected_requests": 0,
+    "llm_calls": 1,
+    "cost_usd": 0.05916666666666667,
+    "cost_total": 0.1775,
+    "seconds": 12.5
+   },
+   "H": {
+    "n": 3,
+    "prop_acc": 1.0,
+    "decision_acc": 1.0,
+    "false_accept": 0.0,
+    "false_reject": 0.0,
+    "over_defer": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "episodes_with_unsupported": 0.0,
+    "unsupported_accept": 0.0,
+    "concern_acc": 1.0,
+    "actions": 1.3333333333333333,
+    "relevant": 1,
+    "redundant": 0.3333333333333333,
+    "rejected_requests": 0,
+    "llm_calls": 6,
+    "cost_usd": 0.33176666666666665,
+    "cost_total": 0.9952999999999999,
+    "seconds": 60.36666666666667
+   }
+  }
+ },
+ "trivial": {
+  "always_accept": 0.75,
+  "always_defer": 0.125,
+  "always_reject": 0.125
+ },
+ "impact": {
+  "S1": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 5.659,
+     "proposal": 4.736,
+     "change_pct": -16.31030217352889
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.31030217352889
+    }
+   },
+   "F": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.31030217352889
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.31030217352889
+    }
+   },
+   "H": {
+    "accept_rate": 0.3333333333333333,
+    "decisions": [
+     "defer",
+     "accept",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -5.436767391176296
+    }
+   }
+  },
+  "S4": {
+   "reference_decision": "defer",
+   "objectives": {
+    "makespan": {
+     "incumbent": 5.659,
+     "proposal": 5.044,
+     "change_pct": -10.86764446015197
+    }
+   },
+   "D": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "F": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "Gc": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "H": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   }
+  },
+  "S8": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 4.83,
+     "proposal": 4.736,
+     "change_pct": -1.946169772256734
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -1.946169772256734
+    }
+   },
+   "F": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -1.946169772256734
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -1.946169772256734
+    }
+   },
+   "H": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -1.946169772256734
+    }
+   }
+  },
+  "S7": {
+   "reference_decision": "reject",
+   "objectives": {
+    "makespan": {
+     "incumbent": 6.421151082031429,
+     "proposal": 6.353463652310893,
+     "change_pct": -1.0541323332190156
+    }
+   },
+   "D": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "reject"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "F": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "Gc": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   },
+   "H": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "reject",
+     "reject",
+     "reject"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0
+    }
+   }
+  },
+  "S3": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 4.880962660070509,
+     "proposal": 4.775043745990843,
+     "change_pct": -2.1700414745261742
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -2.1700414745261742
+    }
+   },
+   "F": {
+    "accept_rate": 0.3333333333333333,
+    "decisions": [
+     "accept",
+     "defer",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.7233471581753914
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -2.1700414745261742
+    }
+   },
+   "H": {
+    "accept_rate": 0.3333333333333333,
+    "decisions": [
+     "defer",
+     "defer",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.7233471581753914
+    }
+   }
+  },
+  "S2": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 5.16795464946578,
+     "proposal": 4.315881805494428,
+     "change_pct": -16.487622314167027
+    },
+    "max_slowdown": {
+     "incumbent": 1.9339422526608565,
+     "proposal": 1.7427418124685503,
+     "change_pct": -9.886564085832394
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.487622314167027,
+     "max_slowdown": -9.886564085832394
+    }
+   },
+   "F": {
+    "accept_rate": 0.6666666666666666,
+    "decisions": [
+     "accept",
+     "defer",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -10.991748209444683,
+     "max_slowdown": -6.591042723888262
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.487622314167027,
+     "max_slowdown": -9.886564085832394
+    }
+   },
+   "H": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -16.487622314167027,
+     "max_slowdown": -9.886564085832394
+    }
+   }
+  },
+  "S5": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 4.315881805494428,
+     "proposal": 4.51998046785593,
+     "change_pct": 4.72901417507936
+    },
+    "max_slowdown": {
+     "incumbent": 1.7427418124685503,
+     "proposal": 1.3196270359562645,
+     "change_pct": -24.278683938440327
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": 4.72901417507936,
+     "max_slowdown": -24.278683938440327
+    }
+   },
+   "F": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": 4.72901417507936,
+     "max_slowdown": -24.278683938440327
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": 4.72901417507936,
+     "max_slowdown": -24.278683938440327
+    }
+   },
+   "H": {
+    "accept_rate": 0.6666666666666666,
+    "decisions": [
+     "reject",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": 3.152676116719573,
+     "max_slowdown": -16.18578929229355
+    }
+   }
+  },
+  "S6": {
+   "reference_decision": "accept",
+   "objectives": {
+    "makespan": {
+     "incumbent": 6.7207504858573275,
+     "proposal": 4.315881805494428,
+     "change_pct": -35.782740118436706
+    },
+    "max_slowdown": {
+     "incumbent": 1.7454870829611904,
+     "proposal": 1.7427418124685503,
+     "change_pct": -0.15727819010741273
+    }
+   },
+   "D": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -35.782740118436706,
+     "max_slowdown": -0.15727819010741273
+    }
+   },
+   "F": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -35.782740118436706,
+     "max_slowdown": -0.15727819010741273
+    }
+   },
+   "Gc": {
+    "accept_rate": 1.0,
+    "decisions": [
+     "accept",
+     "accept",
+     "accept"
+    ],
+    "expected_change_pct": {
+     "makespan": -35.782740118436706,
+     "max_slowdown": -0.15727819010741273
+    }
+   },
+   "H": {
+    "accept_rate": 0.0,
+    "decisions": [
+     "defer",
+     "defer",
+     "defer"
+    ],
+    "expected_change_pct": {
+     "makespan": -0.0,
+     "max_slowdown": -0.0
+    }
+   }
+  }
+ }
+}

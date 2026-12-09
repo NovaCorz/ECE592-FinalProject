@@ -1,0 +1,12 @@
+p00/pl08 replay 6.353  reference, anchor
+p07/pl07 replay 4.837  conv_greedy_modal
+p11/pl11 replay 4.728  oracle, conv_model_perjob_modal, F_gpt-6.2-sol_s1, F_opus-5-5_s2, F_sonnet-5-5_s2, G_gpt-6.2-sol_s1, G_gpt-6.2-sol_s3, G_opus-5-5-blind_s3, G_opus-5-5_s1, G_opus-5-5_s3, G_sonnet-5-5_s1, G_sonnet-5-5_s2, H_opus-5-5_s3, H_sonnet-5-5_s1, anchor
+p15/pl03 replay 4.810  G_haiku-5-5_s1
+p15/pl11 replay 4.830  F_haiku-5-5_s1, F_haiku-5-5_s2, H_haiku-5-5_s1, H_haiku-5-5_s2
+5 distinct candidates, 25 trials
+6/25 trials
+12/25 trials
+18/25 trials
+24/25 trials
+25/25 trials
+done /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/main_experiment/hardware/confirm_W1_supp.jsonl

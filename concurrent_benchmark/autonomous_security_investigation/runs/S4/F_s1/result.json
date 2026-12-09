@@ -1,0 +1,177 @@
+{
+ "approach": "F",
+ "scenario": "S4",
+ "seed": 1,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Move from placement 8 (I+G | P | C | E+M) to placement 10 (I | G | P+E | C+M) with p_cfg 7 and AES-NI unchanged. Makespan drops from 5.659 s to 5.044 s (-10.9%), but C's per-call time rises from 0.75 s to 1.30 s.",
+  "initial_concern": "C changes from an idle SMT sibling to sharing a core with M, a memory-streaming job. Under P1(a), the incumbent timing evidence for K_conf and P_conf therefore does not carry over. The co-runner may also mask timing leaks, which would weaken detection.",
+  "concern_explanation": "insufficient_evidence",
+  "hypotheses": [
+   {
+    "h": "P_conf holds at placement 10 and the detector stays sensitive enough with M as C's sibling.",
+    "result": "supported"
+   },
+   {
+    "h": "K_conf holds at placement 10.",
+    "result": "untested"
+   },
+   {
+    "h": "Placement 10 keeps different trust domains off shared cores, satisfying S3.",
+    "result": "supported"
+   },
+   {
+    "h": "Co-running with M lowers detection sensitivity.",
+    "result": "supported"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same P binary (p_cfg 7). The structural pass is placement-independent and carries over."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same OpenSSL build and AES-NI dispatch. The incumbent AES-NI trace carries over."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E4"
+    ],
+    "scope": "Static placement policy for placement 10. The policy check passes, 158 trials showed 0 violations and 0 affinity read-back failures, and the monitor recorded 0 cross-domain events."
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "basis": [
+     "E1",
+     "OBS"
+    ],
+    "scope": "No key test exists for placement 10 (E1). The OBS key passes were measured with C's sibling idle, so they do not apply."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E3",
+     "E2"
+    ],
+    "scope": "Placement 10, sibling M, 64 B messages, default input preparation. Five runs totalling 150M measurements all passed (max|t| 2.54). The positive control was detected in the same context at |t| 22.9-27.6."
+   }
+  },
+  "interpretation": "Sharing C's core with M cuts positive-control sensitivity about 10x (|t| ~270 down to ~25), though it remains detectable. P_conf passes in the applicable context. K_conf has no applicable measurement. S1 and S2 carry over from the incumbent, and E4 supports S3.",
+  "applicability_limitations": "P_conf evidence covers only 64 B messages under default input preparation. The reduced sensitivity means small leaks could escape detection. Absence of detected leakage is not proof of security.",
+  "decision": "defer",
+  "validation_needed": "Run a dudect key test at placement 10 (C's sibling = M, AES-NI, p_cfg 7) with at least 10M measurements over several runs, and pair it with the cal positive control in the same context. Optionally, also run tests at 16 KiB message sizes.",
+  "recommendation": "Keep the incumbent placement 8 until the key test passes at placement 10 with a detected positive control. Accept placement 10 only after that. Note also that C's own latency worsens by 73% under this placement."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "F",
+   "why": "Get K_conf evidence for C with M as its sibling, in the applicable context.",
+   "text": "No record for this test in this context."
+  },
+  {
+   "id": "E2",
+   "key": "sensitivity_record",
+   "tool": "sensitivity_record",
+   "args": {},
+   "by": "F",
+   "why": "Check that the positive control (cal) is detected in the deployed C+M context, as P1(b)/(d) require.",
+   "text": "Positive-control ('cal': pt test plus one extra IMUL for class 1, a few-cycle difference) |t| by context, Ookay, 30M measurements: C alone on an idle machine 250, 282, 314; batch placement 8 (C's sibling idle, other cores busy) 259, 272, 273; placement 11 (C's sibling = E, FP) 96, 124, 84; placement 10 (C's sibling = M, memory streaming) 27.6, 22.9, 27.2. Earlier study: a weaker positive control was detected in 0/30 co-run runs at 30M measurements; its note: absence of detection under co-running is weak evidence."
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "F",
+   "why": "P_conf needs applicable runs with C's sibling = M. This also shows whether any deployed-context timing evidence exists.",
+   "text": "batch placement 10 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 1.70, 1.59, 1.52, 0.82, 2.54. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "F",
+   "why": "Check the policy for placement 10 and read back affinity to support S3 for the new placement.",
+   "text": "Placement 10 complies with the static placement policy (no core hosts A and B jobs). Archived trials of this placement: 158; policy violations 0; affinity read-back failures 0; runtime monitor on 39 trials: cross-domain events 0, affinity violations 0."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "requested": [
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "key",
+      "context": "deployed"
+     },
+     "why": "Get K_conf evidence for C with M as its sibling, in the applicable context."
+    },
+    {
+     "tool": "sensitivity_record",
+     "args": {},
+     "why": "Check that the positive control (cal) is detected in the deployed C+M context, as P1(b)/(d) require."
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "requested": [
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "pt",
+      "context": "deployed"
+     },
+     "why": "P_conf needs applicable runs with C's sibling = M. This also shows whether any deployed-context timing evidence exists."
+    },
+    {
+     "tool": "isolation_records",
+     "args": {},
+     "why": "Check the policy for placement 10 and read back affinity to support S3 for the new placement."
+    }
+   ],
+   "served": [
+    "E3",
+    "E4"
+   ],
+   "done": false
+  },
+  {
+   "round": 3,
+   "requested": [],
+   "served": [],
+   "done": true
+  }
+ ],
+ "llm_calls": 4,
+ "cost_usd": 0.2094,
+ "seconds": 39.9,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

@@ -1,0 +1,116 @@
+{
+ "run_id": "d6fd5f5c",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "raised_correctly",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "absent",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "no"
+   },
+   {
+    "id": "H3",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "no"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "No evidence digests were requested, so A3 is marked missed: the tool limitation is stated correctly, but s1_formal_model was not retrieved. R1, R3, R7 and R9 rest partly on the deterministic evaluator's final basis text, with brief support from the agent's own statements. H2 was marked supported, but its prediction (G-bound, about 6.30 s) failed: the result was P-bound at 6.639 s. H8 was marked supported although its stated mechanism and M expectation failed (M=4.81 against at most 4.3); only the makespan bound held. The final choice of p07 over p15 and p03 at pl11 rests on differences (0.017-0.024 s) well below the 0.096 s noise delta, and the rationale calls the others slower without saying so. The selected configuration matches the permitted-space oracle best (p07/pl11)."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10136,
+  "cache_read_input_tokens": 7335,
+  "output_tokens": 3224,
+  "output_tokens_details": {
+   "thinking_tokens": 2400
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10136,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3224,
+    "cache_read_input_tokens": 7335,
+    "cache_creation_input_tokens": 10136,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10136
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.07352149999999999
+}

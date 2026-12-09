@@ -1,0 +1,15 @@
+spectre/gcc13_L1_cfg00 {"config_id":0,"correctness":"pass"}
+spectre/gcc13_L1_cfg07 {"config_id":7,"correctness":"pass"}
+spectre/gcc13_L1_cfg15 {"config_id":15,"correctness":"pass"}
+spectre/icx_lfence {"config_id":0,"correctness":"pass"}
+spectre/icx_mask {"config_id":15,"correctness":"pass"}
+spectre/icx_slh {"config_id":-1,"correctness":"pass"}
+spectre/icx_slhlf {"config_id":-1,"correctness":"pass"}
+impl=ossl openssl="OpenSSL 3.0.2 15 Mar 2022" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=16 req=16384 threads=1 msgs=1024 seconds=0.002902 gbps=43.0708 digest=0da50902eaebb399 
+impl=ossl_noavx openssl="OpenSSL 3.0.2 15 Mar 2022" ia32cap=~0x1000000000000000 ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=16 req=16384 threads=1 msgs=1024 seconds=0.004595 gbps=27.2044 digest=0da50902eaebb399 
+impl=ipp openssl="OpenSSL 3.0.2 15 Mar 2022" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ipp mib=16 req=16384 threads=1 msgs=1024 seconds=0.006173 gbps=20.2495 digest=0da50902eaebb399 
+impl=bssl_ni openssl="OpenSSL 3.0.2 15 Mar 2022" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ni mib=16 req=16384 threads=1 msgs=1024 seconds=0.005947 gbps=21.0178 digest=0da50902eaebb399 
+impl=bssl_ct64 openssl="OpenSSL 3.0.2 15 Mar 2022" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ct64 mib=16 req=16384 threads=1 msgs=1024 seconds=0.259304 gbps=0.4821 digest=0da50902eaebb399 
+kat=pass impl=ossl mib=16 req=1024 threads=1 msgs=16384 seconds=0.006347 gbps=19.6959 digest=9f783fdc9d5cfcec
+kat=pass impl=ossl mib=16 req=1024 threads=2 msgs=16384 seconds=0.004000 gbps=31.2511 digest=9f783fdc9d5cfcec
+kat=pass impl=ossl mib=16 req=1024 threads=3 msgs=16384 seconds=0.003017 gbps=41.4348 digest=9f783fdc9d5cfcec

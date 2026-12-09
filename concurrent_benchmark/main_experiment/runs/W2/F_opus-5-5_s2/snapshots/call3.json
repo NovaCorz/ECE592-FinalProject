@@ -1,0 +1,127 @@
+{
+ "records": [
+  {
+   "statement": "In C-alone 30M-measurement plaintext dudect runs, |t| = 33 to 40 exceeds the threshold of 10. The cause (harness or gcm) is unresolved.",
+   "status": "hypothesized",
+   "conditions": "idle machine, 64 B messages, default input preparation",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "The high dudect |t| comes from the default input preparation, not from gcm(). memcpy shows it too. With the uniform or ustore prep, gcm() gives |t| below 3 at 64 B.",
+   "status": "supported",
+   "conditions": "Idle machine and the W1 batch in pl11 with p_cfg=7, 64 B messages",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it3"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"E1\"] (single@it3)",
+  "K71 -> supported ev [\"#0\",\"#1\"] (single@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: the plaintext |t| in the idle runs is caused by the harness's input preparation, not by gcm().",
+   "test": "harness_variants: if memcpy or the alternative input preparation also gives |t| > 10, it is an artifact; if they stay low, gcm() remains the suspect.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "memcpy with the default prep also gives |t| of 37.7 to 44.4 at 64 B. The all-zero fixed plaintext gives 37.5 to 42.8. With the alternative prep (uniform or ustore), gcm() stays at |t| of 1.8 to 2.7. S",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: switching all sites to index masking (p_cfg=15) in placement 8 cuts P's time well below 6.42 s. Makespan then depends on E+M sharing a core (E=6.94 s).",
+   "expected": "P drops \u226515%; makespan stays ~6.9 s because E is the bottleneck, so further gains need a placement that splits E and M",
+   "competing": "Most of P's time comes from table lookups or branches, not LFENCE serialization. In that case P changes by less than 5%. The P time in the new row tells the two",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "With p_cfg=15, P fell from 6.42 s to 2.46 s, a 62% drop. Makespan only moved from 6.947 to 6.904 s because E (6.89 s, sharing a core with M) is now the last job to finish.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH2: In pl05, with this workload's jobs running alongside C, the dudect harness still detects a small injected difference.",
+   "test": "timing_positive_control in place 5",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: With p15 in pl05 (P+M, C alone, E alone), E's time drops below about 6.3 s. P's 3 extra ALU uops per site slow M only a little, so makespan falls to roughly G's 6.33 s.",
+   "expected": "Makespan about 6.3 to 6.4 s, set by G or E. M stays at or below about 5.5 s.",
+   "competing": "If E is limited by memory bandwidth rather than by sharing a core, E stays near 6.9 s. That would show up as no gain in E's time.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it2",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_positive_control place=5: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl5: unavailable: no measurement in this placement | W2 batch pl5: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it3"
+  ],
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "P is the critical path in reference #0 (P=6.35 s of makespan 6.353 s); reducing the cost of its sites may cut the makespan.",
+   "status": "hypothesized",
+   "conditions": "p00, placement 8 (P alone)",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C sibling), p_cfg=15 (all masking) lowers P's time and makespan relative to the p00 reference, because P (6.35 s) is the critical path and LFENCE at hot sites dominates its cost.",
+   "expected": "P time drops well below 6.35 s, and the makespan falls toward E (5.70 s) or whichever job becomes the longest. C may slow slightly from the extra ALU uops on th",
+   "competing": "LFENCE cost is hidden by SMT sharing, or masking uops slow P and C on the shared core. Then the makespan would stay flat or rise. Comparing p00 with p15 at plac",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

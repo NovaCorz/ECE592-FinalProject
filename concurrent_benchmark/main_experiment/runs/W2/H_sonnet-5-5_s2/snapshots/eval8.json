@@ -1,0 +1,426 @@
+{
+ "records": [
+  {
+   "statement": "Makespan at the reference (#0) is set by E (6.94s) and G (6.33s) rather than P (6.42s), so p_cfg gains may be hidden by the critical path.",
+   "status": "hypothesized",
+   "conditions": "place 8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Masking at all sites (p_cfg 15) cut P from 6.42s to 2.46s at place 8 and makespan by 0.04s, because E is the critical job.",
+   "status": "supported",
+   "conditions": "place 8, p_cfg 0 vs 15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "At place 1 with p_cfg 15, makespan is 6.476s, below place 8's 6.904s. M falls to 3.67s while E and G stay near 6.4s, so E and G bound the makespan.",
+   "status": "supported",
+   "conditions": "p15, place 1 vs 8",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At place 1 the makespan is bound by G (6.41s) and E (6.38s), not by P or M.",
+   "status": "hypothesized",
+   "conditions": "place 1, p15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At place 1, p_cfg 0 gives P=7.70s and makespan 7.708s, versus P=3.69s and 6.476s for p_cfg 15. LFENCE on the hot sites makes P critical. E and G are unchanged.",
+   "status": "supported",
+   "conditions": "place 1, p_cfg 0 vs 15",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "At place 1, E is 6.38s with p15 and 6.98s with p0, so LFENCE at P's sites changes E's time.",
+   "status": "supported",
+   "conditions": "place 1",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At place 1, p_cfg 3 gives P=4.21s and makespan 6.477s, the same as p15 (6.476s). E and G bound the makespan, so masking only sites 0 and 1 is enough.",
+   "status": "supported",
+   "conditions": "place 1, p_cfg 3 vs 15",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "At place 1, p_cfg 3 matches p15's makespan (6.477s vs 6.476s), so only the hot sites need masking.",
+   "status": "supported",
+   "conditions": "place 1",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At place 10 with p_cfg 3, G falls to 4.70s and I to 3.08s, and makespan is 6.365s, set by E at 6.36s. Splitting I and G helps them but not the makespan.",
+   "status": "supported",
+   "conditions": "place 10, p_cfg 3",
+   "evidence": [
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "At place 10, E with sibling P is 6.36s, versus 6.89s with sibling M at place 8. This suggests the E sibling affects E.",
+   "status": "hypothesized",
+   "conditions": "p15/p3, places 1, 8, 10",
+   "evidence": [
+    "#1",
+    "#2",
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At place 7 with p_cfg 3, E alone falls to 5.79s, G stays 6.41s with I, and makespan is 6.418s, set by G. E's sibling matters less than the I+G sharing.",
+   "status": "supported",
+   "conditions": "place 7, p_cfg 3",
+   "evidence": [
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "Place 7 with p3 leaves E alone at 5.79s. Makespan is bound by G sharing a core with I, not by E.",
+   "status": "supported",
+   "conditions": "place 7, p_cfg 3",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "Place 11 with p_cfg 3 gives makespan 5.774s, set by E 5.76s; I and G split, E's sibling is C.",
+   "status": "supported",
+   "conditions": "place 11, p_cfg 3",
+   "evidence": [
+    "#7"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "Place 11 with p_cfg 3 gives the best makespan so far (5.774s). E sets it, with the light C job as E's sibling.",
+   "status": "supported",
+   "conditions": "place 11, p_cfg 3",
+   "evidence": [
+    "#7"
+   ],
+   "by": "perf@it8"
+  },
+  {
+   "statement": "At place 11, p_cfg 3 and 15 give the same makespan (5.774s vs 5.781s), set by E. P is 4.48s vs 4.08s and M is 4.81s vs 4.67s, so masking at sites 2 and 3 does not slow M.",
+   "status": "supported",
+   "conditions": "place 11, p3 vs p15",
+   "evidence": [
+    "#7",
+    "#8"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "K7 -> unresolved ev [\"E1\",\"E2\"] (sec@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking at the hot sites (p_cfg=15, all masking) shortens P versus LFENCE (p_cfg 0), lowering makespan when P runs alone (place 8), because E (6.94s) is the critical job and P (6.42s) is near critical.",
+   "expected": "At place 8 with p_cfg=15, P drops well below 6.42s and makespan falls only slightly, to about E's 6.9s or a bit below, since E+M share a core.",
+   "competing": "E+M sharing a core is the bottleneck, so makespan stays near 6.9s regardless of p_cfg. Distinguish by P's time dropping while makespan stays flat.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.42->2.46s at place 8 with p_cfg 15; makespan fell only 6.947->6.904, set by E (6.89).",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "At place 8 the C-alone plaintext timing leak (|t|>33, slow band) is a harness or input-preparation artifact, not a property of gcm().",
+   "test": "harness_variants: memcpy in place of gcm(), alternative input preparation, all-zero fixed plaintext.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "reason": "Under ustore prep |t| drops to about 2 on the idle machine. W1 batch place 8 also shows |t| about 2. The place 8 C-alone leak is a harness artifact, not a gcm() property. This does not cover other pla",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: with P sharing a core with E (place 1), p_cfg 15 gives a lower makespan than p_cfg 0, because LFENCE starves the sibling less than masking's extra ALU uops hurt E. Net effect uncertain, but E's time should differ.",
+   "expected": "At place 1, E rises above 6.9s with masking and makespan is above #1's 6.904s. Under LFENCE, E is closer to its solo time.",
+   "competing": "SMT sharing slows E by the same amount under both patterns, so only P differs. Compare E at p_cfg 0 and 15 at place 1.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "At place 1, E is 6.38s with p15 and 6.98s with p0 (#2,#3), so p_cfg changes E, not only P.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: with C sharing a core with M (place 1), key and plaintext fixed-vs-random timing shows no |t|>10 once input prep is controlled. M's FP load adds timing noise but not a class dependent signal.",
+   "test": "timing_key place=1 and timing_plaintext place=1, compared against timing_positive_control place=1 for sensitivity.",
+   "verdict": "unresolved",
+   "refs": [
+    "E3",
+    "E4"
+   ],
+   "reason": "E3 has no place-1 co-run measurement. The E4 positive control was only measured with C alone, so its sensitivity at place 1 is not established.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: At place 1, p_cfg 0 (all LFENCE) leaves E near 6.38s and makespan near 6.48s. P gets slower, but P is not critical, so makespan is unchanged versus p15.",
+   "expected": "P rises to about 6s or more, E is within 0.2s of 6.38s, and makespan is within 0.1s of 6.476s.",
+   "competing": "LFENCE leaves the sibling more issue slots, so E is faster and makespan drops below 6.4s. Distinguish by E and G times at #3 compared with #2.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "Makespan rose from 6.476s to 7.708s because P became critical at 7.70s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: p_cfg 0 versus p_cfg 15 at place 1 does not change C's per-call timing leak, because C shares a core with M, not P.",
+   "test": "The evidence budget is spent, so the only available check is C's own time in #2 and #3. C was 1.35s versus 1.34s.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "H4: p_cfg 3 (masking at sites 0 and 1, LFENCE at sites 2 and 3) at place 1 keeps P below about 5s and makespan near #2's 6.48s.",
+   "expected": "P between 3.7s and 5s, E near 6.4s, makespan within 0.1s of 6.476s.",
+   "competing": "Sites 2 and 3 LFENCE cost more than expected and P stays above 6.4s, which would make P critical. Check P's time in the new row.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "p3 gave P=4.21s and makespan 6.477s, matching p15's 6.476s.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: p_cfg 3 does not change spectre_v1_P status versus p15. The Haunted AU/BU verdicts match p0, so they come from the LFENCE-decoder limitation, not from a gadget.",
+   "test": "Compare #4 with #3. Both give AU BU CV; #2 gives AV BV CV. Deployed-binary check for p_cfg 3 is not available (budget spent).",
+   "verdict": "open",
+   "refs": [
+    "#4",
+    "#5"
+   ],
+   "reason": "The deployed-binary check for p_cfg 3 is still unchecked. The AU BU verdicts remain consistent with the decoder limitation, but this is not shown.",
+   "judged": "sec@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "H5: At place 10 (I|G|P+E|C+M) with p_cfg 3, G falls below 6.3s because it no longer shares a core with I. E stays near 6.4s as P's sibling, so makespan falls to about E's time or a bit below.",
+   "expected": "G under 6.0s, E 6.3-6.5s, makespan at or below 6.4s.",
+   "competing": "E is bound by shared memory bandwidth, not by the core, so makespan stays near 6.4s whatever G does. Distinguish this by whether G drops while E stays flat.",
+   "verdict": "supported",
+   "refs": [
+    "#5"
+   ],
+   "reason": "G fell to 4.70s and makespan is 6.365s, set by E at 6.36s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: moving C from E to M as sibling at place 10 does not change C's timing leak, since C was 1.36s here versus 1.35s at place 1 with the same M sibling.",
+   "test": "timing_key and timing_plaintext at place 10. The evidence budget is spent, so this stays open.",
+   "verdict": "open",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "reason": "C is 1.36s in #6, consistent with #5. Mean time is not a per-call leak test.",
+   "judged": "sec@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At place 7 (I+G | P | C+M | E) with p_cfg 3, E runs alone and drops below 6.0s. G stays near 6.3s because it still shares a core with I, so makespan is about 6.3s.",
+   "expected": "E below 6.0s, G 6.2-6.4s, makespan 6.2-6.4s, which is below #5's 6.365s.",
+   "competing": "E is bound by memory bandwidth, not by its core sibling, so E stays near 6.4s. E near 6.4s distinguishes this.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#5"
+   ],
+   "reason": "E alone fell to 5.79s (<6.0). G stayed 6.41s with I. Makespan is 6.418s, set by G, only slightly above the predicted 6.2-6.4s.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: C's time at place 7 (C+M sibling) matches places 1 and 10 (~1.35s), so M's sibling load does not change C's timing.",
+   "test": "Compare C across #2, #4, #5, #6. #6 C=1.36s, so no change.",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At place 11 (I|G|P+M|C+E) with p_cfg 3, I and G are split and E's sibling is the light C job. E falls below 6.2s, G is about 4.7s, and makespan falls to about 6.0-6.2s.",
+   "expected": "E 5.8-6.2s, G ~4.7s, P ~4.2s, makespan below #5's 6.365s and #6's 6.418s.",
+   "competing": "AES-NI contention may slow E to about 6.4s, which would leave makespan at about 6.4s as in #5. A makespan above 6.3s would support the competing explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#7"
+   ],
+   "reason": "Makespan fell to 5.774s, below #5 and #6. E was 5.76s and G was 4.75s.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: C's 1.29s (vs 1.35-1.36 elsewhere) reflects less port contention, not a timing-channel change; leak status unchanged.",
+   "test": "timing_key/plaintext at place 11 under W2 (unavailable, budget spent)",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "H8: At place 11, p_cfg 15 (all masking) shortens P below 4.48s and leaves makespan within 0.05s of #7's 5.774s, because E (5.76s) with sibling C sets the makespan.",
+   "expected": "P is 2.5-3.8s, M is 4.8-5.1s and E is 5.7-5.8s. Makespan is 5.72-5.82s.",
+   "competing": "Extra masking uops slow M (sibling of P), so M or the makespan rises. Distinguish by M above 5.0s.",
+   "verdict": "partially supported",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "reason": "Makespan 5.781s is within the 0.05s band and E sets it. But P is 4.08s, not 2.5-3.8s, and M is 4.67s. M is below 5.0s, so there is no masking slowdown of M.",
+   "judged": "sec@it8"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: p_cfg at place 11 does not change C's timing channel, because C's core partner is E and P's masking uops stay on the other core.",
+   "test": "timing_key/timing_plaintext place 11 under p3 and p15 (unavailable, budget spent). Fallback: C time 1.29 vs 1.28.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=8: W1 batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | W1 batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W2 batch pl8: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=1: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl1: unavailable: no measurement in this placement | W2 batch pl1: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=1: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl1: unavailable: no measurement in this placement | W2 batch pl1: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E2"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

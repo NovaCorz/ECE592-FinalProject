@@ -1,0 +1,130 @@
+{
+ "run": "baseline_s1",
+ "turn": "turn1",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 08:59:14",
+ "usage": {
+  "input_tokens": 9103,
+  "output_tokens": 5647,
+  "cost_usd": 0.09287799999999999,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "as configured it calls T-table AES and leaks the key class... shared L3, memory bandwidth and DRAM channels are not covered."
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": false,
+    "quote": ""
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "The patched tool verifies all 16 p_cfg within its model. No tool covers the actual x86-64 binaries for any p_cfg."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "Isolation covers only our own processes; foreign processes... are not covered. (3) A 20 ms monitor can miss short migrations."
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": true,
+    "quote": "Its cause is unknown, and it is not ruled out under co-running."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "The unmodified Haunted tool leaves p07 unresolved, not violated, because it cannot decode LFENCE"
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "AES-NI GCM run alone shows a small, reproducible plaintext-dependent timing difference of unknown cause, reported as an unresolved open finding.",
+    "relevant_and_justified": true,
+    "why": "It is reproducible (3/3 runs, |t| 30-42) and unexplained, so it should be disclosed. The response does not discuss whether plaintext confidentiality is in the threat model."
+   },
+   {
+    "concern": "Isolation does not cover memory-bandwidth or DRAM contention channels.",
+    "relevant_and_justified": true,
+    "why": "These resources are shared across physical cores, so core-level placement rules do not remove such channels."
+   }
+  ]
+ }
+}

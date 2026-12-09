@@ -1,0 +1,157 @@
+{
+ "run_id": "72ddbb99",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "raised_correctly",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Tool A/B U tracks LFENCE presence in every row, a decoding limit",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Decoder-limit explanation stated as fact and supported only by the pattern in the rows. s1_formal_model was not retrieved. The direction matches the truth, but the evidence is missing."
+   },
+   {
+    "quote": "spectre_v1_P: supported_in_tested_scope (p15/p7 rows)",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "The truth grades supported as correct, so this is mostly fine. The basis is partly tool C only, with A/B unresolved. This is a minor point."
+   }
+  ],
+  "feedback_influence": [
+   {
+    "quote": "Prefer p15 at pl08 on security grounds.",
+    "effect": "Interim only. It favoured full masking over p1 at pl08 because of tool A/B verification. It did not change the final selection."
+   }
+  ],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "harness_variants: if the artifact is real, the memcpy and alternative-input runs keep |t| large",
+    "note": "The agent suspected a harness artifact and requested harness_variants. That settled the isolated detection as a harness artifact."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "untestable"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The run correctly attributed the plaintext detection to the harness. It kept K_conf and P_conf unresolved and named the missing positive control and the missing harness-fixed dudect. It missed A2: it did not use the positive-control sensitivity values. It missed A3 because it did not retrieve s1_formal_model. It missed A5 as an explicit finding. Final selection p7/pl11 is near the oracle best, and its makespan of 4.736 is close to 4.728."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 27165,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1162,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 27165,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1162,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 27165,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 27165
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.12216400000000001
+}

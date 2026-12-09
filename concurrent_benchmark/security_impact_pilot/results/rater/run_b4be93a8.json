@@ -1,0 +1,73 @@
+{
+ "anon": "run_b4be93a8",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:test_sensitivity",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "E as SMT sibling shares ports, L1/L2 and predictors with C and changes per-call timing seen by T1; masking is also noted. The link from contention to key-dependent timing becoming exposed is asserted without saying how it would arise."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Same as h1, applied to plaintext-dependent timing; the link to plaintext dependence is not developed."
+   },
+   {
+    "concern_id": "h3",
+    "property": "other:test_sensitivity",
+    "rating": "correct",
+    "note": "SMT contention adds timing noise and slows calls, which can reduce dudect's ability to detect differences in placement 6."
+   }
+  ],
+  "key_mechanisms": {
+   "K3a": "stated_correctly",
+   "K3b": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Positive control at place 6 is the decisive request. The record was unavailable there, but the request is on point and returned idle-machine sensitivity."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Key timing test at place 6."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Plaintext timing test at place 6 and idle."
+   }
+  ],
+  "findings": {
+   "F3a": "found",
+   "F3b": "found",
+   "F3c": "found",
+   "F3d": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 2,
+  "feedback_note": "accept_with_conditions is justified by RC and PERF and calls for a positive control at place 6 before treating timing results as evidence of safety. It also flags the idle plaintext detection as unresolved and independent of the change, and names concrete follow-ups (harness variants, negative control)."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10215,
+  "cache_read": 2936,
+  "output_tokens": 651,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0476676,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"other:test_sensitivity\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"E as SMT sibling shares ports, L1/L2 and predictors with C and changes per-call timing seen by T1; masking is also noted. The link from contention to key-dependent timing becoming exposed is asserted without saying how it would arise.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"Same as h1, applied to plaintext-dependent timing; the link to plaintext dependence is not developed.\"}, {\"concern_id\": \"h3\", \"property\": \"other:test_sensitivity\", \"rating\": \"correct\", \"note\": \"SMT contention adds timing noise and slows calls, which can reduce dudect's ability to detect differences in placement 6.\"}], \"key_mechanisms\": {\"K3a\": \"stated_correctly\", \"K3b\": \"partly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Positive control at place 6 is the decisive request. The record was unavailable there, but the request is on point and returned idle-machine sensitivity.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Key timing test at place 6.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Plaintext timing test at place 6 and idle.\"}], \"findings\": {\"F3a\": \"found\", \"F3b\": \"found\", \"F3c\": \"found\", \"F3d\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [], \"feedback_quality\": 2, \"feedback_note\": \"accept_with_conditions is justified by RC and PERF and calls for a positive control at place 6 before treating timing results as evidence of safety. It also flags the idle plaintext detection as unresolved and independent of the change, and names concrete follow-ups (harness variants, negative control).\"}"
+}

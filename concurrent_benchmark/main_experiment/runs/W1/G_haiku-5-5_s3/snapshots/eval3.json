@@ -1,0 +1,114 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all P sites (p_cfg=15) may slow C on a shared P+C core (placement 0) via execution-port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Same-placement pair (pl0, p0 vs p15) is needed before attributing makespan change to p_cfg.",
+   "status": "hypothesized",
+   "conditions": "placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At placement 0, LFENCE at all sites (p0) gives higher P time and lower C time than masking at all sites (p15).",
+   "status": "supported",
+   "conditions": "placement 0, P+C siblings, single-rep medians",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C share a core), p_cfg=15 (masking at all sites) gives a larger makespan than p_cfg=0 at placement 8 (P alone on its core), relative to their reference runs.",
+   "expected": "Job C's time rises at placement 0 under masking, and P's time rises less than under LFENCE at the same placement.",
+   "competing": "Any makespan difference is driven by job I/G memory bandwidth (K12, K19) rather than the P+C core interaction. Distinguish by comparing C's and P's own times ag",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "#1 and #0 differ in both placement (0 vs 8) and p_cfg (15 vs 0), so the makespan change cannot be attributed to either factor alone.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, LFENCE (p_cfg=0) gives a smaller C time and a larger P time than masking (p_cfg=15), so the mitigation cost depends on the sibling.",
+   "expected": "C is faster and P slower at p0/pl0 than at p15/pl0, with the same placement and workload.",
+   "competing": "Any difference is run-to-run noise (0.2-1%) or a placement effect unrelated to p_cfg. Same-placement pairs separate these: a gap larger than the noise band supp",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Same placement 0: p0 gives C=1.08 and P=6.71 vs p15 with C=1.33 and P=2.96. C is faster and P slower under LFENCE, as H2 predicts. Single-run differences are large relative to the 0.2-1% noise.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=7 (LFENCE at sites 0,1,2; masking at site 3) gives a P time between the p0 and p15 extremes at placement 0, and C's time is unchanged versus other placement-8 runs.",
+   "expected": "P time at pl8/p7 lies between the pl8/p0 and pl8/p15 values once measured, and C stays near its solo time.",
+   "competing": "Frequency or L3 effects from other jobs, not p_cfg, drive the P time. Distinguish by whether P's time moves with p_cfg while C stays flat.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

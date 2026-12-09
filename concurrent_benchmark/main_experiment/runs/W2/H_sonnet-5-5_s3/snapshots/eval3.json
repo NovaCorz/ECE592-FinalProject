@@ -1,0 +1,190 @@
+{
+ "records": [
+  {
+   "statement": "At placement 8, p_cfg 0 to 15 cuts P from 6.42 s to 2.46 s with makespan unchanged (6.947 to 6.904 s), so P is not critical there.",
+   "status": "supported",
+   "conditions": "placement 8, this workload",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "E (SP) sets the makespan at placement 8 (about 6.9 s) when E shares a core with M.",
+   "status": "hypothesized",
+   "conditions": "placement 8, this workload",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "The isolated 64 B plaintext |t| of 33-40 is reproduced by the memcpy and all-zero-plaintext harnesses with default prep, and disappears with uniform prep. This points to an input-preparation artifact.",
+   "status": "supported",
+   "conditions": "64 B, idle machine, default prep",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At placement 2 with p15, the makespan (6.574 s) is set by G (6.57 s). E fell to 6.39 s and C rose to 1.28 s.",
+   "status": "supported",
+   "conditions": "placement 2, p15, this workload",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 2, p_cfg=0 makes P 7.27 s, the critical job, with makespan 7.274 s versus 6.574 s at p_cfg=15. LFENCE cost is critical when P shares a core with M.",
+   "status": "supported",
+   "conditions": "placement 2, this workload",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  }
+ ],
+ "record_updates": [
+  "K10 -> supported ev [\"#3\"] (sec@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "On a P-sharing placement, all-masking (p_cfg=15) makes P faster than all-LFENCE (p_cfg=0), and the makespan is set by E (6.94 s) or P, so makespan changes little when P is not critical.",
+   "expected": "At placement 8 (P alone), p_cfg=15 gives P well below 6.42 s and makespan stays about 6.9 s, set by E+M or G. P time drops, makespan barely moves.",
+   "competing": "Makespan is bound by E/G (memory-bound) regardless of P; if makespan moves with p_cfg, P is critical. Compare P and makespan across rows.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "At placement 8, P fell 6.42 to 2.46 s while makespan moved 6.947 to 6.904 s; E (6.89 s) bounds the makespan.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: The isolated-machine plaintext detection (|t| 33-40, slow band 6-9 per mille) is a harness or input-preparation artifact, not a real plaintext dependence of C.",
+   "test": "Request harness_variants (memcpy, alternative input preparation, all-zero fixed plaintext). If the memcpy harness shows a similar |t|, the cause is the harness.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "At 64 B, memcpy with default prep gives |t| of 44 and 38, and the all-zero plaintext gives 37 to 43. The uniform prep gives |t| of 2.1 to 2.7. The isolated |t| of 33-40 is therefore mainly a harness a",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 2 (P+M, C+E siblings), p_cfg=15 gives a lower makespan than at placement 8. E now shares a core with C, which is light (0.78 s), so E runs faster than it does when paired with M.",
+   "expected": "E falls below 6.9 s and the makespan drops to about 6.0-6.3 s, set by G. P with M may slow, but with masking P stays below the makespan.",
+   "competing": "Memory bandwidth or L3 contention from G and I sets E's time regardless of SMT pairing. Then the makespan stays about 6.9 s. Placement 6 or 7, which keeps E and",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "Makespan fell 6.904 to 6.574 s and E fell 6.89 to 6.39 s, but G also rose to 6.57 s. The makespan is now set by G, so the drop to 6.0-6.3 s was not reached. Pairing C with E helped E, and C slowed to ",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: Detection power for C's timing tests at placement 2 is not worse than at placement 8, so non-detection there is informative.",
+   "test": "Request timing_positive_control at place 2, which injects one extra IMUL.",
+   "verdict": "open",
+   "refs": [
+    "E2"
+   ],
+   "reason": "E2 shows sensitivity only in the idle condition; placement 2 under the batch is unavailable.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: At placement 2, p_cfg=0 (all LFENCE) leaves the makespan at about 6.57 s, set by G, because LFENCE-serialized P issues fewer uops to the ports it shares with M. P may rise but stays below G.",
+   "expected": "Makespan about 6.5-6.6 s. P above 4.10 s but below 6.5 s. M stays at or below 4.73 s.",
+   "competing": "LFENCE P at 6.4 s or more on a shared core becomes critical and raises the makespan above 6.6 s. P's time would show this.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: LFENCE-dominated P at an SMT sibling with M is critical, so all-masking is the better choice. The security cost of masking is only the verification quality of the Haunted tools.",
+   "test": "Request s1_formal_model for p_cfg=15 and compare it with p_cfg=0 (#3).",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=2: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl2: unavailable: no measurement in this placement | W2 batch pl2: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it3",
+   "text": "timing_key place=2: W1 batch pl2: unavailable: no measurement in this placement | W2 batch pl2: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E2"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

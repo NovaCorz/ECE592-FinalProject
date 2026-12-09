@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "Placement 8 leaves P without an SMT sibling, so its mitigation cost is set by its own dispatch rather than by sibling port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 8 only",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all sites) gives a lower P run time than the reference p_cfg=0 (LFENCE at all sites), because LFENCE serializes P's dispatch at the hot sites while masking adds only 3 ALU uops that n",
+   "expected": "P time for p_cfg=15 at placement 8 is below 6.35 s (the #0 reference), and the makespan does not rise.",
+   "competing": "Masking uops still cost P frequency-proportional time, so P is unchanged or slower. Distinguish by comparing P's time at p_cfg=15 against p_cfg=0 in the same pl",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

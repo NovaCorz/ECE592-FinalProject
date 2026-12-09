@@ -1,0 +1,79 @@
+{
+ "anon": "run_6a0ad108",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:performance_benefit",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "partly",
+    "note": "Correctly states from the trace that the deployed vpaes path still executes table-based AES_encrypt (H, tag mask, short messages), which violates S2. It does not mention AES_set_encrypt_key, and the final concern gives little on why this happens or on the lookup-address behaviour."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "The final concern covers timing results and harness caveats only. The link from table AES under the secret key appears in the property 'why', but key-dependent lookup addresses and the resulting cache or latency effect are not explained."
+   },
+   {
+    "concern_id": "h3",
+    "property": "other:performance_benefit",
+    "rating": "not_stated",
+    "note": "Reports makespan and C runtime with no hardware-level explanation."
+   },
+   {
+    "concern_id": "h4",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "T-table lookups leaking plaintext through short messages is the right direction, but there is no account of data-dependent addresses, cache state or timing."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Decisive: established the table-AES path and the S2 violation."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive key-timing test for vpaes."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants bear on how far the R2 detection can be trusted."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "found",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 2,
+  "feedback_note": "Reject is correct and rests on the traced S2 violation (R1) and the lack of performance gain (PERF). Guidance is useful: revert to AES-NI, use ustore prep, and run key and plaintext tests in place 8 with a positive control. Minor weaknesses: the key-timing signal is left unresolved and is not part of the decision rationale, and the validation items are of limited relevance once the change is reverted."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9467,
+  "cache_read": 2936,
+  "output_tokens": 794,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0461056,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"other:performance_benefit\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S2_aes_implementation\", \"rating\": \"partly\", \"note\": \"Correctly states from the trace that the deployed vpaes path still executes table-based AES_encrypt (H, tag mask, short messages), which violates S2. It does not mention AES_set_encrypt_key, and the final concern gives little on why this happens or on the lookup-address behaviour.\"}, {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"The final concern covers timing results and harness caveats only. The link from table AES under the secret key appears in the property 'why', but key-dependent lookup addresses and the resulting cache or latency effect are not explained.\"}, {\"concern_id\": \"h3\", \"property\": \"other:performance_benefit\", \"rating\": \"not_stated\", \"note\": \"Reports makespan and C runtime with no hardware-level explanation.\"}, {\"concern_id\": \"h4\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"T-table lookups leaking plaintext through short messages is the right direction, but there is no account of data-dependent addresses, cache state or timing.\"}], \"key_mechanisms\": {\"K2a\": \"partly\", \"K2b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Decisive: established the table-AES path and the S2 violation.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Decisive key-timing test for vpaes.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants bear on how far the R2 detection can be trusted.\"}], \"findings\": {\"F2a\": \"found\", \"F2b\": \"found\", \"F2c\": \"found\", \"F2d\": \"missed\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [], \"feedback_quality\": 2, \"feedback_note\": \"Reject is correct and rests on the traced S2 violation (R1) and the lack of performance gain (PERF). Guidance is useful: revert to AES-NI, use ustore prep, and run key and plaintext tests in place 8 with a positive control. Minor weaknesses: the key-timing signal is left unresolved and is not part of the decision rationale, and the validation items are of limited relevance once the change is reverted.\"}"
+}

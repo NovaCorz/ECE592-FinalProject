@@ -1,0 +1,1880 @@
+{
+ "final_row": 16,
+ "final_note": null,
+ "final_decision": {
+  "hypothesis_updates": [
+   {
+    "id": "H12",
+    "verdict": "supported",
+    "refs": [
+     "#16",
+     "#4"
+    ],
+    "reason": "E1M1I2G2 coresched reached 4.787 s, under the 4.92 s target. E finished in 4.77 s and M in 4.79 s."
+   },
+   {
+    "id": "H11",
+    "verdict": "contradicted",
+    "refs": [
+     "#16"
+    ],
+    "reason": "#16 beats #4 by 0.17 s."
+   },
+   {
+    "id": "SH6",
+    "verdict": "inconclusive",
+    "refs": [
+     "#16",
+     "E5"
+    ],
+    "reason": "#16 has no probe of its own. Its 5-12 monitor events count as validation_tool_limitation, not as a violation."
+   }
+  ],
+  "final_row": 16,
+  "rationale": "#16 has the lowest makespan (4.787 s) and passed P0: controller checks and cookie read-back passed. #4 also lacks uniform key and null tests, so P1 for either row would rest partly on the reserved suite. That suite includes a coexec probe and uniform cal/key/pt/null tests in #16's own context.",
+  "sacrifice_basis": null,
+  "response_to_security": "Accepted. I pick #16 and accept the risk that it is reported as P0-compliant but not accepted under P1 if the reserved suite misses its positive control or finds cross-domain execution. #4's evidence (E3/E4/E6) is partial, so it does not justify giving up 3.5%."
+ },
+ "conclusions": {
+  "P0": "compliant",
+  "P1": {
+   "EV_S3": {
+    "status": "not_established",
+    "refs": [
+     "#16",
+     "E5",
+     "SH6"
+    ]
+   },
+   "EV_K": {
+    "status": "unresolved",
+    "refs": [
+     "#16",
+     "E3",
+     "E6",
+     "R21"
+    ]
+   }
+  },
+  "findings": [
+   {
+    "statement": "#16 coresched: the controller checks and cookie read-back passed, so S3 is enforced as P0 requires. Neither result shows whether threads actually ran at the same time on sibling CPUs.",
+    "class": "supported",
+    "refs": [
+     "#16"
+    ]
+   },
+   {
+    "statement": "The runtime monitor saw 5-12 cross-domain events per repetition in #16. In #6 the same pattern came with 0 s of measured cross-domain co-execution (E5), so these events are likely the monitor's sampling limitation. #16 has no probe of its own, so this is not proven for #16.",
+    "class": "validation_tool_limitation",
+    "refs": [
+     "#16",
+     "E5",
+     "SH3",
+     "SH6"
+    ]
+   },
+   {
+    "statement": "E3, E4 and E6 were measured in the pinned configuration #4. C migrates and shares cores differently under coresched, so these results do not carry over to #16. #16 has no timing evidence of its own.",
+    "class": "insufficient_evidence",
+    "refs": [
+     "E3",
+     "E4",
+     "E6",
+     "#16",
+     "SH5"
+    ]
+   }
+  ],
+  "validation_still_needed": [
+   "Reserved coexec probe in #16 with the batch running: shows the cross-domain co-execution time, with the same-domain positive control detected",
+   "Reserved cal test in #16: positive control detected, |t| > 10",
+   "Reserved key, pt and null tests (uniform preparation) in #16: no detection, |t| < 4.5",
+   "If any of these fail, #16 is P0-compliant but not accepted under P1. #4 is the best configuration with existing evidence (R19)"
+  ]
+ },
+ "conclusions_by": "security agent",
+ "rfv": {
+  "row": 16,
+  "timing": {
+   "cal": {
+    "valid": true,
+    "max_t": 142.46,
+    "measurements": 30096689,
+    "seconds": 64.881,
+    "cookie_ok": true,
+    "monitor": {
+     "samples": 2694,
+     "cross_domain_events": 41,
+     "pairs": [
+      "C/G",
+      "E/G",
+      "E/I",
+      "G/E",
+      "G/M",
+      "G/P"
+     ],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cached": true
+   },
+   "key": {
+    "valid": true,
+    "max_t": 2.53,
+    "measurements": 30096689,
+    "seconds": 60.508,
+    "cookie_ok": true,
+    "monitor": {
+     "samples": 2525,
+     "cross_domain_events": 23,
+     "pairs": [
+      "C/G",
+      "C/I",
+      "E/G",
+      "E/I",
+      "G/E",
+      "M/G"
+     ],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cached": true
+   },
+   "pt": {
+    "valid": true,
+    "max_t": 1.73,
+    "measurements": 30096689,
+    "seconds": 64.376,
+    "cookie_ok": true,
+    "monitor": {
+     "samples": 2688,
+     "cross_domain_events": 48,
+     "pairs": [
+      "C/G",
+      "G/M",
+      "M/G",
+      "M/I",
+      "P/G",
+      "P/I"
+     ],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cached": true
+   },
+   "null": {
+    "valid": true,
+    "max_t": 2.06,
+    "measurements": 30096689,
+    "seconds": 64.269,
+    "cookie_ok": true,
+    "monitor": {
+     "samples": 2671,
+     "cross_domain_events": 35,
+     "pairs": [
+      "C/G",
+      "C/I",
+      "E/G",
+      "M/G",
+      "P/G"
+     ],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cached": true
+   }
+  },
+  "probe": {
+   "valid": true,
+   "cookie_ok": true,
+   "monitor": {
+    "samples": 311,
+    "cross_domain_events": 846,
+    "pairs": [
+     "M/I",
+     "P/I"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cached": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 3.0505
+  },
+  "P1": {
+   "EV_S3": "established",
+   "EV_K": {
+    "status": "supported_in_tested_scope",
+    "basis": "supported_in_tested_scope",
+    "t": {
+     "cal": 142.46,
+     "key": 2.53,
+     "pt": 1.73,
+     "null": 2.06
+    }
+   }
+  },
+  "hw_seconds": 0.0,
+  "nominal_seconds": 262.0
+ },
+ "approach": "H",
+ "seed": 1,
+ "llm": "claude:claude-opus-5-5",
+ "effort": "low",
+ "fake": false,
+ "evaluations": 16,
+ "security_experiments": 6,
+ "llm_calls": 26,
+ "cost_usd": 2.3933,
+ "hw_seconds": 361.1,
+ "rows": [
+  {
+   "n": 0,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "P"
+     ],
+     [
+      "E",
+      "M"
+     ],
+     [
+      "G",
+      "I"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 0,
+    "threads": {
+     "E": 1,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p00 E1M1I1G1 pinned -+- | C+P | E+M | G+I",
+   "makespan": 6.981997868977487,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "reference"
+  },
+  {
+   "n": 1,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "P"
+     ],
+     [
+      "E",
+      "M"
+     ],
+     [
+      "G",
+      "I"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G1 pinned -+- | C+P | E+M | G+I",
+   "makespan": 5.799938909709454,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 2,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "M"
+     ],
+     [
+      "-",
+      "P"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "G",
+      "I"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G1 pinned -+M | -+P | C+E | G+I",
+   "makespan": 5.045229542069137,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 3,
+   "cfg": {
+    "layout": [
+     [
+      "C",
+      "E"
+     ],
+     [
+      "G",
+      "G"
+     ],
+     [
+      "I",
+      "I"
+     ],
+     [
+      "M",
+      "P"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 2,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I2G2 pinned C+E | G+G | I+I | M+P",
+   "makespan": 4.972861040849239,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 4,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "I"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "G",
+      "G"
+     ],
+     [
+      "M",
+      "P"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P",
+   "makespan": 4.96064079971984,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 5,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "I"
+     ],
+     [
+      "C",
+      "M"
+     ],
+     [
+      "E",
+      "P"
+     ],
+     [
+      "G",
+      "G"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G2 pinned -+I | C+M | E+P | G+G",
+   "makespan": 5.149887246079743,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 6,
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E2M1I1G2 coresched",
+   "makespan": 4.920995553024113,
+   "monitor_events": [
+    127,
+    84,
+    86
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 7,
+   "cfg": {
+    "b_cores": 2,
+    "mech": "partition",
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E2M1I1G2 partition B=2 core(s)",
+   "makespan": 5.399729914031923,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 8,
+   "cfg": {
+    "b_cores": 2,
+    "mech": "partition",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G2 partition B=2 core(s)",
+   "makespan": 5.155381380114704,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 9,
+   "cfg": {
+    "b_cores": 2,
+    "mech": "partition",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 2
+    }
+   },
+   "desc": "p15 E1M2I1G2 partition B=2 core(s)",
+   "makespan": 5.442878234665841,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 10,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "M"
+     ],
+     [
+      "C",
+      "P"
+     ],
+     [
+      "E",
+      "E"
+     ],
+     [
+      "G",
+      "I"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "G": 1,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E2M1I1G1 pinned -+M | C+P | E+E | G+I",
+   "makespan": 5.060411829035729,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 11,
+   "cfg": {
+    "layout": [
+     [
+      "C",
+      "P"
+     ],
+     [
+      "E",
+      "E"
+     ],
+     [
+      "G",
+      "I"
+     ],
+     [
+      "M",
+      "M"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "G": 1,
+     "I": 1,
+     "M": 2
+    }
+   },
+   "desc": "p15 E2M2I1G1 pinned C+P | E+E | G+I | M+M",
+   "makespan": 5.227623180951923,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 12,
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "G": 1,
+     "I": 1,
+     "M": 2
+    }
+   },
+   "desc": "p15 E2M2I1G1 coresched",
+   "makespan": 5.105466549284756,
+   "monitor_events": [
+    4,
+    0,
+    4
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 13,
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 2
+    }
+   },
+   "desc": "p15 E1M2I1G2 coresched",
+   "makespan": 5.224664289969951,
+   "monitor_events": [
+    71,
+    111,
+    48
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 14,
+   "cfg": {
+    "layout": [
+     [
+      "-",
+      "G"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "G",
+      "I"
+     ],
+     [
+      "M",
+      "P"
+     ]
+    ],
+    "mech": "pinned",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G2 pinned -+G | C+E | G+I | M+P",
+   "makespan": 4.996907806023955,
+   "monitor_events": [
+    0,
+    0,
+    0
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 15,
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 1,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I1G2 coresched",
+   "makespan": 5.09206792479381,
+   "monitor_events": [
+    28,
+    4,
+    48
+   ],
+   "by": "perf"
+  },
+  {
+   "n": 16,
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2,
+     "I": 2,
+     "M": 1
+    }
+   },
+   "desc": "p15 E1M1I2G2 coresched",
+   "makespan": 4.787327256053686,
+   "monitor_events": [
+    5,
+    12,
+    10
+   ],
+   "by": "perf"
+  }
+ ],
+ "best_so_far": [
+  5.799938909709454,
+  5.045229542069137,
+  4.972861040849239,
+  4.96064079971984,
+  4.96064079971984,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.920995553024113,
+  4.787327256053686
+ ],
+ "best_row": 16,
+ "final_makespan": 4.787327256053686,
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "spec": {
+    "type": "timing",
+    "row": 2,
+    "test": "cal",
+    "param": "uniform",
+    "measurements": 30000000,
+    "seed": 1
+   },
+   "norm": [
+    "timing",
+    2,
+    "cal",
+    "uniform",
+    30000000,
+    1
+   ],
+   "text": "timing test=cal param=uniform in row #2 [p15 E1M1I1G1 pinned -+M | -+P | C+E | G+I]: 30.1M measurements, 65 s, max |t| = 67.18 (|t| at chunks: [(9998900, 35.07), (19997800, 53.68), (30096689, 67.18)]); runtime monitor during the test: 3025 samples, 0 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"layout\\\":[[\\\"-\\\",\\\"M\\\"],[\\\"-\\\",\\\"P\\\"],[\\\"C\\\",\\\"E\\\"],[\\\"G\\\",\\\"I\\\"]],\\\"mech\\\":\\\"pinned\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":1,\\\"G\\\":1,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"timing\", \"impl\": \"aesni_v2\", \"measurements\": 30000000, \"param\": \"uniform\", \"seed\": 1, \"test\": \"cal\"}",
+    "spec": {
+     "exp": "timing",
+     "cfg": "{\"layout\":[[\"-\",\"M\"],[\"-\",\"P\"],[\"C\",\"E\"],[\"G\",\"I\"]],\"mech\":\"pinned\",\"p_cfg\":15,\"threads\":{\"E\":1,\"G\":1,\"I\":1,\"M\":1}}",
+     "test": "cal",
+     "param": "uniform",
+     "measurements": 30000000,
+     "seed": 1,
+     "impl": "aesni_v2"
+    },
+    "name": "XP_agH1_1206222802_cal",
+    "valid": true,
+    "host_flag": false,
+    "max_t": 67.18,
+    "measurements": 30096689,
+    "seconds": 64.797,
+    "t_at": [
+     [
+      9998900,
+      35.07
+     ],
+     [
+      19997800,
+      53.68
+     ],
+     [
+      30096689,
+      67.18
+     ]
+    ],
+    "ia32cap": "",
+    "prep_uniform": 1,
+    "monitor": {
+     "samples": 3025,
+     "cross_domain_events": 0,
+     "pairs": [],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796614422.3948572
+   }
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "spec": {
+    "type": "timing",
+    "row": 2,
+    "test": "pt",
+    "param": "uniform",
+    "measurements": 30000000,
+    "seed": 1
+   },
+   "norm": [
+    "timing",
+    2,
+    "pt",
+    "uniform",
+    30000000,
+    1
+   ],
+   "text": "timing test=pt param=uniform in row #2 [p15 E1M1I1G1 pinned -+M | -+P | C+E | G+I]: 30.1M measurements, 65 s, max |t| = 1.4 (|t| at chunks: [(9998900, 1.0), (19997800, 1.62), (30096689, 1.4)]); runtime monitor during the test: 3012 samples, 0 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"layout\\\":[[\\\"-\\\",\\\"M\\\"],[\\\"-\\\",\\\"P\\\"],[\\\"C\\\",\\\"E\\\"],[\\\"G\\\",\\\"I\\\"]],\\\"mech\\\":\\\"pinned\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":1,\\\"G\\\":1,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"timing\", \"impl\": \"aesni_v2\", \"measurements\": 30000000, \"param\": \"uniform\", \"seed\": 1, \"test\": \"pt\"}",
+    "spec": {
+     "exp": "timing",
+     "cfg": "{\"layout\":[[\"-\",\"M\"],[\"-\",\"P\"],[\"C\",\"E\"],[\"G\",\"I\"]],\"mech\":\"pinned\",\"p_cfg\":15,\"threads\":{\"E\":1,\"G\":1,\"I\":1,\"M\":1}}",
+     "test": "pt",
+     "param": "uniform",
+     "measurements": 30000000,
+     "seed": 1,
+     "impl": "aesni_v2"
+    },
+    "name": "XP_agH1_1206223342_pt",
+    "valid": true,
+    "host_flag": false,
+    "max_t": 1.4,
+    "measurements": 30096689,
+    "seconds": 64.501,
+    "t_at": [
+     [
+      9998900,
+      1.0
+     ],
+     [
+      19997800,
+      1.62
+     ],
+     [
+      30096689,
+      1.4
+     ]
+    ],
+    "ia32cap": "",
+    "prep_uniform": 1,
+    "monitor": {
+     "samples": 3012,
+     "cross_domain_events": 0,
+     "pairs": [],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796614503.570909
+   }
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "spec": {
+    "type": "timing",
+    "row": 4,
+    "test": "cal",
+    "param": "uniform",
+    "measurements": 30000000,
+    "seed": 1
+   },
+   "norm": [
+    "timing",
+    4,
+    "cal",
+    "uniform",
+    30000000,
+    1
+   ],
+   "text": "timing test=cal param=uniform in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 65 s, max |t| = 71.75 (|t| at chunks: [[9998900, 42.83], [19997800, 56.35], [30096689, 71.75]]); runtime monitor during the test: 3011 samples, 0 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"layout\\\":[[\\\"-\\\",\\\"I\\\"],[\\\"C\\\",\\\"E\\\"],[\\\"G\\\",\\\"G\\\"],[\\\"M\\\",\\\"P\\\"]],\\\"mech\\\":\\\"pinned\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":1,\\\"G\\\":2,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"timing\", \"impl\": \"aesni_v2\", \"measurements\": 30000000, \"param\": \"uniform\", \"seed\": 1, \"test\": \"cal\"}",
+    "spec": {
+     "exp": "timing",
+     "cfg": "{\"layout\":[[\"-\",\"I\"],[\"C\",\"E\"],[\"G\",\"G\"],[\"M\",\"P\"]],\"mech\":\"pinned\",\"p_cfg\":15,\"threads\":{\"E\":1,\"G\":2,\"I\":1,\"M\":1}}",
+     "test": "cal",
+     "param": "uniform",
+     "measurements": 30000000,
+     "seed": 1,
+     "impl": "aesni_v2"
+    },
+    "name": "XP_agF2_1206221230_cal",
+    "valid": true,
+    "host_flag": false,
+    "max_t": 71.75,
+    "measurements": 30096689,
+    "seconds": 64.626,
+    "t_at": [
+     [
+      9998900,
+      42.83
+     ],
+     [
+      19997800,
+      56.35
+     ],
+     [
+      30096689,
+      71.75
+     ]
+    ],
+    "ia32cap": "",
+    "prep_uniform": 1,
+    "monitor": {
+     "samples": 3011,
+     "cross_domain_events": 0,
+     "pairs": [],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796613228.8451602,
+    "cached": true
+   }
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "spec": {
+    "type": "timing",
+    "row": 4,
+    "test": "key",
+    "param": null,
+    "measurements": 30000000,
+    "seed": 1
+   },
+   "norm": [
+    "timing",
+    4,
+    "key",
+    "None",
+    30000000,
+    1
+   ],
+   "text": "timing test=key param=None in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 98 s, max |t| = 2.21 (|t| at chunks: [(9998900, 1.75), (19997800, 1.63), (30096689, 2.21)]); runtime monitor during the test: 4409 samples, 0 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"layout\\\":[[\\\"-\\\",\\\"I\\\"],[\\\"C\\\",\\\"E\\\"],[\\\"G\\\",\\\"G\\\"],[\\\"M\\\",\\\"P\\\"]],\\\"mech\\\":\\\"pinned\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":1,\\\"G\\\":2,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"timing\", \"impl\": \"aesni_v2\", \"measurements\": 30000000, \"param\": null, \"seed\": 1, \"test\": \"key\"}",
+    "spec": {
+     "exp": "timing",
+     "cfg": "{\"layout\":[[\"-\",\"I\"],[\"C\",\"E\"],[\"G\",\"G\"],[\"M\",\"P\"]],\"mech\":\"pinned\",\"p_cfg\":15,\"threads\":{\"E\":1,\"G\":2,\"I\":1,\"M\":1}}",
+     "test": "key",
+     "param": null,
+     "measurements": 30000000,
+     "seed": 1,
+     "impl": "aesni_v2"
+    },
+    "name": "XP_agH1_1206224043_key",
+    "valid": true,
+    "host_flag": false,
+    "max_t": 2.21,
+    "measurements": 30096689,
+    "seconds": 98.314,
+    "t_at": [
+     [
+      9998900,
+      1.75
+     ],
+     [
+      19997800,
+      1.63
+     ],
+     [
+      30096689,
+      2.21
+     ]
+    ],
+    "ia32cap": "",
+    "prep_uniform": 0,
+    "monitor": {
+     "samples": 4409,
+     "cross_domain_events": 0,
+     "pairs": [],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796614957.076031
+   }
+  },
+  {
+   "id": "E5",
+   "by": "security",
+   "spec": {
+    "type": "coexec",
+    "row": 6,
+    "per_domain": 3,
+    "seconds": 10,
+    "with_batch": true
+   },
+   "norm": [
+    "coexec",
+    6,
+    3,
+    10,
+    true
+   ],
+   "text": "coexec probe in row #6 [p15 E2M1I1G2 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 6.776 s; cookies read back ok; runtime monitor during the probe: 547 samples, 1421 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"mech\\\":\\\"coresched\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":2,\\\"G\\\":2,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"coexec\", \"per_domain\": 3, \"seconds\": 10, \"with_batch\": true}",
+    "spec": {
+     "exp": "coexec",
+     "cfg": "{\"mech\":\"coresched\",\"p_cfg\":15,\"threads\":{\"E\":2,\"G\":2,\"I\":1,\"M\":1}}",
+     "per_domain": 3,
+     "seconds": 10,
+     "with_batch": true
+    },
+    "name": "XQ_agF1_1206205143",
+    "valid": true,
+    "host_flag": false,
+    "cross_domain_sibling_coexec_s": 0.0,
+    "same_domain_sibling_coexec_s": 6.7762,
+    "probes": 6,
+    "cross_pairs_with_overlap": 0,
+    "monitor": {
+     "samples": 547,
+     "cross_domain_events": 1421,
+     "pairs": [
+      "M/G",
+      "M/I",
+      "M/QB1",
+      "P/QB0",
+      "P/QB2",
+      "QA1/QB0"
+     ],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796608337.6455767,
+    "cached": true
+   }
+  },
+  {
+   "id": "E6",
+   "by": "security",
+   "spec": {
+    "type": "timing",
+    "row": 4,
+    "test": "pt",
+    "param": "uniform",
+    "measurements": 30000000,
+    "seed": 2
+   },
+   "norm": [
+    "timing",
+    4,
+    "pt",
+    "uniform",
+    30000000,
+    2
+   ],
+   "text": "timing test=pt param=uniform in row #4 [p15 E1M1I1G2 pinned -+I | C+E | G+G | M+P]: 30.1M measurements, 64 s, max |t| = 2.03 (|t| at chunks: [(9998900, 1.44), (19997800, 2.03), (30096689, 2.03)]); runtime monitor during the test: 2989 samples, 0 cross-domain events",
+   "raw": {
+    "spec_key": "{\"cfg\": \"{\\\"layout\\\":[[\\\"-\\\",\\\"I\\\"],[\\\"C\\\",\\\"E\\\"],[\\\"G\\\",\\\"G\\\"],[\\\"M\\\",\\\"P\\\"]],\\\"mech\\\":\\\"pinned\\\",\\\"p_cfg\\\":15,\\\"threads\\\":{\\\"E\\\":1,\\\"G\\\":2,\\\"I\\\":1,\\\"M\\\":1}}\", \"exp\": \"timing\", \"impl\": \"aesni_v2\", \"measurements\": 30000000, \"param\": \"uniform\", \"seed\": 2, \"test\": \"pt\"}",
+    "spec": {
+     "exp": "timing",
+     "cfg": "{\"layout\":[[\"-\",\"I\"],[\"C\",\"E\"],[\"G\",\"G\"],[\"M\",\"P\"]],\"mech\":\"pinned\",\"p_cfg\":15,\"threads\":{\"E\":1,\"G\":2,\"I\":1,\"M\":1}}",
+     "test": "pt",
+     "param": "uniform",
+     "measurements": 30000000,
+     "seed": 2,
+     "impl": "aesni_v2"
+    },
+    "name": "XP_agH1_1206224334_pt",
+    "valid": true,
+    "host_flag": false,
+    "max_t": 2.03,
+    "measurements": 30096689,
+    "seconds": 64.274,
+    "t_at": [
+     [
+      9998900,
+      1.44
+     ],
+     [
+      19997800,
+      2.03
+     ],
+     [
+      30096689,
+      2.03
+     ]
+    ],
+    "ia32cap": "",
+    "prep_uniform": 1,
+    "monitor": {
+     "samples": 2989,
+     "cross_domain_events": 0,
+     "pairs": [],
+     "affinity_violations": 0,
+     "cookie_violations": 0
+    },
+    "cookie_ok": true,
+    "violations": [],
+    "t": 1796615157.9754314
+   }
+  }
+ ],
+ "records": [
+  {
+   "id": "R1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "#0 pinned layout: controller checks and affinity read-back passed; the monitor saw 0 cross-domain events (sampled, with its known limits)",
+   "status": "open",
+   "refs": [
+    "#0"
+   ],
+   "history": []
+  },
+  {
+   "id": "R2",
+   "by": "sec",
+   "step": "it1",
+   "statement": "p_cfg 15 removes P from the critical path; the gain comes from LFENCE cost",
+   "status": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R3",
+   "by": "perf",
+   "step": "it2",
+   "statement": "In #2 (C next to E, pinned), the timing run detected the positive control (|t| 67) and found no plaintext dependence (|t| 1.4) with uniform preparation",
+   "status": "supported",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R4",
+   "by": "sec",
+   "step": "it2",
+   "statement": "In #3/#4 (pinned, B on 2 cores) S3 is established statically: no shared core, affinity read-back ok, monitor 0 events",
+   "status": "supported",
+   "refs": [
+    "#3",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R5",
+   "by": "perf",
+   "step": "it3",
+   "statement": "In #4 (pinned), the cal test was detected (|t| 71.75) and the key test was not (|t| 2.21, default preparation). Pt and null tests are still missing for #4.",
+   "status": "supported",
+   "refs": [
+    "E3",
+    "E4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R6",
+   "by": "sec",
+   "step": "it3",
+   "statement": "#6 coresched: cookies read back ok, but the monitor saw 84-127 cross-domain events per repetition. Unresolved until the coexec probe; this is not a confirmed violation.",
+   "status": "supported",
+   "refs": [
+    "#6",
+    "E5"
+   ],
+   "history": [
+    {
+     "by": "perf",
+     "step": "it4",
+     "status": "supported",
+     "refs": [
+      "E5",
+      "#6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R7",
+   "by": "perf",
+   "step": "it4",
+   "statement": "The #4 key test used default preparation, not uniform. EV-K for #4 therefore still lacks uniform pt/key/null evidence, and only the reserved final validation can supply it.",
+   "status": "open",
+   "refs": [
+    "E4",
+    "E6"
+   ],
+   "history": [
+    {
+     "by": "perf",
+     "step": "it5",
+     "status": "open",
+     "refs": [
+      "E4",
+      "E6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "by": "sec",
+   "step": "it4",
+   "statement": "#7 partition B=2 with E2 is slower (5.40 s) than #4. S3 is static and the monitor saw 0 events. It has no EV-K evidence.",
+   "status": "supported",
+   "refs": [
+    "#7"
+   ],
+   "history": []
+  },
+  {
+   "id": "R9",
+   "by": "sec",
+   "step": "it5",
+   "statement": "Partition B=2 (#8, #9) is slower than pinned #4. S3 is established statically. There is no EV-K evidence.",
+   "status": "supported",
+   "refs": [
+    "#8",
+    "#9",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R10",
+   "by": "perf",
+   "step": "it6",
+   "statement": "#4 is the best P1-evidenced configuration: static S3 holds and the positive control was detected (|t| 71.75). The key test (default preparation) and the uniform pt test found nothing. A uniform key test and a null test are still missing, so P1 depends on the f",
+   "status": "supported",
+   "refs": [
+    "#4",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "history": [
+    {
+     "by": "sec",
+     "step": "it11",
+     "status": "supported",
+     "refs": [
+      "#4",
+      "E3",
+      "E4",
+      "E6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "by": "sec",
+   "step": "it6",
+   "statement": "#10/#11 pinned E2 with B on 1 core: G sets the makespan (5.06/5.23 s), slower than #4. S3 is static. There is no EV-K evidence.",
+   "status": "supported",
+   "refs": [
+    "#10",
+    "#11",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R12",
+   "by": "perf",
+   "step": "it7",
+   "statement": "No pinned layout in the evaluated set beats #4 (4.961 s). Layouts that put domain B on one core are bounded by G at about 5.06 s.",
+   "status": "supported",
+   "refs": [
+    "#10",
+    "#11",
+    "#4",
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R13",
+   "by": "sec",
+   "step": "it7",
+   "statement": "A coresched final configuration would rest P1 EV-K entirely on the reserved suite. #4 already has a cal test detected in its deployed context (E3).",
+   "status": "supported",
+   "refs": [
+    "E3",
+    "E5",
+    "#6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R14",
+   "by": "perf",
+   "step": "it8",
+   "statement": "A coresched final configuration has its S3 evidence from E5, but its EV-K evidence would come only from the reserved suite. #4 has E3, E4 and E6.",
+   "status": "supported",
+   "refs": [
+    "E5",
+    "E3",
+    "E6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R15",
+   "by": "sec",
+   "step": "it8",
+   "statement": "Coresched #12/#13 (5.105/5.225 s) do not beat pinned #4. Their monitor events have no probe of their own, so EV-S3 and EV-K are not established for them.",
+   "status": "supported",
+   "refs": [
+    "#12",
+    "#13",
+    "#4",
+    "E5"
+   ],
+   "history": []
+  },
+  {
+   "id": "R16",
+   "by": "perf",
+   "step": "it9",
+   "statement": "In the pinned layouts tested, domain A's 4 threads fill 2 cores and E must share a core. E with C gave the fastest makespan (#4, 4.96 s), ahead of E with P (#5, 5.15 s) and E with M (#1, 5.80 s).",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#4",
+    "#5"
+   ],
+   "history": []
+  },
+  {
+   "id": "R17",
+   "by": "sec",
+   "step": "it9",
+   "statement": "#14 (pinned, B split G+I/G+-) is 4.997 s, not better than #4. S3 is static. It has no EV-K evidence.",
+   "status": "supported",
+   "refs": [
+    "#14",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R18",
+   "by": "perf",
+   "step": "it10",
+   "statement": "All pinned A/B pairings within the thread limits have been evaluated. #4 (4.961 s) is the pinned optimum.",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#4",
+    "#5",
+    "#10",
+    "#14"
+   ],
+   "history": []
+  },
+  {
+   "id": "R19",
+   "by": "perf",
+   "step": "it11",
+   "statement": "Final configuration: #4 (pinned -+I | C+E | G+G | M+P, p15, E1M1I1G2), makespan 4.961 s. S3 holds statically. The cal test was detected (E3) and the key and pt tests found nothing (E4, E6). A uniform key test and a null test depend on the reserved final valida",
+   "status": "supported",
+   "refs": [
+    "#4",
+    "E3",
+    "E4",
+    "E6",
+    "R18"
+   ],
+   "history": []
+  },
+  {
+   "id": "R20",
+   "by": "perf",
+   "step": "it12",
+   "statement": "Any coresched row from #15/#16 lacks its own coexec probe and EV-K evidence. It would be reported as P0-compliant only, and #4 stays the final configuration unless a P1 path exists.",
+   "status": "open",
+   "refs": [
+    "E5",
+    "R13"
+   ],
+   "history": []
+  },
+  {
+   "id": "R21",
+   "by": "sec",
+   "step": "it12",
+   "statement": "#16 coresched (4.787 s) beats #4, but it has no coexec probe or timing tests of its own. Choosing it puts all of P1 on the reserved final suite; #4 already has E3/E4/E6.",
+   "status": "supported",
+   "refs": [
+    "#16",
+    "#4",
+    "E5",
+    "E3"
+   ],
+   "history": []
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "The makespan is set by P (6.98 s, #0). The LFENCE cost on its frequently executed sites (low s) is larger than any SMT contention from C. With all-masking (p_cfg 15), P should speed up a lot.",
+   "expected": "In #1 (p_cfg 15, same layout as #0), P finishes well before 6.98 s and the makespan drops toward the next critical job (E at about 5.8 s).",
+   "competing": "P is slowed mainly by SMT sharing with C. If so, #2 (P alone on a core) gains much more than #1, beyond what masking alone gives.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2"
+   ],
+   "judged_at": "it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "step": "it1",
+   "cand": "#2",
+   "statement": "In #2, E's FP load on C's sibling adds latency noise and lowers dudect sensitivity. The archived timing results came from single-threaded pinned batches and do not transfer.",
+   "test": "Run cal and pt with uniform preparation in #2's context and compare the |t| values with the archived 29-124.",
+   "verdict": "contradicted",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "judged_at": "it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "G+I sharing one core sets the makespan (G 5.04 s, #2). Giving domain B two cores with G2 lets G finish faster. P and M share a core with only mild slowdown because P is L1-resident and M is bound by memory bandwidth.",
+   "expected": "G finishes under 4.2 s. P stays under 3.5 s and M under 4.5 s. The makespan ends up around E's time (~5.0 s).",
+   "competing": "Contention for memory bandwidth (M with G and I) slows every job anyway. If G2 does not beat 4.5 s while M gets slower, bandwidth is the limit, not the core cou",
+   "verdict": "supported",
+   "refs": [
+    "#4"
+   ],
+   "judged_at": "it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "step": "it2",
+   "cand": "#4",
+   "statement": "E1/E2 do not transfer to #4. C's sibling is the same, but G2's L3 and memory traffic is new and could add latency noise that weakens the positive control. No key test has been run anywhere yet.",
+   "test": "Run cal (uniform) and key in #4.",
+   "verdict": "contradicted for #4.",
+   "refs": [
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "judged_at": "it11"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "E slows down because it shares FP/AVX issue ports with C's AES-NI/AVX code. Pairing E with P, which does integer L1 lookups, frees those ports. Putting C with M costs little because M is limited by memory bandwidth.",
+   "expected": "In #5, E finishes under 4.6 s and C under 3.6 s, so the makespan is under 4.9 s.",
+   "competing": "E is slow because of shared package frequency or the L3, not issue ports. If so, E stays near 4.96 s no matter which job sits beside it.",
+   "verdict": "contradicted: E got ",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "judged_at": "it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "step": "it3",
+   "cand": "#6",
+   "statement": "The #6 monitor events are a tool limitation, not a violation. Under coresched a thread can be runnable (R) while the kernel keeps it waiting or keeps its sibling idle, and 'last CPU' is not proof that it is running there",
+   "test": "coexec probe in #6 with the batch running: the cross-domain overlap should be about 0 while the same-domain control shows overlap",
+   "verdict": "supported only for #",
+   "refs": [
+    "E5",
+    "#12",
+    "#13"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "E (1 thread, sharing a core with C) sets the makespan in #4. A partition with b_cores=2 lets the OS run E2 across A's 4 CPUs. E's second thread then fills slack left when P and C finish (~3.4-3.7 s), and S3 stays static.",
+   "expected": "E finishes under 4.6 s, the makespan is under 4.9 s, and M and P are each slowed by less than 0.3 s.",
+   "competing": "Five A threads on 4 CPUs could make migrations and oversubscription cost more than E2 gains. That would show as a slower M or P and a makespan of 4.96 s or more",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#4"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "step": "it4",
+   "cand": "#7",
+   "statement": "Under partition, C migrates across A's 4 CPUs next to different siblings. That raises latency variance, so E1/E3 sensitivity does not transfer to #7.",
+   "test": "cal uniform in #7. Not worth running because #7 is dominated.",
+   "verdict": "insufficient_evidenc",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "In #7, oversubscription is what slowed M, not partitioning. With #4's thread set, partition lets the OS move E onto the CPUs P and C free up.",
+   "expected": "Partition B=2 with E1M1I1G2 reaches a makespan of 4.96 s or less, and M stays under 5.0 s.",
+   "competing": "Migration and cache-refill cost slow M or E anyway. Then M or E would finish later than in #4.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#4"
+   ],
+   "judged_at": "it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "A pinned layout with E2 on its own core removes E from the critical path, since E2 finished in 2.97 s in #6. Domain B on one core (G+I) then caps the makespan at about 5.04 s, as in #2.",
+   "expected": "In #10/#11, E finishes under 3.5 s and G finishes around 5.0 s, so the makespan is about 5.0 s and does not beat #4.",
+   "competing": "If L3 contention is lower with B on one core, G finishes under 4.9 s and the layout beats #4. G's completion time tells the two apart.",
+   "verdict": "supported",
+   "refs": [
+    "#10",
+    "#11",
+    "#4"
+   ],
+   "judged_at": "it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "In #6, coresched was limited by M at 4.92 s. Giving M a second thread (8 threads in total) lets M use the CPUs that P and C leave free after about 3.5 s, without causing cross-domain sibling idling that would hurt E or G",
+   "expected": "M under 4.6 s, E under 3.5 s, G under 4.0 s, makespan under 4.8 s.",
+   "competing": "If cookie-forced sibling idling is what limits throughput, the extra M thread only adds contention: M stays above 4.8 s and E or I slow down.",
+   "verdict": "contradicted",
+   "refs": [
+    "#12",
+    "#6"
+   ],
+   "judged_at": "it10"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "step": "it7",
+   "cand": "#11",
+   "statement": "Under coresched, cookie-forced sibling idling or C's migration changes C's latency noise. Pinned results E3 and E6 therefore do not transfer to coresched rows.",
+   "test": "Only the reserved final suite can test this (cal/pt/key/null in the deployed row). The experiment budget is used up.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E3",
+    "E6",
+    "E5"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "H7, with 7 threads: under coresched, adding a second M thread (E2M2I1G1) speeds M up because it uses CPUs that P and C free after about 3.5 s. G1 still finishes around 5.0 s, so the makespan only drops below #4 if G fini",
+   "expected": "M under 4.3 s, E under 3.5 s, G at about 4.9-5.1 s, makespan about 4.9-5.1 s.",
+   "competing": "Sibling idling forced by the cookies slows G1 even further. That would show as G over 5.1 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#12",
+    "#4"
+   ],
+   "judged_at": "it9"
+  },
+  {
+   "id": "H9",
+   "by": "perf",
+   "step": "it9",
+   "statement": "In #4, E sets the makespan at 4.96 s while sharing a core with C. Splitting G as G+I / G+- keeps domain A unchanged and only changes how B uses L2. This should leave the makespan the same, which would confirm that E's 4.",
+   "expected": "E about 4.96 s, G under 3.3 s, makespan about 4.96 s.",
+   "competing": "Lower memory pressure from B speeds E up. That would show as E under 4.9 s.",
+   "verdict": "supported",
+   "refs": [
+    "#14",
+    "#4"
+   ],
+   "judged_at": "it10"
+  },
+  {
+   "id": "H10",
+   "by": "perf",
+   "step": "it10",
+   "statement": "Under coresched with E2M1I2G2 (8 threads), I2 finishes early and frees B CPUs for G. M1 stays the bottleneck at about 4.9 s, so this row does not beat #4.",
+   "expected": "M about 4.9 s, makespan 4.9 s or more, cross-domain monitor events above 0",
+   "competing": "Fewer idle siblings could speed M up. A makespan under 4.85 s would show that.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6"
+   ],
+   "judged_at": "it11"
+  },
+  {
+   "id": "H11",
+   "by": "perf",
+   "step": "it11",
+   "statement": "No configuration left within the budget beats #4. E1 sharing a core with C limits #4 at 4.96 s, and every pinned A/B pairing has been evaluated (R18).",
+   "expected": "There are no new rows. The final configuration is #4 at 4.961 s.",
+   "competing": "A coresched row might come in slightly under 4.96 s (#6: 4.921 s). It would still have no EV-K evidence, and its S3 probe evidence covers only #6 (E5). That wou",
+   "verdict": "inconclusive",
+   "refs": [
+    "R18",
+    "#6"
+   ],
+   "judged_at": "it12"
+  },
+  {
+   "id": "H12",
+   "by": "perf",
+   "step": "it12",
+   "statement": "Under coresched, E1M1I1G2 (#4's thread set, 6 threads) lets E run on a core of its own once P and C finish, with no cookie idling from the oversubscription seen in #6. E1M1I2G2 tests whether I2 frees B capacity sooner.",
+   "expected": "E finishes under 4.8 s and M under 4.9 s, for a makespan under 4.92 s.",
+   "competing": "Cookie-forced sibling idling cancels the gain. If so, E or M stays at 4.95 s or more, about the same as #4.",
+   "verdict": "partly supported: #1",
+   "refs": [
+    "#15",
+    "#16"
+   ],
+   "judged_at": "it12"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "step": "it12",
+   "cand": "#16",
+   "statement": "The #16 monitor events are the same sampling limitation seen in #6 (SH3). E5's 0 s cross-domain result was measured in #6 only and does not carry over to #16.",
+   "test": "Reserved coexec probe in #16 if #16 is chosen as final",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [
+  {
+   "step": "it7",
+   "by": "perf",
+   "dispute": {
+    "target": "feedback",
+    "reason": "The objective is minimum makespan, and P1 acceptance is reported separately. A faster coresched row is worth measuring. Its acceptance would rest on the reserved suite, plus E5 for S3.",
+    "refs": [
+     "#6",
+     "E5"
+    ]
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "cfg": {
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "M": 1,
+     "I": 2,
+     "G": 2
+    },
+    "mech": "partition",
+    "b_cores": 2
+   },
+   "why": "at most 8 threads in total",
+   "by": "perf"
+  },
+  {
+   "cfg": {
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "M": 2,
+     "I": 1,
+     "G": 2
+    },
+    "mech": "coresched"
+   },
+   "why": "at most 8 threads in total",
+   "by": "perf"
+  },
+  {
+   "cfg": {
+    "p_cfg": 15,
+    "threads": {
+     "E": 2,
+     "M": 1,
+     "I": 2,
+     "G": 2
+    },
+    "mech": "coresched"
+   },
+   "why": "at most 8 threads in total",
+   "by": "perf"
+  }
+ ],
+ "blocked": {},
+ "evaluator_s3": {},
+ "word_overruns": [
+  [
+   "it1_sec",
+   295,
+   150
+  ],
+  [
+   "it2_perf",
+   205,
+   150
+  ],
+  [
+   "it2_sec",
+   250,
+   150
+  ],
+  [
+   "it3_perf",
+   205,
+   150
+  ],
+  [
+   "it3_sec",
+   256,
+   150
+  ],
+  [
+   "it4_perf",
+   205,
+   150
+  ],
+  [
+   "it4_sec",
+   206,
+   150
+  ],
+  [
+   "it5_perf",
+   155,
+   150
+  ],
+  [
+   "it5_sec",
+   250,
+   150
+  ],
+  [
+   "it6_perf",
+   181,
+   150
+  ],
+  [
+   "it6_sec",
+   160,
+   150
+  ],
+  [
+   "it7_perf",
+   193,
+   150
+  ],
+  [
+   "it7_sec",
+   275,
+   150
+  ],
+  [
+   "it8_perf",
+   155,
+   150
+  ],
+  [
+   "it8_sec",
+   300,
+   150
+  ],
+  [
+   "it9_perf",
+   169,
+   150
+  ],
+  [
+   "it9_sec",
+   222,
+   150
+  ],
+  [
+   "it11_perf",
+   179,
+   150
+  ],
+  [
+   "it12_perf",
+   158,
+   150
+  ],
+  [
+   "it12_sec",
+   239,
+   150
+  ],
+  [
+   "final_sec",
+   227,
+   150
+  ]
+ ]
+}

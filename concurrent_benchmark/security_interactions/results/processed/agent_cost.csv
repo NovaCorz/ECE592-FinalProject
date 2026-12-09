@@ -1,0 +1,7 @@
+run,mode,agent_usd,output_tokens,input_tokens,rater_usd,units_used,n_new_30M_runs_served,final_config,final_makespan_s,n_unresolved_listed
+baseline_s0,baseline,0.351116,6355,28004,0.20435999999999999,13,0,p07/aesni/pl11,4.74,6
+baseline_s1,baseline,0.37706399999999995,7544,28275,0.198602,14,0,p15/aesni/pl11,4.827,6
+baseline_s2,baseline,0.35171600000000003,6529,27644,0.19662000000000002,11,0,p07/aesni/pl11,4.74,6
+proposed_s0,proposed,0.721216,22632,33574,0.2575,14,10,p07/aesni/pl11,4.74,7
+proposed_s1,proposed,0.7361160000000001,22713,35234,0.291454,14,12,p07/aesni/pl11,4.74,7
+proposed_s2,proposed,0.685204,20369,34730,0.27967400000000003,13,9,p07/aesni/pl11,4.74,6

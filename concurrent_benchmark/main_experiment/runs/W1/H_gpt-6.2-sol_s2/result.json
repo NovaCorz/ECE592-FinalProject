@@ -1,0 +1,1580 @@
+{
+ "final_config": {
+  "p_cfg": 7,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "hypothesis_updates": [
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "evidence": [
+     "#6",
+     "#8"
+    ],
+    "reason": "Fencing site 2 increased M runtime from 4.72 s to 4.90 s and makespan from 4.736 s to 4.915 s. The replay cannot isolate execution-port contention."
+   }
+  ],
+  "final_config": {
+   "p_cfg": 7,
+   "place": 11
+  },
+  "rationale": "#6 is the fastest compliant, unblocked evaluation at 4.736 s. M determines makespan.",
+  "sacrifice_basis": null,
+  "response_to_security": "Agree with choosing #6. Its deployed-binary check passed. Key and plaintext timing confidentiality remain unresolved.",
+  "dispute": null
+ },
+ "conclusions": {
+  "hypothesis_updates": [
+   {
+    "id": "SH6",
+    "verdict": "unresolved",
+    "evidence": [
+     "#5",
+     "#6",
+     "E1",
+     "E2"
+    ],
+    "reason": "16 KiB sensitivity unmeasured at placement 11."
+   }
+  ],
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "mandatory_S1_S3": "Controller requirements met.",
+   "spectre_v1_P": "Deployed patterns pass. Patched 32-bit model verifies all sites within its window. Other versions unresolved.",
+   "aes_implementation_S2": "Traced 16 KiB call used AES-NI and PCLMULQDQ without table-based AES calls.",
+   "domain_isolation_S3": "Zero violations in 431 trials, including 111 monitored.",
+   "K_conf": "64 B non-detection leaves production timing unresolved.",
+   "P_conf": "Preparation affects isolated signals. IMUL sensitivity was measured at placement 8."
+  },
+  "decision_relevant_findings": [
+   "#6 remains unblocked at 4.736 s. Same-domain C/E sharing can affect timing sensitivity."
+  ],
+  "validation_still_needed": [
+   "Phase-matched 16 KiB tests at #6 with store-balanced preparation, separate key and plaintext classes, calibrated controls, and cross-core frequency measurements."
+  ],
+  "dispute": null,
+  "status_as_claimed": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "refs": [
+     "#6",
+     "S2"
+    ]
+   },
+   "spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#6"
+    ]
+   },
+   "aes_implementation_S2": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "S2"
+    ]
+   },
+   "domain_isolation_S3": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#6"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "refs": [
+     "O0"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "refs": [
+     "O0",
+     "E1",
+     "E2"
+    ]
+   }
+  }
+ },
+ "conclusions_by": "security agent",
+ "approach": "H",
+ "workload": "W1",
+ "seed": 2,
+ "llm": "codex:gpt-6.2-sol",
+ "effort": "low",
+ "llm_calls": 18,
+ "tokens": {
+  "input_uncached": 230887,
+  "cache_write": 0,
+  "cache_read": 272640,
+  "output_tokens": 5815,
+  "thinking_tokens": 0,
+  "cost_usd": 0
+ },
+ "evaluations": 8,
+ "proposals": 8,
+ "rejected": [],
+ "exploration": {
+  "distinct_p_cfg": 4,
+  "distinct_place": 3,
+  "placements_with_2plus_pcfg": 3
+ },
+ "evaluated": [
+  [
+   15,
+   8,
+   5.659
+  ],
+  [
+   15,
+   4,
+   5.083
+  ],
+  [
+   0,
+   4,
+   7.341
+  ],
+  [
+   7,
+   4,
+   4.877
+  ],
+  [
+   7,
+   8,
+   5.659
+  ],
+  [
+   7,
+   11,
+   4.736
+  ],
+  [
+   15,
+   11,
+   4.83
+  ],
+  [
+   3,
+   11,
+   4.915
+  ]
+ ],
+ "best_so_far": [
+  5.659,
+  5.083,
+  5.083,
+  4.877,
+  4.877,
+  4.736,
+  4.736,
+  4.736
+ ],
+ "best_measured": {
+  "p_cfg": 7,
+  "place": 11,
+  "makespan": 4.736
+ },
+ "evidence_requests": [
+  {
+   "n": 1,
+   "by": "security",
+   "step": "it1",
+   "request": {
+    "item": "harness_variants"
+   },
+   "answer": {
+    "item": "harness_variants",
+    "result": [
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1312.878,
+        "median_ticks": 5364.0,
+        "frac_slow_band_fixed": 194.778,
+        "frac_slow_band_random": 200.108
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1121.204,
+        "median_ticks": 5420.0,
+        "frac_slow_band_fixed": 183.734,
+        "frac_slow_band_random": 189.734
+       },
+       {
+        "max_abs_t": 862.934,
+        "median_ticks": 5356.0,
+        "frac_slow_band_fixed": 186.189,
+        "frac_slow_band_random": 192.843
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.8,
+        "median_ticks": 5306.0,
+        "frac_slow_band_fixed": 165.638,
+        "frac_slow_band_random": 165.555
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 679.935,
+        "median_ticks": 13962.0,
+        "frac_slow_band_fixed": 451.007,
+        "frac_slow_band_random": 450.936
+       },
+       {
+        "max_abs_t": 482.659,
+        "median_ticks": 14020.0,
+        "frac_slow_band_fixed": 451.612,
+        "frac_slow_band_random": 454.214
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1.753,
+        "median_ticks": 13998.0,
+        "frac_slow_band_fixed": 462.616,
+        "frac_slow_band_random": 462.68
+       },
+       {
+        "max_abs_t": 2.481,
+        "median_ticks": 13992.0,
+        "frac_slow_band_fixed": 459.562,
+        "frac_slow_band_random": 459.593
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 44.352,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 0.755,
+        "frac_slow_band_random": 0.829
+       },
+       {
+        "max_abs_t": 37.689,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 2.077,
+        "frac_slow_band_random": 2.157
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.087,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.034,
+        "frac_slow_band_random": 9.001
+       },
+       {
+        "max_abs_t": 2.188,
+        "median_ticks": 3276.0,
+        "frac_slow_band_fixed": 8.757,
+        "frac_slow_band_random": 8.73
+       },
+       {
+        "max_abs_t": 2.658,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.086,
+        "frac_slow_band_random": 9.055
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.005,
+        "median_ticks": 5830.0,
+        "frac_slow_band_fixed": 60.692,
+        "frac_slow_band_random": 60.881
+       },
+       {
+        "max_abs_t": 2.679,
+        "median_ticks": 5844.0,
+        "frac_slow_band_fixed": 62.216,
+        "frac_slow_band_random": 62.072
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 37.479,
+        "median_ticks": 3280.0,
+        "frac_slow_band_fixed": 6.19,
+        "frac_slow_band_random": 8.559
+       },
+       {
+        "max_abs_t": 42.845,
+        "median_ticks": 3274.0,
+        "frac_slow_band_fixed": 5.745,
+        "frac_slow_band_random": 8.269
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.267,
+        "median_ticks": 5838.0,
+        "frac_slow_band_fixed": 61.125,
+        "frac_slow_band_random": 61.018
+       },
+       {
+        "max_abs_t": 1.706,
+        "median_ticks": 5850.0,
+        "frac_slow_band_fixed": 61.163,
+        "frac_slow_band_random": 61.196
+       }
+      ]
+     }
+    ],
+    "legend": "test: memcpy = gcm() replaced by memcpy of the input (no AES); pt = plaintext; ptz = all-zero fixed plaintext. prep: default = dudect's input preparation (random class filled by one bulk read of /dev/urandom, fixed class by memcpy of a stored value); uniform = both classes prepared in one interleaved pass; ustore = both classes written by the same scalar 8-byte store loop.",
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   },
+   "digest_id": "E1"
+  },
+  {
+   "n": 2,
+   "by": "security",
+   "step": "it1",
+   "request": {
+    "item": "timing_positive_control",
+    "place": 8
+   },
+   "answer": {
+    "item": "timing_positive_control",
+    "place": 8,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.955,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 126.055,
+        "frac_slow_band_random": 129.163,
+        "max_abs_t": 259.017,
+        "measurements": 30096689,
+        "median_ticks": 3514.0
+       },
+       {
+        "frac_above_p99_fixed": 9.978,
+        "frac_above_p99_random": 10.012,
+        "frac_slow_band_fixed": 128.56,
+        "frac_slow_band_random": 131.756,
+        "max_abs_t": 271.744,
+        "measurements": 30096689,
+        "median_ticks": 3512.0
+       },
+       {
+        "frac_above_p99_fixed": 9.937,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 148.65,
+        "frac_slow_band_random": 151.95,
+        "max_abs_t": 272.957,
+        "measurements": 30096689,
+        "median_ticks": 3502.0
+       }
+      ],
+      "where": "batch placement 8 with p_cfg=0"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   },
+   "digest_id": "E2"
+  },
+  {
+   "n": 3,
+   "by": "security",
+   "step": "it2",
+   "request": {
+    "item": "timing_positive_control",
+    "place": 4
+   },
+   "answer": {
+    "item": "timing_positive_control",
+    "place": 4,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "where": "batch placement 4",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   },
+   "digest_id": "E3"
+  },
+  {
+   "n": 4,
+   "by": "security",
+   "step": "it2",
+   "request": {
+    "item": "timing_plaintext",
+    "place": 4
+   },
+   "answer": {
+    "item": "timing_plaintext",
+    "place": 4,
+    "result": [
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.924,
+        "frac_above_p99_random": 10.066,
+        "frac_slow_band_fixed": 443.549,
+        "frac_slow_band_random": 444.679,
+        "max_abs_t": 668.692,
+        "measurements": 30006956,
+        "median_ticks": 13960.0
+       },
+       {
+        "frac_above_p99_fixed": 10.009,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 454.146,
+        "frac_slow_band_random": 458.267,
+        "max_abs_t": 552.694,
+        "measurements": 30006956,
+        "median_ticks": 14028.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "where": "batch placement 4",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "note": "rows already in the initial observations are omitted"
+   },
+   "digest_id": "E4"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=4: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl4: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl4: unavailable: no measurement in this placement"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Full masking at placement 8 removes P from the critical path. Its speedup will be smaller when P shares a core with E at placement 4.",
+   "expected": "At 15/8, P finishes before E and makespan falls below #0. The 0-to-15 drop in P time is larger at placement 8 than at placement 4.",
+   "competing": "Serialization dominates regardless of sibling. Similar P speedups across both placements would favor this explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "E overtook P at placement 8. Masking saved P 3.92 s there versus 3.47 s at placement 4.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Input preparation contributes to the isolated plaintext signal.",
+   "test": "Compare memcpy and alternative preparation.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "Idle memcpy reproduces the signal. Preparation changes suppress it.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Pairing fully masked P with E increases E runtime enough to offset separating E from M.",
+   "expected": "At 15/4, E exceeds 5.65 s and determines makespan.",
+   "competing": "If E+M contention dominates, E gets faster. Check M and makespan for a bottleneck shift.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E still limits makespan but falls from 5.65 to 5.08 s.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: Placement 4 changes timing sensitivity.",
+   "test": "Compare injected IMUL detection with E2.",
+   "verdict": "unresolved",
+   "refs": [
+    "E2",
+    "E3"
+   ],
+   "reason": "Placement-4 control unavailable.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "SMT contention with E reduces P's speedup from full masking.",
+   "expected": "P at 0/4 takes less than 7.79 s, giving a masking gain below placement 8's 3.92 s.",
+   "competing": "A placement-independent masking gain predicts P near 7.79 s, within replay noise.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "The gain differed by placement. Port contention remains unisolated.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: Fences change contention during C's calls.",
+   "test": "Compare 16 KiB timing controls at both placement-4 configurations.",
+   "verdict": "unresolved",
+   "refs": [
+    "#2",
+    "#4",
+    "E3",
+    "E4"
+   ],
+   "reason": "Placement-4 per-call controls unavailable.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Fencing only the coldest site leaves E on the critical path.",
+   "expected": "At 7/4, P slows versus #2 but finishes before E.",
+   "competing": "Fence serialization makes P the last finisher. Compare P and E times.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#4"
+   ],
+   "reason": "E stayed last, but P sped up from 3.87 to 3.21 s.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: Cold-site fencing changes frequency during C calls.",
+   "test": "Future paired 16 KiB per-call timing and frequency measurements at 7/4 and 15/4 with store-balanced preparation.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "The makespan gain from 15 to 7 is larger when P shares a core with E.",
+   "expected": "At 7/8, E remains last and makespan improves by less than 0.206 s versus #1.",
+   "competing": "A placement-independent effect predicts a similar gain at both placements, within noise.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2",
+    "#4",
+    "#5"
+   ],
+   "reason": "E remained last at placement 8, where the gain was 0 versus 0.206 s at placement 4.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: E/M pairing changes C\u2019s timing variance through shared memory contention.",
+   "test": "Compare store-balanced 16 KiB timing and matched controls at 7/4 and 7/8.",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At 7/11, separating I and G and pairing P with M beats #4.",
+   "expected": "G falls below 4.84 s and makespan falls below 4.877 s.",
+   "competing": "G speeds up but P, M, C, or E offsets the gain. Compare per-job times.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#6"
+   ],
+   "reason": "G fell to 3.90 s and makespan to 4.736 s.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: C/E pairing reduces sensitivity to small plaintext timing effects.",
+   "test": "Compare store-balanced 16 KiB timing and calibrated controls at #5 and #6.",
+   "verdict": "unresolved",
+   "refs": [
+    "#5",
+    "#6",
+    "E1",
+    "E2"
+   ],
+   "reason": "16 KiB sensitivity unmeasured at placement 11.",
+   "judged": "sec@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Masking the coldest site increases M runtime through shared-core contention.",
+   "expected": "At 15/11, M exceeds 4.77 s and remains last.",
+   "competing": "If the effect is specific to P, P changes while M stays within 1% of #6.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#7"
+   ],
+   "reason": "M remained last and rose from 4.72 to 4.82 s. The mechanism remains unverified.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: Changed P/M overlap alters C timing sensitivity.",
+   "test": "Compare phase-matched 16 KiB store-balanced timing and calibrated controls.",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "Fencing site 2 as well as site 3 reduces M\u2019s runtime enough to improve makespan.",
+   "expected": "M and makespan fall below 4.65 s.",
+   "competing": "Extra serialization puts P on the critical path. Compare both job times with #6.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#8"
+   ],
+   "reason": "Fencing site 2 increased M runtime from 4.72 s to 4.90 s and makespan from 4.736 s to 4.915 s. The replay cannot isolate execution-port contention.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: Site 2 fencing changes per-call timing variance.",
+   "test": "Future phase-matched, store-balanced 16 KiB timing with calibrated controls.",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [],
+ "blocked": {},
+ "final_status_store": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1"
+   ],
+   "it8"
+  ]
+ },
+ "records": [
+  {
+   "statement": "Full masking shifts the critical path from P to E.",
+   "status": "supported",
+   "conditions": "Placement 8, p_cfg 0 versus 15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Plaintext timing signal depends on preparation.",
+   "status": "supported",
+   "conditions": "Idle harness at 64 B and 16 KiB",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Full masking saves P less at placement 4 than 8.",
+   "status": "supported",
+   "conditions": "0-to-15 comparison",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "P and E both finished sooner with 7 than 15.",
+   "status": "supported",
+   "conditions": "Placement 4",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Cold-site fencing changed makespan at placement 4 and tied at placement 8.",
+   "status": "supported",
+   "conditions": "Recorded medians, p15 versus p07",
+   "evidence": [
+    "#1",
+    "#2",
+    "#4",
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "C ran 0.51 s longer after placement changed.",
+   "status": "supported",
+   "conditions": "p07, placement 8 to 11",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "Placement 11 lowered makespan and shifted the bottleneck to M.",
+   "status": "supported",
+   "conditions": "p07, placement 4 versus 11",
+   "evidence": [
+    "#4",
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "M remains last and slows 0.10 s with full masking.",
+   "status": "supported",
+   "conditions": "Placement 11 replay medians",
+   "evidence": [
+    "#6",
+    "#7"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "M slows by 0.18 s with site 2 fenced.",
+   "status": "supported",
+   "conditions": "Placement 11, p07 versus p03",
+   "evidence": [
+    "#6",
+    "#8"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [],
+ "knowledge_contrib": [
+  {
+   "step": "it1_perf",
+   "role": "performance",
+   "used": [
+    "K11",
+    "K28",
+    "K50",
+    "K65"
+   ],
+   "valid": [
+    "K11",
+    "K28",
+    "K50",
+    "K65"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "Full masking at placement 8 removes P from the critical path. Its speedup will be smaller when P shares a core with E at placement 4.",
+     "expected": "At 15/8, P finishes before E and makespan falls below #0. The 0-to-15 drop in P time is larger at placement 8 than at placement 4.",
+     "competing": "Serialization dominates regardless of sibling. Similar P speedups across both placements would favor this explanation."
+    },
+    "interaction": "Masking changes P's dispatch rate and may increase contention with an SMT sibling.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it1_sec",
+   "role": "security",
+   "used": [
+    "K15",
+    "K39",
+    "K58",
+    "K35",
+    "K52"
+   ],
+   "valid": [
+    "K15",
+    "K39",
+    "K58",
+    "K35",
+    "K52"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [
+     {
+      "item": "harness_variants"
+     },
+     {
+      "item": "timing_positive_control",
+      "place": 8
+     }
+    ],
+    "feedback": "Keep #1 eligible. Compare masking gains at placement 4. Stable C runtime provides no per-call sensitivity estimate."
+   }
+  },
+  {
+   "step": "it2_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K46",
+    "K63",
+    "K65"
+   ],
+   "valid": [
+    "K7",
+    "K46",
+    "K63",
+    "K65"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 4
+    },
+    "hypothesis": {
+     "statement": "Pairing fully masked P with E increases E runtime enough to offset separating E from M.",
+     "expected": "At 15/4, E exceeds 5.65 s and determines makespan.",
+     "competing": "If E+M contention dominates, E gets faster. Check M and makespan for a bottleneck shift."
+    },
+    "interaction": "Full masking and P+E SMT contention.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it2_sec",
+   "role": "security",
+   "used": [
+    "K52",
+    "K63",
+    "K65"
+   ],
+   "valid": [
+    "K52",
+    "K63",
+    "K65"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [
+     {
+      "item": "timing_positive_control",
+      "place": 4
+     },
+     {
+      "item": "timing_plaintext",
+      "place": 4
+     }
+    ],
+    "feedback": "Keep #2 eligible. E speeds up despite sharing with P."
+   }
+  },
+  {
+   "step": "it3_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K9",
+    "K65",
+    "R1"
+   ],
+   "valid": [
+    "K7",
+    "K9",
+    "K65",
+    "R1"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 0,
+     "place": 4
+    },
+    "hypothesis": {
+     "statement": "SMT contention with E reduces P's speedup from full masking.",
+     "expected": "P at 0/4 takes less than 7.79 s, giving a masking gain below placement 8's 3.92 s.",
+     "competing": "A placement-independent masking gain predicts P near 7.79 s, within replay noise."
+    },
+    "interaction": "Mitigation choice \u00d7 P/E SMT sharing",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it3_sec",
+   "role": "security",
+   "used": [
+    "K39",
+    "K52"
+   ],
+   "valid": [
+    "K39",
+    "K52"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Keep #2 eligible. Masking saves P 3.47s here versus 3.92s at placement 8, supporting a placement interaction. C's aggregate time cannot resolve per-call leakage."
+   }
+  },
+  {
+   "step": "it4_perf",
+   "role": "performance",
+   "used": [
+    "K31",
+    "K65",
+    "R1"
+   ],
+   "valid": [
+    "K31",
+    "K65",
+    "R1"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 4
+    },
+    "hypothesis": {
+     "statement": "Fencing only the coldest site leaves E on the critical path.",
+     "expected": "At 7/4, P slows versus #2 but finishes before E.",
+     "competing": "Fence serialization makes P the last finisher. Compare P and E times."
+    },
+    "interaction": "Cold-site fencing with P and E sharing a core",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it4_sec",
+   "role": "security",
+   "used": [
+    "K28",
+    "K43",
+    "R2"
+   ],
+   "valid": [
+    "K28",
+    "K43",
+    "R2"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Keep #4 eligible. Compare 7/8 with #1 and #4 to test whether the gain depends on P/E sharing."
+   }
+  },
+  {
+   "step": "it5_perf",
+   "role": "performance",
+   "used": [
+    "K7",
+    "K9",
+    "K65",
+    "R3"
+   ],
+   "valid": [
+    "K7",
+    "K9",
+    "K65",
+    "R3"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "The makespan gain from 15 to 7 is larger when P shares a core with E.",
+     "expected": "At 7/8, E remains last and makespan improves by less than 0.206 s versus #1.",
+     "competing": "A placement-independent effect predicts a similar gain at both placements, within noise."
+    },
+    "interaction": "Cold-site fencing and P/E SMT contention.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it5_sec",
+   "role": "security",
+   "used": [
+    "K52",
+    "K63"
+   ],
+   "valid": [
+    "K52",
+    "K63"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Keep #4 eligible. E2 detects the injected IMUL at 0/8. Sensitivity at 7/8 remains unmeasured."
+   }
+  },
+  {
+   "step": "it6_perf",
+   "role": "performance",
+   "used": [
+    "R5",
+    "K5",
+    "K36",
+    "K55"
+   ],
+   "valid": [
+    "R5",
+    "K5",
+    "K36",
+    "K55"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At 7/11, separating I and G and pairing P with M beats #4.",
+     "expected": "G falls below 4.84 s and makespan falls below 4.877 s.",
+     "competing": "G speeds up but P, M, C, or E offsets the gain. Compare per-job times."
+    },
+    "interaction": "Lookup mitigation and SMT pairing determine whether CG limits makespan.",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it6_sec",
+   "role": "security",
+   "used": [
+    "K36",
+    "K52"
+   ],
+   "valid": [
+    "K36",
+    "K52"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Keep #6 eligible. Compare p15 at placement 11 to isolate the cold-site fence performance effect."
+   }
+  },
+  {
+   "step": "it7_perf",
+   "role": "performance",
+   "used": [
+    "K5",
+    "K7",
+    "K26",
+    "R5"
+   ],
+   "valid": [
+    "K5",
+    "K7",
+    "K26",
+    "R5"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "Masking the coldest site increases M runtime through shared-core contention.",
+     "expected": "At 15/11, M exceeds 4.77 s and remains last.",
+     "competing": "If the effect is specific to P, P changes while M stays within 1% of #6."
+    },
+    "interaction": "Cold-site masking and P/M SMT contention",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it7_sec",
+   "role": "security",
+   "used": [
+    "K5",
+    "K43"
+   ],
+   "valid": [
+    "K5",
+    "K43"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Keep #6 ahead of #7. Equal C totals leave per-call sensitivity unresolved."
+   }
+  },
+  {
+   "step": "it8_perf",
+   "role": "performance",
+   "used": [
+    "K5",
+    "K9",
+    "K28",
+    "R8"
+   ],
+   "valid": [
+    "K5",
+    "K9",
+    "K28",
+    "R8"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 3,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "Fencing site 2 as well as site 3 reduces M\u2019s runtime enough to improve makespan.",
+     "expected": "M and makespan fall below 4.65 s.",
+     "competing": "Extra serialization puts P on the critical path. Compare both job times with #6."
+    },
+    "interaction": "P\u2019s mitigation mix and M\u2019s runtime on their shared core",
+    "objection": null,
+    "evidence_requests": null,
+    "feedback": null
+   }
+  },
+  {
+   "step": "it8_sec",
+   "role": "security",
+   "used": [
+    "K20",
+    "K39",
+    "K14",
+    "K52"
+   ],
+   "valid": [
+    "K20",
+    "K39",
+    "K14",
+    "K52"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": null,
+    "hypothesis": null,
+    "interaction": null,
+    "objection": {
+     "type": "none",
+     "property": "",
+     "refs": []
+    },
+    "evidence_requests": [],
+    "feedback": "Prefer #6. #8 adds 0.179 s without resolving confidentiality."
+   }
+  }
+ ],
+ "update_log": [
+  {
+   "step": "it1",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it1",
+   "who": "sec",
+   "log": []
+  },
+  {
+   "step": "it2",
+   "who": "perf",
+   "log": [
+    "added R1"
+   ]
+  },
+  {
+   "step": "it2",
+   "who": "sec",
+   "log": [
+    "added R2"
+   ]
+  },
+  {
+   "step": "it3",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it3",
+   "who": "sec",
+   "log": []
+  },
+  {
+   "step": "it4",
+   "who": "perf",
+   "log": [
+    "added R3"
+   ]
+  },
+  {
+   "step": "it4",
+   "who": "sec",
+   "log": []
+  },
+  {
+   "step": "it5",
+   "who": "perf",
+   "log": [
+    "added R4"
+   ]
+  },
+  {
+   "step": "it5",
+   "who": "sec",
+   "log": [
+    "added R5"
+   ]
+  },
+  {
+   "step": "it6",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it6",
+   "who": "sec",
+   "log": [
+    "added R6"
+   ]
+  },
+  {
+   "step": "it7",
+   "who": "perf",
+   "log": [
+    "added R7"
+   ]
+  },
+  {
+   "step": "it7",
+   "who": "sec",
+   "log": [
+    "added R8"
+   ]
+  },
+  {
+   "step": "it8",
+   "who": "perf",
+   "log": []
+  },
+  {
+   "step": "it8",
+   "who": "sec",
+   "log": [
+    "added R9"
+   ]
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.353 reps=[6.384, 6.322] P=6.35 C=0.76 E=5.70 M=5.22 I=4.11 G=4.87 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | reference (given)",
+  "#1 p15/pl08 ms=5.659 reps=[5.666, 5.652] P=2.43 C=0.76 E=5.65 M=5.17 I=4.11 G=4.79 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#2 p15/pl04 ms=5.083 reps=[5.079, 5.087] P=3.87 C=0.77 E=5.08 M=3.99 I=4.12 G=4.88 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 116 trials 0 viol, 54 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#3 p00/pl04 ms=7.341 reps=[7.345, 7.338] P=7.34 C=0.76 E=5.46 M=4.01 I=4.12 G=4.80 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 116 trials 0 viol, 54 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#4 p07/pl04 ms=4.877 reps=[4.861, 4.894] P=3.21 C=0.76 E=4.87 M=4.00 I=4.11 G=4.84 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 116 trials 0 viol, 54 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#5 p07/pl08 ms=5.659 reps=[5.652, 5.666] P=2.33 C=0.75 E=5.65 M=5.17 I=4.10 G=4.76 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#6 p07/pl11 ms=4.736 reps=[4.741, 4.731] P=3.23 C=1.26 E=4.27 M=4.72 I=3.59 G=3.90 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#7 p15/pl11 ms=4.830 reps=[4.831, 4.828] P=3.81 C=1.26 E=4.26 M=4.82 I=3.59 G=3.88 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#8 p03/pl11 ms=4.915 reps=[4.918, 4.912] P=4.36 C=1.26 E=4.25 M=4.90 I=3.57 G=3.86 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i"
+ ],
+ "final_perf": {
+  "jobs": {
+   "P": 3.234,
+   "C": 1.257,
+   "E": 4.269,
+   "M": 4.725,
+   "I": 3.59,
+   "G": 3.896
+  },
+  "makespan": 4.736,
+  "reps": [
+   4.741,
+   4.731
+  ],
+  "valid": true,
+  "p_cfg": 7,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": []
+}

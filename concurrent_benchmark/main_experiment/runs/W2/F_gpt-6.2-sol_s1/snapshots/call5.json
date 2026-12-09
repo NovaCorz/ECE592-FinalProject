@@ -1,0 +1,254 @@
+{
+ "records": [
+  {
+   "statement": "E limits reference makespan.",
+   "status": "supported",
+   "conditions": "p00/pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "E remains the critical path after P switches to full masking.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "G is the last finisher after moving from placement 8 to 5.",
+   "status": "supported",
+   "conditions": "All sites masked",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "Fencing site 3 shortened P and M runtimes.",
+   "status": "supported",
+   "conditions": "Placement 5, p15 versus p7",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "Fencing site 3 shortened P\u2019s measured runtime with both tested sibling arrangements.",
+   "status": "supported",
+   "conditions": "p07 versus p15 at placements 5 and 8",
+   "evidence": [
+    "#1",
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "by": "single@it5"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Input preparation contributes to the idle plaintext timing signal.",
+   "test": "Check whether memcpy reproduces the signal and alternative preparation attenuates it.",
+   "verdict": "supported",
+   "refs": [
+    "O0",
+    "E1"
+   ],
+   "reason": "Idle memcpy reproduced class separation. Uniform preparation attenuated the 64 B AES signal, while ustore attenuated both 16 KiB signals.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all sites at placement 8 speeds up P while E remains the last finisher.",
+   "expected": "P falls materially below 6.42 s while makespan stays near 6.95 s.",
+   "competing": "Changed package or memory pressure shifts E or G. Inspect per-job times for shifts beyond reported noise, then compare both mitigation settings at a second plac",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s. E remained last, and makespan changed by 0.6%.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "The idle 16 KiB signal depends on preparation under co-run conditions too.",
+   "test": "Compare default and ustore with identical buffers and randomized class order in the leading placement.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1"
+   ],
+   "reason": "The 16 KiB preparation comparison was idle.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 5, giving E its own core lowers makespan with all-mask P.",
+   "expected": "E and makespan fall relative to #1, with P and M finishing before G.",
+   "competing": "P and M contend on shared execution ports. Their individual times distinguish offsetting contention from an E improvement capped by G.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "E fell from 6.89 to 5.44 s, P and M finished before G, and makespan dropped 9.0%. P and M were also re-paired.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Placement 5 changes sensitivity to plaintext-associated timing differences.",
+   "test": "Compare batch and idle timing distributions, checking workload, record size, and preparation before attributing differences.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2"
+   ],
+   "reason": "Placement 5 has no co-run timing record.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 5, fencing site 3 slows P while shortening M\u2019s runtime.",
+   "expected": "P exceeds 4.05 s, M falls below 4.63 s beyond noise, and G remains critical.",
+   "competing": "If serialization mainly stalls P, M stays near 4.63 s. Matched job times distinguish these outcomes.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P sped up from 4.05 to 3.21 s. M also sped up and G remained critical.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "Placement 5 timing noise can obscure a small class-dependent delay.",
+   "test": "Check detection of the injected IMUL and verify workload, preparation, and record size.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E3"
+   ],
+   "reason": "The injected IMUL was detected while idle. Placement 5 lacks co-run sensitivity data.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Fencing site 3 slows P when alone, reversing the speedup with M.",
+   "expected": "P exceeds 2.46 s and E remains critical at placement 8.",
+   "competing": "If P speeds up at both placements, inspect a placement-independent code effect. Compare P deltas against noise.",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#4"
+   ],
+   "reason": "P fell from 2.46 to 2.35 s with site 3 fenced. E remained critical.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "Input classes may shift call time through frequency.",
+   "test": "Compare blocked class means for frequency and timing. Joint key/plaintext variation prevents attribution to either secret.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "Removing I from G\u2019s core reduces G\u2019s SMT contention enough to lower makespan.",
+   "expected": "G and makespan improve beyond noise versus #2, with E below 6.28 s.",
+   "competing": "Shared memory bandwidth may still limit G, or C+E contention may make E critical. Per-job times distinguish these outcomes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_plaintext place=5: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl5: unavailable: no measurement in this placement | W2 batch pl5: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it4",
+   "text": "timing_positive_control place=5: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl5: unavailable: no measurement in this placement | W2 batch pl5: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it5",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | W1 batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "O0"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

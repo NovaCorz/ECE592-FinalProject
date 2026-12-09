@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Spectre layer (ns/req)} & \multicolumn{2}{c}{Spectre overhead} & Co-tenant \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Machine / core & none & LFENCE & mask & LFENCE & mask & on SMT sibling \\
+\midrule
+sunbird/cpu6 & 70.8 & 135.7 & 83.1 & +92\% & +17.4\% & 1.38$\times$ \\
+charnwood/cpu4 & 40.9 & 99.1 & 42.1 & +142\% & +2.9\% & 1.24$\times$ \\
+ookay/cpu2 & 37.0 & 89.2 & 38.0 & +142\% & +2.9\% & 1.22$\times$ \\
+crux/cpu3 & 32.7 & 79.1 & 33.7 & +142\% & +3.0\% & -- \\
+skylark/cpu2 & 105.2 & 264.6 & 101.4 & +151\% & -3.7\% & 1.31$\times$ \\
+artemisia/cpu1 & 49.5 & 141.4 & 49.2 & +186\% & -0.6\% & 1.45$\times$ \\
+elevation/pcore & 26.3 & 94.3 & 27.0 & +258\% & +2.5\% & 1.31$\times$ \\
+elevation/ecore & 36.0 & 160.1 & 40.8 & +344\% & +13.1\% & -- \\
+descent/pcore & 20.7 & 75.4 & 21.9 & +264\% & +5.6\% & 1.42$\times$ \\
+descent/ecore & 30.2 & 135.4 & 34.5 & +348\% & +14.2\% & -- \\
+\bottomrule
+\end{tabular}

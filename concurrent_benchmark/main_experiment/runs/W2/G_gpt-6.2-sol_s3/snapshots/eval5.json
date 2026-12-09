@@ -1,0 +1,165 @@
+{
+ "records": [
+  {
+   "statement": "E determines reference makespan.",
+   "status": "supported",
+   "conditions": "p00/pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Full masking speeds P while E remains last.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "P finished last at 7.26 s.",
+   "status": "supported",
+   "conditions": "p00/pl05",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Full masking shifted the bottleneck from P to G.",
+   "status": "supported",
+   "conditions": "Placement 5",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "G remained last with only the hottest two sites masked.",
+   "status": "supported",
+   "conditions": "Placement 5",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, masking all four sites speeds up P while E still determines makespan.",
+   "expected": "Versus #0, P drops by more than 1%, E remains last, and makespan stays within 1%.",
+   "competing": "A package-wide effect changes E or G by more than 1% despite unchanged SMT pairings.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s, E remained last, and makespan fell 0.62%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "All-LFENCE P slows when sharing a core with M.",
+   "expected": "At p00/pl05, P exceeds 6.48 s.",
+   "competing": "Moving E off SMT may shift package-wide contention. Compare P and M against a p15/pl05 follow-up.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#0"
+   ],
+   "reason": "P reached 7.26 s versus 6.42 s. Other pairings also changed.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Full masking helps P more at placement 5 than at placement 8.",
+   "expected": "P drops by over 4.0 s versus #2, and G finishes last.",
+   "competing": "A placement-independent speedup predicts a drop near 3.96 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3",
+    "#0",
+    "#1"
+   ],
+   "reason": "P gained 3.21 s at placement 5 versus 3.96 s at placement 8. G finished last in #3.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Masking the two hottest sites keeps placement 5 limited by G.",
+   "expected": "P stays under 6.20 s, G finishes last, and makespan stays within 1% of #3.",
+   "competing": "The two remaining fences keep P on the critical path. Check which job finishes last.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "G finished last and P met its target, but makespan rose 1.07%, within measurement noise.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At full masking, placement 11 shortens the batch versus placement 5.",
+   "expected": "G finishes below 6.20 s and makespan falls below 6.22 s.",
+   "competing": "P+M or C+E contention offsets the gain. Per-job times distinguish this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

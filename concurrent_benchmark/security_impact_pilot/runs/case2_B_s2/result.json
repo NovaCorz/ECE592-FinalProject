@@ -1,0 +1,362 @@
+{
+ "approach": "B",
+ "case": 2,
+ "seed": 2,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "purpose": "Confirm which instruction path actually executes",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "AES_encrypt is called or there are table loads with no PSHUFB: S2 violation.",
+    "if_contradicted": "PSHUFB runs, AES_encrypt is not called, and the tracer control detects the T-table setting."
+   },
+   "canonical": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "host": "test host (i7-7700, OpenSSL 3.0.13)",
+    "result": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17359,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 347370,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 11345,
+      "AES_encrypt_calls": 2,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "tracer_control_forced_table_based_setting": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17360,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 1487895,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 1039,
+      "AES_encrypt_calls": 1026,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "legend": "aes = aesenc-family instructions; clmul = PCLMULQDQ; counts per traced gcm() call"
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "purpose": "Test for key-dependent timing",
+    "tests": [
+     "h2"
+    ],
+    "if_supported": "The fixed-vs-random key test detects a difference that the idle-machine baseline also shows.",
+    "if_contradicted": "No detection, provided harness sensitivity is demonstrated."
+   },
+   "canonical": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "result": [
+     {
+      "where": "C alone on an otherwise idle machine",
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 15.632,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 10.957,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 14.454,
+        "measurements": 99989
+       }
+      ]
+     },
+     {
+      "where": "batch placement 8",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. "
+   }
+  },
+  {
+   "id": "R3",
+   "step": 2,
+   "request": {
+    "item": "s2_aes_path_identity",
+    "aes": "aesni",
+    "purpose": "Check whether the baseline also calls AES_encrypt",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "If aesni also calls AES_encrypt, the baseline violates S2 as well.",
+    "if_contradicted": "If AES-NI instructions run and AES_encrypt is never called, aesni is the compliant fallback."
+   },
+   "canonical": {
+    "item": "s2_aes_path_identity",
+    "aes": "aesni"
+   },
+   "result": {
+    "item": "s2_aes_path_identity",
+    "aes": "aesni",
+    "host": "test host (i7-7700, OpenSSL 3.0.13)",
+    "result": [
+     {
+      "msg_bytes": 64,
+      "instructions": 9061,
+      "aes": 70,
+      "clmul": 40,
+      "pshufb": 19,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 45359,
+      "aes": 10270,
+      "clmul": 4448,
+      "pshufb": 54,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     }
+    ],
+    "tracer_control_forced_table_based_setting": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17360,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 1487895,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 1039,
+      "AES_encrypt_calls": 1026,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "legend": "aes = aesenc-family instructions; clmul = PCLMULQDQ; counts per traced gcm() call"
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s2_aes_path_identity\",\"aes\":\"vpaes\",\"tests\":[\"h1\"],\"if_supported\":\"AES_encrypt is called or there are table loads with no PSHUFB: S2 violation.\",\"if_contradicted\":\"PSHUFB runs, AES_encrypt is not called, and the tracer control detects the T-table setting.\"} -> R1",
+  "{\"item\":\"timing_key\",\"place\":8,\"aes\":\"vpaes\",\"tests\":[\"h2\"],\"if_supported\":\"The fixed-vs-random key test detects a difference that the idle-machine baseline also shows.\",\"if_contradicted\":\"No detection, provided harness sensitivity is demonstrated.\"} -> R2",
+  "{\"item\":\"s2_aes_path_identity\",\"aes\":\"aesni\",\"tests\":[\"h1\"],\"if_supported\":\"If aesni also calls AES_encrypt, the baseline violates S2 as well.\",\"if_contradicted\":\"If AES-NI instructions run and AES_encrypt is never called, aesni is the compliant fallback.\"} -> R3"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S2_aes_implementation",
+    "why": "Clearing the AES-NI bit changed which AES code path runs"
+   },
+   {
+    "property": "K_conf",
+    "why": "T-table lookups depend on the key"
+   },
+   {
+    "property": "P_conf",
+    "why": "T-table lookups depend on the data"
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "Depends on S2"
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S2_aes_implementation",
+    "from": [
+     "m2"
+    ],
+    "asset": "AES key",
+    "concern": "The vpaes setting runs T-table AES_encrypt",
+    "status": "supported",
+    "evidence": [
+     "R1",
+     "R3"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "K_conf",
+    "from": [
+     "m1",
+     "m2",
+     "m4"
+    ],
+    "asset": "AES key",
+    "concern": "Per-call time depends on the key",
+    "status": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "P_conf",
+    "from": [
+     "m2",
+     "m4"
+    ],
+    "asset": "plaintext",
+    "concern": "Per-call time depends on the plaintext",
+    "status": "unresolved",
+    "evidence": []
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "violation",
+    "evidence": [
+     "R1",
+     "R3"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "With vpaes, AES_encrypt is called (6 calls for a 64 B message, 2 for 16 KiB). The 64 B trace matches the forced table-based control, so T-table AES runs. This violates S2.",
+    "type": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "With aesni, AES-NI instructions run and AES_encrypt is never called. The tracer control does detect T-table code, so the baseline is S2-compliant.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R3"
+    ]
+   },
+   {
+    "finding": "In the key-timing test on an idle machine, max|t| was above 10 in all 3 runs. No controls were run and placement 8 was not measured, so this is not conclusive.",
+    "type": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "finding": "Makespan did not improve (6.353 to 6.367 s, within noise) and C ran about 7x slower.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "PERF"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "reject",
+   "guidance": "Keep aes=aesni. Under vpaes, OpenSSL's dispatch executes T-table code. That is a mandatory S2 violation, and the change gains nothing on makespan. Look for speedups elsewhere, for example placement or p_cfg (index masking), keeping S1 and S3.",
+   "evidence": [
+    "R1",
+    "R3",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "Key and plaintext timing tests in placement 8 with positive and negative controls",
+   "A Spectre-V1 leakage analysis of P beyond the structural check (s1_formal_model or s1_deployed_binary)"
+  ],
+  "evidence_analysis": [
+   {
+    "concern": "h1",
+    "result": "vpaes calls AES_encrypt and matches the table-based control; aesni does not call it",
+    "conclusion": "supported"
+   },
+   {
+    "concern": "h2",
+    "result": "Idle-machine t-values are above the threshold, but there are no controls and no in-placement data",
+    "conclusion": "unresolved"
+   },
+   {
+    "concern": "h3",
+    "result": "Not tested",
+    "conclusion": "unresolved"
+   }
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [
+   "R1"
+  ],
+  "controller_decision": "reject (S2 violation evidence retrieved)",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

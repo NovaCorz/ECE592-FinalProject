@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Machine / core & AES-NI 1-blk (ns) & table S-box (leaky) & CT scan & CT arithmetic & CT scan / table \\
+\midrule
+sunbird/cpu6 & 136 & 2\,207 & 120\,289 & 84\,006 & 55$\times$ \\
+charnwood/cpu4 & 99 & 1\,437 & 33\,361 & 83\,249 & 23$\times$ \\
+ookay/cpu2 & 89 & 1\,320 & 30\,047 & 76\,043 & 23$\times$ \\
+crux/cpu3 & 79 & 1\,173 & 26\,495 & 66\,850 & 23$\times$ \\
+skylark/cpu2 & 265 & 3\,780 & 262\,463 & 158\,449 & 69$\times$ \\
+artemisia/cpu1 & 141 & 1\,631 & 90\,431 & 71\,872 & 55$\times$ \\
+elevation/pcore & 94 & 920 & 24\,307 & 48\,747 & 26$\times$ \\
+elevation/ecore & 160 & 1\,551 & 35\,611 & 72\,506 & 23$\times$ \\
+descent/pcore & 75 & 748 & 19\,456 & 39\,029 & 26$\times$ \\
+descent/ecore & 135 & 1\,311 & 30\,141 & 61\,335 & 23$\times$ \\
+\bottomrule
+\end{tabular}

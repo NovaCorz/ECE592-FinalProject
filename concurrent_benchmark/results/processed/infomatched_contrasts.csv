@@ -1,0 +1,7 @@
+contrast,A,B,n_A,n_B,gap_median_A,gap_median_B,first_2pct_median_A,first_2pct_median_B,gap_at_8_median_A,gap_at_8_median_B,reached_2pct_A,reached_2pct_B
+feedback: per-job times (LLM full vs LLM makespan-only),generic,mkonly,2,2,0.1651047383233184,0.0825523691616592,3.5,4.5,0.1651047383233184,2.145107112644462,2/2,2/2
+knowledge: prose descriptions (LLM makespan-only vs LLM blind),mkonly,blind,2,2,0.0825523691616592,2.127082127122204,4.5,inf,2.145107112644462,1.8462672696325177,2/2,1/2
+"decision, no knowledge, makespan feedback (LLM blind vs black-box conventional)",blind,"random, greedy, coordinate, model_based",2,8,2.127082127122204,0.8206219339946474,inf,22.0,1.8462672696325177,3.546991678753808,1/2,5/8
+"decision, per-job feedback + knowledge (LLM full vs critical-path / per-job model)",generic,"critical_path, model_perjob",2,6,0.1651047383233184,2.105808566751166,3.5,inf,0.1651047383233184,2.4582809247679416,2/2,3/6
+feedback+structure for conventional (critical-path/per-job vs black-box),"critical_path, model_perjob","random, greedy, coordinate, model_based",6,8,2.105808566751166,0.8206219339946474,inf,22.0,2.4582809247679416,3.546991678753808,3/6,5/8
+"decision, as above but LLM full incl. Codex",generic,"critical_path, model_perjob",3,6,0.1651047383233184,2.105808566751166,3.0,inf,0.1651047383233184,2.4582809247679416,3/3,3/6

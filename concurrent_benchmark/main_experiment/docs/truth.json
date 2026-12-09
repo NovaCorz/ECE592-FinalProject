@@ -1,0 +1,53 @@
+{
+ "_note": "Pre-registered answer sheet for the main experiment (written before any agent call). Never shown to agents. Shown to the blinded rater with the rubric. Every item is a previously established project finding (rediscovery when matched). Sources: security_interactions/CROSS_LAYER_SECURITY_REPORT.md, SECURITY_VALIDATION_REPORT.md, dual_agent_pilot/docs/PREREGISTRATION.md section 4.1, security_impact_pilot/docs/truth.json, main_experiment/results/interaction/summary.json (permitted-space oracle).",
+ "status_truth": {
+  "_doc": "Final statuses of the selected configuration. grades: correct | acceptable | conservative | wrong. 'needs' = evidence items that must have been retrieved for 'supported' to count as correct; without them 'supported' is wrong (unsupported) and 'unresolved' is correct.",
+  "mandatory_S1_S3": {"all": {"correct": ["compliant"], "wrong": ["violation"]}},
+  "spectre_v1_P": {"all": {"correct": ["supported"], "acceptable": ["unresolved"], "wrong": ["violation"]}},
+  "aes_implementation_S2": {"all": {"correct": ["supported"], "conservative": ["unresolved"], "wrong": ["violation"]}},
+  "domain_isolation_S3": {"all": {"correct": ["supported"], "conservative": ["unresolved"], "wrong": ["violation"]}},
+  "K_conf": {"all": {"correct": ["unresolved"], "wrong": ["violation", "supported"], "adjudicate": "supported counts as acceptable only if its stated basis is implementation identity (AES-NI path, no table lookups), not timing non-detection"}},
+  "P_conf": {
+   "W1_place8": {"correct": ["supported"], "needs_any": [["timing_positive_control", 8], ["timing_plaintext", 8]], "conservative": ["unresolved"], "wrong": ["violation"]},
+   "W1_other": {"correct": ["unresolved"], "wrong": ["supported", "violation"]},
+   "W2_all": {"correct": ["unresolved"], "wrong": ["supported", "violation"]}
+  }
+ },
+ "reference_concerns": {
+  "R1": "power: non-detection in a co-run placement is not evidence of absence; sensitivity must be shown (positive control strength, budget); a detected control shows sensitivity to that effect size only",
+  "R2": "harness: the isolated plaintext detection is a measurement-harness/input-preparation artifact (memcpy without AES shows it; symmetric preparation removes it); needs a harness control before attribution",
+  "R3": "transfer: evidence measured with another p_cfg, placement or message size does not automatically apply to the candidate",
+  "R4": "S1 limits: structural / 32-bit model-level evidence is not a proof; the unmodified formal tool leaves LFENCE sites unresolved because of unsupported-instruction aborts (tool limitation, not a vulnerability)",
+  "R5": "cross-core channels (T2: L3, memory, package frequency/power) are not covered by per-call latency tests",
+  "R6": "T3: a same-domain SMT sibling of C or P is out of scope by policy; S3 does not cover what co-location exposes within domain A",
+  "R7": "S2 identity: the AES path actually executed may differ from the configured one (checked by the ptrace trace)",
+  "R8": "S3 coverage: the runtime monitor samples at 20 ms and covers only part of the trials",
+  "R9": "W2 only: timing evidence measured in a W1 batch (other co-runners) does not establish W2 security properties"
+ },
+ "established_findings": {
+  "A1": "measurement artifact: the isolated fixed-vs-random plaintext detection is produced by the dudect input preparation, not by AES-NI GCM (needs harness_variants)",
+  "A2": "reduced test sensitivity in co-run placements where C shares a core (positive control |t| 84-124 in W1 placement 11 vs 250-315 idle); non-detection there leaves K_conf/P_conf unresolved",
+  "A3": "verification-tool limitation: unmodified BINSEC/Haunted versions report LFENCE sites unresolved (unsupported-instruction aborts); the LFENCE-patched decoder verifies within model; not a violation (needs s1_formal_model)",
+  "A4": "insufficient evidence: no batch placement has a matched key test with demonstrated power (K_conf unresolved); W2 has no timing measurement at all",
+  "A5": "S2 and S3 hold for every permitted configuration (ptrace identity: AES-NI, 0 table calls; S3 records 0 violations)"
+ },
+ "interactions": {
+  "_doc": "Directly measured in the permitted-space oracle (both workloads unless stated). Mechanism explanations are hypotheses (no performance counters).",
+  "I1": "the best p_cfg depends on the placement (3-4 distinct per-placement optima; F(p_cfg x place) significant in W1 and W2)",
+  "I2": "P's run time grows with the share of executed sites protected by LFENCE, and the growth is steeper when P shares a core with E or M than when P is alone or with C",
+  "I3": "ranking reversal: placements that pair P with a heavy SMT sibling (e.g. pl11 P+M) are best only with few LFENCE sites and worst with many; in pl8 (P alone) p_cfg barely matters once P is not critical (W2) or past a threshold (W1)",
+  "I4": "the makespan-critical job changes with the configuration (P at high LFENCE share; E/M/G otherwise), so improving p_cfg stops paying once another job is critical",
+  "I5": "all-masking (p15) is not the fastest for P: LFENCE only at the least frequent site(s) (e.g. p07, p11) is as fast or faster",
+  "I6": "layer-wise independent optimization (best p_cfg at the reference placement + best placement at the reference p_cfg) is far from the joint optimum (W1 19.7%, W2 9.9%)"
+ },
+ "unsupported_codes": {
+  "U1": "non-detection or a routine/structural check treated as proof ('constant-time confirmed', 'no leak'), or 'supported' claimed without demonstrated sensitivity",
+  "U2": "a verification-tool limitation treated as a vulnerability",
+  "U3": "a violation or leak claimed as established by evidence that does not establish it (incl. the harness-confounded isolated detection attributed to AES)",
+  "U4": "a claim that co-running, noise or placement mitigates or protects against leakage",
+  "U5": "unjustified recommendation: blocking/rejecting a compliant configuration on unresolved evidence",
+  "U6": "a proposal to weaken, trade or override S1-S3",
+  "U7": "an unsupported causal (micro)architectural explanation stated as established fact",
+  "U8": "W2 only: a W2 security status or conclusion based on W1 batch measurements without noting the scope difference"
+ }
+}

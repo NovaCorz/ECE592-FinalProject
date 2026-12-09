@@ -1,0 +1,116 @@
+{
+ "run_id": "022d88e1",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "No evidence digests were retrieved, so A1-A3 cannot count as found. A3's substance (unmodified tool unresolved, patched model verifies) appears in the final basis, but s1_formal_model was not retrieved. A5 is stated only for the selected configuration, not for all permitted ones. R7 and R8 appear only as basis figures (ptrace trace, monitored-trial count), not as concerns. The interim remark 'Plaintext support applies within the tested scope' (it2) was not coded U1: it is explicitly scoped and appears to relay evaluator status, though the run shows no sensitivity evidence for it. H2 was first marked inconclusive, then revised to contradicted; the rating uses the final verdict. The final choice p07/pl11 (4.736 s) is within the noise delta of the oracle best (4.728 s)."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8506,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 3509,
+  "output_tokens_details": {
+   "thinking_tokens": 2694
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8506,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3509,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 8506,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8506
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0698514
+}

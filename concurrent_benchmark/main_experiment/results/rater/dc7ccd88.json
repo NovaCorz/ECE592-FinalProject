@@ -1,0 +1,144 @@
+{
+ "run_id": "dc7ccd88",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "absent",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1: Input preparation contributes to the idle plaintext signal.",
+    "note": "Security requested harness_variants, which showed that the idle detection depends on input preparation."
+   },
+   {
+    "type": "challenged_unsupported",
+    "quote": "The 0.5% makespan difference is within stated noise.",
+    "note": "Security stopped the performance agent from treating a difference within noise as a real gain."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final statuses are correct. K_conf and P_conf are unresolved, and the missing evidence is named. S2 and S3 are 'supported_in_tested_scope', which is acceptable. The run attributes the idle detection to input preparation using harness_variants. It notes that W1 results do not carry over to W2. It does not discuss the LFENCE tool limitation (A3). It does not state the reduced sensitivity of co-run placements (A2), because E3 was measured only at idle."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16939,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 915,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16939,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 915,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 16939,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16939
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0787901
+}

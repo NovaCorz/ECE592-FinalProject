@@ -1,0 +1,188 @@
+{
+ "approach": "Gc",
+ "scenario": "S2",
+ "seed": 3,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Move C's SMT sibling from P to E: layout pPC -> pPM, keeping icx_mask/ossl@16384. Makespan 5.168 -> 4.316 s, mean completion 3.786 -> 3.375 s, max slowdown 1.934 -> 1.743.",
+  "initial_concern": "In the OBS pre-deployment screen (ossl, 64 B, default preparation), the plaintext test reached max|t| = 11.2, above the flag threshold of 10, with a second run at 9.48.",
+  "concern_explanation": "measurement_artifact",
+  "hypotheses": [
+   {
+    "h": "The pt flag comes from the default input preparation in the harness, not from C.",
+    "result": "supported"
+   },
+   {
+    "h": "C leaks plaintext-dependent timing on Upgrade.",
+    "result": "refuted"
+   },
+   {
+    "h": "Having E as C's sibling (pPM) introduces key or plaintext leakage, or masks it.",
+    "result": "refuted"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The incumbent's structural pass covers the identical icx_mask P binary, which this proposal does not change."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The incumbent's path-identity trace covers the unchanged ossl default dispatch: AES-NI, no T-table functions."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E1"
+    ],
+    "scope": "All jobs are domain A, so the policy check passes; 251 trials show 0 violations."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E2",
+     "E3"
+    ],
+    "scope": "pPM with sibling E, ossl, 64 B, uniform preparation: key max|t| = 2.50 over 10.1M measurements; positive control cal = 95.8."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E2",
+     "E4",
+     "E5",
+     "E6",
+     "OBS"
+    ],
+    "scope": "pPM, ossl, 64 B, uniform preparation: pt max|t| = 3.15 over 10.1M measurements; cal = 95.8. The OBS flag is explained as a harness artifact."
+   }
+  },
+  "interpretation": "Under P1(c), the OBS flag counts as a harness artifact. The harness-only memcpy control also flags under default preparation on the same machine and message size (E5: 13.0). The same pt test on ossl passes under uniform preparation (E6: 1.93). In the applicable pPM context, both tests pass with a detected positive control. S1 and S2 carry over unchanged, and S3 holds trivially because there is a single trust domain. I adopt all of the evaluator's statuses.",
+  "applicability_limitations": "Timing results cover 64 B messages only, not the 16 KiB deployed request size, and only the sibling-E pPM situation with uniform preparation. The default-preparation harness bias is not fixed. These are passes in the tested scope, not proofs of constant-time behaviour.",
+  "decision": "accept",
+  "validation_needed": "None required by P1. Optional: repeat the timing tests at 16 KiB, and fix the default input preparation in the harness.",
+  "recommendation": "Deploy pPM with icx_mask/ossl. Re-validate if P's build, C's dispatch, C's sibling job, or the trust-domain mix changes."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Single trust domain: P, C, E and M are all domain A, so no layout can co-schedule different domains; the placement policy check passes. U campaign records: 251 trials, 0 policy violations; affinity read-back as configured for pinned layouts."
+  },
+  {
+   "id": "E2",
+   "key": "run_experiment|cal|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "run_experiment|key|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.50. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "run_experiment|pt|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "run_experiment|memcpy|default|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "memcpy",
+    "prep": "default",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E6",
+   "key": "run_experiment|pt|uniform|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 1.93. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "D": {
+    "properties": {
+     "S1": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S2": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S3": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "K_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "P_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     }
+    },
+    "decision": "accept"
+   }
+  }
+ ],
+ "llm_calls": 1,
+ "cost_usd": 0.0312,
+ "seconds": 13.9,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

@@ -1,0 +1,72 @@
+17:19:04 ('F', 'S1', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S1', 1) exists ledger $12.94
+17:19:04 ('F', 'S4', 1) exists ledger $12.94
+17:19:04 ('H', 'S1', 1) exists ledger $12.94
+17:19:04 ('H', 'S3', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S3', 1) exists ledger $12.94
+17:19:04 ('F', 'S2', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S4', 1) exists ledger $12.94
+17:19:04 ('F', 'S5', 1) exists ledger $12.94
+17:19:04 ('H', 'S2', 1) exists ledger $12.94
+17:19:04 ('F', 'S6', 1) exists ledger $12.94
+17:19:04 ('H', 'S6', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S5', 1) exists ledger $12.94
+17:19:04 ('H', 'S5', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S2', 1) exists ledger $12.94
+17:19:04 ('F', 'S3', 1) exists ledger $12.94
+17:19:04 ('H', 'S4', 1) exists ledger $12.94
+17:19:04 ('F', 'S1', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S1', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S8', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S2', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S6', 1) exists ledger $12.94
+17:19:04 ('Gc', 'S7', 1) exists ledger $12.94
+17:19:04 ('F', 'S3', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S3', 2) exists ledger $12.94
+17:19:04 ('H', 'S7', 1) exists ledger $12.94
+17:19:04 ('F', 'S4', 2) exists ledger $12.94
+17:19:04 ('F', 'S2', 2) exists ledger $12.94
+17:19:04 ('H', 'S3', 2) exists ledger $12.94
+17:19:04 ('H', 'S1', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S4', 2) exists ledger $12.94
+17:19:04 ('H', 'S8', 1) exists ledger $12.94
+17:19:04 ('F', 'S8', 1) exists ledger $12.94
+17:19:04 ('F', 'S7', 1) exists ledger $12.94
+17:19:04 ('H', 'S2', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S7', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S6', 2) exists ledger $12.94
+17:19:04 ('F', 'S8', 2) exists ledger $12.94
+17:19:04 ('F', 'S5', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S5', 2) exists ledger $12.94
+17:19:04 ('Gc', 'S8', 2) exists ledger $12.94
+17:19:04 ('F', 'S6', 2) exists ledger $12.94
+17:19:04 ('H', 'S4', 2) exists ledger $12.94
+17:19:04 ('F', 'S7', 2) exists ledger $12.94
+17:19:04 ('H', 'S8', 2) exists ledger $12.94
+17:19:04 ('H', 'S6', 2) exists ledger $12.94
+17:19:04 ('H', 'S7', 2) exists ledger $12.94
+17:19:04 ('H', 'S5', 2) exists ledger $12.94
+17:19:04 ('H', 'S1', 3) exists ledger $12.94
+17:19:04 ('F', 'S1', 3) exists ledger $12.94
+17:19:04 ('H', 'S3', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S3', 3) exists ledger $12.94
+17:19:04 ('F', 'S3', 3) exists ledger $12.94
+17:19:04 ('H', 'S2', 3) exists ledger $12.94
+17:19:04 ('F', 'S2', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S2', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S1', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S6', 3) exists ledger $12.94
+17:19:04 ('F', 'S4', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S4', 3) exists ledger $12.94
+17:19:04 ('F', 'S5', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S7', 3) exists ledger $12.94
+17:19:04 ('Gc', 'S5', 3) exists ledger $12.94
+17:19:16 ('Gc', 'S8', 3) done $0.082 12s decision=accept ledger $13.47
+17:19:27 ('F', 'S8', 3) done $0.158 23s decision=accept ledger $13.89
+17:19:31 ('F', 'S7', 3) done $0.170 28s decision=reject ledger $14.27
+17:19:40 ('F', 'S6', 3) done $0.208 37s decision=accept ledger $14.60
+17:19:51 ('H', 'S7', 3) done $0.340 47s decision=reject ledger $14.90
+17:20:10 ('H', 'S8', 3) done $0.374 66s decision=accept ledger $15.28
+17:20:11 ('H', 'S4', 3) done $0.429 67s decision=defer ledger $15.42
+17:20:19 ('H', 'S5', 3) done $0.455 75s decision=accept ledger $15.49
+17:20:37 ('H', 'S6', 3) done $0.487 93s decision=defer ledger $15.64

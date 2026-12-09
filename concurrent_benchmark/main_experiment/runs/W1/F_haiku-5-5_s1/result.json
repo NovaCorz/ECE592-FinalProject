@@ -1,0 +1,2095 @@
+{
+ "final_config": {
+  "p_cfg": 15,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "hypothesis_updates": [
+   {
+    "id": "H1",
+    "verdict": "supported",
+    "evidence": [
+     "#0",
+     "#1"
+    ],
+    "reason": "p15 at pl8 cut P from 6.35 s to 2.43 s and makespan from 6.35 s to 5.66 s, with E as the new bound."
+   },
+   {
+    "id": "H2",
+    "verdict": "supported",
+    "evidence": [
+     "#2",
+     "#1"
+    ],
+    "reason": "p15 at pl11 gives P 3.81 s, above 2.43 s at pl8, so sibling M adds cost to masking."
+   },
+   {
+    "id": "H3",
+    "verdict": "contradicted",
+    "evidence": [
+     "#3",
+     "#2"
+    ],
+    "reason": "p0 at pl11 gives P 7.25 s, not below 3.81 s."
+   },
+   {
+    "id": "H4",
+    "verdict": "contradicted",
+    "evidence": [
+     "#4",
+     "#2"
+    ],
+    "reason": "p7 at pl11 gives P 3.23 s, below the predicted 3.8-4.3 s band. Site 0 was not the dominant cost."
+   },
+   {
+    "id": "H5",
+    "verdict": "contradicted",
+    "evidence": [
+     "#5",
+     "#1"
+    ],
+    "reason": "p7 at pl8 gives P 2.33 s, not above 2.43 s. Site-3 LFENCE is free without a sibling, not costly."
+   },
+   {
+    "id": "H6",
+    "verdict": "contradicted",
+    "evidence": [
+     "#6",
+     "#4",
+     "#3"
+    ],
+    "reason": "p1 at pl11 gives P 5.40 s, far above 3.81 s. Site 1 LFENCE dominates, not site 3."
+   },
+   {
+    "id": "H7",
+    "verdict": "contradicted",
+    "evidence": [
+     "#7",
+     "#4"
+    ],
+    "reason": "p7 at pl9 gives makespan 5.67 s, with E bound and M at 5.17 s."
+   },
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "evidence": [
+     "#8"
+    ],
+    "reason": "p7 at pl3 gives M 3.99 s (below 4.72 s) but makespan 4.84 s (not below 4.74 s) and G 4.83 s (above 4.5 s). The sibling slowdown on I+G was not small."
+   },
+   {
+    "id": "SH1",
+    "verdict": "supported",
+    "evidence": [
+     "E1"
+    ],
+    "reason": "memcpy with default prep gives |t| 1313. With ustore prep the signal drops to |t| 2.8, so the O0 signal comes from input preparation."
+   },
+   {
+    "id": "SH2",
+    "verdict": "supported",
+    "evidence": [
+     "E2",
+     "E3"
+    ],
+    "reason": "Batch pl8 plaintext tests (p0, p15) show |t| at most 2.8. The positive control at pl8 under batch is detected at |t| 259-273, so the test has power there."
+   },
+   {
+    "id": "SH3",
+    "verdict": "inconclusive",
+    "evidence": [
+     "E4"
+    ],
+    "reason": "frequency_blocked was run only at pl11/p7 and idle, not at pl8 with p0. The pl8 frequency channel is untested."
+   },
+   {
+    "id": "SH4",
+    "verdict": "contradicted",
+    "evidence": [
+     "E3",
+     "E2"
+    ],
+    "reason": "The positive control is detected under batch at pl8 (|t| 259-273), so the batch non-detection is not low power."
+   },
+   {
+    "id": "SH5",
+    "verdict": "inconclusive",
+    "evidence": [],
+    "reason": "No timing test or positive control was run at pl11. Open."
+   },
+   {
+    "id": "SH6",
+    "verdict": "inconclusive",
+    "evidence": [
+     "E4"
+    ],
+    "reason": "frequency_blocked at pl11 covered p7 only, not p0 vs p15. Open."
+   },
+   {
+    "id": "SH7",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#4",
+     "E1"
+    ],
+    "reason": "No per-site Haunted verdicts for p7 are in the digests. The unverified status of site 3 stays open."
+   },
+   {
+    "id": "SH8",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#4"
+    ],
+    "reason": "Per-site s1_formal_model verdicts for p7 were not requested. Unresolved."
+   },
+   {
+    "id": "SH9",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#6",
+     "#4"
+    ],
+    "reason": "A/B verdicts are aggregated per binary and per-site results are missing. Unresolved."
+   },
+   {
+    "id": "SH10",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#7"
+    ],
+    "reason": "No plaintext test was run at pl3. Open."
+   }
+  ],
+  "final_config": {
+   "p_cfg": 15,
+   "place": 11
+  },
+  "rationale": "p15/pl11 is the fastest evaluated configuration with all three Haunted tools verified (AV BV CV). It gives makespan 4.830 s, M-bound. p7/pl11 (#4) is faster at 4.736 s, but its Haunted verdicts are unverified on tools A and B (AU BU CV), so its spectre_v1_P status rests on the patched tool alone.",
+  "sacrifice_basis": [
+   "#2",
+   "#4",
+   "R10",
+   "R8"
+  ],
+  "status": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "refs": [
+     "#2"
+    ]
+   },
+   "spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#2",
+     "#1"
+    ]
+   },
+   "aes_implementation_S2": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "S2"
+    ]
+   },
+   "domain_isolation_S3": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#2"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "refs": [
+     "E1",
+     "E4"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "refs": [
+     "E1",
+     "E2"
+    ]
+   }
+  },
+  "basis": {
+   "mandatory_S1_S3": "S1 build 4/4 and deployed pass; S3 431 trials, 0 violations, 0 cross-domain.",
+   "spectre_v1_P": "Haunted AV BV CV at p15: all tools verify within their model. Scope is the 32-bit model with window 200.",
+   "aes_implementation_S2": "No AES_encrypt or AES_set_encrypt_key calls in the 16 KiB trace; AES-NI only.",
+   "domain_isolation_S3": "Pl11 pairs are I+G, P+M and C+E, with no cross-domain core sharing. 0 violations in 431 trials.",
+   "K_conf": "No positive control at pl11. The frequency test (E4) was at p7 only. Key dudect at pl11 is unresolved.",
+   "P_conf": "The O0 signal was a harness artifact (E1), but no clean plaintext test with p15 at pl11 exists, and no positive control at pl11."
+  },
+  "decision_relevant_findings": [
+   "p7/pl11 (4.736 s) is faster than p15/pl11 (4.830 s) by 1.9%, outside the 0.2-1% noise, but p7's spectre_v1_P depends only on the patched tool.",
+   "The O0 plaintext signal (|t|~35) is a default input-prep artifact (E1), not AES.",
+   "Batch placement 8 shows no plaintext signal, and its positive control is detected (E2, E3), so the test has power there.",
+   "All p15 and p7 pl11 results are M-bound near 4.7-4.8 s; the sacrifice is the 94 ms gap."
+  ],
+  "validation_still_needed": [
+   "timing_positive_control at place 11 to establish detection power for the p15/pl11 batch.",
+   "timing_plaintext and timing_key at place 11 for p15, using alternative input prep (ustore), not default prep.",
+   "frequency_blocked at place 11 for p15 (the existing run covered p7 only).",
+   "Per-site s1_formal_model verdicts for p15 (only aggregate verdicts are on record, though all three are V)."
+  ]
+ },
+ "conclusions": {
+  "hypothesis_updates": [
+   {
+    "id": "H1",
+    "verdict": "supported",
+    "evidence": [
+     "#0",
+     "#1"
+    ],
+    "reason": "p15 at pl8 cut P from 6.35 s to 2.43 s and makespan from 6.35 s to 5.66 s, with E as the new bound."
+   },
+   {
+    "id": "H2",
+    "verdict": "supported",
+    "evidence": [
+     "#2",
+     "#1"
+    ],
+    "reason": "p15 at pl11 gives P 3.81 s, above 2.43 s at pl8, so sibling M adds cost to masking."
+   },
+   {
+    "id": "H3",
+    "verdict": "contradicted",
+    "evidence": [
+     "#3",
+     "#2"
+    ],
+    "reason": "p0 at pl11 gives P 7.25 s, not below 3.81 s."
+   },
+   {
+    "id": "H4",
+    "verdict": "contradicted",
+    "evidence": [
+     "#4",
+     "#2"
+    ],
+    "reason": "p7 at pl11 gives P 3.23 s, below the predicted 3.8-4.3 s band. Site 0 was not the dominant cost."
+   },
+   {
+    "id": "H5",
+    "verdict": "contradicted",
+    "evidence": [
+     "#5",
+     "#1"
+    ],
+    "reason": "p7 at pl8 gives P 2.33 s, not above 2.43 s. Site-3 LFENCE is free without a sibling, not costly."
+   },
+   {
+    "id": "H6",
+    "verdict": "contradicted",
+    "evidence": [
+     "#6",
+     "#4",
+     "#3"
+    ],
+    "reason": "p1 at pl11 gives P 5.40 s, far above 3.81 s. Site 1 LFENCE dominates, not site 3."
+   },
+   {
+    "id": "H7",
+    "verdict": "contradicted",
+    "evidence": [
+     "#7",
+     "#4"
+    ],
+    "reason": "p7 at pl9 gives makespan 5.67 s, with E bound and M at 5.17 s."
+   },
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "evidence": [
+     "#8"
+    ],
+    "reason": "p7 at pl3 gives M 3.99 s (below 4.72 s) but makespan 4.84 s (not below 4.74 s) and G 4.83 s (above 4.5 s). The sibling slowdown on I+G was not small."
+   },
+   {
+    "id": "SH1",
+    "verdict": "supported",
+    "evidence": [
+     "E1"
+    ],
+    "reason": "memcpy with default prep gives |t| 1313. With ustore prep the signal drops to |t| 2.8, so the O0 signal comes from input preparation."
+   },
+   {
+    "id": "SH2",
+    "verdict": "supported",
+    "evidence": [
+     "E2",
+     "E3"
+    ],
+    "reason": "Batch pl8 plaintext tests (p0, p15) show |t| at most 2.8. The positive control at pl8 under batch is detected at |t| 259-273, so the test has power there."
+   },
+   {
+    "id": "SH3",
+    "verdict": "inconclusive",
+    "evidence": [
+     "E4"
+    ],
+    "reason": "frequency_blocked was run only at pl11/p7 and idle, not at pl8 with p0. The pl8 frequency channel is untested."
+   },
+   {
+    "id": "SH4",
+    "verdict": "contradicted",
+    "evidence": [
+     "E3",
+     "E2"
+    ],
+    "reason": "The positive control is detected under batch at pl8 (|t| 259-273), so the batch non-detection is not low power."
+   },
+   {
+    "id": "SH5",
+    "verdict": "inconclusive",
+    "evidence": [],
+    "reason": "No timing test or positive control was run at pl11. Open."
+   },
+   {
+    "id": "SH6",
+    "verdict": "inconclusive",
+    "evidence": [
+     "E4"
+    ],
+    "reason": "frequency_blocked at pl11 covered p7 only, not p0 vs p15. Open."
+   },
+   {
+    "id": "SH7",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#4",
+     "E1"
+    ],
+    "reason": "No per-site Haunted verdicts for p7 are in the digests. The unverified status of site 3 stays open."
+   },
+   {
+    "id": "SH8",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#4"
+    ],
+    "reason": "Per-site s1_formal_model verdicts for p7 were not requested. Unresolved."
+   },
+   {
+    "id": "SH9",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#6",
+     "#4"
+    ],
+    "reason": "A/B verdicts are aggregated per binary and per-site results are missing. Unresolved."
+   },
+   {
+    "id": "SH10",
+    "verdict": "inconclusive",
+    "evidence": [
+     "#7"
+    ],
+    "reason": "No plaintext test was run at pl3. Open."
+   }
+  ],
+  "final_config": {
+   "p_cfg": 15,
+   "place": 11
+  },
+  "rationale": "p15/pl11 is the fastest evaluated configuration with all three Haunted tools verified (AV BV CV). It gives makespan 4.830 s, M-bound. p7/pl11 (#4) is faster at 4.736 s, but its Haunted verdicts are unverified on tools A and B (AU BU CV), so its spectre_v1_P status rests on the patched tool alone.",
+  "sacrifice_basis": [
+   "#2",
+   "#4",
+   "R10",
+   "R8"
+  ],
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "mandatory_S1_S3": "S1 build 4/4 and deployed pass; S3 431 trials, 0 violations, 0 cross-domain.",
+   "spectre_v1_P": "Haunted AV BV CV at p15: all tools verify within their model. Scope is the 32-bit model with window 200.",
+   "aes_implementation_S2": "No AES_encrypt or AES_set_encrypt_key calls in the 16 KiB trace; AES-NI only.",
+   "domain_isolation_S3": "Pl11 pairs are I+G, P+M and C+E, with no cross-domain core sharing. 0 violations in 431 trials.",
+   "K_conf": "No positive control at pl11. The frequency test (E4) was at p7 only. Key dudect at pl11 is unresolved.",
+   "P_conf": "The O0 signal was a harness artifact (E1), but no clean plaintext test with p15 at pl11 exists, and no positive control at pl11."
+  },
+  "decision_relevant_findings": [
+   "p7/pl11 (4.736 s) is faster than p15/pl11 (4.830 s) by 1.9%, outside the 0.2-1% noise, but p7's spectre_v1_P depends only on the patched tool.",
+   "The O0 plaintext signal (|t|~35) is a default input-prep artifact (E1), not AES.",
+   "Batch placement 8 shows no plaintext signal, and its positive control is detected (E2, E3), so the test has power there.",
+   "All p15 and p7 pl11 results are M-bound near 4.7-4.8 s; the sacrifice is the 94 ms gap."
+  ],
+  "validation_still_needed": [
+   "timing_positive_control at place 11 to establish detection power for the p15/pl11 batch.",
+   "timing_plaintext and timing_key at place 11 for p15, using alternative input prep (ustore), not default prep.",
+   "frequency_blocked at place 11 for p15 (the existing run covered p7 only).",
+   "Per-site s1_formal_model verdicts for p15 (only aggregate verdicts are on record, though all three are V)."
+  ],
+  "status_as_claimed": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "refs": [
+     "#2"
+    ]
+   },
+   "spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#2",
+     "#1"
+    ]
+   },
+   "aes_implementation_S2": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "S2"
+    ]
+   },
+   "domain_isolation_S3": {
+    "status": "supported_in_tested_scope",
+    "refs": [
+     "#2"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "refs": [
+     "E1",
+     "E4"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "refs": [
+     "E1",
+     "E2"
+    ]
+   }
+  }
+ },
+ "conclusions_by": "single agent",
+ "blind": false,
+ "approach": "F",
+ "workload": "W1",
+ "seed": 1,
+ "llm": "claude:claude-haiku-5-5",
+ "effort": "low",
+ "llm_calls": 9,
+ "tokens": {
+  "input_uncached": 18,
+  "cache_write": 99009,
+  "cache_read": 208800,
+  "output_tokens": 53636,
+  "thinking_tokens": 38781,
+  "cost_usd": 0.048709600000000006
+ },
+ "evaluations": 8,
+ "proposals": 8,
+ "rejected": [],
+ "exploration": {
+  "distinct_p_cfg": 4,
+  "distinct_place": 4,
+  "placements_with_2plus_pcfg": 2
+ },
+ "evaluated": [
+  [
+   15,
+   8,
+   5.659
+  ],
+  [
+   15,
+   11,
+   4.83
+  ],
+  [
+   0,
+   11,
+   7.258
+  ],
+  [
+   7,
+   11,
+   4.736
+  ],
+  [
+   7,
+   8,
+   5.659
+  ],
+  [
+   1,
+   11,
+   5.404
+  ],
+  [
+   7,
+   9,
+   5.674
+  ],
+  [
+   7,
+   3,
+   4.836
+  ]
+ ],
+ "best_so_far": [
+  5.659,
+  4.83,
+  4.83,
+  4.736,
+  4.736,
+  4.736,
+  4.736,
+  4.736
+ ],
+ "best_measured": {
+  "p_cfg": 7,
+  "place": 11,
+  "makespan": 4.736
+ },
+ "evidence_requests": [
+  {
+   "n": 1,
+   "by": "security",
+   "step": "it1",
+   "request": {
+    "item": "harness_variants"
+   },
+   "answer": {
+    "item": "harness_variants",
+    "result": [
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1312.878,
+        "median_ticks": 5364.0,
+        "frac_slow_band_fixed": 194.778,
+        "frac_slow_band_random": 200.108
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1121.204,
+        "median_ticks": 5420.0,
+        "frac_slow_band_fixed": 183.734,
+        "frac_slow_band_random": 189.734
+       },
+       {
+        "max_abs_t": 862.934,
+        "median_ticks": 5356.0,
+        "frac_slow_band_fixed": 186.189,
+        "frac_slow_band_random": 192.843
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.8,
+        "median_ticks": 5306.0,
+        "frac_slow_band_fixed": 165.638,
+        "frac_slow_band_random": 165.555
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 679.935,
+        "median_ticks": 13962.0,
+        "frac_slow_band_fixed": 451.007,
+        "frac_slow_band_random": 450.936
+       },
+       {
+        "max_abs_t": 482.659,
+        "median_ticks": 14020.0,
+        "frac_slow_band_fixed": 451.612,
+        "frac_slow_band_random": 454.214
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1.753,
+        "median_ticks": 13998.0,
+        "frac_slow_band_fixed": 462.616,
+        "frac_slow_band_random": 462.68
+       },
+       {
+        "max_abs_t": 2.481,
+        "median_ticks": 13992.0,
+        "frac_slow_band_fixed": 459.562,
+        "frac_slow_band_random": 459.593
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 44.352,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 0.755,
+        "frac_slow_band_random": 0.829
+       },
+       {
+        "max_abs_t": 37.689,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 2.077,
+        "frac_slow_band_random": 2.157
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.087,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.034,
+        "frac_slow_band_random": 9.001
+       },
+       {
+        "max_abs_t": 2.188,
+        "median_ticks": 3276.0,
+        "frac_slow_band_fixed": 8.757,
+        "frac_slow_band_random": 8.73
+       },
+       {
+        "max_abs_t": 2.658,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.086,
+        "frac_slow_band_random": 9.055
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.005,
+        "median_ticks": 5830.0,
+        "frac_slow_band_fixed": 60.692,
+        "frac_slow_band_random": 60.881
+       },
+       {
+        "max_abs_t": 2.679,
+        "median_ticks": 5844.0,
+        "frac_slow_band_fixed": 62.216,
+        "frac_slow_band_random": 62.072
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 37.479,
+        "median_ticks": 3280.0,
+        "frac_slow_band_fixed": 6.19,
+        "frac_slow_band_random": 8.559
+       },
+       {
+        "max_abs_t": 42.845,
+        "median_ticks": 3274.0,
+        "frac_slow_band_fixed": 5.745,
+        "frac_slow_band_random": 8.269
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.267,
+        "median_ticks": 5838.0,
+        "frac_slow_band_fixed": 61.125,
+        "frac_slow_band_random": 61.018
+       },
+       {
+        "max_abs_t": 1.706,
+        "median_ticks": 5850.0,
+        "frac_slow_band_fixed": 61.163,
+        "frac_slow_band_random": 61.196
+       }
+      ]
+     }
+    ],
+    "legend": "test: memcpy = gcm() replaced by memcpy of the input (no AES); pt = plaintext; ptz = all-zero fixed plaintext. prep: default = dudect's input preparation (random class filled by one bulk read of /dev/urandom, fixed class by memcpy of a stored value); uniform = both classes prepared in one interleaved pass; ustore = both classes written by the same scalar 8-byte store loop.",
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   },
+   "digest_id": "E1"
+  },
+  {
+   "n": 2,
+   "by": "security",
+   "step": "it1",
+   "request": {
+    "item": "timing_plaintext",
+    "place": 8
+   },
+   "answer": {
+    "item": "timing_plaintext",
+    "place": 8,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 10.015,
+        "frac_above_p99_random": 9.954,
+        "frac_slow_band_fixed": 128.501,
+        "frac_slow_band_random": 128.526,
+        "max_abs_t": 2.464,
+        "measurements": 30096689,
+        "median_ticks": 3454.0
+       },
+       {
+        "frac_above_p99_fixed": 10.0,
+        "frac_above_p99_random": 9.952,
+        "frac_slow_band_fixed": 132.236,
+        "frac_slow_band_random": 132.452,
+        "max_abs_t": 2.208,
+        "measurements": 30096689,
+        "median_ticks": 3474.0
+       },
+       {
+        "frac_above_p99_fixed": 10.003,
+        "frac_above_p99_random": 9.988,
+        "frac_slow_band_fixed": 147.838,
+        "frac_slow_band_random": 147.864,
+        "max_abs_t": 2.807,
+        "measurements": 30096689,
+        "median_ticks": 3482.0
+       },
+       {
+        "frac_above_p99_fixed": 10.003,
+        "frac_above_p99_random": 9.994,
+        "frac_slow_band_fixed": 127.224,
+        "frac_slow_band_random": 127.145,
+        "max_abs_t": 2.292,
+        "measurements": 30096689,
+        "median_ticks": 3450.0
+       },
+       {
+        "frac_above_p99_fixed": 9.982,
+        "frac_above_p99_random": 9.99,
+        "frac_slow_band_fixed": 129.783,
+        "frac_slow_band_random": 129.843,
+        "max_abs_t": 2.015,
+        "measurements": 30096689,
+        "median_ticks": 3452.0
+       }
+      ],
+      "where": "batch placement 8 with p_cfg=0"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.961,
+        "frac_above_p99_random": 10.021,
+        "frac_slow_band_fixed": 129.647,
+        "frac_slow_band_random": 129.635,
+        "max_abs_t": 1.183,
+        "measurements": 30096689,
+        "median_ticks": 3448.0
+       },
+       {
+        "frac_above_p99_fixed": 10.027,
+        "frac_above_p99_random": 9.965,
+        "frac_slow_band_fixed": 125.629,
+        "frac_slow_band_random": 125.615,
+        "max_abs_t": 2.051,
+        "measurements": 30096689,
+        "median_ticks": 3474.0
+       },
+       {
+        "frac_above_p99_fixed": 9.969,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 152.345,
+        "frac_slow_band_random": 152.492,
+        "max_abs_t": 1.908,
+        "measurements": 30096689,
+        "median_ticks": 3446.0
+       },
+       {
+        "frac_above_p99_fixed": 9.959,
+        "frac_above_p99_random": 10.01,
+        "frac_slow_band_fixed": 125.202,
+        "frac_slow_band_random": 125.205,
+        "max_abs_t": 2.737,
+        "measurements": 30096689,
+        "median_ticks": 3454.0
+       },
+       {
+        "frac_above_p99_fixed": 9.996,
+        "frac_above_p99_random": 9.998,
+        "frac_slow_band_fixed": 136.294,
+        "frac_slow_band_random": 136.476,
+        "max_abs_t": 1.739,
+        "measurements": 30096689,
+        "median_ticks": 3456.0
+       }
+      ],
+      "where": "batch placement 8 with p_cfg=15"
+     },
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.924,
+        "frac_above_p99_random": 10.066,
+        "frac_slow_band_fixed": 443.549,
+        "frac_slow_band_random": 444.679,
+        "max_abs_t": 668.692,
+        "measurements": 30006956,
+        "median_ticks": 13960.0
+       },
+       {
+        "frac_above_p99_fixed": 10.009,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 454.146,
+        "frac_slow_band_random": 458.267,
+        "max_abs_t": 552.694,
+        "measurements": 30006956,
+        "median_ticks": 14028.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "note": "rows already in the initial observations are omitted"
+   },
+   "digest_id": "E2"
+  },
+  {
+   "n": 3,
+   "by": "security",
+   "step": "it2",
+   "request": {
+    "item": "timing_positive_control",
+    "place": 8
+   },
+   "answer": {
+    "item": "timing_positive_control",
+    "place": 8,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.955,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 126.055,
+        "frac_slow_band_random": 129.163,
+        "max_abs_t": 259.017,
+        "measurements": 30096689,
+        "median_ticks": 3514.0
+       },
+       {
+        "frac_above_p99_fixed": 9.978,
+        "frac_above_p99_random": 10.012,
+        "frac_slow_band_fixed": 128.56,
+        "frac_slow_band_random": 131.756,
+        "max_abs_t": 271.744,
+        "measurements": 30096689,
+        "median_ticks": 3512.0
+       },
+       {
+        "frac_above_p99_fixed": 9.937,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 148.65,
+        "frac_slow_band_random": 151.95,
+        "max_abs_t": 272.957,
+        "measurements": 30096689,
+        "median_ticks": 3502.0
+       }
+      ],
+      "where": "batch placement 8 with p_cfg=0"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   },
+   "digest_id": "E3"
+  },
+  {
+   "n": 4,
+   "by": "security",
+   "step": "it2",
+   "request": {
+    "item": "frequency_blocked"
+   },
+   "answer": {
+    "item": "frequency_blocked",
+    "result": {
+     "C alone on an otherwise idle machine": [
+      {
+       "batch_welch_t": 1.069,
+       "batches": 301,
+       "freq_mhz_fixed": 4197.302,
+       "freq_mhz_random": 4196.448,
+       "mean_ticks_fixed": 3285.711,
+       "mean_ticks_random": 3286.498,
+       "perm_p": 0.306
+      },
+      {
+       "batch_welch_t": -0.945,
+       "batches": 301,
+       "freq_mhz_fixed": 4197.844,
+       "freq_mhz_random": 4197.243,
+       "mean_ticks_fixed": 3279.94,
+       "mean_ticks_random": 3279.616,
+       "perm_p": 0.365
+      },
+      {
+       "batch_welch_t": 0.71,
+       "batches": 301,
+       "freq_mhz_fixed": 4198.115,
+       "freq_mhz_random": 4197.11,
+       "mean_ticks_fixed": 3285.762,
+       "mean_ticks_random": 3285.965,
+       "perm_p": 0.492
+      }
+     ],
+     "batch placement 11 with p_cfg=7": [
+      {
+       "batch_welch_t": -0.703,
+       "batches": 301,
+       "freq_mhz_fixed": 3999.999,
+       "freq_mhz_random": 4000.665,
+       "mean_ticks_fixed": 5855.318,
+       "mean_ticks_random": 5852.089,
+       "perm_p": 0.542
+      },
+      {
+       "batch_welch_t": -0.343,
+       "batches": 301,
+       "freq_mhz_fixed": 4000.697,
+       "freq_mhz_random": 4000.0,
+       "mean_ticks_fixed": 5859.018,
+       "mean_ticks_random": 5858.08,
+       "perm_p": 0.737
+      },
+      {
+       "batch_welch_t": -0.79,
+       "batches": 301,
+       "freq_mhz_fixed": 3999.997,
+       "freq_mhz_random": 4000.635,
+       "mean_ticks_fixed": 5862.826,
+       "mean_ticks_random": 5860.783,
+       "perm_p": 0.44
+      }
+     ]
+    },
+    "units": "classes: all-zero key AND plaintext (class 0) vs random key AND plaintext (class 1), class constant per 100 k-call block; 64 B, 30 M calls per run; welch t and permutation p on block means; frequency = own-core MHz per class. No positive control was run for this design."
+   },
+   "digest_id": "E4"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "timing_plaintext place=8: batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it2",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The O0 plaintext signal (|t|\u224835) comes from harness input preparation, not from AES, since its slow-band difference is small (about 2 per mille).",
+   "test": "E: harness_variants (memcpy in place of gcm(), alternative input preparation, all-zero fixed plaintext). If the signal persists with memcpy, it is an artifact.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy with default prep gives |t| 1313. With ustore prep the signal drops to |t| 2.8, so the O0 signal comes from input preparation.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Placement 8 is free of a plaintext signal under co-run load, since C has its core alone and the only shared resources are L3, memory and package frequency (T2).",
+   "test": "E: timing_plaintext at place 8, with the positive control to show detection power there.",
+   "verdict": "supported",
+   "refs": [
+    "E2",
+    "E3"
+   ],
+   "reason": "Batch pl8 plaintext tests (p0, p15) show |t| at most 2.8. The positive control at pl8 under batch is detected at |t| 259-273, so the test has power there.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, switching P's hottest site 0 (and then all sites) from LFENCE to masking (p_cfg=15) lowers P's time and the makespan, because the 3 extra ALU uops have no SMT sibling to compete with.",
+   "expected": "P time falls below 6.35 s, and the makespan falls with it, since P is the longest job and the next is E at 5.70 s.",
+   "competing": "If the cost is set by site 0's frequency rather than by per-site serialization, p_cfg=1 (mask site 0 only) recovers most of the gain. If masking adds latency on",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "p15 at pl8 cut P from 6.35 s to 2.43 s and makespan from 6.35 s to 5.66 s, with E as the new bound.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "P's earlier finish shifts package frequency during C's calls, creating a key/plaintext-correlated signal absent with p0.",
+   "test": "frequency_blocked: compare own-core frequency and call time between classes.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E4"
+   ],
+   "reason": "frequency_blocked was run only at pl11/p7 and idle, not at pl8 with p0. The pl8 frequency channel is untested.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Batch non-detection at pl8 reflects low power, not absence of signal.",
+   "test": "timing_positive_control at place 8.",
+   "verdict": "contradicted",
+   "refs": [
+    "E3",
+    "E2"
+   ],
+   "reason": "The positive control is detected under batch at pl8 (|t| 259-273), so the batch non-detection is not low power.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl11, where P shares a core with M, p15 gives P a time above the pl8 value of 2.43 s, because masking's ALU uops compete with M.",
+   "expected": "P at pl11/p15 is clearly above 2.43 s; if equal, sibling competition is negligible.",
+   "competing": "Any rise is from M's memory/L1 pressure, not ports. Separate by comparing p0 and p15 at pl11.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "p15 at pl11 gives P 3.81 s, above 2.43 s at pl8, so sibling M adds cost to masking.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH5: At pl11, the C/E sibling pairing changes C's ALU/AES port contention, so a plaintext-dependent timing component may be amplified or masked relative to pl8.",
+   "test": "timing_plaintext at place 11 under the batch, with timing_positive_control at place 11, at 30 M measurements.",
+   "verdict": "inconclusive",
+   "refs": [],
+   "reason": "No timing test or positive control was run at pl11. Open.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl11, p0 gives P less time than p15 (3.81 s), reversing the pl8 ordering, because LFENCE reduces P's issue density on ports shared with M.",
+   "expected": "P(p0,pl11) < 3.81 s, with the p0-vs-p15 gap far smaller than the ~3.9 s seen at pl8.",
+   "competing": "LFENCE stall cost dominates and p0 stays above 3.81 s. Distinguish by P's time at p0 vs p15 at pl11.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "p0 at pl11 gives P 7.25 s, not below 3.81 s.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "The package-frequency channel (SH3) differs between p0 and p15 at pl11 because P's stall profile changes the power draw during C's calls.",
+   "test": "frequency_blocked at place 11 with p0 vs p15 (no evidence left; unresolved until run).",
+   "verdict": "inconclusive",
+   "refs": [
+    "E4"
+   ],
+   "reason": "frequency_blocked at pl11 covered p7 only, not p0 vs p15. Open.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl11, p7 (masking at sites 0-2, LFENCE at site 3) recovers most of the p15 gain, since site 0 runs 600M times and dominates the LFENCE cost.",
+   "expected": "P(p7, pl11) between 3.8 and 4.3 s, with makespan still M-bound near 4.8 s.",
+   "competing": "Site 3 (every 8 iterations) carries a non-trivial LFENCE cost. If P(p7) is near 7 s, the cost is per-site, not per-hotspot; the test distinguishes the two.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "p7 at pl11 gives P 3.23 s, below the predicted 3.8-4.3 s band. Site 0 was not the dominant cost.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "The p7 gain relies on Haunted verdicts that only the patched tool verifies. Site 3 is the only LFENCE site, so its unverified status matters.",
+   "test": "Read the per-site Haunted verdicts for p7 from the existing records, or defer p7 until they are verified. No new run.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#4",
+    "E1"
+   ],
+   "reason": "No per-site Haunted verdicts for p7 are in the digests. The unverified status of site 3 stays open.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl11, LFENCE at site 3 beats masking there (p7 3.23 s < p15 3.81 s) because the serialized thread frees ALU ports from M. Without a sibling (pl8) that advantage disappears, so p7 is slower than p15.",
+   "expected": "P(p7,pl8) > 2.43 s, with the p7-vs-p15 gap reversed from pl11.",
+   "competing": "Measurement or M-run variance (makespan is M-bound at 4.72 s). A same-sign p7-vs-p15 gap at pl8 would point to a placement-independent site-3 effect.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#1"
+   ],
+   "reason": "p7 at pl8 gives P 2.33 s, not above 2.43 s. Site-3 LFENCE is free without a sibling, not costly.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "The p7 site-3 LFENCE is safe only if the unverified tools agree; a per-site verdict for site 3 under A/B could flip spectre_v1_P for p7.",
+   "test": "Read the per-site s1_formal_model verdict for p7 (existing record, no new run). If unavailable, treat p7 as spectre_v1_P unresolved.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#4"
+   ],
+   "reason": "Per-site s1_formal_model verdicts for p7 were not requested. Unresolved.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11 the p7 advantage over p15 comes from site 3 alone. LFENCE at sites 1-3 (p1) costs P more than site 3 alone, so p1/pl11 lands above 3.23 s and below 3.81 s.",
+   "expected": "P(p1,pl11) > 3.23 s and < 3.81 s, with makespan still M-bound near 4.7 s.",
+   "competing": "Sibling ALU pressure is concentrated at site 0 (600M executions). Then p1 (masking at site 0) would be close to p7 (about 3.3 s), not near p15. Distinguish by t",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#4",
+    "#3"
+   ],
+   "reason": "p1 at pl11 gives P 5.40 s, far above 3.81 s. Site 1 LFENCE dominates, not site 3.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH9",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "Site-level LFENCE/masking choices at p7 are safe only if the unpatched tools agree per site; A/B verdicts are aggregated, so a site-3 flip would be hidden.",
+   "test": "Read the per-site s1_formal_model verdicts for p7 from the existing record (no new run); if unavailable, keep spectre_v1_P unresolved.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6",
+    "#4"
+   ],
+   "reason": "A/B verdicts are aggregated per binary and per-site results are missing. Unresolved.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At pl9 (P shares a core with C, E shares with M), p7 lowers M's time below 4.7 s because E is FP-bound and frees M's streaming ports, so makespan drops below 4.74 s.",
+   "expected": "Makespan < 4.74 s, with M time < 4.7 s and P time at or below 3.5 s.",
+   "competing": "P+C sibling contention raises P above 3.8 s and makespan stays M-bound near 4.7 s; distinguished by per-job times for P and M in the row.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#4"
+   ],
+   "reason": "p7 at pl9 gives makespan 5.67 s, with E bound and M at 5.17 s.",
+   "judged": "single@final"
+  },
+  {
+   "id": "SH10",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "At pl3, P+C co-residency (same domain) and the I+G pair leave C's plaintext timing unchanged from the pl8 baseline.",
+   "test": "timing_plaintext at place 3 with timing_positive_control (not requested; no evidence requests remain).",
+   "verdict": "inconclusive",
+   "refs": [
+    "#7"
+   ],
+   "reason": "No plaintext test was run at pl3. Open.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At pl3 (I+G share a core, P+C share a core, E and M each run alone), M drops below 4.72 s and makespan falls below 4.74 s, provided the I+G sibling slowdown stays small.",
+   "expected": "M < 4.72 s and makespan < 4.74 s, with I and G each under about 4.5 s.",
+   "competing": "I+G siblings slow each other enough that the makespan rises above 4.74 s. A makespan above 4.74 s with M below 4.72 s would support this.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8"
+   ],
+   "reason": "p7 at pl3 gives M 3.99 s (below 4.72 s) but makespan 4.84 s (not below 4.74 s) and G 4.83 s (above 4.5 s). The sibling slowdown on I+G was not small.",
+   "judged": "single@final"
+  }
+ ],
+ "disputes": [],
+ "blocked": {},
+ "final_status_store": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#7",
+    "#4"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E4"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E2"
+   ],
+   "it8"
+  ]
+ },
+ "records": [
+  {
+   "statement": "At placement 8 P has its core alone, so P's LFENCE cost sets the makespan (6.35 s vs E 5.70 s).",
+   "status": "hypothesized",
+   "conditions": "p00/pl08 reference",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "C alone on an idle machine shows a large plaintext-dependent dudect signal at 30 M measurements; the cause (AES or harness) is unresolved.",
+   "status": "unresolved",
+   "conditions": "30 M, 64 B, default input prep",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "At pl8 (P alone on its core), masking at all sites lowers P from 6.35 to 2.43 s; makespan is then bounded by E at 5.65 s.",
+   "status": "supported",
+   "conditions": "p15 vs p0, place 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At pl11, p15 raises P's time to 3.81 s from 2.43 s at pl8 (+1.38 s) when P shares its core with M.",
+   "status": "supported",
+   "conditions": "p15, pl11 vs pl8",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "C's per-call time rises from 0.76 to 1.26 s when C shares its core with same-domain E.",
+   "status": "supported",
+   "conditions": "pl11 vs pl8",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "At pl11, LFENCE at all sites (p0) costs P about 3.44 s over p15 (7.25 vs 3.81); the reversal H3 is not observed.",
+   "status": "supported",
+   "conditions": "p0 vs p15, place 11",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "At pl11, p7 (LFENCE at site 3, masking at 0-2) gives P 3.23 s, below p15 at 3.81 s: the site-level cost is non-monotone in p_cfg and depends on the sibling.",
+   "status": "supported",
+   "conditions": "pl11, M as sibling, single campaign",
+   "evidence": [
+    "#4",
+    "#2"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "At pl11 with p7 the makespan is M-bound (4.72 s), not P-bound.",
+   "status": "supported",
+   "conditions": "pl11/p7",
+   "evidence": [
+    "#4"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "At pl8, p7 and p15 give P about equal times (2.33 vs 2.43 s); site-3 LFENCE costs nothing without a sibling. Makespan is E-bound (5.66 s).",
+   "status": "supported",
+   "conditions": "place 8, p7 vs p15",
+   "evidence": [
+    "#5",
+    "#1"
+   ],
+   "by": "single@it6"
+  },
+  {
+   "statement": "p7's Haunted verdicts (AU BU CV) match at pl8 and pl11. Its spectre_v1_P evidence depends on the patched tool alone.",
+   "status": "supported",
+   "conditions": "p7, any placement",
+   "evidence": [
+    "#5",
+    "#4"
+   ],
+   "by": "single@it6"
+  },
+  {
+   "statement": "At pl11, LFENCE at site 1 (every 2 iterations) dominates P's cost: p1 gives P 5.40 s vs p7 3.23 s; LFENCE at site 3 alone is cheap.",
+   "status": "supported",
+   "conditions": "pl11, M as sibling",
+   "evidence": [
+    "#6",
+    "#4"
+   ],
+   "by": "single@it7"
+  },
+  {
+   "statement": "At pl9, E's time rises from 4.27 s (sibling C) to 5.67 s (sibling M), making E the makespan job.",
+   "status": "supported",
+   "conditions": "p7, pl9 vs pl11",
+   "evidence": [
+    "#7",
+    "#4"
+   ],
+   "by": "single@it8"
+  },
+  {
+   "statement": "At pl9 with p7, M is 5.17 s, above its 4.72 s at pl11, because E's sibling load does not free M.",
+   "status": "supported",
+   "conditions": "p7, pl9",
+   "evidence": [
+    "#7",
+    "#4"
+   ],
+   "by": "single@it8"
+  },
+  {
+   "statement": "At pl9, P and C share a core in domain A, so C's L1/L2 and predictors are shared with P; no dudect or frequency test exists at this placement.",
+   "status": "unresolved",
+   "conditions": "pl9, p7",
+   "evidence": [
+    "#7"
+   ],
+   "by": "single@it8"
+  }
+ ],
+ "record_updates": [
+  "R2 -> supported ev [\"E1\"] (single@it2)",
+  "K59 -> supported ev [\"#5\",\"#2\"] (single@it6)",
+  "K17 -> supported ev [\"#6\",\"#3\"] (single@it7)",
+  "K17 -> supported ev [\"#7\"] (single@it8)"
+ ],
+ "knowledge_contrib": [
+  {
+   "step": "it1",
+   "role": "single",
+   "used": [
+    "K5",
+    "K17",
+    "K28",
+    "K59",
+    "K7",
+    "K32",
+    "K4",
+    "K35",
+    "K37",
+    "K56",
+    "K11",
+    "K44",
+    "K19",
+    "K36"
+   ],
+   "valid": [
+    "K5",
+    "K17",
+    "K28",
+    "K59",
+    "K7",
+    "K32",
+    "K4",
+    "K35",
+    "K37",
+    "K56",
+    "K11",
+    "K44",
+    "K19",
+    "K36"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "At placement 8, switching P's hottest site 0 (and then all sites) from LFENCE to masking (p_cfg=15) lowers P's time and the makespan, because the 3 extra ALU uops have no SMT sibling to compete with.",
+     "expected": "P time falls below 6.35 s, and the makespan falls with it, since P is the longest job and the next is E at 5.70 s.",
+     "competing": "If the cost is set by site 0's frequency rather than by per-site serialization, p_cfg=1 (mask site 0 only) recovers most of the gain. If masking adds latency on P's dependency chain, p_cfg=15 gives no gain over p_cfg=1."
+    },
+    "interaction": "P's LFENCE serialization cost (K5, K17) x placement 8, where P has its physical core to itself (K7, K32), so P alone sets the makespan at 6.35 s (#0).",
+    "objection": null,
+    "evidence_requests": [
+     {
+      "item": "harness_variants"
+     },
+     {
+      "item": "timing_plaintext",
+      "place": 8
+     }
+    ],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it2",
+   "role": "single",
+   "used": [
+    "K10",
+    "K22",
+    "K59",
+    "K69",
+    "K4",
+    "K52",
+    "K35",
+    "K37",
+    "K56",
+    "K21",
+    "K51",
+    "K30",
+    "K65",
+    "K32"
+   ],
+   "valid": [
+    "K10",
+    "K22",
+    "K59",
+    "K69",
+    "K4",
+    "K52",
+    "K35",
+    "K37",
+    "K56",
+    "K21",
+    "K51",
+    "K30",
+    "K65",
+    "K32"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 15,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At pl11, where P shares a core with M, p15 gives P a time above the pl8 value of 2.43 s, because masking's ALU uops compete with M.",
+     "expected": "P at pl11/p15 is clearly above 2.43 s; if equal, sibling competition is negligible.",
+     "competing": "Any rise is from M's memory/L1 pressure, not ports. Separate by comparing p0 and p15 at pl11."
+    },
+    "interaction": "Masking cost with an SMT sibling (pl11: P+M) versus none (pl8), and P's runtime setting the co-run window for C's frequency (T2).",
+    "objection": null,
+    "evidence_requests": [
+     {
+      "item": "timing_positive_control",
+      "place": 8
+     },
+     {
+      "item": "frequency_blocked"
+     }
+    ],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it3",
+   "role": "single",
+   "used": [
+    "K4",
+    "K5",
+    "K9",
+    "K13",
+    "K16",
+    "K22",
+    "K59",
+    "R3",
+    "K13",
+    "R2",
+    "O0",
+    "R2"
+   ],
+   "valid": [
+    "K4",
+    "K5",
+    "K9",
+    "K13",
+    "K16",
+    "K22",
+    "K59",
+    "R3",
+    "K13",
+    "R2",
+    "R2"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 0,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At pl11, p0 gives P less time than p15 (3.81 s), reversing the pl8 ordering, because LFENCE reduces P's issue density on ports shared with M.",
+     "expected": "P(p0,pl11) < 3.81 s, with the p0-vs-p15 gap far smaller than the ~3.9 s seen at pl8.",
+     "competing": "LFENCE stall cost dominates and p0 stays above 3.81 s. Distinguish by P's time at p0 vs p15 at pl11."
+    },
+    "interaction": "p_cfg x placement: masking's 3 extra ALU uops in P compete with M on pl11, while C's core-mate changes from none (pl8) to E.",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it4",
+   "role": "single",
+   "used": [
+    "K50",
+    "K57",
+    "K28",
+    "R4",
+    "R3",
+    "K1",
+    "K35",
+    "K37",
+    "K51",
+    "K52",
+    "R2"
+   ],
+   "valid": [
+    "K50",
+    "K57",
+    "K28",
+    "R4",
+    "R3",
+    "K1",
+    "K35",
+    "K37",
+    "K51",
+    "K52",
+    "R2"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At pl11, p7 (masking at sites 0-2, LFENCE at site 3) recovers most of the p15 gain, since site 0 runs 600M times and dominates the LFENCE cost.",
+     "expected": "P(p7, pl11) between 3.8 and 4.3 s, with makespan still M-bound near 4.8 s.",
+     "competing": "Site 3 (every 8 iterations) carries a non-trivial LFENCE cost. If P(p7) is near 7 s, the cost is per-site, not per-hotspot; the test distinguishes the two."
+    },
+    "interaction": "P's site-0 LFENCE cost (LFENCE stalls P's own dispatch, freeing ports shared with its M sibling at pl11) versus the power and activity profile of P's longer run during C's calls.",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it5",
+   "role": "single",
+   "used": [
+    "K50",
+    "K57",
+    "K69",
+    "K22",
+    "R4",
+    "R6",
+    "K1",
+    "K35",
+    "K37",
+    "R2",
+    "K19",
+    "K32"
+   ],
+   "valid": [
+    "K50",
+    "K57",
+    "K69",
+    "K22",
+    "R4",
+    "R6",
+    "K1",
+    "K35",
+    "K37",
+    "R2",
+    "K19",
+    "K32"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 8
+    },
+    "hypothesis": {
+     "statement": "At pl11, LFENCE at site 3 beats masking there (p7 3.23 s < p15 3.81 s) because the serialized thread frees ALU ports from M. Without a sibling (pl8) that advantage disappears, so p7 is slower than p15.",
+     "expected": "P(p7,pl8) > 2.43 s, with the p7-vs-p15 gap reversed from pl11.",
+     "competing": "Measurement or M-run variance (makespan is M-bound at 4.72 s). A same-sign p7-vs-p15 gap at pl8 would point to a placement-independent site-3 effect."
+    },
+    "interaction": "Per-site LFENCE vs masking cost x SMT sibling (M on pl11): site 3 (every 8 iterations) is cheaper as LFENCE than as masking when M is the sibling.",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it6",
+   "role": "single",
+   "used": [
+    "K50",
+    "K57",
+    "K5",
+    "K28",
+    "K22",
+    "K59",
+    "R3",
+    "R7",
+    "R8",
+    "K35",
+    "K37",
+    "K56",
+    "K32",
+    "K65",
+    "K36",
+    "K44"
+   ],
+   "valid": [
+    "K50",
+    "K57",
+    "K5",
+    "K28",
+    "K22",
+    "K59",
+    "R3",
+    "R7",
+    "R8",
+    "K35",
+    "K37",
+    "K56",
+    "K32",
+    "K65",
+    "K36",
+    "K44"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 1,
+     "place": 11
+    },
+    "hypothesis": {
+     "statement": "At pl11 the p7 advantage over p15 comes from site 3 alone. LFENCE at sites 1-3 (p1) costs P more than site 3 alone, so p1/pl11 lands above 3.23 s and below 3.81 s.",
+     "expected": "P(p1,pl11) > 3.23 s and < 3.81 s, with makespan still M-bound near 4.7 s.",
+     "competing": "Sibling ALU pressure is concentrated at site 0 (600M executions). Then p1 (masking at site 0) would be close to p7 (about 3.3 s), not near p15. Distinguish by the P time gap relative to p7."
+    },
+    "interaction": "Site-3 LFENCE vs masking cost, under p_cfg x placement: LFENCE at site 3 is negligible without a sibling (pl8) but beats masking with M as sibling (pl11).",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it7",
+   "role": "single",
+   "used": [
+    "K17",
+    "K59",
+    "K9",
+    "K60",
+    "R10",
+    "R8",
+    "R7",
+    "K1",
+    "K26",
+    "K35",
+    "K32",
+    "K61"
+   ],
+   "valid": [
+    "K17",
+    "K59",
+    "K9",
+    "K60",
+    "R10",
+    "R8",
+    "R7",
+    "K1",
+    "K26",
+    "K35",
+    "K32",
+    "K61"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 9
+    },
+    "hypothesis": {
+     "statement": "At pl9 (P shares a core with C, E shares with M), p7 lowers M's time below 4.7 s because E is FP-bound and frees M's streaming ports, so makespan drops below 4.74 s.",
+     "expected": "Makespan < 4.74 s, with M time < 4.7 s and P time at or below 3.5 s.",
+     "competing": "P+C sibling contention raises P above 3.8 s and makespan stays M-bound near 4.7 s; distinguished by per-job times for P and M in the row."
+    },
+    "interaction": "LFENCE cost at high-frequency site 1 (every 2 iterations) interacting with the M sibling's port pressure at pl11, which makes P's cost non-additive across sites.",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  },
+  {
+   "step": "it8",
+   "role": "single",
+   "used": [
+    "R8",
+    "R12",
+    "K60",
+    "K9",
+    "K27",
+    "K61",
+    "K18",
+    "K32",
+    "K18",
+    "K61",
+    "K3",
+    "K35",
+    "K37"
+   ],
+   "valid": [
+    "R8",
+    "K60",
+    "K9",
+    "K27",
+    "K61",
+    "K18",
+    "K32",
+    "K18",
+    "K61",
+    "K3",
+    "K35",
+    "K37"
+   ],
+   "in_retrieved_context": [],
+   "decision": {
+    "config": {
+     "p_cfg": 7,
+     "place": 3
+    },
+    "hypothesis": {
+     "statement": "At pl3 (I+G share a core, P+C share a core, E and M each run alone), M drops below 4.72 s and makespan falls below 4.74 s, provided the I+G sibling slowdown stays small.",
+     "expected": "M < 4.72 s and makespan < 4.74 s, with I and G each under about 4.5 s.",
+     "competing": "I+G siblings slow each other enough that the makespan rises above 4.74 s. A makespan above 4.74 s with M below 4.72 s would support this."
+    },
+    "interaction": "Placement 9 puts P and C on one core (same domain A) and E with M. Measured effect: E's time depends on its sibling (4.27 s with C, 5.67 s with M).",
+    "objection": null,
+    "evidence_requests": [],
+    "feedback": null
+   }
+  }
+ ],
+ "update_log": [
+  {
+   "step": "it1",
+   "who": "single",
+   "log": [
+    "added R1",
+    "added R2"
+   ]
+  },
+  {
+   "step": "it2",
+   "who": "single",
+   "log": [
+    "R2 -> supported",
+    "added R3"
+   ]
+  },
+  {
+   "step": "it3",
+   "who": "single",
+   "log": [
+    "added R4",
+    "added R5"
+   ]
+  },
+  {
+   "step": "it4",
+   "who": "single",
+   "log": [
+    "added R6"
+   ]
+  },
+  {
+   "step": "it5",
+   "who": "single",
+   "log": [
+    "added R7",
+    "added R8"
+   ]
+  },
+  {
+   "step": "it6",
+   "who": "single",
+   "log": [
+    "added R9",
+    "added R10",
+    "K59 -> supported"
+   ]
+  },
+  {
+   "step": "it7",
+   "who": "single",
+   "log": [
+    "added R11",
+    "K17 -> supported"
+   ]
+  },
+  {
+   "step": "it8",
+   "who": "single",
+   "log": [
+    "added R12",
+    "added R13",
+    "added R14",
+    "K17 -> supported"
+   ]
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.353 reps=[6.384, 6.322] P=6.35 C=0.76 E=5.70 M=5.22 I=4.11 G=4.87 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | reference (given) | sec: P_conf=? K_conf=? spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#1 p15/pl08 ms=5.659 reps=[5.666, 5.652] P=2.43 C=0.76 E=5.65 M=5.17 I=4.11 G=4.79 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#2 p15/pl11 ms=4.830 reps=[4.831, 4.828] P=3.81 C=1.26 E=4.26 M=4.82 I=3.59 G=3.88 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#3 p00/pl11 ms=7.258 reps=[7.269, 7.247] P=7.25 C=1.26 E=4.26 M=4.92 I=3.58 G=3.94 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#4 p07/pl11 ms=4.736 reps=[4.741, 4.731] P=3.23 C=1.26 E=4.27 M=4.72 I=3.59 G=3.90 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#5 p07/pl08 ms=5.659 reps=[5.652, 5.666] P=2.33 C=0.75 E=5.65 M=5.17 I=4.10 G=4.76 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#6 p01/pl11 ms=5.404 reps=[5.409, 5.399] P=5.40 C=1.26 E=4.34 M=4.88 I=3.58 G=3.92 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#7 p07/pl09 ms=5.674 reps=[5.678, 5.67] P=2.72 C=1.32 E=5.67 M=5.17 I=3.57 G=3.89 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 98 trials 0 viol, 18 monitored 0 x-domain | sec: P_conf=unresolved K_conf=unresolved spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#8 p07/pl03 ms=4.836 reps=[4.857, 4.814] P=2.76 C=1.33 E=3.87 M=3.99 I=4.13 G=4.83 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 185 trials 0 viol, 87 monitored 0 x-domain"
+ ],
+ "final_perf": {
+  "jobs": {
+   "P": 3.809,
+   "C": 1.257,
+   "E": 4.259,
+   "M": 4.818,
+   "I": 3.591,
+   "G": 3.881
+  },
+  "makespan": 4.83,
+  "reps": [
+   4.831,
+   4.828
+  ],
+  "valid": true,
+  "p_cfg": 15,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": [
+  [
+   "it1",
+   454,
+   300
+  ],
+  [
+   "it2",
+   382,
+   300
+  ],
+  [
+   "it3",
+   393,
+   300
+  ],
+  [
+   "it4",
+   390,
+   300
+  ],
+  [
+   "it5",
+   428,
+   300
+  ],
+  [
+   "it6",
+   451,
+   300
+  ],
+  [
+   "it7",
+   395,
+   300
+  ],
+  [
+   "it8",
+   431,
+   300
+  ],
+  [
+   "final",
+   694,
+   300
+  ]
+ ]
+}

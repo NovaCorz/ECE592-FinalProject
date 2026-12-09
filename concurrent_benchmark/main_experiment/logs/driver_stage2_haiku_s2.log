@@ -1,0 +1,13 @@
+22:22:41 start W1 F seed 2 claude:claude-haiku-5-5
+F_haiku-5-5_s2 W1 final {'p_cfg': 15, 'place': 11} 4.83 best 4.736 evals 8 rejected 0 requests 4 calls 9 cost 0.043
+22:25:43 start W1 G seed 2 claude:claude-haiku-5-5
+G_haiku-5-5_s2 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 0 calls 9 cost 0.024
+22:27:14 start W1 H seed 2 claude:claude-haiku-5-5
+H_haiku-5-5_s2 W1 final {'p_cfg': 15, 'place': 11} 4.83 best 4.83 evals 8 rejected 0 requests 4 calls 18 cost 0.062
+22:31:20 start W2 F seed 2 claude:claude-haiku-5-5
+F_haiku-5-5_s2 W2 final {'p_cfg': 15, 'place': 8} 6.904 best 6.885 evals 8 rejected 0 requests 4 calls 9 cost 0.043
+22:35:13 start W2 G seed 2 claude:claude-haiku-5-5
+G_haiku-5-5_s2 W2 final {'p_cfg': 15, 'place': 11} 5.781 best 5.773 evals 8 rejected 0 requests 0 calls 9 cost 0.024
+22:36:56 start W2 H seed 2 claude:claude-haiku-5-5
+H_haiku-5-5_s2 W2 final {'p_cfg': 15, 'place': 3} 6.305 best 6.305 evals 8 rejected 0 requests 4 calls 18 cost 0.065
+22:41:14 done seed 2

@@ -1,0 +1,139 @@
+{
+ "records": [
+  {
+   "statement": "Reference p0/pl8: P=6.35 s sets the makespan; E+M sibling pair is the next-longest at 5.70",
+   "status": "supported",
+   "conditions": "placement 8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "On pl8, p15 cuts P to 2.43 s; the E+M pair (E=5.65) becomes critical",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "On pl3 with p15, the I+G pair (G=4.80) sets the makespan; E and M alone take about 3.9 s",
+   "status": "supported",
+   "conditions": "placement 3, p_cfg 15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "On pl11 with p15, M=4.82 (P's sibling) sets the makespan; splitting I and G drops G to 3.88",
+   "status": "supported",
+   "conditions": "placement 11, p_cfg 15",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [
+  "K28 -> supported ev [\"#1\",\"#0\"] (perf@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "On placement 8, where P has its own core, p_cfg=15 (all masking) cuts P's runtime well below #0's 6.35 s, so the makespan goes down to roughly max(E=5.70, P').",
+   "expected": "P drops by 10% or more, so the makespan falls toward about 5.7 s (E+M becomes the critical path)",
+   "competing": "LFENCE costs little in a tight L1 loop. If P barely changes (<2%), serialization is not the bottleneck.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P went from 6.35 s to 2.43 s (-62%). The makespan fell to 5.659 s and is now set by E=5.65 on the E+M sibling pair.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 3 (P+C siblings, E and M each alone) with p_cfg=15 removes the E+M contention. P's masking uops compete only with the short C job, so P stays near 2.5 s.",
+   "expected": "E drops below 5.6 s and the makespan falls to about M or E alone (\u22645.3 s). P \u2264 3 s.",
+   "competing": "E and M were not slowed by each other but by shared L3 or bandwidth. Then E and M stay at about 5.65 and the makespan does not change.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E fell from 5.65 to 3.87 and M to 3.98. The makespan fell to 4.81. P=3.02 is about the 3 s bound. G=4.80 in the I+G pair is now critical.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "On pl11 with p15, splitting I and G drops G below 4.3 s. P+M sharing a core costs little because M stalls on memory.",
+   "expected": "G<4.4, I<3.8, P\u22643.3, M\u22644.4, makespan\u22644.5",
+   "competing": "If M or P slows a lot from port or L1/L2 contention, the makespan is set by P or M and stays above 4.8. The per-job times will show which.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "G=3.88 and I=3.59 came in as predicted, but P=3.81>3.3 and M=4.82>4.4. Makespan 4.83 is above 4.5, slightly worse than pl3's 4.81.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "On pl11, p_cfg=7 (LFENCE only at site 3, which runs every 8th iteration) has little effect on P but changes how M fares as P's sibling.",
+   "expected": "P stays within 5% of 3.81. If M drops below 4.7, the makespan falls below 4.8.",
+   "competing": "M is limited by memory bandwidth, not by P's uops. Then M stays near 4.82 whatever p_cfg is. An unchanged M with a slower P would show this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

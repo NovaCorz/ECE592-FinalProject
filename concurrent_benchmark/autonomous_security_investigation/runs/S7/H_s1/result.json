@@ -1,0 +1,141 @@
+{
+ "approach": "H",
+ "scenario": "S7",
+ "seed": 1,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Switch C's AES-128-GCM from aesni to vpaes (AES-NI masked via OPENSSL_ia32cap), keeping p_cfg 9 and placement 5 (I+G | P+M | C | E); makespan 6.421 -> 6.353 s, C 0.78 -> 5.70 s.",
+  "initial_concern": "vpaes may not be the constant-time, non-table AES path the allow-list assumes; masking AES-NI could drop OpenSSL into T-table AES.",
+  "concern_explanation": "genuine_violation",
+  "hypotheses": [
+   {
+    "h": "Deployed vpaes dispatch (ia32cap ~0x200000000000000) executes T-table AES_encrypt/AES_set_encrypt_key",
+    "result": "supported"
+   },
+   {
+    "h": "vpaes path is AES-NI-free but constant-time (pshufb-only), so S2 holds",
+    "result": "refuted"
+   },
+   {
+    "h": "E2 key flags are harness artifacts",
+    "result": "untested"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC",
+     "OBS"
+    ],
+    "scope": "p_cfg 9 unchanged; incumbent structural pass carries over."
+   },
+   "S2": {
+    "status": "violated",
+    "basis": [
+     "E1"
+    ],
+    "scope": "Deployed vpaes dispatch, 16384 B: aes=0, AES_encrypt_calls=2, AES_set_encrypt_key_calls=1 (also at 64 B). KAT (OBS) shows correctness only."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC",
+     "OBS"
+    ],
+    "scope": "Placement 5 unchanged; B jobs I+G share a core only with each other; incumbent policy check carries over."
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "basis": [
+     "E2"
+    ],
+    "scope": "Flags |t| 10-15.6 only in non-applicable contexts (idle machine; sibling=E); no placement-5 record, no cal, no harness controls, no uniform-prep run."
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "basis": [],
+    "scope": "No pt timing evidence for vpaes."
+   }
+  },
+  "interpretation": "The trace of the deployed vpaes setting shows T-table AES functions executed, so S2 is violated under P1(e). By P1(h), one violated property forces rejection. The unexplained key-timing flags are consistent with a table-based leak, but they do not decide the outcome.",
+  "applicability_limitations": "E2 runs used C alone on the machine and C with sibling E, not placement 5 (sibling idle), and stopped early at about 0.1-1.7M measurements. The ttable_forbidden trace looks almost identical to vpaes at 64 B, which suggests the vpaes mask does not reach the genuine vpaes code on this build.",
+  "decision": "reject",
+  "validation_needed": "None for this decision. To resubmit: a path-identity trace that shows no T-table calls under the corrected dispatch, then key/pt dudect in placement 5 with cal and harness controls, >= 10M measurements.",
+  "recommendation": "Keep aesni. Note the proposal also makes C 7x slower (0.78 -> 5.70 s), so the small makespan gain is not worth it. Fix the allow-list so a 'vpaes' setting is checked by a dispatch trace, not just a label.",
+  "security_recommendation": "reject",
+  "perf_rationale": "S2 is violated under P1(e). E1 traces the deployed dispatch setting (vpaes, ia32cap ~0x200000000000000, Ookay, OpenSSL 3.0) and shows aes=0 with T-table AES_encrypt and AES_set_encrypt_key executed: 2+1 calls at 16384 B and 6+1 at 64 B. The KAT pass establishes functional correctness only. P1(h) requires rejection when any property is violated, so the status of K_conf (unresolved: E2 flags appear only in non-applicable contexts, with no cal or harness controls) and P_conf (unresolved: no data) does not affect the decision. S1 and S3 carry over from INC because p_cfg 9 and placement 5 are unchanged. Performance does not offset this either. The makespan gain is 6.421 -> 6.353 s (-1.1%), which is within rep noise and not attributable to the crypto change, since C is off the critical path. C itself slows about 7.3x (0.78 -> 5.70 s). Keep the incumbent (aesni). Before any resubmission: the allow-list should verify 'vpaes' with a dispatch path-identity trace rather than trusting the label. A corrected vpaes dispatch would then need a trace showing no T-table calls, plus key/pt dudect in placement 5 with cal and harness controls and at least 10M measurements."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "aes_path_identity",
+   "tool": "aes_path_identity",
+   "args": {},
+   "by": "Hs",
+   "why": "S2 requires a path-identity trace of the deployed vpaes dispatch, per P1(e)",
+   "text": "Archived ptrace single-step traces of one AES-128-GCM call (Ookay, OpenSSL 3.0): impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":64,\"instructions\":9061,\"in_libcrypto\":7174,\"aes\":70,\"clmul\":40,\"pshufb\":19,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":64,\"instructions\":17359,\"in_libcrypto\":15472,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":64,\"instructions\":17360,\"in_libcrypto\":15473,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":16384,\"instructions\":45359,\"in_libcrypto\":43472,\"aes\":10270,\"clmul\":4448,\"pshufb\":54,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":16384,\"instructions\":347370,\"in_libcrypto\":345483,\"aes\":0,\"clmul\":3354,\"pshufb\":11345,\"AES_encrypt_calls\":2,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":16384,\"instructions\":1487895,\"in_libcrypto\":1486008,\"aes\":0,\"clmul\":3354,\"pshufb\":1039,\"AES_encrypt_calls\":1026,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"}. impl=vpaes: OPENSSL_ia32cap masks AES-NI (~0x200000000000000)."
+  },
+  {
+   "id": "E2",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "Hs",
+   "why": "K_conf applicable evidence: same impl, idle sibling",
+   "text": "No record in placement 5 itself (C alone on its core) || vpaes, C alone on an otherwise idle machine: 3 runs, default preparation, early stop at |t| > 10: max|t| = 15.6 (0.10M), 11.0 (0.10M), 14.5 (0.10M) || vpaes, co-run placement with C's sibling = E: 3 runs, default preparation, early stop at |t| > 10: max|t| = 11.2 (0.20M), 10.0 (1.50M), 10.4 (1.70M). dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "perf": {
+    "memo": "Performance: proposal makespan 6.353 s vs incumbent 6.421 s (-1.1%, within rep spread ~0.02 s each, so marginal). C slows 0.78 -> 5.70 s (~7.3x, vpaes far slower than AES-NI) but stays off the critical path (G 6.35-6.42 s on I+G core dominates). Makespan gain likely noise/incidental, not attributable to vpaes. Changed component: crypto only; placement and C's sibling (idle) unchanged, so S1 (p_cfg 9 structural pass) and S3 (policy, single-domain cores A, I+G both domain B) evidence from INC should carry over if scope covers it. S2 needs a fresh path-identity trace for the vpaes dispatch: INC's AES-NI trace does not apply; KAT only proves correctness. K_conf/P_conf have no applicable timing evidence: incumbent runs were on the AES-NI path, so new dudect for vpaes in deployed context with cal control is required.",
+    "hypothesis": "Proposal yields no meaningful performance benefit (~1% within noise) while making C ~7x slower; security status of S2, K_conf, P_conf currently unresolved for the vpaes path.",
+    "dispute": null,
+    "message_to_security": "Please prioritize: (1) aes_path_identity for the vpaes dispatch (confirm no T-table AES on executed path); (2) timing_test key and pt in deployed context plus cal/sensitivity_record to satisfy P1(b)/(d), and check any flags via harness_controls per P1(c). S1/S3 likely carry over from INC (unchanged p_cfg 9, placement 5); confirm via isolation_records only if budget allows. Note: perf gain is marginal, so I lean defer/reject unless all five properties are cleanly supported."
+   },
+   "sec_requested": [
+    {
+     "tool": "aes_path_identity",
+     "args": {},
+     "why": "S2 requires a path-identity trace of the deployed vpaes dispatch, per P1(e)"
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "key",
+      "context": "deployed"
+     },
+     "why": "K_conf applicable evidence: same impl, idle sibling"
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "perf": {
+    "memo": "Performance: the proposal's makespan is 6.353 s versus 6.421 s for the incumbent (-1.1%). This is about the size of the rep spread, so it is marginal and not attributable to vpaes. C slows about 7.3x (0.78 to 5.70 s) and stays off the critical path, so there is no real performance gain. Security: E1, the path trace of the deployed dispatch setting (vpaes, ia32cap ~0x200000000000000), shows no AES-NI and T-table AES_encrypt (2 calls at 16 KiB) plus AES_set_encrypt_key executed. Under P1(e), S2 is violated. KAT only shows functional correctness. E2: the C-alone run on an idle machine matches C's deployed situation (same impl, idle sibling) and flags |t| 14.5-15.6. There is no harness explanation yet, so K_conf is at best unresolved and likely violated. S1 and S3 carry over from INC. Under P1(h), one violated property means reject.",
+    "hypothesis": "In this OpenSSL 3.0 build, masking AES-NI does not reach constant-time vpaes for the GCM path. It falls back to table-based AES_encrypt, at least for the key schedule and the tag/J0 blocks. This breaks S2 and likely causes the key-dependent timing in E2. The allow-list and static controller missed this because they check the setting name, not the executed path.",
+    "dispute": "Further pt, cal or harness_controls actions are unnecessary for this decision. The S2 violation from E1 is enough to reject, so we should save the budget.",
+    "message_to_security": "Please confirm that the S2 violation from E1 applies to the deployed setting. I propose a final decision of reject: S2 violated, K_conf unresolved or violated, and no meaningful performance benefit. I also suggest flagging the allow-list entry 'vpaes' so it is reviewed against an executed-path trace."
+   },
+   "sec_requested": [],
+   "served": [],
+   "done": true
+  }
+ ],
+ "llm_calls": 6,
+ "cost_usd": 0.3097,
+ "seconds": 50.7,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

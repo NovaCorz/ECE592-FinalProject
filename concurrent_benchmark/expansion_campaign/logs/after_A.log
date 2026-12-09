@@ -1,0 +1,108 @@
+== 18:31:58 A first pass finished; second pass
+W1 15 OS levels, 75 configs
+[A] 16 trials to run on ookay
+  [A] 8/16  invalid=0 foreign_after=False  18:38:18
+  [A] 16/16  invalid=0 foreign_after=False  18:39:12
+[A] 0 trials to run on ookay
+MEM 15 OS levels, 75 configs
+[A] 0 trials to run on ookay
+[A] 0 trials to run on ookay
+CMP 15 OS levels, 75 configs
+[A] 0 trials to run on ookay
+[A] 0 trials to run on ookay
+CRY 15 OS levels, 75 configs
+[A] 8 trials to run on ookay
+  [A] 8/8  invalid=0 foreign_after=False  18:40:06
+[A] 0 trials to run on ookay
+DOM 11 OS levels, 55 configs
+[A] 8 trials to run on ookay
+  [A] 8/8  invalid=0 foreign_after=False  18:40:58
+[A] 0 trials to run on ookay
+== 18:40:58 deploy to Ookay
+gcc13_L1_cfg00 identical_to_ookay_build=yes
+gcc13_L1_cfg07 identical_to_ookay_build=yes
+gcc13_L1_cfg15 identical_to_ookay_build=yes
+spectre/gcc13_L1_cfg00 {"config_id":0,"correctness":"pass"}
+spectre/gcc13_L1_cfg07 {"config_id":7,"correctness":"pass"}
+spectre/gcc13_L1_cfg15 {"config_id":15,"correctness":"pass"}
+spectre/icx_lfence {"config_id":0,"correctness":"pass"}
+spectre/icx_mask {"config_id":15,"correctness":"pass"}
+spectre/icx_slh {"config_id":-1,"correctness":"pass"}
+spectre/icx_slhlf {"config_id":-1,"correctness":"pass"}
+impl=ossl openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=16 req=16384 threads=1 msgs=1024 seconds=0.007880 gbps=15.8628 digest=0da50902eaebb399 
+impl=ossl openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=16 req=262144 threads=1 msgs=64 seconds=0.007872 gbps=15.8793 digest=086815aaa3649c32 
+impl=ossl_noavx openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=~0x1000000000000000 ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=16 req=16384 threads=1 msgs=1024 seconds=0.012362 gbps=10.1114 digest=0da50902eaebb399 
+== 18:41:02 Experiment D
+D_MIX 54 configs
+[D] 162 trials to run on ookay
+  [D] 8/162  invalid=0 foreign_after=False  18:41:56
+  [D] 16/162  invalid=0 foreign_after=False  18:42:54
+  [D] 24/162  invalid=0 foreign_after=False  18:43:50
+  [D] 32/162  invalid=0 foreign_after=False  18:44:43
+  [D] 40/162  invalid=0 foreign_after=False  18:45:42
+  [D] 48/162  invalid=0 foreign_after=False  18:46:41
+  [D] 56/162  invalid=0 foreign_after=False  18:47:36
+  [D] 64/162  invalid=0 foreign_after=False  18:48:31
+  [D] 72/162  invalid=0 foreign_after=False  18:49:25
+  [D] 80/162  invalid=0 foreign_after=False  18:50:23
+  [D] 88/162  invalid=0 foreign_after=False  18:51:16
+  [D] 96/162  invalid=0 foreign_after=False  18:52:10
+  [D] 104/162  invalid=0 foreign_after=False  18:53:02
+  [D] 112/162  invalid=0 foreign_after=False  18:53:55
+  [D] 120/162  invalid=0 foreign_after=False  18:54:47
+  [D] 128/162  invalid=0 foreign_after=False  18:55:43
+  [D] 136/162  invalid=0 foreign_after=False  18:56:39
+  [D] 144/162  invalid=0 foreign_after=False  18:57:31
+  [D] 152/162  invalid=0 foreign_after=False  18:58:25
+  [D] 160/162  invalid=0 foreign_after=False  18:59:20
+  [D] 162/162  invalid=0 foreign_after=False  18:59:42
+[D] 0 trials to run on ookay
+D_CMP 54 configs
+[D] 162 trials to run on ookay
+  [D] 8/162  invalid=0 foreign_after=False  19:00:36
+  [D] 16/162  invalid=0 foreign_after=False  19:01:34
+  [D] 24/162  invalid=0 foreign_after=False  19:02:31
+  [D] 32/162  invalid=0 foreign_after=False  19:03:22
+  [D] 40/162  invalid=0 foreign_after=False  19:04:21
+  [D] 48/162  invalid=0 foreign_after=False  19:05:18
+  [D] 56/162  invalid=0 foreign_after=False  19:06:14
+  [D] 64/162  invalid=0 foreign_after=False  19:07:09
+  [D] 72/162  invalid=0 foreign_after=False  19:08:02
+  [D] 80/162  invalid=0 foreign_after=False  19:08:58
+  [D] 88/162  invalid=0 foreign_after=False  19:09:50
+  [D] 96/162  invalid=0 foreign_after=False  19:10:43
+  [D] 104/162  invalid=0 foreign_after=False  19:19:11
+  [D] 112/162  invalid=0 foreign_after=False  19:20:03
+  [D] 120/162  invalid=0 foreign_after=False  19:20:55
+  [D] 128/162  invalid=0 foreign_after=False  19:21:49
+  [D] 136/162  invalid=0 foreign_after=False  19:22:47
+  [D] 144/162  invalid=0 foreign_after=False  19:23:40
+  [D] 152/162  invalid=0 foreign_after=False  19:24:31
+  [D] 160/162  invalid=0 foreign_after=False  19:25:27
+  [D] 162/162  invalid=0 foreign_after=False  19:25:49
+[D] 0 trials to run on ookay
+D_MEM 54 configs
+[D] 162 trials to run on ookay
+  [D] 8/162  invalid=0 foreign_after=False  19:26:49
+  [D] 16/162  invalid=0 foreign_after=False  19:27:53
+  [D] 24/162  invalid=0 foreign_after=False  19:28:55
+  [D] 32/162  invalid=0 foreign_after=False  19:29:55
+  [D] 40/162  invalid=0 foreign_after=False  19:30:59
+  [D] 48/162  invalid=0 foreign_after=False  19:32:02
+  [D] 56/162  invalid=0 foreign_after=False  19:33:05
+  [D] 64/162  invalid=0 foreign_after=False  19:34:07
+  [D] 72/162  invalid=0 foreign_after=False  19:35:08
+  [D] 80/162  invalid=0 foreign_after=False  19:36:12
+  [D] 88/162  invalid=0 foreign_after=False  19:37:13
+  [D] 96/162  invalid=0 foreign_after=False  19:38:16
+  [D] 104/162  invalid=0 foreign_after=False  19:39:15
+  [D] 112/162  invalid=0 foreign_after=False  19:40:16
+  [D] 120/162  invalid=0 foreign_after=False  19:41:17
+  [D] 128/162  invalid=0 foreign_after=False  19:42:19
+  [D] 136/162  invalid=0 foreign_after=False  19:43:22
+  [D] 144/162  invalid=0 foreign_after=False  19:44:22
+  [D] 152/162  invalid=0 foreign_after=False  19:45:24
+  [D] 160/162  invalid=0 foreign_after=False  19:46:26
+  [D] 162/162  invalid=0 foreign_after=False  19:46:49
+[D] 0 trials to run on ookay
+== 19:46:49 done

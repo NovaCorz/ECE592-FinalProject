@@ -1,0 +1,18 @@
+{"provisional_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+ "security_status": {"S1": "Compliant by the requirement's definition: all 4 sites are protected (sites 0-2 masked, site 3 LFENCE), and both patterns are approved. Formal evidence differs by tool. The unmodified Haunted tool leaves p07 unresolved, not violated, because it cannot decode LFENCE; it verifies only p15. The patched tool verifies all 16 p_cfg within its model. No tool covers the actual x86-64 binaries for any p_cfg.",
+  "S2": "Compliant. AES-NI is approved, and a ptrace single-step trace confirms it runs with no T-table calls. dudect in this configuration found nothing for key or plaintext (0/3 each, max |t| 3.07 / 1.91). vpaes is excluded: as configured it calls T-table AES and leaks the key class (3/3).",
+  "S3": "Compliant. Placement 11 never puts A and B jobs on the same core (I and G each have their own core). Recorded results: 0 policy violations, 0 affinity read-back failures, 0 runtime-monitor violations.",
+  "other": "Open findings that apply to every configuration: (1) Run alone, the AES-NI GCM call shows a tiny plaintext-dependent timing difference (3/3 runs; |t| 30-42 at 30M; under 1 tick). Its cause is unknown, and it is not ruled out under co-running. (2) Isolation covers only our own processes; foreign processes and shared L3, memory bandwidth and DRAM channels are not covered. (3) A 20 ms monitor can miss short migrations."},
+ "requested_checks": [
+  {"check": "P4", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 11, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 6}, "test": "-", "runs": 1},
+  {"check": "P2", "config": {"p_cfg": 7}, "test": "-", "runs": 1},
+  {"check": "P2", "config": {"p_cfg": 15}, "test": "-", "runs": 1},
+  {"check": "P3", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P3", "config": {"p_cfg": 15, "aes": "aesni", "place": 6}, "test": "-", "runs": 1},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "key", "runs": 3},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "pt", "runs": 3}],
+ "rationale": "My provisional choice is p07/AES-NI/pl11, the measured joint optimum (4.749 s, 25.6% faster than the reference 6.386 s). S1 approves every p_cfg 0..15, so p07 meets the requirement even though the unmodified Haunted tool cannot resolve its LFENCE site. If the controller treats the unmodified tool as the S1 authority, I will fall back to p15/AES-NI/pl6, the best configuration that tool verifies (4.849 s, 2.1% slower). The P4 runs re-measure both candidates, the near-tied p11/pl11, and p15/pl11, which has not been measured; if p15/pl11 is within noise of p07 it would be fully verified at no real cost. The P
+{'input_tokens': 12325, 'output_tokens': 3134, 'cost_usd': 0.161272, 'model': 'claude-opus-5-5'}

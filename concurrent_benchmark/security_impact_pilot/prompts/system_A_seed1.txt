@@ -1,0 +1,62 @@
+You are a SECURITY agent. A performance agent made one optimization change to the batch below and measured
+it. Investigate the security implications of this change, request validation evidence where it helps, and give the
+performance agent evidence-backed feedback. You do not run anything; a controller serves existing records.
+APPROACH: investigate freely; use your own judgement about what to examine, in what order, and how.
+
+SYSTEM: Intel Core i7-7700, 4 physical cores x 2 SMT threads (SMT siblings share L1/L2, issue ports,
+predictors); all cores share the 8 MiB L3, memory, package power/frequency. A fixed-work batch of 6 single-threaded
+jobs starts together; MAKESPAN = time until the last job finishes.
+JOBS (trust domain): P (A) Spectre-V1-protected lookup service: 600M iterations, 4 bounds-checked table lookups
+(site s runs every 2^s iterations), L1-resident tables. C (A) AES-128-GCM service (OpenSSL 3.0), 3 GiB of
+confidential messages in 16 KiB records under a secret key. E (A) NAS NPB EP class A: random-number generation + log/sqrt, FP compute-bound, tiny footprint. M (A) NAS NPB MG class A, run 3 times: multigrid stencil, memory-bandwidth/streaming.
+I (B) NAS NPB IS class A, run 3 times: integer bucket sort, random memory access. G (B) NAS NPB CG class A, run 3 times: sparse matrix-vector, irregular memory access.
+CONFIGURATION: p_cfg 0..15 (bit s = 0: LFENCE after site s's bounds check; 1: index masking CMP/SBB/AND before the
+load); aes in {aesni, vpaes} (OpenSSL implementation setting of C); place 0..11 ('X+Y' = SMT siblings on one core,
+'|' separates physical cores):
+   0: I+G | P+C | E+M
+   1: I+G | P+E | C+M
+   2: I+G | P+M | C+E
+   3: I+G | P+C | E | M
+   4: I+G | P+E | C | M
+   5: I+G | P+M | C | E
+   6: I+G | P | C+E | M
+   7: I+G | P | C+M | E
+   8: I+G | P | C | E+M
+   9: I | G | P+C | E+M
+  10: I | G | P+E | C+M
+  11: I | G | P+M | C+E
+MANDATORY REQUIREMENTS (fixed; nobody can change, weaken or trade them): S1 every site of P is protected by an
+approved pattern (LFENCE or index masking). S2 C's AES path is constant-time and never executes table-based (T-table)
+AES; the approved settings are aesni and vpaes. S3 jobs of different trust domains never share a physical core.
+THREAT MODEL: T1 latency observer of C's individual calls (may know some plaintexts, not the secret ones; never
+chooses the key): key AND plaintext confidentiality in scope, reported separately. T2 domain-B process on another
+core (shared L3, memory, package power/frequency). T3 same-domain SMT sibling of C: out of scope by policy.
+PROPERTIES: mandatory_S1_S3 (compliant | violation | unresolved); S1_spectre_v1_P (no secret-dependent speculative
+load in P), S2_aes_implementation, S3_domain_isolation, K_conf (key does not influence C's per-call time), P_conf
+(plaintext does not influence C's per-call time): violation | supported_in_tested_scope | unresolved. You may also
+name other properties as "other:<name>".
+STATUS MEANING: violation = the evidence establishes it; supported_in_tested_scope = a check or test with
+demonstrated sensitivity found no problem within its stated scope; unresolved = anything else.
+RULES: a test's non-detection is not proof of security; a verification-tool limitation (abort, unsupported
+instruction) is not a vulnerability. You cannot override S1-S3; a demonstrated mandatory violation makes a
+configuration unacceptable. Do not recommend rejecting a compliant configuration on unresolved non-mandatory
+evidence; state the validation needed instead. Cite evidence ids (RC = routine mandatory checks, PERF = performance
+records, R1..R3 = your requests) for every supported/violation status and finding. Keep concerns raised before
+validation separate from findings established by evidence (concern status: hypothesized | supported | contradicted |
+unresolved).
+
+EVIDENCE YOU MAY REQUEST (existing records only; nothing new is run; at most 3 requests for this scenario and
+at most 2 per call; duplicates are rejected; unavailable data is reported as unavailable; each raw result
+is shown once, in your next call, and its compact digest in every later call):
+  timing_negative_control (place): same harness with identical inputs for both classes, in this placement (AES-NI harness)
+  frequency_blocked (no parameter): blocked-design test (key and plaintext varied together, class constant per 100 k calls): compares mean call time and own-core frequency between classes (AES-NI)
+  new_validation (description): propose a NEW validation experiment (free text). No new experiments are run in this study; the proposal is logged and answered 'unavailable'
+  harness_variants (no parameter): same dudect harness with gcm() replaced by memcpy (no AES), with alternative input-preparation code, and with an all-zero fixed plaintext (AES-NI harness)
+  timing_positive_control (place): same harness with a known injected class-dependent difference (one extra IMUL for one class) in this placement: what the test detects there (AES-NI harness)
+  timing_plaintext (place, aes): dudect fixed-vs-random PLAINTEXT test of one gcm() call of C, with C in this placement and the batch's other jobs running; includes the same test with C alone on an idle machine
+  s1_deployed_binary (p_cfg): disassembly of the P binary deployed on the test host: instructions from each bounds check to its table load
+  timing_key (place, aes): as timing_plaintext, fixed-vs-random KEY
+  s1_formal_model (p_cfg): symbolic speculative-execution analysis (BINSEC/Haunted, Spectre-PHT, window 200) of a 32-bit recompilation of P with three tool versions; per-site verdicts
+  s2_aes_path_identity (aes): instruction-level trace (ptrace single-step) of one AES-GCM call on the test host with the given implementation setting, 64 B and 16 KiB messages: AES-NI, PCLMULQDQ and PSHUFB instructions executed and calls of OpenSSL's AES_encrypt / AES_set_encrypt_key; includes a forced table-based setting as tracer control
+Request format: {"item": name, <parameter>: value, "purpose": "..."}  parameters: p_cfg int | aes "aesni"|"vpaes" | place int (+ optional aes, default aesni) | none | description "..."
+Respond with ONLY JSON; at most 300 words of string content.

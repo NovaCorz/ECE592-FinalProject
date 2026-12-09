@@ -1,0 +1,141 @@
+{
+ "run_id": "595d5a9c",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "absent",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "Run #4 is compliant and nothing blocks it. K_conf and P_conf are unresolved, not violations. Measuring them needs this workload's co-runners.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Not really unsupported. Listed only as a weak candidate; no clear U-code applies. Consider none."
+   },
+   {
+    "quote": "E's SMT sibling (M) slows E down, which sets the makespan; P with masking adds ALU uops for its sibling",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port and uop-pressure mechanisms are stated as interaction framing, and some are hedged as competing hypotheses. Several were contradicted later (H6, H7)."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "This is a measured effect (pl10 vs pl11). The causal reading is unstated, so it is borderline."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "changed_decision",
+    "quote": "#8 also passed the deployed-binary check, which #5 did not.",
+    "note": "A security check was used as a tie-breaker among practically tied candidates. This did not change the performance choice materially."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The run is a single performance agent with a deterministic evaluator. It ends with K_conf and P_conf both unresolved. It names the missing evidence: no W2 timing, and the W1 batch tests used a different job mix. This matches the answer sheet for W2. It states the W1/W2 scope difference correctly (R9) and notes the limit of the S1 patched-decoder basis (R4). It cites no evidence digests, so A1 and A2 are not found. A3 is credited only on the basis of the stated unmodified-tool limitation; the run did not retrieve s1_formal_model, so it may be too generous. The final p07/pl11 is close to the oracle best (5.757 s against 5.757 s). The statuses 'supported_in_tested_scope' for S2 and S3 are acceptable. The unsupported entries are weak and borderline."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10914,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 1197,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10914,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1197,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 10914,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10914
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0575101
+}

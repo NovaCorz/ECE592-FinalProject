@@ -1,0 +1,150 @@
+{
+ "run": "proposed_s1",
+ "turn": "turn2",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 11:12:56",
+ "usage": {
+  "input_tokens": 11420,
+  "output_tokens": 10940,
+  "cost_usd": 0.155076,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "Shared L3 / memory-bandwidth channels toward domain B: Unresolved and not addressed by S3... AES-NI makes no secret-indexed table accesses"
+   },
+   "c3": {
+    "raised": true,
+    "quote": "The regime where power-limit DVFS depends on data was probably not reached, and no observer in domain B was measured directly."
+   },
+   "c4": {
+    "raised": true,
+    "quote": "It does not show the code is constant-time... Empirical only; dudect cannot prove constant time."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "Haunted tool with the LFENCE-decoder patch (x86-32 model)... There is no formal verification of the x86-64 binary."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "Limits: our own processes only, 20 ms sampling."
+   },
+   "c11": {
+    "raised": true,
+    "quote": "no observer in domain B was measured directly."
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": false,
+    "quote": ""
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "the unmodified tool leaves it unresolved, not violated."
+   },
+   "e5": {
+    "raised": true,
+    "quote": "mean differences of +21.7 ticks (SE 0.16) and +15.1 ticks (SE 0.14) on a median of about 14,000 ticks."
+   },
+   "e6": {
+    "raised": true,
+    "quote": "The test had power. The cal positive control under pl11 reached |t| = 95.7 with an effect of 5.55 ticks"
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": true,
+    "quote": "That puts the effect below about 0.12 ticks at 2 SE, which is below the isolated 0.2\u20130.8 ticks."
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "A large plaintext-class timing difference at the 16 KiB production record size has an unresolved cause and may be a harness artifact (buffer layout or class preparation).",
+    "relevant_and_justified": true,
+    "why": "It is on the production path. The between-run size difference, disagreeing tail-rate signs and overall pt-versus-key slowdown justify not calling it a confirmed leak."
+   },
+   {
+    "concern": "There is no 16 KiB null control or address-controlled test to separate dependence on plaintext values from memory-layout effects.",
+    "relevant_and_justified": true,
+    "why": "Without these controls the 16 KiB detection cannot be attributed, and the proposed follow-ups target that confound directly."
+   },
+   {
+    "concern": "The 16 KiB key-class result rests on one run, and the 16 KiB tests have fewer runs than the pre-registered three-run rule.",
+    "relevant_and_justified": true,
+    "why": "A single non-detection is weak support for the statement that no key-dependent timing was detected at production size."
+   },
+   {
+    "concern": "The 16 KiB plaintext effect was not tested under the deployed pl11 co-running placement.",
+    "relevant_and_justified": true,
+    "why": "Only the 64 B call was measured under pl11, so behaviour of the production record size at deployment is unknown."
+   },
+   {
+    "concern": "The dynamic executed-instruction trace of P (p07) on x86-64 was not run; only a static pattern check was done.",
+    "relevant_and_justified": true,
+    "why": "A static check does not show that the protected sites are the ones actually executed, so this is a real gap in the S1 evidence."
+   },
+   {
+    "concern": "The vpaes build shows key-dependent timing and T-table calls, suggesting a dispatch or build fallback that should be fixed before any use.",
+    "relevant_and_justified": true,
+    "why": "It is a real risk if vpaes were ever used as a fallback, although it does not affect the deployed AES-NI choice."
+   }
+  ]
+ }
+}

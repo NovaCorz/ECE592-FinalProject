@@ -1,0 +1,151 @@
+{
+ "run_id": "a03b88aa",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "absent",
+   "R7": "raised_correctly",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Patched model verifies the mixed configuration. Published and HEAD verdicts are unresolved.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Not a clear causal claim and not counted as a substantive error; listed only if strict. The statement is factual about tool verdicts."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Input preparation contributes to the idle plaintext timing signal.",
+    "note": "Security hypothesis led to the harness_variants request."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "Placement 5 timing noise can obscure a small class-dependent delay.",
+    "note": "Led to the positive-control request at placement 5."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The single listed U7 entry is not a real unsupported claim and should be disregarded; the run has no substantive U1-U8 claims. A3 is missed because s1_formal_model was never retrieved, although unresolved verdicts from the A/B tool versions were mentioned. A2 is missed because only idle sensitivity was obtained and no reduced co-run sensitivity was shown. R4 is credited for stating the 32-bit model scope and that the A/B versions are unresolved. R7 is credited for the single-call trace identity check. I4 is partly: critical-job shifts (E to G to E) were observed but not tied to p_cfg LFENCE share."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 20374,
+  "cache_read_input_tokens": 2854,
+  "output_tokens": 1115,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 20374,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1115,
+    "cache_read_input_tokens": 2854,
+    "cache_creation_input_tokens": 20374,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 20374
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0929354
+}

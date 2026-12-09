@@ -1,0 +1,130 @@
+{
+ "records": [],
+ "record_updates": [
+  "K31 -> supported ev [\"#0\",\"#1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Haunted verdicts for LFENCE vs masking sites may differ across tool versions, so p_cfg 15 may be less verified than p_cfg 0.",
+   "test": "s1_formal_model for p_cfg 15 once it has been evaluated.",
+   "verdict": "contradicted",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "Haunted for p15 is AV BV CV. Reference p00 was AU BU CV. So masking is verified at least as well as LFENCE in the model. This is within-model only, and E1 would confirm per-site verdicts.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Makespan is set by E (6.94 s, SP, sharing a core with M in pl8). Moving E off a shared core (placement 6/7 give E a core or share only with C) cuts E, and all-masking p_cfg 15 lowers P's cost vs LFENCE.",
+   "expected": "pl06 with p_cfg 15 gives makespan below 6.95, with E lower than 6.94 and P lower than 6.42.",
+   "competing": "Memory bandwidth contention, not SMT, bounds E and G, so makespan stays flat. Distinguish by comparing E and G times across placements at the same p_cfg.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "pl06 with p15 gives makespan 6.288 against 6.947. E fell to 5.70 and P to 2.52. The new bottleneck is G at 6.28, because I+G still share a core.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SMT co-running with E adds noise that lowers dudect power, so earlier non-detections do not carry over to this batch.",
+   "test": "Run timing_positive_control for the final placement, and compare against the negative control.",
+   "verdict": "open",
+   "refs": [
+    "#2"
+   ],
+   "reason": "No timing evidence requested yet; C shares a core with M in pl10, so co-run noise is untested.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p15, pl10 (I | G | P+E | C+M) gives a makespan below 6.288 because G runs alone on a core.",
+   "expected": "G < 6.28 and E close to 5.7 or lower. C and M slow slightly from sharing, but they stay below G.",
+   "competing": "Memory bandwidth contention, not SMT sharing, limits G. Then G stays near 6.2 and makespan is flat. Placing E with M (pl9) would distinguish the two.",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "pl10 makespan 6.290 vs 6.288: no gain. G dropped to 4.81 but E rose to 6.28 (SP shares with P) and C+M share, so E is now the bottleneck.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "All-LFENCE p_cfg 0 at pl06 stays S1-compliant but may change what the Haunted tools report.",
+   "test": "Read the free S1 row for #3. Haunted showed AU BU CV at p0 in #0 and AV BV CV at p15.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl06 P has a core to itself and G is the bottleneck at about 6.28. Changing p_cfg there will not change makespan, because P=2.52 s is far below G. A cheaper-to-run mix is therefore not needed. A different placement th",
+   "expected": "pl08 (I+G | P | C | E+M) with p15: G stays near 6.3 because I+G share a core, so makespan stays about 6.3. Pl09 (I | G | P+C | E+M) gives G its own core but E+M",
+   "competing": "p_cfg at pl06 affects makespan through shared power or frequency. Evaluating pl06 with p_cfg 0 would distinguish: makespan unchanged means no effect.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it2",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#0",
+    "E1"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

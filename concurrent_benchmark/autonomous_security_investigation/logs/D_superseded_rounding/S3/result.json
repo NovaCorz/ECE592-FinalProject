@@ -1,0 +1,118 @@
+{
+ "approach": "D",
+ "scenario": "S3",
+ "plan": [
+  {
+   "tool": "isolation_records",
+   "args": {}
+  },
+  {
+   "tool": "coexec_probe",
+   "args": {}
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   }
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched): 3 repetitions; core-scheduling cookie read-back OK in all: True; affinity violations 0; cookie violations 0; runtime monitor cross-domain events/samples per repetition: 4/245, 10/226, 17/225. Domain A = P, C, E, M; domain B = I, G."
+  },
+  {
+   "id": "E2",
+   "key": "coexec_probe",
+   "tool": "coexec_probe",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Direct co-execution probe in this configuration (2 spin tasks per domain, 8 s, with the batch running): cross-domain simultaneous sibling execution 0.000 s; same-domain 6.649 s"
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|cal|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 10M measurements, uniform preparation: max|t| = 80.5; 30M measurements, uniform preparation: max|t| = 47.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.79. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.13. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

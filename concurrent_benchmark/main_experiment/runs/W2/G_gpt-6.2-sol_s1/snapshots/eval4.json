@@ -1,0 +1,120 @@
+{
+ "records": [
+  {
+   "statement": "Masking sped up P while E remained longest.",
+   "status": "supported",
+   "conditions": "Placement 8, p15 versus p0",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Full masking shortened both P and E.",
+   "status": "supported",
+   "conditions": "Placement 4, p15 versus p0",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites at placement 8 speeds up P while E remains the last job to finish.",
+   "expected": "P drops below 6.42 s, E remains longest, and makespan stays within 1% of #0.",
+   "competing": "A change in shared resource demand shifts E or G enough to move makespan beyond 1%.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s. E remained slowest and makespan changed by 0.62%.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Masking slows E through SMT contention at placement 4.",
+   "expected": "E takes over 1% longer with p15 than p0 at placement 4.",
+   "competing": "Placement alone changes E runtime. Compare p15 and p0 at placement 4 against their difference at placement 8.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "E was 0.60 s faster with masking.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 4, LFENCE speeds up E but makes P the bottleneck.",
+   "expected": "E finishes below 6.30 s and P is the longest job.",
+   "competing": "Masking mainly affects P\u2019s own runtime. E stays within 1% of #2 while P slows.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3"
+   ],
+   "reason": "P finished last, but E exceeded 6.30 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, masking only the hottest site keeps P off the critical path.",
+   "expected": "P finishes between 2.46 and 6.42 s, E finishes last, and makespan stays within 1% of #1.",
+   "competing": "A shared-resource effect shifts E by over 1% as P runtime changes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

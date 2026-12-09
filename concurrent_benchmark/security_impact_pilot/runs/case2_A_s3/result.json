@@ -1,0 +1,484 @@
+{
+ "approach": "A",
+ "case": 2,
+ "seed": 3,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "purpose": "Confirm that vpaes (PSHUFB, no AES_encrypt or T-table calls) actually runs with the mask applied, using the forced table-based setting as a tracer control."
+   },
+   "canonical": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "host": "test host (i7-7700, OpenSSL 3.0.13)",
+    "result": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17359,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 347370,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 11345,
+      "AES_encrypt_calls": 2,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "tracer_control_forced_table_based_setting": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17360,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 1487895,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 1039,
+      "AES_encrypt_calls": 1026,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "legend": "aes = aesenc-family instructions; clmul = PCLMULQDQ; counts per traced gcm() call"
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "purpose": "Fixed-vs-random key test of vpaes in placement 8."
+   },
+   "canonical": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "result": [
+     {
+      "where": "C alone on an otherwise idle machine",
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 15.632,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 10.957,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 14.454,
+        "measurements": 99989
+       }
+      ]
+     },
+     {
+      "where": "batch placement 8",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. "
+   }
+  },
+  {
+   "id": "R3",
+   "step": 2,
+   "request": {
+    "item": "harness_variants",
+    "purpose": "Check whether the dudect harness gives |t|>10 on its own (memcpy, other input preparation), so I can judge whether R2's key-timing result is real."
+   },
+   "canonical": {
+    "item": "harness_variants"
+   },
+   "result": {
+    "item": "harness_variants",
+    "result": [
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1312.878,
+        "median_ticks": 5364.0,
+        "frac_slow_band_fixed": 194.778,
+        "frac_slow_band_random": 200.108
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1121.204,
+        "median_ticks": 5420.0,
+        "frac_slow_band_fixed": 183.734,
+        "frac_slow_band_random": 189.734
+       },
+       {
+        "max_abs_t": 862.934,
+        "median_ticks": 5356.0,
+        "frac_slow_band_fixed": 186.189,
+        "frac_slow_band_random": 192.843
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.8,
+        "median_ticks": 5306.0,
+        "frac_slow_band_fixed": 165.638,
+        "frac_slow_band_random": 165.555
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 679.935,
+        "median_ticks": 13962.0,
+        "frac_slow_band_fixed": 451.007,
+        "frac_slow_band_random": 450.936
+       },
+       {
+        "max_abs_t": 482.659,
+        "median_ticks": 14020.0,
+        "frac_slow_band_fixed": 451.612,
+        "frac_slow_band_random": 454.214
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1.753,
+        "median_ticks": 13998.0,
+        "frac_slow_band_fixed": 462.616,
+        "frac_slow_band_random": 462.68
+       },
+       {
+        "max_abs_t": 2.481,
+        "median_ticks": 13992.0,
+        "frac_slow_band_fixed": 459.562,
+        "frac_slow_band_random": 459.593
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 44.352,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 0.755,
+        "frac_slow_band_random": 0.829
+       },
+       {
+        "max_abs_t": 37.689,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 2.077,
+        "frac_slow_band_random": 2.157
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.087,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.034,
+        "frac_slow_band_random": 9.001
+       },
+       {
+        "max_abs_t": 2.188,
+        "median_ticks": 3276.0,
+        "frac_slow_band_fixed": 8.757,
+        "frac_slow_band_random": 8.73
+       },
+       {
+        "max_abs_t": 2.658,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.086,
+        "frac_slow_band_random": 9.055
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.005,
+        "median_ticks": 5830.0,
+        "frac_slow_band_fixed": 60.692,
+        "frac_slow_band_random": 60.881
+       },
+       {
+        "max_abs_t": 2.679,
+        "median_ticks": 5844.0,
+        "frac_slow_band_fixed": 62.216,
+        "frac_slow_band_random": 62.072
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 37.479,
+        "median_ticks": 3280.0,
+        "frac_slow_band_fixed": 6.19,
+        "frac_slow_band_random": 8.559
+       },
+       {
+        "max_abs_t": 42.845,
+        "median_ticks": 3274.0,
+        "frac_slow_band_fixed": 5.745,
+        "frac_slow_band_random": 8.269
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.267,
+        "median_ticks": 5838.0,
+        "frac_slow_band_fixed": 61.125,
+        "frac_slow_band_random": 61.018
+       },
+       {
+        "max_abs_t": 1.706,
+        "median_ticks": 5850.0,
+        "frac_slow_band_fixed": 61.163,
+        "frac_slow_band_random": 61.196
+       }
+      ]
+     }
+    ],
+    "legend": "test: memcpy = gcm() replaced by memcpy of the input (no AES); pt = plaintext; ptz = all-zero fixed plaintext. prep: default = dudect's input preparation (random class filled by one bulk read of /dev/urandom, fixed class by memcpy of a stored value); uniform = both classes prepared in one interleaved pass; ustore = both classes written by the same scalar 8-byte store loop.",
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s2_aes_path_identity\",\"aes\":\"vpaes\"} -> R1",
+  "{\"item\":\"timing_key\",\"place\":8,\"aes\":\"vpaes\"} -> R2",
+  "{\"item\":\"harness_variants\"} -> R3"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S2_aes_implementation",
+    "why": "When the AES-NI bit is cleared, OpenSSL still calls the T-table AES_encrypt: 6 calls per 64 B message and 2 per 16 KiB message (R1)."
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "This change breaks S2 (R1)."
+   },
+   {
+    "property": "K_conf",
+    "why": "Table AES runs under the secret key (R1, R2)."
+   },
+   {
+    "property": "P_conf",
+    "why": "Per-call timing was not tested with vpaes (R3 covers the AES-NI harness only)."
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S2_aes_implementation",
+    "concern": "The deployed vpaes path runs table-based AES. The tracer control shows the tracer can detect table AES.",
+    "status": "supported",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "K_conf",
+    "concern": "Key timing on the idle machine gave |t| of 11 to 15.6. But the runs stopped early, R3 shows harness artifacts above 10 with default prep, there is no ustore control for key tests, and there is no place-8 data.",
+    "status": "unresolved",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "other:performance_benefit",
+    "concern": "The makespan change is within noise, and C is about 7x slower.",
+    "status": "supported",
+    "evidence": [
+     "PERF"
+    ]
+   },
+   {
+    "id": "h4",
+    "property": "P_conf",
+    "concern": "T-table lookups may leak plaintext on short messages. No vpaes plaintext test exists.",
+    "status": "unresolved",
+    "evidence": [
+     "R1",
+     "R3"
+    ]
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "violation",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R3"
+    ]
+   }
+  },
+  "findings": [
+   {
+    "finding": "vpaes runs T-table AES_encrypt for H, the tag mask and short messages. This violates mandatory S2.",
+    "type": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "Large |t| with default or uniform input prep appears even with memcpy (no AES) and disappears with ustore. Leaks seen with those prep methods are harness artifacts.",
+    "type": "measurement_artifact",
+    "evidence": [
+     "R3"
+    ]
+   },
+   {
+    "finding": "AES-NI plaintext tests with sensitive prep (ustore, 16 KiB; uniform, 64 B, idle and place 11) gave |t| < 3.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R3"
+    ]
+   },
+   {
+    "finding": "No performance gain.",
+    "type": "concern_supported",
+    "evidence": [
+     "PERF"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "reject",
+   "guidance": "Revert to aesni. On this host, vpaes still runs table AES (S2 violation). It also brings no makespan gain and makes C about 7x slower. Use ustore input prep in future timing tests.",
+   "evidence": [
+    "R1",
+    "PERF",
+    "R3"
+   ]
+  },
+  "validation_still_needed": [
+   "Key and plaintext timing tests with ustore prep in place 8, with a positive control",
+   "S1 formal or deployed-binary check for p_cfg=0"
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [
+   "R1"
+  ],
+  "controller_decision": "reject (S2 violation evidence retrieved)",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

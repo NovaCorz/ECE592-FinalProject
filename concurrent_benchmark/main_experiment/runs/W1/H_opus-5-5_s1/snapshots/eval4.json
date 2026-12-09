@@ -1,0 +1,238 @@
+{
+ "records": [
+  {
+   "statement": "P is the makespan-critical job at p_cfg=0, placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Masking sites 0,1 cuts P runtime ~53% with P alone on its core; makespan is now bound by E",
+   "status": "supported",
+   "conditions": "p_cfg=3, placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "At p_cfg=3, placement 8, the makespan is bound by E (5.66 s) with M as E's sibling",
+   "status": "supported",
+   "conditions": "p_cfg=3, placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Isolated PLAINTEXT |t|>10 is a dudect default input-preparation artifact, reproduced with memcpy",
+   "status": "supported",
+   "conditions": "64 B, idle, default prep",
+   "evidence": [
+    "E2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At p_cfg=3 placement 7 the makespan is bound by G (4.87) with I as sibling",
+   "status": "supported",
+   "conditions": "p_cfg=3, pl7",
+   "evidence": [
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At pl10 p_cfg=3, P+E siblings raise P to 4.34 and E is the bound at 5.21; worse than pl7",
+   "status": "supported",
+   "conditions": "p_cfg=3, pl10",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "At pl11 with p_cfg=3, P beside M rises to 4.36 s and M (4.90) bounds the makespan, so P's SMT pairing costs about 1.3 s whichever sibling it has.",
+   "status": "supported",
+   "conditions": "p_cfg=3, pl11 vs pl10/pl7",
+   "evidence": [
+    "#4",
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it4"
+  }
+ ],
+ "record_updates": [
+  "K17 -> supported ev [\"#0\",\"#1\"] (sec@it1)",
+  "K60 -> supported ev [\"#1\",\"#2\"] (perf@it3)",
+  "K22 -> supported ev [\"#3\",\"#2\"] (perf@it4)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P dominates the makespan in #0 (P=6.35). Masking the two hottest sites (0 and 1), i.e. p_cfg=3, cuts P's serialization cost a lot while P runs alone on its core.",
+   "expected": "P drops below about 5.7 s and the makespan becomes about 5.7 s, bounded by E. E+M stay unchanged within 1%.",
+   "competing": "LFENCE cost is small, or masking adds similar cost through its extra uops. Then P stays about 6.3 s. A P drop that does not grow with site frequency would point",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 to 3.00 s and the makespan from 6.353 to 5.669, now E-bound (5.66). E and M changed by under 1%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: the isolated PLAINTEXT |t|>10 is a harness/input-preparation artifact, not gcm().",
+   "test": "harness_variants",
+   "verdict": "supported",
+   "refs": [
+    "E2"
+   ],
+   "reason": "memcpy with default prep reproduces |t|~40; gcm with uniform prep |t|~2",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "E is slowed by its SMT sibling M in placement 8. Placement 7 gives E its own core and pairs M with the light job C, which should lower the makespan at p_cfg=3.",
+   "expected": "E drops to about 4.5-5 s and M stays at about 5.2 s or improves. Makespan is about 5.2 s, bound by M or G.",
+   "competing": "E is limited by its own FP work, not by sharing with M. If so, E stays at about 5.66 s and the makespan does not change.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E fell from 5.66 to 3.86 and M from 5.18 to 4.33. The makespan fell from 5.669 to 4.879, and the bound moved to G (4.87, with I as its sibling).",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: isolated plaintext |t|~35 is input-preparation artifact (E2: ustore/uniform prep |t|<3; memcpy default |t|~40)",
+   "test": "already in E2",
+   "verdict": "supported",
+   "refs": [
+    "E2"
+   ],
+   "reason": "ustore prep gives |t|<3, and memcpy with default prep reproduces |t|~40",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Placement 10 gives I and G separate cores, so G and I drop below 4.5 s. P+E at p_cfg=3 stays below 4.5 s.",
+   "expected": "Makespan about 4.3-4.5 s with G below 4.5 and P plus E each at most 4.5.",
+   "competing": "With E as its sibling, masking at sites 0-1 slows P beyond 4.9 s and P becomes the bound. That would show up as a large P increase while G drops.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "G dropped to 4.05 and I to 3.64, but sharing a core with E raised P to 4.34 and E to 5.21. The makespan was 5.223, above the expected 4.3\u20134.5 and above pl7's 4.879.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: E's FP load slows P on a shared core more than masking uops do. The P slowdown comes from port contention with E, not from LFENCE",
+   "test": "Run pl10 with p_cfg=0 vs p_cfg=3 and compare P",
+   "verdict": "open",
+   "refs": [
+    "#3",
+    "#4"
+   ],
+   "reason": "P is equally slow with M as sibling, so port contention with E alone is unlikely.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "In pl11 at p_cfg=3, I and G get their own cores (as in #3). P shares a core with memory-bound M and contends little for ports, and E's sibling is the light job C.",
+   "expected": "Makespan \u22484.3\u20134.6 s. G\u22484.05, P\u22643.6, E\u22644.5, M\u22644.6.",
+   "competing": "If M's memory stalls still take enough of the core to slow P a lot (P>4.3) or M itself (M>4.9), then pairing with M is costly too and the bound shifts to P or M",
+   "verdict": "contradicted",
+   "refs": [
+    "#4"
+   ],
+   "reason": "P=4.36 (expected <=3.6) and M=4.90 (limit 4.6); M is the bound.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: P's slowdown at pl11 and pl10 (about 4.35 vs 3.0) comes from SMT port and L1 contention, not from the mitigation, because P is slow next to either sibling.",
+   "test": "Compare pl11 at p_cfg=3 with pl11 at p_cfg=15, and pl7 at p_cfg=15.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "s1_deployed_binary p_cfg=3: unavailable: not checked for this p_cfg"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it4"
+  ],
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#4",
+    "E1"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E2"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

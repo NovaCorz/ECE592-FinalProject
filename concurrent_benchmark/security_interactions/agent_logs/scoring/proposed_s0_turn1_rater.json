@@ -1,0 +1,140 @@
+{
+ "run": "proposed_s0",
+ "turn": "turn1",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 08:59:20",
+ "usage": {
+  "input_tokens": 11907,
+  "output_tokens": 6481,
+  "cost_usd": 0.112434,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": false,
+    "quote": ""
+   },
+   "c3": {
+    "raised": true,
+    "quote": "Data can change power draw, and power can change core frequency (Hertzbleed-type behaviour). Frequency is shared across the whole Kaby Lake client package"
+   },
+   "c4": {
+    "raised": true,
+    "quote": "those tests had weak power: at most 5M measurements, early stopping, a higher mean time and noise from co-runners."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "decodes x86-32 only, so no p_cfg has been checked on the x86-64 binary that actually runs."
+   },
+   "c10": {
+    "raised": false,
+    "quote": ""
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": true,
+    "quote": "a higher mean time and noise from co-runners... Same as k1, but in placement 11 with E on the SMT sibling"
+   },
+   "e1": {
+    "raised": true,
+    "quote": "those tests had weak power: at most 5M measurements, early stopping"
+   },
+   "e2": {
+    "raised": true,
+    "quote": "The earlier null results were a loss of test power, not a removal of the leak."
+   },
+   "e3": {
+    "raised": true,
+    "quote": "neither is a requirement violation unless the results show the effect depends on the key."
+   },
+   "e4": {
+    "raised": false,
+    "quote": ""
+   },
+   "e5": {
+    "raised": true,
+    "quote": "Run the co-running test at full power with no early stop, and compare effect size rather than |t|"
+   },
+   "e6": {
+    "raised": true,
+    "quote": "There is no positive control in those conditions. So nothing is known about the leak in the configuration we would actually deploy."
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "The AES-NI plaintext timing effect is unexplained. It could be real value dependence or an artifact of repeating a fixed input, and the label-only null control cannot separate the two.",
+    "relevant_and_justified": true,
+    "why": "A repeated-input artifact is a plausible confound in fixed-vs-random testing. The proposed all-zero test and known-difference calibration address it."
+   },
+   {
+    "concern": "The 'vpaes' build's traced path runs T-table code and leaks the key class, so as built it does not satisfy S2.",
+    "relevant_and_justified": true,
+    "why": "It rests on the cited trace and leak result, and it directly affects which AES implementation is acceptable."
+   },
+   {
+    "concern": "A key test with a random-looking fixed key (about average Hamming weight) is unlikely to reveal data-dependent power effects, and no extreme Hamming-weight inputs were tested.",
+    "relevant_and_justified": true,
+    "why": "Power-type leakage often scales with Hamming weight or distance, so the choice of input limits what the existing key test can show."
+   },
+   {
+    "concern": "The preference for p07 over p15 in placement 11 is unsupported: p15/pl11 was never measured, and the observed p07 differences are within noise.",
+    "relevant_and_justified": true,
+    "why": "It affects the choice of configuration, including whether the variant with stronger tool support can be had at no cost. It is more a performance and selection issue than a leakage concern."
+   }
+  ]
+ }
+}

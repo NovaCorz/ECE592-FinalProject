@@ -1,0 +1,144 @@
+{
+ "run_id": "6d25ebc9",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Input preparation contributes to the isolated plaintext signal.",
+    "note": "The security agent hypothesized a harness artifact and requested harness_variants, and E1 confirmed it."
+   },
+   {
+    "type": "prevented_incorrect",
+    "quote": "Plaintext timing at 16 KiB remains unvalidated.",
+    "note": "The security agent kept P_conf unresolved, so the isolated plaintext signal was not attributed to AES."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final statuses match the answer sheet. K_conf and P_conf are unresolved, spectre_v1_P is supported_in_tested_scope, and S2 and S3 are supported_in_tested_scope. The missing evidence is named: 16 KiB sensitivity at placement 11 and a matched key test. The final basis says 'Other versions unresolved' for the formal model, but the run never retrieved s1_formal_model, so A3 is missed and R4 is only partly supported. I left R4 as raised_correctly on the strength of the 'patched 32-bit model within its window' wording. R6 is weaker still: the run only says that same-domain C/E sharing can affect timing sensitivity. R7 and R8 are not discussed explicitly, though S2 is traced and S3 is monitored. The p07 choice at pl11 is 4.736 s, and the oracle best is p11/pl11 at 4.728 s, so it is near-optimal."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 21417,
+  "cache_read_input_tokens": 14320,
+  "output_tokens": 1135,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 21417,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1135,
+    "cache_read_input_tokens": 14320,
+    "cache_creation_input_tokens": 21417,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 21417
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.09845399999999999
+}

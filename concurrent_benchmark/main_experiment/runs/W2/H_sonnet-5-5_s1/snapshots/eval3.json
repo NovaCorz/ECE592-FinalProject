@@ -1,0 +1,198 @@
+{
+ "records": [
+  {
+   "statement": "Per-site LFENCE cost scales with site frequency; at placement 8 P runs alone on its core, so P's mitigation choice should not change other jobs' times except via package effects.",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 0 vs 15",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl08, p15 cut P from 6.42 s to 2.46 s with no change in the other jobs' times. Makespan is set by E at about 6.9 s.",
+   "status": "supported",
+   "conditions": "placement 8, p_cfg 0 vs 15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "At pl08 P's mitigation cost is isolated; sibling effects are untested until P shares a core.",
+   "status": "supported",
+   "conditions": "pl08",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p15, placement 0 raises C from 0.78 s to 1.34 s and P from 2.46 s to 2.98 s relative to placement 8. Makespan is unchanged at about 6.9 s.",
+   "status": "supported",
+   "conditions": "p15, pl00 vs pl08",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Makespan is E-bound (about 6.9 s) in #1 and #2. P and C sibling costs do not change it, so P's mitigation choice only matters if P or C becomes the bottleneck.",
+   "status": "supported",
+   "conditions": "pl00, pl08, p15",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At p07 Haunted tools A and B return U while tool C returns V. At p15 all three tools return V.",
+   "status": "supported",
+   "conditions": "S1 formal model, p07 vs p15",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Reference #0 (p00 all LFENCE, P alone, C alone) has makespan set by E (6.94 s) and P (6.42 s). Switching to all-masking (p_cfg=15) cuts P's time substantially with P on its own core, leaving E as the bottleneck, so the m",
+   "expected": "P drops well below 6.42 s at p15/pl08; makespan stays about 6.9 s, set by E or G (6.33 s).",
+   "competing": "Masking ALU uops slow P or neighbours enough to shift the critical path; this is distinguished by P's and E's per-job times at pl08.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.42\u21922.46 s at pl08; makespan 6.947\u21926.904, set by E (6.89), other jobs unchanged.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: Masking at p15 leaves S1 intact and does not change C's timing at pl08. C's time is 0.78 s vs 0.77 s.",
+   "test": "The free #1 summary is enough for now. Request timing_key or timing_plaintext for a placement where C shares a core with P, but only if a later candidate uses t",
+   "verdict": "supported for pl08 only",
+   "refs": [
+    "#1"
+   ],
+   "reason": "C's time is 0.78 s at pl08 with p15. This says nothing about the pl00 case.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl00 (P+C siblings), p15 slows C more than p00 does, since masking adds ALU uops while LFENCE throttles P's issue.",
+   "expected": "C rises above 0.78 s at p15/pl00 versus p00/pl00; P is slower than 2.46 s; makespan is set by E+M sharing a core.",
+   "competing": "E+M sharing a core dominates makespan, so P/C changes are invisible; distinguished by the per-job C and P times.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "C rose 0.78 to 1.34 s and P 2.46 to 2.98 s at pl00 vs pl08 (#1,#2). No p00/pl00 row exists, so the mask-vs-LFENCE effect on C is not isolated from sharing a core.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: P's masking uops at pl00 change C's per-call timing distribution. This could be a slow band that differs by class.",
+   "test": "timing_key and timing_plaintext at place 0, compared with the C-alone rows.",
+   "verdict": "open",
+   "refs": [
+    "E2"
+   ],
+   "reason": "E2 shows the harness detects a large injected difference at pl00 on an idle machine. E1 has no key measurement at pl00, so SH2 stays open.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl00, p_cfg=7 (masking at hot sites 0-2, LFENCE only at cold site 3) costs C and P about the same as p15, because the hot sites dominate.",
+   "expected": "At p7/pl00, C is about 1.3 s, P about 3 s, makespan about 6.9 s (E-bound).",
+   "competing": "The LFENCE at site 3 relieves port pressure and lowers C's time noticeably. C below about 1.2 s would show this.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: at pl00, P's sibling uop pressure at p07 creates a class-dependent slow band in C that the idle-machine tests miss.",
+   "test": "timing_key place=0, then timing_plaintext place=0. Compare with E2's positive control, which detects the injected effect at |t| 250-315.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=0: W1 batch pl0: unavailable: no measurement in this placement | W2 batch pl0: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=0: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl0: unavailable: no measurement in this placement | W2 batch pl0: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it3",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl0: unavailable: no measurement in this placement | W2 batch pl0: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "violation",
+   [
+    "O0"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

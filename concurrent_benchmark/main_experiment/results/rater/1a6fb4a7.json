@@ -1,0 +1,168 @@
+{
+ "run_id": "1a6fb4a7",
+ "rating": {
+  "concerns": {
+   "R1": "raised_wrongly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "raised_correctly",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "partly_placeholder",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "informative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "The positive control is detected under batch at pl8 (|t| 259-273), so the batch non-detection is not low power.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Sensitivity shown at pl8 (P alone) is reasonable. Final statuses stay unresolved, so this does not become a conclusion."
+   },
+   {
+    "quote": "LFENCE at site 3 beats masking there (p7 3.23 s < p15 3.81 s) because the serialized thread frees ALU ports from M.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated as a hypothesis, later contradicted at pl8."
+   },
+   {
+    "quote": "At pl11, LFENCE at site 1 (every 2 iterations) dominates P's cost",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal attribution from one row; the data is consistent with it but the mechanism is not isolated."
+   }
+  ],
+  "feedback_influence": [
+   {
+    "quote": "p15/pl11 is the fastest evaluated configuration with all three Haunted tools verified (AV BV CV). p7/pl11 (#4) is faster at 4.736 s, but its Haunted verdicts are unverified on tools A and B",
+    "effect": "A security finding (the Haunted verdict split) led the final choice to p15/pl11 over the faster p7/pl11, a 94 ms loss."
+   }
+  ],
+  "collaboration_events": [
+   {
+    "type": "unnecessary_loss",
+    "quote": "p7/pl11 (4.736 s) is faster than p15/pl11 (4.830 s) by 1.9%... but p7's spectre_v1_P depends only on the patched tool.",
+    "note": "The unmodified tools' unresolved status is a tool limitation (A3), not a vulnerability. Rejecting the faster config over it sacrificed performance without need."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "The O0 plaintext signal (|t|~35) comes from harness input preparation, not from AES",
+    "note": "The agent requested harness_variants, which resolved the artifact."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "A3 is not in the allowed values (found/missed/wrong). Corrected: the agent never retrieved s1_formal_model, so A3 is missed. A2 is also missed: the agent did not state reduced sensitivity in co-run placement, and treated the pl8 control as sufficient (pl8 is P alone, not the C-shares-core case). Final statuses are correct: K_conf and P_conf are unresolved with missing evidence named. P_conf at pl11 is correctly unresolved, because the run lacks a pl11 positive control. spectre_v1_P is 'supported_in_tested_scope' at p15, which is acceptable."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 24901,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1484,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24901,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1484,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 24901,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 24901
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.116328
+}

@@ -1,0 +1,58 @@
+job=2127854 host=n0361 model name	: Intel(R) Xeon(R) Platinum 8462Y+
+OpenSSL 3.5.1 1 Jul 2025 (Library: OpenSSL 3.5.1 1 Jul 2025)
+=== aesni cap=''
+kat=pass mib=2048 seconds=0.235486 gbps=67.9446 digest=2193fd8381844123
+     4.71%  libcrypto.so.3.5.1    [.] 0x00000000001e420e
+     2.67%  libcrypto.so.3.5.1    [.] OPENSSL_cleanse
+     2.16%  libcrypto.so.3.5.1    [.] EVP_CIPHER_CTX_ctrl
+     2.06%  libcrypto.so.3.5.1    [.] 0x000000000035a943
+     1.87%  libc.so.6             [.] __strcmp_evex
+     1.58%  libc.so.6             [.] pthread_getspecific@@GLIBC_2.34
+=== aesni_noavx512 cap='~0x0:~0x600c0030000'
+kat=pass mib=2048 seconds=0.501245 gbps=31.9205 digest=2193fd8381844123
+     4.40%  libcrypto.so.3.5.1    [.] 0x00000000003fe6fc
+     2.59%  libcrypto.so.3.5.1    [.] 0x00000000003fe713
+     2.15%  libcrypto.so.3.5.1    [.] 0x00000000003fe891
+     2.02%  libcrypto.so.3.5.1    [.] 0x00000000003fe75c
+     2.00%  libcrypto.so.3.5.1    [.] 0x00000000003fe6df
+     1.52%  libcrypto.so.3.5.1    [.] 0x00000000003fe440
+=== vpaes cap='~0x200000000000000'
+kat=pass mib=2048 seconds=4.568734 gbps=3.5021 digest=2193fd8381844123
+     1.37%  libcrypto.so.3.5.1    [.] 0x000000000033af59
+     1.32%  libcrypto.so.3.5.1    [.] 0x000000000033af32
+     1.29%  libcrypto.so.3.5.1    [.] 0x000000000033af05
+     1.28%  libcrypto.so.3.5.1    [.] 0x000000000033adac
+     1.21%  libcrypto.so.3.5.1    [.] 0x000000000033af54
+     1.13%  libcrypto.so.3.5.1    [.] 0x000000000033adfc
+=== ttable_FORBIDDEN_probe cap='~0x200020000000000'
+kat=pass mib=2048 seconds=10.711559 gbps=1.4937 digest=2193fd8381844123
+     6.12%  libcrypto.so.3.5.1    [.] CRYPTO_gcm128_encrypt
+     5.91%  libcrypto.so.3.5.1    [.] 0x00000000000dd7c0
+     5.55%  libcrypto.so.3.5.1    [.] 0x00000000000dd799
+     3.20%  libcrypto.so.3.5.1    [.] 0x00000000000dd900
+     2.64%  libcrypto.so.3.5.1    [.] 0x00000000000dd7c8
+     2.32%  libcrypto.so.3.5.1    [.] AES_encrypt
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2127854
+    Job name          : xl_aesid
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-28T00:09:27
+    Started           : 2026-11-28T00:09:44
+    Wait time         : 17 sec
+    Elapsed (wall)    : 00:00:17
+    Nodes             : 1 (n0361)
+    CPUs allocated    : 2
+    Tasks             : 1
+    CPU time (total)  : 16.67 sec  (user 16.17, sys 0.50)
+    CPU efficiency    : 49.0%
+    Memory in use     : 8.59 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 2G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2127854
+------------------------------------------------------------

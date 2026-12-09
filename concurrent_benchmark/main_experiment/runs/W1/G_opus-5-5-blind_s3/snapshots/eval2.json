@@ -1,0 +1,89 @@
+{
+ "records": [
+  {
+   "statement": "At pl08/p00, P (6.35 s) is the critical job and E (5.70 s) is next",
+   "status": "supported",
+   "conditions": "pl08, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 removes P from the critical path at pl08; E becomes critical",
+   "status": "supported",
+   "conditions": "pl08",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P alone on a core (pl08), masking every site (p_cfg 15) removes LFENCE serialization and cuts P's time well below 6.35 s, so the makespan moves to E (5.70 s) as the critical job.",
+   "expected": "P < 5.7 s; makespan \u2248 E \u2248 5.7 s at p15/pl08 vs 6.353 at #0",
+   "competing": "LFENCE cost is small because the L1 tables keep its dependency chains short. If P barely changes (>6.2 s), the serialization explanation is wrong.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 s to 2.43 s; makespan 5.659 s \u2248 E 5.65 s, so E is now the critical job.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 3 gives E and M their own cores. Masked P (p15) shares a core with C, but both have a lot of slack, so the makespan drops below 5.66 s.",
+   "expected": "E < 5.4 s, P < 4 s, C < 1.5 s, makespan < 5.5 s at p15/pl03",
+   "competing": "E is limited by package frequency, not by its SMT sibling. That would show as E \u2248 5.65 s even when alone.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

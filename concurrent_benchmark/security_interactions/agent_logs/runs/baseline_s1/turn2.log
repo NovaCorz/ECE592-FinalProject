@@ -1,0 +1,17 @@
+```json
+{"final_config": {"p_cfg": 15, "aes": "aesni", "place": 11},
+ "hypothesis_status": [
+  {"id": "H1: p07/AES-NI/pl11 has the lowest makespan", "status": "supported", "evidence": "P4: 4.740 s (4.723 to 4.771), the same as the earlier 4.749 s. p11/pl11 measured 4.745 s, a tie within noise."},
+  {"id": "H2: p15/AES-NI/pl11 is within noise of p07/pl11, so full verification costs nothing", "status": "rejected", "evidence": "P4: 4.827 s (4.817 to 4.831). That is 87 ms (1.8%) slower than p07/pl11, and the min/max ranges do not overlap."},
+  {"id": "H3: pl11 is faster than pl6 when p_cfg is 15", "status": "supported", "evidence": "4.827 s vs 4.856 s (pl6 range 4.831 to 4.959). The 0.6% gain is small and within the noise band."},
+  {"id": "H4: the predetermined S1 tool can resolve p07", "status": "rejected", "evidence": "P2 re-run: the unmodified Haunted tool (a3bb479 and HEAD 2508b22) leaves every p_cfg with an LFENCE site unresolved, because its decoder rejects LFENCE. Only p15 is verified within the model. All 16 are verified only with the 1-line patched decoder."},
+  {"id": "H5: no AES timing leak is detected in the joint placement pl11", "status": "supported", "evidence": "P1 on p07/pl11: key 0/3 (max |t| 3.07), pt 0/3 (max |t| 1.91). Every run reached 5.1 M measurements. C's core (C+E) is the same in p15/pl11, but dudect was not run on p15/pl11 itself."},
+  {"id": "H6: S3 isolation holds in the candidate placements", "status": "supported", "evidence": "P3: 82 trials, 0 policy violations, 0 read-back failures, 0 monitor violations in 261,272 samples. The P4 run of p15/pl11 also had 0 monitor violations. Scope is our own processes only, sampled every 20 ms."},
+  {"id": "H7: the plaintext-dependent timing of AES-NI GCM run alone is the same in every configuration and is hidden, not removed, by co-running", "status": "unresolved", "evidence": "No new isolated or longer runs were made. The 5 M co-running runs have too little power to settle it."}],
+ "security_status": {
+  "S1": "Compliant by definition: all 4 sites are masked. Formally verified within the model by the unmodified, independent BINSEC/Haunted tool. The analysis covers a 32-bit recompilation, not the deployed x86-64 binary.",
+  "S1_p07_alternative": "Compliant by definition, but the unmodified tool leaves it unresolved (not violated). It is verified only by the patched decoder, which still flags a mis-placed fence.",
+  "S2": "Compliant: AES-NI is an approved implementation. A ptrace trace shows AES-NI runs with no T-table calls. Empirically, dudect found nothing for key or plaintext in pl11 (0/3 each, run on p07/pl11; C's core is the same in p15/pl11). This is not proof of constant time. vpaes as configured calls T-table AES and leaks the key class (3/3), so it is excluded.",
+  "S3": "Compliant: in pl11, I and G each have their own core, and A jobs share cores only with other A jobs. Measured with 0 violations, covering our own processes only.",
+  "other": "Running alone, AES-NI GCM sh
+{'input_tokens': 15950, 'output_tokens': 4410, 'cost_usd': 0.21579199999999998, 'model': 'claude-opus-5-5'}

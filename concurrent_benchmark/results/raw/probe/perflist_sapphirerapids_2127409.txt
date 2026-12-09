@@ -1,0 +1,3963 @@
+n0389
+model name	: Intel(R) Xeon(R) Platinum 8462Y+
+  branch-instructions OR branches                    [Hardware event]
+  branch-misses                                      [Hardware event]
+  bus-cycles                                         [Hardware event]
+  cache-misses                                       [Hardware event]
+  cache-references                                   [Hardware event]
+  cpu-cycles OR cycles                               [Hardware event]
+  instructions                                       [Hardware event]
+  ref-cycles                                         [Hardware event]
+  alignment-faults                                   [Software event]
+  bpf-output                                         [Software event]
+  cgroup-switches                                    [Software event]
+  context-switches OR cs                             [Software event]
+  cpu-clock                                          [Software event]
+  cpu-migrations OR migrations                       [Software event]
+  dummy                                              [Software event]
+  emulation-faults                                   [Software event]
+  major-faults                                       [Software event]
+  minor-faults                                       [Software event]
+  page-faults OR faults                              [Software event]
+  task-clock                                         [Software event]
+  duration_time                                      [Tool event]
+  user_time                                          [Tool event]
+  system_time                                        [Tool event]
+
+cpu:
+  L1-dcache-loads OR cpu/L1-dcache-loads/
+  L1-dcache-load-misses OR cpu/L1-dcache-load-misses/
+  L1-dcache-stores OR cpu/L1-dcache-stores/
+  L1-icache-load-misses OR cpu/L1-icache-load-misses/
+  LLC-loads OR cpu/LLC-loads/
+  LLC-load-misses OR cpu/LLC-load-misses/
+  LLC-stores OR cpu/LLC-stores/
+  LLC-store-misses OR cpu/LLC-store-misses/
+  dTLB-loads OR cpu/dTLB-loads/
+  dTLB-load-misses OR cpu/dTLB-load-misses/
+  dTLB-stores OR cpu/dTLB-stores/
+  dTLB-store-misses OR cpu/dTLB-store-misses/
+  iTLB-load-misses OR cpu/iTLB-load-misses/
+  branch-loads OR cpu/branch-loads/
+  branch-load-misses OR cpu/branch-load-misses/
+  node-loads OR cpu/node-loads/
+  node-load-misses OR cpu/node-load-misses/
+  branch-instructions OR cpu/branch-instructions/    [Kernel PMU event]
+  branch-misses OR cpu/branch-misses/                [Kernel PMU event]
+  bus-cycles OR cpu/bus-cycles/                      [Kernel PMU event]
+  cache-misses OR cpu/cache-misses/                  [Kernel PMU event]
+  cache-references OR cpu/cache-references/          [Kernel PMU event]
+  cpu-cycles OR cpu/cpu-cycles/                      [Kernel PMU event]
+  instructions OR cpu/instructions/                  [Kernel PMU event]
+  mem-loads OR cpu/mem-loads/                        [Kernel PMU event]
+  mem-loads-aux OR cpu/mem-loads-aux/                [Kernel PMU event]
+  mem-stores OR cpu/mem-stores/                      [Kernel PMU event]
+  ref-cycles OR cpu/ref-cycles/                      [Kernel PMU event]
+  slots OR cpu/slots/                                [Kernel PMU event]
+  topdown-bad-spec OR cpu/topdown-bad-spec/          [Kernel PMU event]
+  topdown-be-bound OR cpu/topdown-be-bound/          [Kernel PMU event]
+  topdown-br-mispredict OR cpu/topdown-br-mispredict/[Kernel PMU event]
+  topdown-fe-bound OR cpu/topdown-fe-bound/          [Kernel PMU event]
+  topdown-fetch-lat OR cpu/topdown-fetch-lat/        [Kernel PMU event]
+  topdown-heavy-ops OR cpu/topdown-heavy-ops/        [Kernel PMU event]
+  topdown-mem-bound OR cpu/topdown-mem-bound/        [Kernel PMU event]
+  topdown-retiring OR cpu/topdown-retiring/          [Kernel PMU event]
+  cstate_core/c1-residency/                          [Kernel PMU event]
+  cstate_core/c6-residency/                          [Kernel PMU event]
+  cstate_pkg/c2-residency/                           [Kernel PMU event]
+  cstate_pkg/c6-residency/                           [Kernel PMU event]
+  intel_bts//                                        [Kernel PMU event]
+  intel_pt//                                         [Kernel PMU event]
+  msr/aperf/                                         [Kernel PMU event]
+  msr/cpu_thermal_margin/                            [Kernel PMU event]
+  msr/mperf/                                         [Kernel PMU event]
+  msr/smi/                                           [Kernel PMU event]
+  msr/tsc/                                           [Kernel PMU event]
+  power/energy-pkg/                                  [Kernel PMU event]
+  power/energy-psys/                                 [Kernel PMU event]
+  power/energy-ram/                                  [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port0/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port1/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port2/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port3/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port4/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port5/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port6/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port7/               [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port0/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port1/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port2/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port3/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port4/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port5/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port6/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port7/              [Kernel PMU event]
+  uncore_iio_free_running/ioclk/                     [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port0/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port1/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port2/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port3/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port4/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port5/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port6/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port7/               [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port0/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port1/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port2/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port3/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port4/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port5/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port6/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port7/              [Kernel PMU event]
+  uncore_iio_free_running/ioclk/                     [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port0/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port1/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port2/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port3/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port4/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port5/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port6/               [Kernel PMU event]
+  uncore_iio_free_running/bw_in_port7/               [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port0/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port1/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port2/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port3/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port4/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port5/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port6/              [Kernel PMU event]
+  uncore_iio_free_running/bw_out_port7/              [Kernel PMU event]
+  uncore_iio_free_running/ioclk/                     [Kernel PMU event]
+  uncore_imc/cas_count_read/                         [Kernel PMU event]
+  uncore_imc/cas_count_write/                        [Kernel PMU event]
+  uncore_imc/clockticks/                             [Kernel PMU event]
+  uncore_imc/cas_count_read/                         [Kernel PMU event]
+  uncore_imc/cas_count_write/                        [Kernel PMU event]
+  uncore_imc/clockticks/                             [Kernel PMU event]
+  uncore_imc/cas_count_read/                         [Kernel PMU event]
+  uncore_imc/cas_count_write/                        [Kernel PMU event]
+  uncore_imc/clockticks/                             [Kernel PMU event]
+  uncore_imc/cas_count_read/                         [Kernel PMU event]
+  uncore_imc/cas_count_write/                        [Kernel PMU event]
+  uncore_imc/clockticks/                             [Kernel PMU event]
+  uncore_imc_free_running/dclk/                      [Kernel PMU event]
+  uncore_imc_free_running/rpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/wpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/dclk/                      [Kernel PMU event]
+  uncore_imc_free_running/rpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/wpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/dclk/                      [Kernel PMU event]
+  uncore_imc_free_running/rpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/wpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/dclk/                      [Kernel PMU event]
+  uncore_imc_free_running/rpq_cycles/                [Kernel PMU event]
+  uncore_imc_free_running/wpq_cycles/                [Kernel PMU event]
+
+cache:
+  l1d.hwpf_miss
+  l1d.replacement
+  l1d_pend_miss.fb_full
+  l1d_pend_miss.fb_full_periods
+  l1d_pend_miss.l2_stalls
+  l1d_pend_miss.pending
+  l1d_pend_miss.pending_cycles
+  l2_lines_in.all
+  l2_lines_out.non_silent
+  l2_lines_out.silent
+  l2_lines_out.useless_hwpf
+  l2_request.all
+  l2_request.miss
+  l2_rqsts.all_code_rd
+  l2_rqsts.all_demand_data_rd
+  l2_rqsts.all_demand_miss
+  l2_rqsts.all_demand_references
+  l2_rqsts.all_hwpf
+  l2_rqsts.all_rfo
+  l2_rqsts.code_rd_hit
+  l2_rqsts.code_rd_miss
+  l2_rqsts.demand_data_rd_hit
+  l2_rqsts.demand_data_rd_miss
+  l2_rqsts.hwpf_miss
+  l2_rqsts.miss
+  l2_rqsts.references
+  l2_rqsts.rfo_hit
+  l2_rqsts.rfo_miss
+  l2_rqsts.swpf_hit
+  l2_rqsts.swpf_miss
+  l2_trans.l2_wb
+  longest_lat_cache.miss
+  longest_lat_cache.reference
+  mem_inst_retired.all_loads
+  mem_inst_retired.all_stores
+  mem_inst_retired.any
+  mem_inst_retired.lock_loads
+  mem_inst_retired.split_loads
+  mem_inst_retired.split_stores
+  mem_inst_retired.stlb_miss_loads
+  mem_inst_retired.stlb_miss_stores
+  mem_load_completed.l1_miss_any
+  mem_load_l3_hit_retired.xsnp_fwd
+  mem_load_l3_hit_retired.xsnp_miss
+  mem_load_l3_hit_retired.xsnp_no_fwd
+  mem_load_l3_hit_retired.xsnp_none
+  mem_load_l3_miss_retired.local_dram
+  mem_load_l3_miss_retired.remote_dram
+  mem_load_l3_miss_retired.remote_fwd
+  mem_load_l3_miss_retired.remote_hitm
+  mem_load_l3_miss_retired.remote_pmm
+  mem_load_misc_retired.uc
+  mem_load_retired.fb_hit
+  mem_load_retired.l1_hit
+  mem_load_retired.l1_miss
+  mem_load_retired.l2_hit
+  mem_load_retired.l2_miss
+  mem_load_retired.l3_hit
+  mem_load_retired.l3_miss
+  mem_load_retired.local_pmm
+  mem_store_retired.l2_hit
+  mem_uop_retired.any
+  ocr.demand_code_rd.l3_hit
+  ocr.demand_code_rd.l3_hit.snoop_hitm
+  ocr.demand_code_rd.snc_cache.hit_with_fwd
+  ocr.demand_code_rd.snc_cache.hitm
+  ocr.demand_data_rd.l3_hit
+  ocr.demand_data_rd.l3_hit.snoop_hit_no_fwd
+  ocr.demand_data_rd.l3_hit.snoop_hit_with_fwd
+  ocr.demand_data_rd.l3_hit.snoop_hitm
+  ocr.demand_data_rd.remote_cache.snoop_hit_with_fwd
+  ocr.demand_data_rd.remote_cache.snoop_hitm
+  ocr.demand_data_rd.snc_cache.hit_with_fwd
+  ocr.demand_data_rd.snc_cache.hitm
+  ocr.demand_rfo.l3_hit
+  ocr.demand_rfo.l3_hit.snoop_hitm
+  ocr.demand_rfo.snc_cache.hit_with_fwd
+  ocr.demand_rfo.snc_cache.hitm
+  ocr.hwpf_l3.l3_hit
+  ocr.reads_to_core.l3_hit
+  ocr.reads_to_core.l3_hit.snoop_hit_no_fwd
+  ocr.reads_to_core.l3_hit.snoop_hit_with_fwd
+  ocr.reads_to_core.l3_hit.snoop_hitm
+  ocr.reads_to_core.remote_cache.snoop_fwd
+  ocr.reads_to_core.remote_cache.snoop_hit_with_fwd
+  ocr.reads_to_core.remote_cache.snoop_hitm
+  ocr.reads_to_core.snc_cache.hit_with_fwd
+  ocr.reads_to_core.snc_cache.hitm
+  ocr.rfo_to_core.l3_hit_m
+  ocr.streaming_wr.l3_hit
+  offcore_requests.all_requests
+  offcore_requests.data_rd
+  offcore_requests.demand_code_rd
+  offcore_requests.demand_data_rd
+  offcore_requests.demand_rfo
+  offcore_requests_outstanding.cycles_with_data_rd
+  offcore_requests_outstanding.cycles_with_demand_code_rd
+  offcore_requests_outstanding.cycles_with_demand_data_rd
+  offcore_requests_outstanding.cycles_with_demand_rfo
+  offcore_requests_outstanding.data_rd
+  offcore_requests_outstanding.demand_code_rd
+  offcore_requests_outstanding.demand_data_rd
+  sq_misc.bus_lock
+  sw_prefetch_access.any
+  sw_prefetch_access.nta
+  sw_prefetch_access.prefetchw
+  sw_prefetch_access.t0
+  sw_prefetch_access.t1_t2
+
+floating point:
+  arith.fpdiv_active
+  assists.fp
+  assists.sse_avx_mix
+  fp_arith_dispatched.port_0
+  fp_arith_dispatched.port_1
+  fp_arith_dispatched.port_5
+  fp_arith_dispatched.v0
+  fp_arith_dispatched.v1
+  fp_arith_dispatched.v2
+  fp_arith_inst_retired.128b_packed_double
+  fp_arith_inst_retired.128b_packed_single
+  fp_arith_inst_retired.256b_packed_double
+  fp_arith_inst_retired.256b_packed_single
+  fp_arith_inst_retired.4_flops
+  fp_arith_inst_retired.512b_packed_double
+  fp_arith_inst_retired.512b_packed_single
+  fp_arith_inst_retired.8_flops
+  fp_arith_inst_retired.scalar
+  fp_arith_inst_retired.scalar_double
+  fp_arith_inst_retired.scalar_single
+  fp_arith_inst_retired.vector
+  fp_arith_inst_retired2.128b_packed_half
+  fp_arith_inst_retired2.256b_packed_half
+  fp_arith_inst_retired2.512b_packed_half
+  fp_arith_inst_retired2.complex_scalar_half
+  fp_arith_inst_retired2.scalar
+  fp_arith_inst_retired2.scalar_half
+  fp_arith_inst_retired2.vector
+
+frontend:
+  baclears.any
+  decode.lcp
+  decode.ms_busy
+  dsb2mite_switches.penalty_cycles
+  frontend_retired.any_dsb_miss
+  frontend_retired.dsb_miss
+  frontend_retired.itlb_miss
+  frontend_retired.l1i_miss
+  frontend_retired.l2_miss
+  frontend_retired.latency_ge_1
+  frontend_retired.latency_ge_128
+  frontend_retired.latency_ge_16
+  frontend_retired.latency_ge_2
+  frontend_retired.latency_ge_256
+  frontend_retired.latency_ge_2_bubbles_ge_1
+  frontend_retired.latency_ge_32
+  frontend_retired.latency_ge_4
+  frontend_retired.latency_ge_512
+  frontend_retired.latency_ge_64
+  frontend_retired.latency_ge_8
+  frontend_retired.ms_flows
+  frontend_retired.stlb_miss
+  frontend_retired.unknown_branch
+  icache_data.stall_periods
+  icache_data.stalls
+  icache_tag.stalls
+  idq.dsb_cycles_any
+  idq.dsb_cycles_ok
+  idq.dsb_uops
+  idq.mite_cycles_any
+  idq.mite_cycles_ok
+  idq.mite_uops
+  idq.ms_cycles_any
+  idq.ms_switches
+  idq.ms_uops
+  idq_bubbles.core
+  idq_bubbles.cycles_0_uops_deliv.core
+  idq_bubbles.cycles_fe_was_ok
+  idq_uops_not_delivered.core
+  idq_uops_not_delivered.cycles_0_uops_deliv.core
+  idq_uops_not_delivered.cycles_fe_was_ok
+
+memory:
+  cycle_activity.stalls_l3_miss
+  machine_clears.memory_ordering
+  mem_trans_retired.load_latency_gt_1024
+  mem_trans_retired.load_latency_gt_128
+  mem_trans_retired.load_latency_gt_16
+  mem_trans_retired.load_latency_gt_256
+  mem_trans_retired.load_latency_gt_32
+  mem_trans_retired.load_latency_gt_4
+  mem_trans_retired.load_latency_gt_512
+  mem_trans_retired.load_latency_gt_64
+  mem_trans_retired.load_latency_gt_8
+  mem_trans_retired.store_sample
+  memory_activity.cycles_l1d_miss
+  memory_activity.stalls_l1d_miss
+  memory_activity.stalls_l2_miss
+  memory_activity.stalls_l3_miss
+  ocr.demand_code_rd.l3_miss
+  ocr.demand_data_rd.l3_miss
+  ocr.demand_rfo.l3_miss
+  ocr.hwpf_l3.l3_miss
+  ocr.hwpf_l3.l3_miss_local
+  ocr.reads_to_core.l3_miss
+  ocr.reads_to_core.l3_miss_local
+  ocr.reads_to_core.l3_miss_local_socket
+  ocr.streaming_wr.l3_miss
+  ocr.streaming_wr.l3_miss_local
+  offcore_requests.l3_miss_demand_data_rd
+  offcore_requests_outstanding.l3_miss_demand_data_rd
+  rtm_retired.aborted
+  rtm_retired.aborted_events
+  rtm_retired.aborted_mem
+  rtm_retired.aborted_memtype
+  rtm_retired.aborted_unfriendly
+  rtm_retired.commit
+  rtm_retired.start
+  tx_mem.abort_capacity_read
+  tx_mem.abort_capacity_write
+  tx_mem.abort_conflict
+
+other:
+  assists.page_fault
+  exe.amx_busy
+  ocr.demand_code_rd.any_response
+  ocr.demand_code_rd.dram
+  ocr.demand_code_rd.local_dram
+  ocr.demand_code_rd.snc_dram
+  ocr.demand_data_rd.any_response
+  ocr.demand_data_rd.dram
+  ocr.demand_data_rd.local_dram
+  ocr.demand_data_rd.local_socket_pmm
+  ocr.demand_data_rd.pmm
+  ocr.demand_data_rd.remote_dram
+  ocr.demand_data_rd.remote_pmm
+  ocr.demand_data_rd.snc_dram
+  ocr.demand_rfo.any_response
+  ocr.demand_rfo.dram
+  ocr.demand_rfo.local_dram
+  ocr.demand_rfo.snc_dram
+  ocr.hwpf_l1d.any_response
+  ocr.hwpf_l2.any_response
+  ocr.hwpf_l3.any_response
+  ocr.hwpf_l3.remote
+  ocr.modified_write.any_response
+  ocr.reads_to_core.any_response
+  ocr.reads_to_core.dram
+  ocr.reads_to_core.local_dram
+  ocr.reads_to_core.local_socket_dram
+  ocr.reads_to_core.local_socket_pmm
+  ocr.reads_to_core.remote
+  ocr.reads_to_core.remote_dram
+  ocr.reads_to_core.remote_memory
+  ocr.reads_to_core.remote_pmm
+  ocr.reads_to_core.snc_dram
+  ocr.streaming_wr.any_response
+  ocr.write_estimate.memory
+  rs.empty
+  rs.empty_count
+  rs.empty_resource
+  xq.full_cycles
+
+pipeline:
+  arith.div_active
+  arith.idiv_active
+  assists.any
+  br_inst_retired.all_branches
+  br_inst_retired.cond
+  br_inst_retired.cond_ntaken
+  br_inst_retired.cond_taken
+  br_inst_retired.far_branch
+  br_inst_retired.indirect
+  br_inst_retired.near_call
+  br_inst_retired.near_return
+  br_inst_retired.near_taken
+  br_misp_retired.all_branches
+  br_misp_retired.cond
+  br_misp_retired.cond_ntaken
+  br_misp_retired.cond_taken
+  br_misp_retired.indirect
+  br_misp_retired.indirect_call
+  br_misp_retired.near_taken
+  br_misp_retired.ret
+  cpu_clk_unhalted.c01
+  cpu_clk_unhalted.c02
+  cpu_clk_unhalted.c0_wait
+  cpu_clk_unhalted.distributed
+  cpu_clk_unhalted.one_thread_active
+  cpu_clk_unhalted.pause
+  cpu_clk_unhalted.pause_inst
+  cpu_clk_unhalted.ref_distributed
+  cpu_clk_unhalted.ref_tsc
+  cpu_clk_unhalted.ref_tsc_p
+  cpu_clk_unhalted.thread
+  cpu_clk_unhalted.thread_p
+  cycle_activity.cycles_l1d_miss
+  cycle_activity.cycles_l2_miss
+  cycle_activity.cycles_mem_any
+  cycle_activity.stalls_l1d_miss
+  cycle_activity.stalls_l2_miss
+  cycle_activity.stalls_total
+  exe_activity.1_ports_util
+  exe_activity.2_3_ports_util
+  exe_activity.2_ports_util
+  exe_activity.3_ports_util
+  exe_activity.4_ports_util
+  exe_activity.bound_on_loads
+  exe_activity.bound_on_stores
+  exe_activity.exe_bound_0_ports
+  inst_decoded.decoders
+  inst_retired.any
+  inst_retired.any_p
+  inst_retired.macro_fused
+  inst_retired.nop
+  inst_retired.prec_dist
+  inst_retired.rep_iteration
+  int_misc.clear_resteer_cycles
+  int_misc.clears_count
+  int_misc.mba_stalls
+  int_misc.recovery_cycles
+  int_misc.unknown_branch_cycles
+  int_misc.uop_dropping
+  int_vec_retired.128bit
+  int_vec_retired.256bit
+  int_vec_retired.add_128
+  int_vec_retired.add_256
+  int_vec_retired.mul_256
+  int_vec_retired.shuffles
+  int_vec_retired.vnni_128
+  int_vec_retired.vnni_256
+  ld_blocks.address_alias
+  ld_blocks.no_sr
+  ld_blocks.store_forward
+  load_hit_prefetch.swpf
+  lsd.cycles_active
+  lsd.cycles_ok
+  lsd.uops
+  machine_clears.count
+  machine_clears.smc
+  misc2_retired.lfence
+  misc_retired.lbr_inserts
+  resource_stalls.sb
+  resource_stalls.scoreboard
+  topdown.backend_bound_slots
+  topdown.bad_spec_slots
+  topdown.br_mispredict_slots
+  topdown.memory_bound_slots
+  topdown.slots
+  topdown.slots_p
+  uops_decoded.dec0_uops
+  uops_dispatched.port_0
+  uops_dispatched.port_1
+  uops_dispatched.port_2_3_10
+  uops_dispatched.port_4_9
+  uops_dispatched.port_5_11
+  uops_dispatched.port_6
+  uops_dispatched.port_7_8
+  uops_executed.core
+  uops_executed.core_cycles_ge_1
+  uops_executed.core_cycles_ge_2
+  uops_executed.core_cycles_ge_3
+  uops_executed.core_cycles_ge_4
+  uops_executed.cycles_ge_1
+  uops_executed.cycles_ge_2
+  uops_executed.cycles_ge_3
+  uops_executed.cycles_ge_4
+  uops_executed.stalls
+  uops_executed.thread
+  uops_executed.x87
+  uops_issued.any
+  uops_issued.cycles
+  uops_retired.cycles
+  uops_retired.heavy
+  uops_retired.ms
+  uops_retired.slots
+  uops_retired.stalls
+
+uncore cache:
+  unc_cha_bypass_cha_imc.intermediate
+  unc_cha_bypass_cha_imc.not_taken
+  unc_cha_bypass_cha_imc.taken
+  unc_cha_clockticks
+  unc_cha_cms_clockticks
+  unc_cha_core_snp.any_gtone
+  unc_cha_core_snp.any_one
+  unc_cha_core_snp.core_gtone
+  unc_cha_core_snp.core_one
+  unc_cha_core_snp.evict_gtone
+  unc_cha_core_snp.evict_one
+  unc_cha_core_snp.ext_gtone
+  unc_cha_core_snp.ext_one
+  unc_cha_core_snp.remote_gtone
+  unc_cha_core_snp.remote_one
+  unc_cha_dir_lookup.no_snp
+  unc_cha_dir_lookup.snp
+  unc_cha_dir_update.ha
+  unc_cha_dir_update.tor
+  unc_cha_direct_go.ha_suppress_drd
+  unc_cha_direct_go.ha_suppress_no_d2c
+  unc_cha_direct_go.ha_tor_dealloc
+  unc_cha_direct_go_opc.extcmp
+  unc_cha_direct_go_opc.fast_go
+  unc_cha_direct_go_opc.fast_go_pull
+  unc_cha_direct_go_opc.go
+  unc_cha_direct_go_opc.go_pull
+  unc_cha_direct_go_opc.idle_due_suppress
+  unc_cha_direct_go_opc.nop
+  unc_cha_direct_go_opc.pull
+  unc_cha_egress_ordering.iv_snoopgo_dn
+  unc_cha_egress_ordering.iv_snoopgo_up
+  unc_cha_hitme_hit.ex_rds
+  unc_cha_hitme_hit.shared_ownreq
+  unc_cha_hitme_hit.wbmtoe
+  unc_cha_hitme_hit.wbmtoi_or_s
+  unc_cha_hitme_lookup.read
+  unc_cha_hitme_lookup.write
+  unc_cha_hitme_miss.notshared_rdinvown
+  unc_cha_hitme_miss.read_or_inv
+  unc_cha_hitme_miss.shared_rdinvown
+  unc_cha_hitme_update.deallocate
+  unc_cha_hitme_update.deallocate_rspfwdi_loc
+  unc_cha_hitme_update.rdinvown
+  unc_cha_hitme_update.rspfwdi_rem
+  unc_cha_hitme_update.shared
+  unc_cha_imc_reads_count.normal
+  unc_cha_imc_reads_count.priority
+  unc_cha_imc_writes_count.full
+  unc_cha_imc_writes_count.full_priority
+  unc_cha_imc_writes_count.partial
+  unc_cha_imc_writes_count.partial_priority
+  unc_cha_llc_lookup.all
+  unc_cha_llc_lookup.all_remote
+  unc_cha_llc_lookup.any_f
+  unc_cha_llc_lookup.code
+  unc_cha_llc_lookup.code_read_f
+  unc_cha_llc_lookup.corepref_or_dmnd_local_f
+  unc_cha_llc_lookup.data_rd
+  unc_cha_llc_lookup.data_read_all
+  unc_cha_llc_lookup.data_read_f
+  unc_cha_llc_lookup.data_read_local
+  unc_cha_llc_lookup.data_read_miss
+  unc_cha_llc_lookup.e
+  unc_cha_llc_lookup.f
+  unc_cha_llc_lookup.flush_inv
+  unc_cha_llc_lookup.flush_or_inv_f
+  unc_cha_llc_lookup.i
+  unc_cha_llc_lookup.llcpref_local_f
+  unc_cha_llc_lookup.local_code
+  unc_cha_llc_lookup.local_data_rd
+  unc_cha_llc_lookup.local_dmnd_code
+  unc_cha_llc_lookup.local_dmnd_data_rd
+  unc_cha_llc_lookup.local_dmnd_rfo
+  unc_cha_llc_lookup.local_f
+  unc_cha_llc_lookup.local_flush_inv
+  unc_cha_llc_lookup.local_llc_pf
+  unc_cha_llc_lookup.local_pf
+  unc_cha_llc_lookup.local_pf_code
+  unc_cha_llc_lookup.local_pf_data_rd
+  unc_cha_llc_lookup.local_pf_rfo
+  unc_cha_llc_lookup.local_rfo
+  unc_cha_llc_lookup.locally_homed_address
+  unc_cha_llc_lookup.m
+  unc_cha_llc_lookup.miss_all
+  unc_cha_llc_lookup.other_req_f
+  unc_cha_llc_lookup.pref_or_dmnd_remote_f
+  unc_cha_llc_lookup.remote_code
+  unc_cha_llc_lookup.remote_data_rd
+  unc_cha_llc_lookup.remote_f
+  unc_cha_llc_lookup.remote_flush_inv
+  unc_cha_llc_lookup.remote_other
+  unc_cha_llc_lookup.remote_rfo
+  unc_cha_llc_lookup.remote_snoop_f
+  unc_cha_llc_lookup.remote_snp
+  unc_cha_llc_lookup.remotely_homed_address
+  unc_cha_llc_lookup.rfo
+  unc_cha_llc_lookup.rfo_f
+  unc_cha_llc_lookup.rfo_local
+  unc_cha_llc_lookup.s
+  unc_cha_llc_lookup.sf_e
+  unc_cha_llc_lookup.sf_h
+  unc_cha_llc_lookup.sf_s
+  unc_cha_llc_lookup.write_local
+  unc_cha_llc_lookup.write_remote
+  unc_cha_llc_victims.e_state
+  unc_cha_llc_victims.ia
+  unc_cha_llc_victims.io
+  unc_cha_llc_victims.io_e
+  unc_cha_llc_victims.io_fs
+  unc_cha_llc_victims.io_m
+  unc_cha_llc_victims.io_mesf
+  unc_cha_llc_victims.local_all
+  unc_cha_llc_victims.local_e
+  unc_cha_llc_victims.local_m
+  unc_cha_llc_victims.local_only
+  unc_cha_llc_victims.local_s
+  unc_cha_llc_victims.m_state
+  unc_cha_llc_victims.remote_all
+  unc_cha_llc_victims.remote_e
+  unc_cha_llc_victims.remote_m
+  unc_cha_llc_victims.remote_only
+  unc_cha_llc_victims.remote_s
+  unc_cha_llc_victims.s_state
+  unc_cha_llc_victims.total_e
+  unc_cha_llc_victims.total_m
+  unc_cha_llc_victims.total_s
+  unc_cha_misc.cv0_pref_miss
+  unc_cha_misc.cv0_pref_vic
+  unc_cha_misc.rfo_hit_s
+  unc_cha_misc.rspi_was_fse
+  unc_cha_misc.wc_aliasing
+  unc_cha_osb.local_invitoe
+  unc_cha_osb.local_read
+  unc_cha_osb.off_pwrheuristic
+  unc_cha_osb.remote_read
+  unc_cha_osb.remote_readinvitoe
+  unc_cha_osb.rfo_hits_snp_bcast
+  unc_cha_pmm_memmode_nm_invitox.local
+  unc_cha_pmm_memmode_nm_invitox.remote
+  unc_cha_pmm_memmode_nm_invitox.setconflict
+  unc_cha_pmm_memmode_nm_setconflicts.llc
+  unc_cha_pmm_memmode_nm_setconflicts.sf
+  unc_cha_pmm_memmode_nm_setconflicts.tor
+  unc_cha_pmm_memmode_nm_setconflicts2.iodc
+  unc_cha_pmm_memmode_nm_setconflicts2.memwr
+  unc_cha_pmm_memmode_nm_setconflicts2.memwrni
+  unc_cha_pmm_qos.ddr4_fast_insert
+  unc_cha_pmm_qos.rej_irq
+  unc_cha_pmm_qos.slow_insert
+  unc_cha_pmm_qos.slowtorq_skip
+  unc_cha_pmm_qos.throttle
+  unc_cha_pmm_qos.throttle_irq
+  unc_cha_pmm_qos.throttle_prq
+  unc_cha_pmm_qos_occupancy.ddr_fast_fifo
+  unc_cha_pmm_qos_occupancy.ddr_slow_fifo
+  unc_cha_read_no_credits.mc0
+  unc_cha_read_no_credits.mc1
+  unc_cha_read_no_credits.mc2
+  unc_cha_read_no_credits.mc3
+  unc_cha_read_no_credits.mc4
+  unc_cha_read_no_credits.mc5
+  unc_cha_requests.invitoe
+  unc_cha_requests.invitoe_local
+  unc_cha_requests.invitoe_remote
+  unc_cha_requests.reads
+  unc_cha_requests.reads_local
+  unc_cha_requests.reads_remote
+  unc_cha_requests.writes
+  unc_cha_requests.writes_local
+  unc_cha_requests.writes_remote
+  unc_cha_rxc_inserts.ipq
+  unc_cha_rxc_inserts.irq
+  unc_cha_rxc_inserts.irq_rej
+  unc_cha_rxc_inserts.prq
+  unc_cha_rxc_inserts.prq_rej
+  unc_cha_rxc_inserts.rrq
+  unc_cha_rxc_inserts.wbq
+  unc_cha_rxc_ipq0_reject.ad_req_vn0
+  unc_cha_rxc_ipq0_reject.ad_rsp_vn0
+  unc_cha_rxc_ipq0_reject.ak_non_upi
+  unc_cha_rxc_ipq0_reject.bl_ncb_vn0
+  unc_cha_rxc_ipq0_reject.bl_ncs_vn0
+  unc_cha_rxc_ipq0_reject.bl_rsp_vn0
+  unc_cha_rxc_ipq0_reject.bl_wb_vn0
+  unc_cha_rxc_ipq0_reject.iv_non_upi
+  unc_cha_rxc_ipq1_reject.allow_snp
+  unc_cha_rxc_ipq1_reject.any0
+  unc_cha_rxc_ipq1_reject.ha
+  unc_cha_rxc_ipq1_reject.llc_or_sf_way
+  unc_cha_rxc_ipq1_reject.llc_victim
+  unc_cha_rxc_ipq1_reject.pa_match
+  unc_cha_rxc_ipq1_reject.sf_victim
+  unc_cha_rxc_ipq1_reject.victim
+  unc_cha_rxc_irq0_reject.ad_req_vn0
+  unc_cha_rxc_irq0_reject.ad_rsp_vn0
+  unc_cha_rxc_irq0_reject.ak_non_upi
+  unc_cha_rxc_irq0_reject.bl_ncb_vn0
+  unc_cha_rxc_irq0_reject.bl_ncs_vn0
+  unc_cha_rxc_irq0_reject.bl_rsp_vn0
+  unc_cha_rxc_irq0_reject.bl_wb_vn0
+  unc_cha_rxc_irq0_reject.iv_non_upi
+  unc_cha_rxc_irq1_reject.allow_snp
+  unc_cha_rxc_irq1_reject.any0
+  unc_cha_rxc_irq1_reject.ha
+  unc_cha_rxc_irq1_reject.llc_or_sf_way
+  unc_cha_rxc_irq1_reject.llc_victim
+  unc_cha_rxc_irq1_reject.pa_match
+  unc_cha_rxc_irq1_reject.sf_victim
+  unc_cha_rxc_irq1_reject.victim
+  unc_cha_rxc_ismq0_reject.ad_req_vn0
+  unc_cha_rxc_ismq0_reject.ad_rsp_vn0
+  unc_cha_rxc_ismq0_reject.ak_non_upi
+  unc_cha_rxc_ismq0_reject.bl_ncb_vn0
+  unc_cha_rxc_ismq0_reject.bl_ncs_vn0
+  unc_cha_rxc_ismq0_reject.bl_rsp_vn0
+  unc_cha_rxc_ismq0_reject.bl_wb_vn0
+  unc_cha_rxc_ismq0_reject.iv_non_upi
+  unc_cha_rxc_ismq0_retry.ad_req_vn0
+  unc_cha_rxc_ismq0_retry.ad_rsp_vn0
+  unc_cha_rxc_ismq0_retry.ak_non_upi
+  unc_cha_rxc_ismq0_retry.bl_ncb_vn0
+  unc_cha_rxc_ismq0_retry.bl_ncs_vn0
+  unc_cha_rxc_ismq0_retry.bl_rsp_vn0
+  unc_cha_rxc_ismq0_retry.bl_wb_vn0
+  unc_cha_rxc_ismq0_retry.iv_non_upi
+  unc_cha_rxc_ismq1_reject.any0
+  unc_cha_rxc_ismq1_reject.ha
+  unc_cha_rxc_ismq1_retry.any0
+  unc_cha_rxc_ismq1_retry.ha
+  unc_cha_rxc_occupancy.ipq
+  unc_cha_rxc_occupancy.rrq
+  unc_cha_rxc_occupancy.wbq
+  unc_cha_rxc_other0_retry.ad_req_vn0
+  unc_cha_rxc_other0_retry.ad_rsp_vn0
+  unc_cha_rxc_other0_retry.ak_non_upi
+  unc_cha_rxc_other0_retry.bl_ncb_vn0
+  unc_cha_rxc_other0_retry.bl_ncs_vn0
+  unc_cha_rxc_other0_retry.bl_rsp_vn0
+  unc_cha_rxc_other0_retry.bl_wb_vn0
+  unc_cha_rxc_other0_retry.iv_non_upi
+  unc_cha_rxc_other1_retry.allow_snp
+  unc_cha_rxc_other1_retry.any0
+  unc_cha_rxc_other1_retry.ha
+  unc_cha_rxc_other1_retry.llc_or_sf_way
+  unc_cha_rxc_other1_retry.llc_victim
+  unc_cha_rxc_other1_retry.pa_match
+  unc_cha_rxc_other1_retry.sf_victim
+  unc_cha_rxc_other1_retry.victim
+  unc_cha_rxc_prq0_reject.ad_req_vn0
+  unc_cha_rxc_prq0_reject.ad_rsp_vn0
+  unc_cha_rxc_prq0_reject.ak_non_upi
+  unc_cha_rxc_prq0_reject.bl_ncb_vn0
+  unc_cha_rxc_prq0_reject.bl_ncs_vn0
+  unc_cha_rxc_prq0_reject.bl_rsp_vn0
+  unc_cha_rxc_prq0_reject.bl_wb_vn0
+  unc_cha_rxc_prq0_reject.iv_non_upi
+  unc_cha_rxc_prq1_reject.allow_snp
+  unc_cha_rxc_prq1_reject.any0
+  unc_cha_rxc_prq1_reject.ha
+  unc_cha_rxc_prq1_reject.llc_or_sf_way
+  unc_cha_rxc_prq1_reject.llc_victim
+  unc_cha_rxc_prq1_reject.pa_match
+  unc_cha_rxc_prq1_reject.sf_victim
+  unc_cha_rxc_prq1_reject.victim
+  unc_cha_rxc_req_q0_retry.ad_req_vn0
+  unc_cha_rxc_req_q0_retry.ad_rsp_vn0
+  unc_cha_rxc_req_q0_retry.ak_non_upi
+  unc_cha_rxc_req_q0_retry.bl_ncb_vn0
+  unc_cha_rxc_req_q0_retry.bl_ncs_vn0
+  unc_cha_rxc_req_q0_retry.bl_rsp_vn0
+  unc_cha_rxc_req_q0_retry.bl_wb_vn0
+  unc_cha_rxc_req_q0_retry.iv_non_upi
+  unc_cha_rxc_req_q1_retry.allow_snp
+  unc_cha_rxc_req_q1_retry.any0
+  unc_cha_rxc_req_q1_retry.ha
+  unc_cha_rxc_req_q1_retry.llc_or_sf_way
+  unc_cha_rxc_req_q1_retry.llc_victim
+  unc_cha_rxc_req_q1_retry.pa_match
+  unc_cha_rxc_req_q1_retry.sf_victim
+  unc_cha_rxc_req_q1_retry.victim
+  unc_cha_rxc_rrq0_reject.ad_req_vn0
+  unc_cha_rxc_rrq0_reject.ad_rsp_vn0
+  unc_cha_rxc_rrq0_reject.ak_non_upi
+  unc_cha_rxc_rrq0_reject.bl_ncb_vn0
+  unc_cha_rxc_rrq0_reject.bl_ncs_vn0
+  unc_cha_rxc_rrq0_reject.bl_rsp_vn0
+  unc_cha_rxc_rrq0_reject.bl_wb_vn0
+  unc_cha_rxc_rrq0_reject.iv_non_upi
+  unc_cha_rxc_rrq1_reject.allow_snp
+  unc_cha_rxc_rrq1_reject.any0
+  unc_cha_rxc_rrq1_reject.ha
+  unc_cha_rxc_rrq1_reject.llc_or_sf_way
+  unc_cha_rxc_rrq1_reject.llc_victim
+  unc_cha_rxc_rrq1_reject.pa_match
+  unc_cha_rxc_rrq1_reject.sf_victim
+  unc_cha_rxc_rrq1_reject.victim
+  unc_cha_rxc_wbq0_reject.ad_req_vn0
+  unc_cha_rxc_wbq0_reject.ad_rsp_vn0
+  unc_cha_rxc_wbq0_reject.ak_non_upi
+  unc_cha_rxc_wbq0_reject.bl_ncb_vn0
+  unc_cha_rxc_wbq0_reject.bl_ncs_vn0
+  unc_cha_rxc_wbq0_reject.bl_rsp_vn0
+  unc_cha_rxc_wbq0_reject.bl_wb_vn0
+  unc_cha_rxc_wbq0_reject.iv_non_upi
+  unc_cha_rxc_wbq1_reject.allow_snp
+  unc_cha_rxc_wbq1_reject.any0
+  unc_cha_rxc_wbq1_reject.ha
+  unc_cha_rxc_wbq1_reject.llc_or_sf_way
+  unc_cha_rxc_wbq1_reject.llc_victim
+  unc_cha_rxc_wbq1_reject.pa_match
+  unc_cha_rxc_wbq1_reject.sf_victim
+  unc_cha_rxc_wbq1_reject.victim
+  unc_cha_snoop_resp.rspcnflct
+  unc_cha_snoop_resp.rspfwd
+  unc_cha_snoop_resp.rspfwdwb
+  unc_cha_snoop_resp.rspi
+  unc_cha_snoop_resp.rspifwd
+  unc_cha_snoop_resp.rsps
+  unc_cha_snoop_resp.rspsfwd
+  unc_cha_snoop_resp.rspwb
+  unc_cha_snoop_resp_local.rspcnflct
+  unc_cha_snoop_resp_local.rspfwd
+  unc_cha_snoop_resp_local.rspfwdwb
+  unc_cha_snoop_resp_local.rspi
+  unc_cha_snoop_resp_local.rspifwd
+  unc_cha_snoop_resp_local.rsps
+  unc_cha_snoop_resp_local.rspsfwd
+  unc_cha_snoop_resp_local.rspwb
+  unc_cha_snoop_rsp_misc.mtoi_rspdatam
+  unc_cha_snoop_rsp_misc.mtoi_rspifwdm
+  unc_cha_snoop_rsp_misc.pulldataptl_hitllc
+  unc_cha_snoop_rsp_misc.pulldataptl_hitsf
+  unc_cha_snoop_rsp_misc.rspifwdmptl_hitllc
+  unc_cha_snoop_rsp_misc.rspifwdmptl_hitsf
+  unc_cha_snoops_sent.all
+  unc_cha_snoops_sent.bcst_local
+  unc_cha_snoops_sent.bcst_remote
+  unc_cha_snoops_sent.direct_local
+  unc_cha_snoops_sent.direct_remote
+  unc_cha_snoops_sent.local
+  unc_cha_snoops_sent.remote
+  unc_cha_tor_inserts.all
+  unc_cha_tor_inserts.ddr
+  unc_cha_tor_inserts.evict
+  unc_cha_tor_inserts.hit
+  unc_cha_tor_inserts.ia
+  unc_cha_tor_inserts.ia_clflush
+  unc_cha_tor_inserts.ia_clflushopt
+  unc_cha_tor_inserts.ia_crd
+  unc_cha_tor_inserts.ia_crd_pref
+  unc_cha_tor_inserts.ia_drd
+  unc_cha_tor_inserts.ia_drd_opt
+  unc_cha_tor_inserts.ia_drd_opt_pref
+  unc_cha_tor_inserts.ia_drd_pref
+  unc_cha_tor_inserts.ia_drdpte
+  unc_cha_tor_inserts.ia_hit
+  unc_cha_tor_inserts.ia_hit_crd
+  unc_cha_tor_inserts.ia_hit_crd_pref
+  unc_cha_tor_inserts.ia_hit_cxl_acc
+  unc_cha_tor_inserts.ia_hit_cxl_acc_local
+  unc_cha_tor_inserts.ia_hit_drd
+  unc_cha_tor_inserts.ia_hit_drd_opt
+  unc_cha_tor_inserts.ia_hit_drd_opt_pref
+  unc_cha_tor_inserts.ia_hit_drd_pref
+  unc_cha_tor_inserts.ia_hit_drdpte
+  unc_cha_tor_inserts.ia_hit_itom
+  unc_cha_tor_inserts.ia_hit_llcprefcode
+  unc_cha_tor_inserts.ia_hit_llcprefdata
+  unc_cha_tor_inserts.ia_hit_llcprefrfo
+  unc_cha_tor_inserts.ia_hit_rfo
+  unc_cha_tor_inserts.ia_hit_rfo_pref
+  unc_cha_tor_inserts.ia_itom
+  unc_cha_tor_inserts.ia_itomcachenear
+  unc_cha_tor_inserts.ia_llcprefcode
+  unc_cha_tor_inserts.ia_llcprefdata
+  unc_cha_tor_inserts.ia_llcprefrfo
+  unc_cha_tor_inserts.ia_miss
+  unc_cha_tor_inserts.ia_miss_crd
+  unc_cha_tor_inserts.ia_miss_crd_local
+  unc_cha_tor_inserts.ia_miss_crd_pref
+  unc_cha_tor_inserts.ia_miss_crd_pref_local
+  unc_cha_tor_inserts.ia_miss_crd_pref_remote
+  unc_cha_tor_inserts.ia_miss_crd_remote
+  unc_cha_tor_inserts.ia_miss_crdmorph_cxl_acc
+  unc_cha_tor_inserts.ia_miss_cxl_acc
+  unc_cha_tor_inserts.ia_miss_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_drd
+  unc_cha_tor_inserts.ia_miss_drd_cxl_acc
+  unc_cha_tor_inserts.ia_miss_drd_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_drd_ddr
+  unc_cha_tor_inserts.ia_miss_drd_local
+  unc_cha_tor_inserts.ia_miss_drd_local_ddr
+  unc_cha_tor_inserts.ia_miss_drd_local_pmm
+  unc_cha_tor_inserts.ia_miss_drd_opt
+  unc_cha_tor_inserts.ia_miss_drd_opt_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_drd_opt_pref
+  unc_cha_tor_inserts.ia_miss_drd_opt_pref_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_drd_pmm
+  unc_cha_tor_inserts.ia_miss_drd_pref
+  unc_cha_tor_inserts.ia_miss_drd_pref_cxl_acc
+  unc_cha_tor_inserts.ia_miss_drd_pref_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_drd_pref_ddr
+  unc_cha_tor_inserts.ia_miss_drd_pref_local
+  unc_cha_tor_inserts.ia_miss_drd_pref_local_ddr
+  unc_cha_tor_inserts.ia_miss_drd_pref_local_pmm
+  unc_cha_tor_inserts.ia_miss_drd_pref_pmm
+  unc_cha_tor_inserts.ia_miss_drd_pref_remote
+  unc_cha_tor_inserts.ia_miss_drd_pref_remote_ddr
+  unc_cha_tor_inserts.ia_miss_drd_pref_remote_pmm
+  unc_cha_tor_inserts.ia_miss_drd_remote
+  unc_cha_tor_inserts.ia_miss_drd_remote_ddr
+  unc_cha_tor_inserts.ia_miss_drd_remote_pmm
+  unc_cha_tor_inserts.ia_miss_drdmorph_cxl_acc
+  unc_cha_tor_inserts.ia_miss_drdpte
+  unc_cha_tor_inserts.ia_miss_itom
+  unc_cha_tor_inserts.ia_miss_llcprefcode
+  unc_cha_tor_inserts.ia_miss_llcprefcode_cxl_acc
+  unc_cha_tor_inserts.ia_miss_llcprefdata
+  unc_cha_tor_inserts.ia_miss_llcprefdata_cxl_acc
+  unc_cha_tor_inserts.ia_miss_llcprefdata_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_llcprefrfo
+  unc_cha_tor_inserts.ia_miss_llcprefrfo_cxl_acc
+  unc_cha_tor_inserts.ia_miss_llcprefrfo_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_local_wcil_ddr
+  unc_cha_tor_inserts.ia_miss_local_wcil_pmm
+  unc_cha_tor_inserts.ia_miss_local_wcilf_ddr
+  unc_cha_tor_inserts.ia_miss_local_wcilf_pmm
+  unc_cha_tor_inserts.ia_miss_remote_wcil_ddr
+  unc_cha_tor_inserts.ia_miss_remote_wcil_pmm
+  unc_cha_tor_inserts.ia_miss_remote_wcilf_ddr
+  unc_cha_tor_inserts.ia_miss_remote_wcilf_pmm
+  unc_cha_tor_inserts.ia_miss_rfo
+  unc_cha_tor_inserts.ia_miss_rfo_cxl_acc
+  unc_cha_tor_inserts.ia_miss_rfo_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_rfo_local
+  unc_cha_tor_inserts.ia_miss_rfo_pref
+  unc_cha_tor_inserts.ia_miss_rfo_pref_cxl_acc
+  unc_cha_tor_inserts.ia_miss_rfo_pref_cxl_acc_local
+  unc_cha_tor_inserts.ia_miss_rfo_pref_local
+  unc_cha_tor_inserts.ia_miss_rfo_pref_remote
+  unc_cha_tor_inserts.ia_miss_rfo_remote
+  unc_cha_tor_inserts.ia_miss_rfomorph_cxl_acc
+  unc_cha_tor_inserts.ia_miss_ucrdf
+  unc_cha_tor_inserts.ia_miss_wcil
+  unc_cha_tor_inserts.ia_miss_wcil_ddr
+  unc_cha_tor_inserts.ia_miss_wcil_pmm
+  unc_cha_tor_inserts.ia_miss_wcilf
+  unc_cha_tor_inserts.ia_miss_wcilf_ddr
+  unc_cha_tor_inserts.ia_miss_wcilf_pmm
+  unc_cha_tor_inserts.ia_miss_wil
+  unc_cha_tor_inserts.ia_rfo
+  unc_cha_tor_inserts.ia_rfo_pref
+  unc_cha_tor_inserts.ia_specitom
+  unc_cha_tor_inserts.ia_wbeftoe
+  unc_cha_tor_inserts.ia_wbeftoi
+  unc_cha_tor_inserts.ia_wbmtoe
+  unc_cha_tor_inserts.ia_wbmtoi
+  unc_cha_tor_inserts.ia_wbstoi
+  unc_cha_tor_inserts.ia_wcil
+  unc_cha_tor_inserts.ia_wcilf
+  unc_cha_tor_inserts.io
+  unc_cha_tor_inserts.io_clflush
+  unc_cha_tor_inserts.io_hit
+  unc_cha_tor_inserts.io_hit_itom
+  unc_cha_tor_inserts.io_hit_itomcachenear
+  unc_cha_tor_inserts.io_hit_pcirdcur
+  unc_cha_tor_inserts.io_hit_rfo
+  unc_cha_tor_inserts.io_itom
+  unc_cha_tor_inserts.io_itom_local
+  unc_cha_tor_inserts.io_itom_remote
+  unc_cha_tor_inserts.io_itomcachenear
+  unc_cha_tor_inserts.io_itomcachenear_local
+  unc_cha_tor_inserts.io_itomcachenear_remote
+  unc_cha_tor_inserts.io_miss
+  unc_cha_tor_inserts.io_miss_itom
+  unc_cha_tor_inserts.io_miss_itomcachenear
+  unc_cha_tor_inserts.io_miss_pcirdcur
+  unc_cha_tor_inserts.io_miss_rfo
+  unc_cha_tor_inserts.io_pcirdcur
+  unc_cha_tor_inserts.io_pcirdcur_local
+  unc_cha_tor_inserts.io_pcirdcur_remote
+  unc_cha_tor_inserts.io_rfo
+  unc_cha_tor_inserts.io_wbmtoi
+  unc_cha_tor_inserts.ipq
+  unc_cha_tor_inserts.irq_ia
+  unc_cha_tor_inserts.irq_non_ia
+  unc_cha_tor_inserts.isoc
+  unc_cha_tor_inserts.loc_all
+  unc_cha_tor_inserts.loc_ia
+  unc_cha_tor_inserts.loc_io
+  unc_cha_tor_inserts.local_tgt
+  unc_cha_tor_inserts.match_opc
+  unc_cha_tor_inserts.miss
+  unc_cha_tor_inserts.mmcfg
+  unc_cha_tor_inserts.mmio
+  unc_cha_tor_inserts.nearmem
+  unc_cha_tor_inserts.noncoh
+  unc_cha_tor_inserts.not_nearmem
+  unc_cha_tor_inserts.pmm
+  unc_cha_tor_inserts.premorph_opc
+  unc_cha_tor_inserts.prq_iosf
+  unc_cha_tor_inserts.prq_non_iosf
+  unc_cha_tor_inserts.rem_all
+  unc_cha_tor_inserts.rem_snps
+  unc_cha_tor_inserts.remote_tgt
+  unc_cha_tor_inserts.rrq
+  unc_cha_tor_inserts.snps_from_rem
+  unc_cha_tor_inserts.wbq
+  unc_cha_tor_occupancy.all
+  unc_cha_tor_occupancy.ddr
+  unc_cha_tor_occupancy.evict
+  unc_cha_tor_occupancy.hit
+  unc_cha_tor_occupancy.ia
+  unc_cha_tor_occupancy.ia_clflush
+  unc_cha_tor_occupancy.ia_clflushopt
+  unc_cha_tor_occupancy.ia_crd
+  unc_cha_tor_occupancy.ia_crd_pref
+  unc_cha_tor_occupancy.ia_drd
+  unc_cha_tor_occupancy.ia_drd_opt
+  unc_cha_tor_occupancy.ia_drd_opt_pref
+  unc_cha_tor_occupancy.ia_drd_pref
+  unc_cha_tor_occupancy.ia_drdpte
+  unc_cha_tor_occupancy.ia_hit
+  unc_cha_tor_occupancy.ia_hit_crd
+  unc_cha_tor_occupancy.ia_hit_crd_pref
+  unc_cha_tor_occupancy.ia_hit_cxl_acc
+  unc_cha_tor_occupancy.ia_hit_cxl_acc_local
+  unc_cha_tor_occupancy.ia_hit_drd
+  unc_cha_tor_occupancy.ia_hit_drd_opt
+  unc_cha_tor_occupancy.ia_hit_drd_opt_pref
+  unc_cha_tor_occupancy.ia_hit_drd_pref
+  unc_cha_tor_occupancy.ia_hit_drdpte
+  unc_cha_tor_occupancy.ia_hit_itom
+  unc_cha_tor_occupancy.ia_hit_llcprefcode
+  unc_cha_tor_occupancy.ia_hit_llcprefdata
+  unc_cha_tor_occupancy.ia_hit_llcprefrfo
+  unc_cha_tor_occupancy.ia_hit_rfo
+  unc_cha_tor_occupancy.ia_hit_rfo_pref
+  unc_cha_tor_occupancy.ia_itom
+  unc_cha_tor_occupancy.ia_itomcachenear
+  unc_cha_tor_occupancy.ia_llcprefcode
+  unc_cha_tor_occupancy.ia_llcprefdata
+  unc_cha_tor_occupancy.ia_llcprefrfo
+  unc_cha_tor_occupancy.ia_miss
+  unc_cha_tor_occupancy.ia_miss_crd
+  unc_cha_tor_occupancy.ia_miss_crd_local
+  unc_cha_tor_occupancy.ia_miss_crd_pref
+  unc_cha_tor_occupancy.ia_miss_crd_pref_local
+  unc_cha_tor_occupancy.ia_miss_crd_pref_remote
+  unc_cha_tor_occupancy.ia_miss_crd_remote
+  unc_cha_tor_occupancy.ia_miss_crdmorph_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_drd
+  unc_cha_tor_occupancy.ia_miss_drd_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_drd_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_drd_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_local
+  unc_cha_tor_occupancy.ia_miss_drd_local_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_local_pmm
+  unc_cha_tor_occupancy.ia_miss_drd_opt
+  unc_cha_tor_occupancy.ia_miss_drd_opt_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_drd_opt_pref
+  unc_cha_tor_occupancy.ia_miss_drd_opt_pref_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_drd_pmm
+  unc_cha_tor_occupancy.ia_miss_drd_pref
+  unc_cha_tor_occupancy.ia_miss_drd_pref_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_drd_pref_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_drd_pref_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_pref_local
+  unc_cha_tor_occupancy.ia_miss_drd_pref_local_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_pref_local_pmm
+  unc_cha_tor_occupancy.ia_miss_drd_pref_pmm
+  unc_cha_tor_occupancy.ia_miss_drd_pref_remote
+  unc_cha_tor_occupancy.ia_miss_drd_pref_remote_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_pref_remote_pmm
+  unc_cha_tor_occupancy.ia_miss_drd_remote
+  unc_cha_tor_occupancy.ia_miss_drd_remote_ddr
+  unc_cha_tor_occupancy.ia_miss_drd_remote_pmm
+  unc_cha_tor_occupancy.ia_miss_drdmorph_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_drdpte
+  unc_cha_tor_occupancy.ia_miss_itom
+  unc_cha_tor_occupancy.ia_miss_llcprefcode
+  unc_cha_tor_occupancy.ia_miss_llcprefcode_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_llcprefdata
+  unc_cha_tor_occupancy.ia_miss_llcprefdata_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_llcprefdata_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_llcprefrfo
+  unc_cha_tor_occupancy.ia_miss_llcprefrfo_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_llcprefrfo_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_local_wcil_ddr
+  unc_cha_tor_occupancy.ia_miss_local_wcil_pmm
+  unc_cha_tor_occupancy.ia_miss_local_wcilf_ddr
+  unc_cha_tor_occupancy.ia_miss_local_wcilf_pmm
+  unc_cha_tor_occupancy.ia_miss_remote_wcil_ddr
+  unc_cha_tor_occupancy.ia_miss_remote_wcil_pmm
+  unc_cha_tor_occupancy.ia_miss_remote_wcilf_ddr
+  unc_cha_tor_occupancy.ia_miss_remote_wcilf_pmm
+  unc_cha_tor_occupancy.ia_miss_rfo
+  unc_cha_tor_occupancy.ia_miss_rfo_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_rfo_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_rfo_local
+  unc_cha_tor_occupancy.ia_miss_rfo_pref
+  unc_cha_tor_occupancy.ia_miss_rfo_pref_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_rfo_pref_cxl_acc_local
+  unc_cha_tor_occupancy.ia_miss_rfo_pref_local
+  unc_cha_tor_occupancy.ia_miss_rfo_pref_remote
+  unc_cha_tor_occupancy.ia_miss_rfo_remote
+  unc_cha_tor_occupancy.ia_miss_rfomorph_cxl_acc
+  unc_cha_tor_occupancy.ia_miss_ucrdf
+  unc_cha_tor_occupancy.ia_miss_wcil
+  unc_cha_tor_occupancy.ia_miss_wcil_ddr
+  unc_cha_tor_occupancy.ia_miss_wcil_pmm
+  unc_cha_tor_occupancy.ia_miss_wcilf
+  unc_cha_tor_occupancy.ia_miss_wcilf_ddr
+  unc_cha_tor_occupancy.ia_miss_wcilf_pmm
+  unc_cha_tor_occupancy.ia_miss_wil
+  unc_cha_tor_occupancy.ia_rfo
+  unc_cha_tor_occupancy.ia_rfo_pref
+  unc_cha_tor_occupancy.ia_specitom
+  unc_cha_tor_occupancy.ia_wbmtoi
+  unc_cha_tor_occupancy.ia_wcil
+  unc_cha_tor_occupancy.ia_wcilf
+  unc_cha_tor_occupancy.io
+  unc_cha_tor_occupancy.io_clflush
+  unc_cha_tor_occupancy.io_hit
+  unc_cha_tor_occupancy.io_hit_itom
+  unc_cha_tor_occupancy.io_hit_itomcachenear
+  unc_cha_tor_occupancy.io_hit_pcirdcur
+  unc_cha_tor_occupancy.io_hit_rfo
+  unc_cha_tor_occupancy.io_itom
+  unc_cha_tor_occupancy.io_itomcachenear
+  unc_cha_tor_occupancy.io_miss
+  unc_cha_tor_occupancy.io_miss_itom
+  unc_cha_tor_occupancy.io_miss_itom_local
+  unc_cha_tor_occupancy.io_miss_itom_remote
+  unc_cha_tor_occupancy.io_miss_itomcachenear
+  unc_cha_tor_occupancy.io_miss_itomcachenear_local
+  unc_cha_tor_occupancy.io_miss_itomcachenear_remote
+  unc_cha_tor_occupancy.io_miss_pcirdcur
+  unc_cha_tor_occupancy.io_miss_pcirdcur_local
+  unc_cha_tor_occupancy.io_miss_pcirdcur_remote
+  unc_cha_tor_occupancy.io_miss_rfo
+  unc_cha_tor_occupancy.io_pcirdcur
+  unc_cha_tor_occupancy.io_rfo
+  unc_cha_tor_occupancy.io_wbmtoi
+  unc_cha_tor_occupancy.ipq
+  unc_cha_tor_occupancy.irq_ia
+  unc_cha_tor_occupancy.irq_non_ia
+  unc_cha_tor_occupancy.isoc
+  unc_cha_tor_occupancy.loc_all
+  unc_cha_tor_occupancy.loc_ia
+  unc_cha_tor_occupancy.loc_io
+  unc_cha_tor_occupancy.local_tgt
+  unc_cha_tor_occupancy.match_opc
+  unc_cha_tor_occupancy.miss
+  unc_cha_tor_occupancy.mmcfg
+  unc_cha_tor_occupancy.mmio
+  unc_cha_tor_occupancy.nearmem
+  unc_cha_tor_occupancy.noncoh
+  unc_cha_tor_occupancy.not_nearmem
+  unc_cha_tor_occupancy.pmm
+  unc_cha_tor_occupancy.premorph_opc
+  unc_cha_tor_occupancy.prq
+  unc_cha_tor_occupancy.prq_non_iosf
+  unc_cha_tor_occupancy.rem_all
+  unc_cha_tor_occupancy.rem_snps
+  unc_cha_tor_occupancy.remote_tgt
+  unc_cha_tor_occupancy.rrq
+  unc_cha_tor_occupancy.snps_from_rem
+  unc_cha_tor_occupancy.wbq
+  unc_cha_wb_push_mtoi.llc
+  unc_cha_wb_push_mtoi.mem
+  unc_cha_write_no_credits.mc0
+  unc_cha_write_no_credits.mc1
+  unc_cha_write_no_credits.mc2
+  unc_cha_write_no_credits.mc3
+  unc_cha_write_no_credits.mc4
+  unc_cha_write_no_credits.mc5
+  unc_cha_xpt_pref.drop0_conflict
+  unc_cha_xpt_pref.drop0_nocrd
+  unc_cha_xpt_pref.drop1_conflict
+  unc_cha_xpt_pref.drop1_nocrd
+  unc_cha_xpt_pref.sent0
+  unc_cha_xpt_pref.sent1
+
+uncore interconnect:
+  unc_i_cache_total_occupancy.mem
+  unc_i_clockticks
+  unc_i_faf_full
+  unc_i_faf_inserts
+  unc_i_faf_occupancy
+  unc_i_faf_transactions
+  unc_i_irp_all.evicts
+  unc_i_irp_all.inbound_inserts
+  unc_i_irp_all.outbound_inserts
+  unc_i_misc0.2nd_atomic_insert
+  unc_i_misc0.2nd_rd_insert
+  unc_i_misc0.2nd_wr_insert
+  unc_i_misc0.fast_rej
+  unc_i_misc0.fast_req
+  unc_i_misc0.fast_xfer
+  unc_i_misc0.pf_ack_hint
+  unc_i_misc0.slowpath_fwpf_no_prf
+  unc_i_misc1.lost_fwd
+  unc_i_misc1.sec_rcvd_invld
+  unc_i_misc1.sec_rcvd_vld
+  unc_i_misc1.slow_e
+  unc_i_misc1.slow_i
+  unc_i_misc1.slow_m
+  unc_i_misc1.slow_s
+  unc_i_snoop_resp.all_hit
+  unc_i_snoop_resp.all_hit_es
+  unc_i_snoop_resp.all_hit_i
+  unc_i_snoop_resp.all_hit_m
+  unc_i_snoop_resp.all_miss
+  unc_i_snoop_resp.hit_es
+  unc_i_snoop_resp.hit_i
+  unc_i_snoop_resp.hit_m
+  unc_i_snoop_resp.miss
+  unc_i_snoop_resp.snpcode
+  unc_i_snoop_resp.snpdata
+  unc_i_snoop_resp.snpinv
+  unc_i_transactions.wr_pref
+  unc_i_txc_ak_inserts
+  unc_i_txc_bl_drs_cycles_full
+  unc_i_txc_bl_drs_inserts
+  unc_i_txc_bl_drs_occupancy
+  unc_i_txc_bl_ncb_cycles_full
+  unc_i_txc_bl_ncb_inserts
+  unc_i_txc_bl_ncb_occupancy
+  unc_i_txc_bl_ncs_cycles_full
+  unc_i_txc_bl_ncs_inserts
+  unc_i_txc_bl_ncs_occupancy
+  unc_i_txr2_ad01_stall_credit_cycles
+  unc_i_txr2_ad0_stall_credit_cycles
+  unc_i_txr2_ad1_stall_credit_cycles
+  unc_i_txr2_bl_stall_credit_cycles
+  unc_i_txs_data_inserts_ncb
+  unc_i_txs_data_inserts_ncs
+  unc_i_txs_request_occupancy
+  unc_m2m_clockticks
+  unc_m2m_cms_clockticks
+  unc_m2m_direct2core_not_taken_dirstate
+  unc_m2m_direct2core_not_taken_dirstate.non_cisgress
+  unc_m2m_direct2core_not_taken_notforked
+  unc_m2m_direct2core_txn_override
+  unc_m2m_direct2core_txn_override.cisgress
+  unc_m2m_direct2core_txn_override.pmm_hit
+  unc_m2m_direct2upi_not_taken_credits
+  unc_m2m_direct2upi_not_taken_dirstate
+  unc_m2m_direct2upi_not_taken_dirstate.cisgress
+  unc_m2m_direct2upi_not_taken_dirstate.egress
+  unc_m2m_direct2upi_not_taken_dirstate.non_cisgress
+  unc_m2m_direct2upi_taken
+  unc_m2m_direct2upi_txn_override
+  unc_m2m_direct2upi_txn_override.cisgress
+  unc_m2m_direct2upitxn_override.pmm_hit
+  unc_m2m_directory_hit.clean_a
+  unc_m2m_directory_hit.clean_i
+  unc_m2m_directory_hit.clean_p
+  unc_m2m_directory_hit.clean_s
+  unc_m2m_directory_hit.dirty_a
+  unc_m2m_directory_hit.dirty_i
+  unc_m2m_directory_hit.dirty_p
+  unc_m2m_directory_hit.dirty_s
+  unc_m2m_directory_lookup.any
+  unc_m2m_directory_lookup.state_a
+  unc_m2m_directory_lookup.state_i
+  unc_m2m_directory_lookup.state_s
+  unc_m2m_directory_miss.clean_a
+  unc_m2m_directory_miss.clean_i
+  unc_m2m_directory_miss.clean_p
+  unc_m2m_directory_miss.clean_s
+  unc_m2m_directory_miss.dirty_a
+  unc_m2m_directory_miss.dirty_i
+  unc_m2m_directory_miss.dirty_p
+  unc_m2m_directory_miss.dirty_s
+  unc_m2m_directory_update.a2i
+  unc_m2m_directory_update.a2s
+  unc_m2m_directory_update.a_to_i_hit_non_pmm
+  unc_m2m_directory_update.a_to_i_miss_non_pmm
+  unc_m2m_directory_update.a_to_s_hit_non_pmm
+  unc_m2m_directory_update.a_to_s_miss_non_pmm
+  unc_m2m_directory_update.any
+  unc_m2m_directory_update.hit_non_pmm
+  unc_m2m_directory_update.i2a
+  unc_m2m_directory_update.i2s
+  unc_m2m_directory_update.i_to_a_hit_non_pmm
+  unc_m2m_directory_update.i_to_a_miss_non_pmm
+  unc_m2m_directory_update.i_to_s_hit_non_pmm
+  unc_m2m_directory_update.i_to_s_miss_non_pmm
+  unc_m2m_directory_update.miss_non_pmm
+  unc_m2m_directory_update.s2a
+  unc_m2m_directory_update.s2i
+  unc_m2m_directory_update.s_to_a_hit_non_pmm
+  unc_m2m_directory_update.s_to_a_miss_non_pmm
+  unc_m2m_directory_update.s_to_i_hit_non_pmm
+  unc_m2m_directory_update.s_to_i_miss_non_pmm
+  unc_m2m_egress_ordering.iv_snoopgo_dn
+  unc_m2m_egress_ordering.iv_snoopgo_up
+  unc_m2m_igr_starve_winner.mask7
+  unc_m2m_imc_reads.all
+  unc_m2m_imc_reads.ch0.to_nm1lm
+  unc_m2m_imc_reads.ch0.to_nmcache
+  unc_m2m_imc_reads.ch0_all
+  unc_m2m_imc_reads.ch0_from_tgr
+  unc_m2m_imc_reads.ch0_isoch
+  unc_m2m_imc_reads.ch0_normal
+  unc_m2m_imc_reads.ch0_to_ddr_as_cache
+  unc_m2m_imc_reads.ch0_to_ddr_as_mem
+  unc_m2m_imc_reads.ch0_to_pmm
+  unc_m2m_imc_reads.ch1.to_nm1lm
+  unc_m2m_imc_reads.ch1.to_nmcache
+  unc_m2m_imc_reads.ch1_all
+  unc_m2m_imc_reads.ch1_from_tgr
+  unc_m2m_imc_reads.ch1_isoch
+  unc_m2m_imc_reads.ch1_normal
+  unc_m2m_imc_reads.ch1_to_ddr_as_cache
+  unc_m2m_imc_reads.ch1_to_ddr_as_mem
+  unc_m2m_imc_reads.ch1_to_pmm
+  unc_m2m_imc_reads.from_tgr
+  unc_m2m_imc_reads.isoch
+  unc_m2m_imc_reads.normal
+  unc_m2m_imc_reads.to_ddr_as_cache
+  unc_m2m_imc_reads.to_ddr_as_mem
+  unc_m2m_imc_reads.to_nm1lm
+  unc_m2m_imc_reads.to_nmcache
+  unc_m2m_imc_reads.to_pmm
+  unc_m2m_imc_writes.all
+  unc_m2m_imc_writes.ch0.ni
+  unc_m2m_imc_writes.ch0_all
+  unc_m2m_imc_writes.ch0_from_tgr
+  unc_m2m_imc_writes.ch0_full
+  unc_m2m_imc_writes.ch0_full_isoch
+  unc_m2m_imc_writes.ch0_ni
+  unc_m2m_imc_writes.ch0_ni_miss
+  unc_m2m_imc_writes.ch0_partial
+  unc_m2m_imc_writes.ch0_partial_isoch
+  unc_m2m_imc_writes.ch0_to_ddr_as_cache
+  unc_m2m_imc_writes.ch0_to_ddr_as_mem
+  unc_m2m_imc_writes.ch0_to_pmm
+  unc_m2m_imc_writes.ch1.ni
+  unc_m2m_imc_writes.ch1_all
+  unc_m2m_imc_writes.ch1_from_tgr
+  unc_m2m_imc_writes.ch1_full
+  unc_m2m_imc_writes.ch1_full_isoch
+  unc_m2m_imc_writes.ch1_ni
+  unc_m2m_imc_writes.ch1_ni_miss
+  unc_m2m_imc_writes.ch1_partial
+  unc_m2m_imc_writes.ch1_partial_isoch
+  unc_m2m_imc_writes.ch1_to_ddr_as_cache
+  unc_m2m_imc_writes.ch1_to_ddr_as_mem
+  unc_m2m_imc_writes.ch1_to_pmm
+  unc_m2m_imc_writes.from_tgr
+  unc_m2m_imc_writes.full
+  unc_m2m_imc_writes.full_isoch
+  unc_m2m_imc_writes.ni
+  unc_m2m_imc_writes.ni_miss
+  unc_m2m_imc_writes.partial
+  unc_m2m_imc_writes.partial_isoch
+  unc_m2m_imc_writes.to_ddr_as_cache
+  unc_m2m_imc_writes.to_ddr_as_mem
+  unc_m2m_imc_writes.to_pmm
+  unc_m2m_prefcam_cis_drops
+  unc_m2m_prefcam_demand_drops.ch0_upi
+  unc_m2m_prefcam_demand_drops.ch0_xpt
+  unc_m2m_prefcam_demand_drops.ch1_upi
+  unc_m2m_prefcam_demand_drops.ch1_xpt
+  unc_m2m_prefcam_demand_drops.upi_allch
+  unc_m2m_prefcam_demand_drops.xpt_allch
+  unc_m2m_prefcam_demand_merge.upi_allch
+  unc_m2m_prefcam_demand_merge.xpt_allch
+  unc_m2m_prefcam_demand_no_merge.rd_merged
+  unc_m2m_prefcam_demand_no_merge.wr_merged
+  unc_m2m_prefcam_demand_no_merge.wr_squashed
+  unc_m2m_prefcam_inserts.ch0_upi
+  unc_m2m_prefcam_inserts.ch0_xpt
+  unc_m2m_prefcam_inserts.ch1_upi
+  unc_m2m_prefcam_inserts.ch1_xpt
+  unc_m2m_prefcam_inserts.upi_allch
+  unc_m2m_prefcam_inserts.xpt_allch
+  unc_m2m_prefcam_occupancy.allch
+  unc_m2m_prefcam_occupancy.ch0
+  unc_m2m_prefcam_occupancy.ch1
+  unc_m2m_prefcam_resp_miss.allch
+  unc_m2m_prefcam_resp_miss.ch0
+  unc_m2m_prefcam_resp_miss.ch1
+  unc_m2m_prefcam_rxc_deallocs.1lm_posted
+  unc_m2m_prefcam_rxc_deallocs.cis
+  unc_m2m_prefcam_rxc_deallocs.pmm_memmode_accept
+  unc_m2m_prefcam_rxc_deallocs.squashed
+  unc_m2m_prefcam_rxc_occupancy
+  unc_m2m_rxc_ad_inserts
+  unc_m2m_rxc_ad_occupancy
+  unc_m2m_tag_hit.nm_rd_hit_clean
+  unc_m2m_tag_hit.nm_rd_hit_dirty
+  unc_m2m_tag_hit.nm_ufill_hit_clean
+  unc_m2m_tag_hit.nm_ufill_hit_dirty
+  unc_m2m_tag_miss
+  unc_m2m_tgr_ad_credits
+  unc_m2m_tgr_bl_credits
+  unc_m2m_tracker_inserts.ch0
+  unc_m2m_tracker_inserts.ch1
+  unc_m2m_tracker_occupancy.ch0
+  unc_m2m_tracker_occupancy.ch1
+  unc_m2m_wpq_flush.ch0
+  unc_m2m_wpq_flush.ch1
+  unc_m2m_wpq_no_reg_crd.chn0
+  unc_m2m_wpq_no_reg_crd.chn1
+  unc_m2m_wpq_no_spec_crd.chn0
+  unc_m2m_wpq_no_spec_crd.chn1
+  unc_m2m_wr_tracker_inserts.ch0
+  unc_m2m_wr_tracker_inserts.ch1
+  unc_m2m_wr_tracker_ne.ch0
+  unc_m2m_wr_tracker_ne.ch1
+  unc_m2m_wr_tracker_ne.mirr
+  unc_m2m_wr_tracker_ne.mirr_nontgr
+  unc_m2m_wr_tracker_ne.mirr_pwr
+  unc_m2m_wr_tracker_nonposted_inserts.ch0
+  unc_m2m_wr_tracker_nonposted_inserts.ch1
+  unc_m2m_wr_tracker_nonposted_occupancy.ch0
+  unc_m2m_wr_tracker_nonposted_occupancy.ch1
+  unc_m2m_wr_tracker_posted_inserts.ch0
+  unc_m2m_wr_tracker_posted_inserts.ch1
+  unc_m2m_wr_tracker_posted_occupancy.ch0
+  unc_m2m_wr_tracker_posted_occupancy.ch1
+  unc_m3upi_cha_ad_credits_empty.req
+  unc_m3upi_cha_ad_credits_empty.snp
+  unc_m3upi_cha_ad_credits_empty.vna
+  unc_m3upi_cha_ad_credits_empty.wb
+  unc_m3upi_clockticks
+  unc_m3upi_cms_clockticks
+  unc_m3upi_d2c_sent
+  unc_m3upi_d2u_sent
+  unc_m3upi_egress_ordering.iv_snoopgo_dn
+  unc_m3upi_egress_ordering.iv_snoopgo_up
+  unc_m3upi_m2_bl_credits_empty.iio1_ncb
+  unc_m3upi_m2_bl_credits_empty.iio2_ncb
+  unc_m3upi_m2_bl_credits_empty.iio3_ncb
+  unc_m3upi_m2_bl_credits_empty.iio4_ncb
+  unc_m3upi_m2_bl_credits_empty.iio5_ncb
+  unc_m3upi_m2_bl_credits_empty.ncs
+  unc_m3upi_m2_bl_credits_empty.ncs_sel
+  unc_m3upi_m2_bl_credits_empty.ubox_ncb
+  unc_m3upi_multi_slot_rcvd.ad_slot0
+  unc_m3upi_multi_slot_rcvd.ad_slot1
+  unc_m3upi_multi_slot_rcvd.ad_slot2
+  unc_m3upi_multi_slot_rcvd.ak_slot0
+  unc_m3upi_multi_slot_rcvd.ak_slot2
+  unc_m3upi_multi_slot_rcvd.bl_slot0
+  unc_m3upi_rxc_arb_lost_vn0.ad_req
+  unc_m3upi_rxc_arb_lost_vn0.ad_rsp
+  unc_m3upi_rxc_arb_lost_vn0.ad_snp
+  unc_m3upi_rxc_arb_lost_vn0.bl_ncb
+  unc_m3upi_rxc_arb_lost_vn0.bl_ncs
+  unc_m3upi_rxc_arb_lost_vn0.bl_rsp
+  unc_m3upi_rxc_arb_lost_vn0.bl_wb
+  unc_m3upi_rxc_arb_lost_vn1.ad_req
+  unc_m3upi_rxc_arb_lost_vn1.ad_rsp
+  unc_m3upi_rxc_arb_lost_vn1.ad_snp
+  unc_m3upi_rxc_arb_lost_vn1.bl_ncb
+  unc_m3upi_rxc_arb_lost_vn1.bl_ncs
+  unc_m3upi_rxc_arb_lost_vn1.bl_rsp
+  unc_m3upi_rxc_arb_lost_vn1.bl_wb
+  unc_m3upi_rxc_arb_misc.adbl_parallel_win_vn0
+  unc_m3upi_rxc_arb_misc.adbl_parallel_win_vn1
+  unc_m3upi_rxc_arb_misc.all_parallel_win
+  unc_m3upi_rxc_arb_misc.no_prog_ad_vn0
+  unc_m3upi_rxc_arb_misc.no_prog_ad_vn1
+  unc_m3upi_rxc_arb_misc.no_prog_bl_vn0
+  unc_m3upi_rxc_arb_misc.no_prog_bl_vn1
+  unc_m3upi_rxc_arb_misc.vn01_parallel_win
+  unc_m3upi_rxc_arb_nocrd_vn0.ad_req
+  unc_m3upi_rxc_arb_nocrd_vn0.ad_rsp
+  unc_m3upi_rxc_arb_nocrd_vn0.ad_snp
+  unc_m3upi_rxc_arb_nocrd_vn0.bl_ncb
+  unc_m3upi_rxc_arb_nocrd_vn0.bl_ncs
+  unc_m3upi_rxc_arb_nocrd_vn0.bl_rsp
+  unc_m3upi_rxc_arb_nocrd_vn0.bl_wb
+  unc_m3upi_rxc_arb_nocrd_vn1.ad_req
+  unc_m3upi_rxc_arb_nocrd_vn1.ad_rsp
+  unc_m3upi_rxc_arb_nocrd_vn1.ad_snp
+  unc_m3upi_rxc_arb_nocrd_vn1.bl_ncb
+  unc_m3upi_rxc_arb_nocrd_vn1.bl_ncs
+  unc_m3upi_rxc_arb_nocrd_vn1.bl_rsp
+  unc_m3upi_rxc_arb_nocrd_vn1.bl_wb
+  unc_m3upi_rxc_arb_noreq_vn0.ad_req
+  unc_m3upi_rxc_arb_noreq_vn0.ad_rsp
+  unc_m3upi_rxc_arb_noreq_vn0.ad_snp
+  unc_m3upi_rxc_arb_noreq_vn0.bl_ncb
+  unc_m3upi_rxc_arb_noreq_vn0.bl_ncs
+  unc_m3upi_rxc_arb_noreq_vn0.bl_rsp
+  unc_m3upi_rxc_arb_noreq_vn0.bl_wb
+  unc_m3upi_rxc_arb_noreq_vn1.ad_req
+  unc_m3upi_rxc_arb_noreq_vn1.ad_rsp
+  unc_m3upi_rxc_arb_noreq_vn1.ad_snp
+  unc_m3upi_rxc_arb_noreq_vn1.bl_ncb
+  unc_m3upi_rxc_arb_noreq_vn1.bl_ncs
+  unc_m3upi_rxc_arb_noreq_vn1.bl_rsp
+  unc_m3upi_rxc_arb_noreq_vn1.bl_wb
+  unc_m3upi_rxc_bypassed.ad_s0_bl_arb
+  unc_m3upi_rxc_bypassed.ad_s0_idle
+  unc_m3upi_rxc_bypassed.ad_s1_bl_slot
+  unc_m3upi_rxc_bypassed.ad_s2_bl_slot
+  unc_m3upi_rxc_crd_misc.any_bgf_fifo
+  unc_m3upi_rxc_crd_misc.any_bgf_path
+  unc_m3upi_rxc_crd_misc.lt1_for_d2k
+  unc_m3upi_rxc_crd_misc.lt2_for_d2k
+  unc_m3upi_rxc_crd_misc.vn0_no_d2k_for_arb
+  unc_m3upi_rxc_crd_misc.vn1_no_d2k_for_arb
+  unc_m3upi_rxc_crd_occ.consumed
+  unc_m3upi_rxc_crd_occ.d2k_crd
+  unc_m3upi_rxc_crd_occ.flits_in_fifo
+  unc_m3upi_rxc_crd_occ.flits_in_path
+  unc_m3upi_rxc_crd_occ.p1p_fifo
+  unc_m3upi_rxc_crd_occ.p1p_total
+  unc_m3upi_rxc_crd_occ.txq_crd
+  unc_m3upi_rxc_crd_occ.vna_in_use
+  unc_m3upi_rxc_cycles_ne_vn0.ad_req
+  unc_m3upi_rxc_cycles_ne_vn0.ad_rsp
+  unc_m3upi_rxc_cycles_ne_vn0.ad_snp
+  unc_m3upi_rxc_cycles_ne_vn0.bl_ncb
+  unc_m3upi_rxc_cycles_ne_vn0.bl_ncs
+  unc_m3upi_rxc_cycles_ne_vn0.bl_rsp
+  unc_m3upi_rxc_cycles_ne_vn0.bl_wb
+  unc_m3upi_rxc_data_flits_not_sent.all
+  unc_m3upi_rxc_data_flits_not_sent.no_bgf
+  unc_m3upi_rxc_data_flits_not_sent.no_txq
+  unc_m3upi_rxc_data_flits_not_sent.tsv_hi
+  unc_m3upi_rxc_data_flits_not_sent.valid_for_flit
+  unc_m3upi_rxc_flit_gen_hdr1.accum
+  unc_m3upi_rxc_flit_gen_hdr1.accum_read
+  unc_m3upi_rxc_flit_gen_hdr1.accum_wasted
+  unc_m3upi_rxc_flit_gen_hdr1.ahead_blocked
+  unc_m3upi_rxc_flit_gen_hdr1.ahead_msg1_after
+  unc_m3upi_rxc_flit_gen_hdr1.ahead_msg1_during
+  unc_m3upi_rxc_flit_gen_hdr1.ahead_msg2_after
+  unc_m3upi_rxc_flit_gen_hdr1.ahead_msg2_sent
+  unc_m3upi_rxc_flit_gen_hdr2.par
+  unc_m3upi_rxc_flit_gen_hdr2.par_flit
+  unc_m3upi_rxc_flit_gen_hdr2.par_msg
+  unc_m3upi_rxc_flit_gen_hdr2.rmstall
+  unc_m3upi_rxc_flit_gen_hdr2.rmstall_nomsg
+  unc_m3upi_rxc_flits_gen_bl.p0_wait
+  unc_m3upi_rxc_flits_gen_bl.p1_wait
+  unc_m3upi_rxc_flits_gen_bl.p1p_at_limit
+  unc_m3upi_rxc_flits_gen_bl.p1p_busy
+  unc_m3upi_rxc_flits_gen_bl.p1p_fifo_full
+  unc_m3upi_rxc_flits_gen_bl.p1p_hold_p0
+  unc_m3upi_rxc_flits_gen_bl.p1p_to_limbo
+  unc_m3upi_rxc_flits_misc.s2req_in_holdoff
+  unc_m3upi_rxc_flits_misc.s2req_in_service
+  unc_m3upi_rxc_flits_misc.s2req_received
+  unc_m3upi_rxc_flits_misc.s2req_withdrawn
+  unc_m3upi_rxc_flits_slot_bl.all
+  unc_m3upi_rxc_flits_slot_bl.need_data
+  unc_m3upi_rxc_flits_slot_bl.p0_wait
+  unc_m3upi_rxc_flits_slot_bl.p1_not_req
+  unc_m3upi_rxc_flits_slot_bl.p1_not_req_but_bubble
+  unc_m3upi_rxc_flits_slot_bl.p1_not_req_not_avail
+  unc_m3upi_rxc_flits_slot_bl.p1_wait
+  unc_m3upi_rxc_hdr_flit_not_sent.all
+  unc_m3upi_rxc_hdr_flit_not_sent.no_bgf_crd
+  unc_m3upi_rxc_hdr_flit_not_sent.no_bgf_no_msg
+  unc_m3upi_rxc_hdr_flit_not_sent.no_txq_crd
+  unc_m3upi_rxc_hdr_flit_not_sent.no_txq_no_msg
+  unc_m3upi_rxc_hdr_flit_not_sent.tsv_hi
+  unc_m3upi_rxc_hdr_flit_not_sent.valid_for_flit
+  unc_m3upi_rxc_hdr_flits_sent.1_msg
+  unc_m3upi_rxc_hdr_flits_sent.1_msg_vnx
+  unc_m3upi_rxc_hdr_flits_sent.2_msgs
+  unc_m3upi_rxc_hdr_flits_sent.3_msgs
+  unc_m3upi_rxc_hdr_flits_sent.slots_1
+  unc_m3upi_rxc_hdr_flits_sent.slots_2
+  unc_m3upi_rxc_hdr_flits_sent.slots_3
+  unc_m3upi_rxc_held.cant_slot_ad
+  unc_m3upi_rxc_held.cant_slot_bl
+  unc_m3upi_rxc_held.parallel_attempt
+  unc_m3upi_rxc_held.parallel_success
+  unc_m3upi_rxc_held.vn0
+  unc_m3upi_rxc_held.vn1
+  unc_m3upi_rxc_packing_miss_vn0.ad_req
+  unc_m3upi_rxc_packing_miss_vn0.ad_rsp
+  unc_m3upi_rxc_packing_miss_vn0.ad_snp
+  unc_m3upi_rxc_packing_miss_vn0.bl_ncb
+  unc_m3upi_rxc_packing_miss_vn0.bl_ncs
+  unc_m3upi_rxc_packing_miss_vn0.bl_rsp
+  unc_m3upi_rxc_packing_miss_vn0.bl_wb
+  unc_m3upi_rxc_packing_miss_vn1.ad_req
+  unc_m3upi_rxc_packing_miss_vn1.ad_rsp
+  unc_m3upi_rxc_packing_miss_vn1.ad_snp
+  unc_m3upi_rxc_packing_miss_vn1.bl_ncb
+  unc_m3upi_rxc_packing_miss_vn1.bl_ncs
+  unc_m3upi_rxc_packing_miss_vn1.bl_rsp
+  unc_m3upi_rxc_packing_miss_vn1.bl_wb
+  unc_m3upi_rxc_vna_crd.any_in_use
+  unc_m3upi_rxc_vna_crd.corrected
+  unc_m3upi_rxc_vna_crd.lt1
+  unc_m3upi_rxc_vna_crd.lt10
+  unc_m3upi_rxc_vna_crd.lt4
+  unc_m3upi_rxc_vna_crd.lt5
+  unc_m3upi_rxc_vna_crd_misc.req_adbl_alloc_l5
+  unc_m3upi_rxc_vna_crd_misc.req_vn01_alloc_lt10
+  unc_m3upi_rxc_vna_crd_misc.vn0_just_ad
+  unc_m3upi_rxc_vna_crd_misc.vn0_just_bl
+  unc_m3upi_rxc_vna_crd_misc.vn0_only
+  unc_m3upi_rxc_vna_crd_misc.vn1_just_ad
+  unc_m3upi_rxc_vna_crd_misc.vn1_just_bl
+  unc_m3upi_rxc_vna_crd_misc.vn1_only
+  unc_m3upi_txc_ad_arb_fail.vn0_req
+  unc_m3upi_txc_ad_arb_fail.vn0_rsp
+  unc_m3upi_txc_ad_arb_fail.vn0_snp
+  unc_m3upi_txc_ad_arb_fail.vn0_wb
+  unc_m3upi_txc_ad_arb_fail.vn1_req
+  unc_m3upi_txc_ad_arb_fail.vn1_rsp
+  unc_m3upi_txc_ad_arb_fail.vn1_snp
+  unc_m3upi_txc_ad_arb_fail.vn1_wb
+  unc_m3upi_txc_ad_flq_bypass
+  unc_m3upi_txc_ad_flq_bypass.ad_slot0
+  unc_m3upi_txc_ad_flq_bypass.ad_slot1
+  unc_m3upi_txc_ad_flq_bypass.ad_slot2
+  unc_m3upi_txc_ad_flq_bypass.bl_early_rsp
+  unc_m3upi_txc_ad_flq_cycles_ne.vn0_req
+  unc_m3upi_txc_ad_flq_cycles_ne.vn0_rsp
+  unc_m3upi_txc_ad_flq_cycles_ne.vn0_snp
+  unc_m3upi_txc_ad_flq_cycles_ne.vn0_wb
+  unc_m3upi_txc_ad_flq_cycles_ne.vn1_req
+  unc_m3upi_txc_ad_flq_cycles_ne.vn1_rsp
+  unc_m3upi_txc_ad_flq_cycles_ne.vn1_snp
+  unc_m3upi_txc_ad_flq_cycles_ne.vn1_wb
+  unc_m3upi_txc_ad_flq_inserts.vn0_req
+  unc_m3upi_txc_ad_flq_inserts.vn0_rsp
+  unc_m3upi_txc_ad_flq_inserts.vn0_snp
+  unc_m3upi_txc_ad_flq_inserts.vn0_wb
+  unc_m3upi_txc_ad_flq_inserts.vn1_req
+  unc_m3upi_txc_ad_flq_inserts.vn1_rsp
+  unc_m3upi_txc_ad_flq_inserts.vn1_snp
+  unc_m3upi_txc_ad_flq_occupancy.vn0_req
+  unc_m3upi_txc_ad_flq_occupancy.vn0_rsp
+  unc_m3upi_txc_ad_flq_occupancy.vn0_snp
+  unc_m3upi_txc_ad_flq_occupancy.vn0_wb
+  unc_m3upi_txc_ad_flq_occupancy.vn1_req
+  unc_m3upi_txc_ad_flq_occupancy.vn1_rsp
+  unc_m3upi_txc_ad_flq_occupancy.vn1_snp
+  unc_m3upi_txc_ak_flq_inserts
+  unc_m3upi_txc_ak_flq_occupancy
+  unc_m3upi_txc_bl_arb_fail.vn0_ncb
+  unc_m3upi_txc_bl_arb_fail.vn0_ncs
+  unc_m3upi_txc_bl_arb_fail.vn0_rsp
+  unc_m3upi_txc_bl_arb_fail.vn0_wb
+  unc_m3upi_txc_bl_arb_fail.vn1_ncb
+  unc_m3upi_txc_bl_arb_fail.vn1_ncs
+  unc_m3upi_txc_bl_arb_fail.vn1_rsp
+  unc_m3upi_txc_bl_arb_fail.vn1_wb
+  unc_m3upi_txc_bl_flq_cycles_ne.vn0_req
+  unc_m3upi_txc_bl_flq_cycles_ne.vn0_rsp
+  unc_m3upi_txc_bl_flq_cycles_ne.vn0_snp
+  unc_m3upi_txc_bl_flq_cycles_ne.vn0_wb
+  unc_m3upi_txc_bl_flq_cycles_ne.vn1_req
+  unc_m3upi_txc_bl_flq_cycles_ne.vn1_rsp
+  unc_m3upi_txc_bl_flq_cycles_ne.vn1_snp
+  unc_m3upi_txc_bl_flq_cycles_ne.vn1_wb
+  unc_m3upi_txc_bl_flq_inserts.vn0_ncb
+  unc_m3upi_txc_bl_flq_inserts.vn0_ncs
+  unc_m3upi_txc_bl_flq_inserts.vn0_rsp
+  unc_m3upi_txc_bl_flq_inserts.vn0_wb
+  unc_m3upi_txc_bl_flq_inserts.vn1_ncb
+  unc_m3upi_txc_bl_flq_inserts.vn1_ncs
+  unc_m3upi_txc_bl_flq_inserts.vn1_rsp
+  unc_m3upi_txc_bl_flq_inserts.vn1_wb
+  unc_m3upi_txc_bl_flq_occupancy.vn0_ncb
+  unc_m3upi_txc_bl_flq_occupancy.vn0_ncs
+  unc_m3upi_txc_bl_flq_occupancy.vn0_rsp
+  unc_m3upi_txc_bl_flq_occupancy.vn0_wb
+  unc_m3upi_txc_bl_flq_occupancy.vn1_ncb
+  unc_m3upi_txc_bl_flq_occupancy.vn1_ncs
+  unc_m3upi_txc_bl_flq_occupancy.vn1_rsp
+  unc_m3upi_txc_bl_flq_occupancy.vn1_wb
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn0_local
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn0_through
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn0_wrpull
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn1_local
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn1_through
+  unc_m3upi_txc_bl_wb_flq_occupancy.vn1_wrpull
+  unc_m3upi_upi_peer_ad_credits_empty.vn0_req
+  unc_m3upi_upi_peer_ad_credits_empty.vn0_rsp
+  unc_m3upi_upi_peer_ad_credits_empty.vn0_snp
+  unc_m3upi_upi_peer_ad_credits_empty.vn1_req
+  unc_m3upi_upi_peer_ad_credits_empty.vn1_rsp
+  unc_m3upi_upi_peer_ad_credits_empty.vn1_snp
+  unc_m3upi_upi_peer_ad_credits_empty.vna
+  unc_m3upi_upi_peer_bl_credits_empty.vn0_ncs_ncb
+  unc_m3upi_upi_peer_bl_credits_empty.vn0_rsp
+  unc_m3upi_upi_peer_bl_credits_empty.vn0_wb
+  unc_m3upi_upi_peer_bl_credits_empty.vn1_ncs_ncb
+  unc_m3upi_upi_peer_bl_credits_empty.vn1_rsp
+  unc_m3upi_upi_peer_bl_credits_empty.vn1_wb
+  unc_m3upi_upi_peer_bl_credits_empty.vna
+  unc_m3upi_upi_prefetch_spawn
+  unc_m3upi_vn0_credits_used.ncb
+  unc_m3upi_vn0_credits_used.ncs
+  unc_m3upi_vn0_credits_used.req
+  unc_m3upi_vn0_credits_used.rsp
+  unc_m3upi_vn0_credits_used.snp
+  unc_m3upi_vn0_credits_used.wb
+  unc_m3upi_vn0_no_credits.ncb
+  unc_m3upi_vn0_no_credits.ncs
+  unc_m3upi_vn0_no_credits.req
+  unc_m3upi_vn0_no_credits.rsp
+  unc_m3upi_vn0_no_credits.snp
+  unc_m3upi_vn0_no_credits.wb
+  unc_m3upi_vn1_credits_used.ncb
+  unc_m3upi_vn1_credits_used.ncs
+  unc_m3upi_vn1_credits_used.req
+  unc_m3upi_vn1_credits_used.rsp
+  unc_m3upi_vn1_credits_used.snp
+  unc_m3upi_vn1_credits_used.wb
+  unc_m3upi_vn1_no_credits.ncb
+  unc_m3upi_vn1_no_credits.ncs
+  unc_m3upi_vn1_no_credits.req
+  unc_m3upi_vn1_no_credits.rsp
+  unc_m3upi_vn1_no_credits.snp
+  unc_m3upi_vn1_no_credits.wb
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_eq_localdest_vn0
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_eq_localdest_vn1
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_gt_localdest_vn0
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_gt_localdest_vn1
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_lt_localdest_vn0
+  unc_m3upi_wb_occ_compare.bothnonzero_rt_lt_localdest_vn1
+  unc_m3upi_wb_occ_compare.rt_eq_localdest_vn0
+  unc_m3upi_wb_occ_compare.rt_eq_localdest_vn1
+  unc_m3upi_wb_occ_compare.rt_gt_localdest_vn0
+  unc_m3upi_wb_occ_compare.rt_gt_localdest_vn1
+  unc_m3upi_wb_occ_compare.rt_lt_localdest_vn0
+  unc_m3upi_wb_occ_compare.rt_lt_localdest_vn1
+  unc_m3upi_wb_pending.local_and_rt_vn0
+  unc_m3upi_wb_pending.local_and_rt_vn1
+  unc_m3upi_wb_pending.localdest_vn0
+  unc_m3upi_wb_pending.localdest_vn1
+  unc_m3upi_wb_pending.routethru_vn0
+  unc_m3upi_wb_pending.routethru_vn1
+  unc_m3upi_wb_pending.waiting4pull_vn0
+  unc_m3upi_wb_pending.waiting4pull_vn1
+  unc_m3upi_xpt_pftch.arb
+  unc_m3upi_xpt_pftch.arrived
+  unc_m3upi_xpt_pftch.bypass
+  unc_m3upi_xpt_pftch.flitted
+  unc_m3upi_xpt_pftch.lost_arb
+  unc_m3upi_xpt_pftch.lost_old
+  unc_m3upi_xpt_pftch.lost_qfull
+  unc_upi_clockticks
+  unc_upi_direct_attempts.d2c
+  unc_upi_direct_attempts.d2k
+  unc_upi_flowq_no_vna_crd.ad_vna_eq0
+  unc_upi_flowq_no_vna_crd.ad_vna_eq1
+  unc_upi_flowq_no_vna_crd.ad_vna_eq2
+  unc_upi_flowq_no_vna_crd.ak_vna_eq0
+  unc_upi_flowq_no_vna_crd.ak_vna_eq1
+  unc_upi_flowq_no_vna_crd.ak_vna_eq2
+  unc_upi_flowq_no_vna_crd.ak_vna_eq3
+  unc_upi_flowq_no_vna_crd.bl_vna_eq0
+  unc_upi_l1_power_cycles
+  unc_upi_m3_byp_blocked.bgf_crd
+  unc_upi_m3_byp_blocked.flowq_ad_vna_le2
+  unc_upi_m3_byp_blocked.flowq_ak_vna_le3
+  unc_upi_m3_byp_blocked.flowq_bl_vna_eq0
+  unc_upi_m3_byp_blocked.gv_block
+  unc_upi_m3_crd_return_blocked
+  unc_upi_m3_rxq_blocked.bgf_crd
+  unc_upi_m3_rxq_blocked.flowq_ad_vna_btw_2_thresh
+  unc_upi_m3_rxq_blocked.flowq_ad_vna_le2
+  unc_upi_m3_rxq_blocked.flowq_ak_vna_le3
+  unc_upi_m3_rxq_blocked.flowq_bl_vna_btw_0_thresh
+  unc_upi_m3_rxq_blocked.flowq_bl_vna_eq0
+  unc_upi_m3_rxq_blocked.gv_block
+  unc_upi_phy_init_cycles
+  unc_upi_power_l1_nack
+  unc_upi_power_l1_req
+  unc_upi_req_slot2_from_m3.ack
+  unc_upi_req_slot2_from_m3.vn0
+  unc_upi_req_slot2_from_m3.vn1
+  unc_upi_req_slot2_from_m3.vna
+  unc_upi_rxl0_power_cycles
+  unc_upi_rxl0p_power_cycles
+  unc_upi_rxl_any_flits.data
+  unc_upi_rxl_any_flits.llcrd
+  unc_upi_rxl_any_flits.llctrl
+  unc_upi_rxl_any_flits.null
+  unc_upi_rxl_any_flits.prothdr
+  unc_upi_rxl_any_flits.slot0
+  unc_upi_rxl_any_flits.slot1
+  unc_upi_rxl_any_flits.slot2
+  unc_upi_rxl_basic_hdr_match.ncb
+  unc_upi_rxl_basic_hdr_match.ncb_opc
+  unc_upi_rxl_basic_hdr_match.ncs
+  unc_upi_rxl_basic_hdr_match.ncs_opc
+  unc_upi_rxl_bypassed.slot0
+  unc_upi_rxl_bypassed.slot1
+  unc_upi_rxl_bypassed.slot2
+  unc_upi_rxl_crc_errors
+  unc_upi_rxl_crc_llr_req_transmit
+  unc_upi_rxl_credits_consumed_vn0
+  unc_upi_rxl_credits_consumed_vn1
+  unc_upi_rxl_credits_consumed_vna
+  unc_upi_rxl_flits.all_data
+  unc_upi_rxl_flits.all_null
+  unc_upi_rxl_flits.data
+  unc_upi_rxl_flits.idle
+  unc_upi_rxl_flits.llcrd
+  unc_upi_rxl_flits.llctrl
+  unc_upi_rxl_flits.non_data
+  unc_upi_rxl_flits.null
+  unc_upi_rxl_flits.prothdr
+  unc_upi_rxl_flits.slot0
+  unc_upi_rxl_flits.slot1
+  unc_upi_rxl_flits.slot2
+  unc_upi_rxl_inserts.slot0
+  unc_upi_rxl_inserts.slot1
+  unc_upi_rxl_inserts.slot2
+  unc_upi_rxl_occupancy.slot0
+  unc_upi_rxl_occupancy.slot1
+  unc_upi_rxl_occupancy.slot2
+  unc_upi_rxl_slot_bypass.s0_rxq1
+  unc_upi_rxl_slot_bypass.s0_rxq2
+  unc_upi_rxl_slot_bypass.s1_rxq0
+  unc_upi_rxl_slot_bypass.s1_rxq2
+  unc_upi_rxl_slot_bypass.s2_rxq0
+  unc_upi_rxl_slot_bypass.s2_rxq1
+  unc_upi_txl0_power_cycles
+  unc_upi_txl0p_clk_active.cfg_ctl
+  unc_upi_txl0p_clk_active.dfx
+  unc_upi_txl0p_clk_active.retry
+  unc_upi_txl0p_clk_active.rxq
+  unc_upi_txl0p_clk_active.rxq_bypass
+  unc_upi_txl0p_clk_active.rxq_cred
+  unc_upi_txl0p_clk_active.spare
+  unc_upi_txl0p_clk_active.txq
+  unc_upi_txl0p_power_cycles
+  unc_upi_txl0p_power_cycles_ll_enter
+  unc_upi_txl0p_power_cycles_m3_exit
+  unc_upi_txl_any_flits.data
+  unc_upi_txl_any_flits.llcrd
+  unc_upi_txl_any_flits.llctrl
+  unc_upi_txl_any_flits.null
+  unc_upi_txl_any_flits.prothdr
+  unc_upi_txl_any_flits.slot0
+  unc_upi_txl_any_flits.slot1
+  unc_upi_txl_any_flits.slot2
+  unc_upi_txl_basic_hdr_match.ncb
+  unc_upi_txl_basic_hdr_match.ncb_opc
+  unc_upi_txl_basic_hdr_match.ncs
+  unc_upi_txl_basic_hdr_match.ncs_opc
+  unc_upi_txl_bypassed
+  unc_upi_txl_flits.all_data
+  unc_upi_txl_flits.all_llcrd
+  unc_upi_txl_flits.all_llctrl
+  unc_upi_txl_flits.all_null
+  unc_upi_txl_flits.all_prothdr
+  unc_upi_txl_flits.data
+  unc_upi_txl_flits.idle
+  unc_upi_txl_flits.llcrd
+  unc_upi_txl_flits.llctrl
+  unc_upi_txl_flits.non_data
+  unc_upi_txl_flits.null
+  unc_upi_txl_flits.prothdr
+  unc_upi_txl_flits.slot0
+  unc_upi_txl_flits.slot1
+  unc_upi_txl_flits.slot2
+  unc_upi_txl_inserts
+  unc_upi_txl_occupancy
+  unc_upi_vna_credit_return_blocked_vn01
+  unc_upi_vna_credit_return_occupancy
+
+uncore io:
+  unc_iio_clockticks
+  unc_iio_comp_buf_inserts.cmpd.all_parts
+  unc_iio_comp_buf_inserts.cmpd.part0
+  unc_iio_comp_buf_inserts.cmpd.part1
+  unc_iio_comp_buf_inserts.cmpd.part2
+  unc_iio_comp_buf_inserts.cmpd.part3
+  unc_iio_comp_buf_inserts.cmpd.part4
+  unc_iio_comp_buf_inserts.cmpd.part5
+  unc_iio_comp_buf_inserts.cmpd.part6
+  unc_iio_comp_buf_inserts.cmpd.part7
+  unc_iio_comp_buf_occupancy.cmpd.all_parts
+  unc_iio_comp_buf_occupancy.cmpd.part0
+  unc_iio_comp_buf_occupancy.cmpd.part1
+  unc_iio_comp_buf_occupancy.cmpd.part2
+  unc_iio_comp_buf_occupancy.cmpd.part3
+  unc_iio_comp_buf_occupancy.cmpd.part4
+  unc_iio_comp_buf_occupancy.cmpd.part5
+  unc_iio_comp_buf_occupancy.cmpd.part6
+  unc_iio_comp_buf_occupancy.cmpd.part7
+  unc_iio_data_req_by_cpu.mem_read.all_parts
+  unc_iio_data_req_by_cpu.mem_read.part0
+  unc_iio_data_req_by_cpu.mem_read.part1
+  unc_iio_data_req_by_cpu.mem_read.part2
+  unc_iio_data_req_by_cpu.mem_read.part3
+  unc_iio_data_req_by_cpu.mem_read.part4
+  unc_iio_data_req_by_cpu.mem_read.part5
+  unc_iio_data_req_by_cpu.mem_read.part6
+  unc_iio_data_req_by_cpu.mem_read.part7
+  unc_iio_data_req_by_cpu.mem_write.all_parts
+  unc_iio_data_req_by_cpu.mem_write.iommu0
+  unc_iio_data_req_by_cpu.mem_write.iommu1
+  unc_iio_data_req_by_cpu.mem_write.part0
+  unc_iio_data_req_by_cpu.mem_write.part1
+  unc_iio_data_req_by_cpu.mem_write.part2
+  unc_iio_data_req_by_cpu.mem_write.part3
+  unc_iio_data_req_by_cpu.mem_write.part4
+  unc_iio_data_req_by_cpu.mem_write.part5
+  unc_iio_data_req_by_cpu.mem_write.part6
+  unc_iio_data_req_by_cpu.mem_write.part7
+  unc_iio_data_req_by_cpu.peer_read.part0
+  unc_iio_data_req_by_cpu.peer_read.part1
+  unc_iio_data_req_by_cpu.peer_read.part2
+  unc_iio_data_req_by_cpu.peer_read.part3
+  unc_iio_data_req_by_cpu.peer_read.part4
+  unc_iio_data_req_by_cpu.peer_read.part5
+  unc_iio_data_req_by_cpu.peer_read.part6
+  unc_iio_data_req_by_cpu.peer_read.part7
+  unc_iio_data_req_by_cpu.peer_write.part0
+  unc_iio_data_req_by_cpu.peer_write.part1
+  unc_iio_data_req_by_cpu.peer_write.part2
+  unc_iio_data_req_by_cpu.peer_write.part3
+  unc_iio_data_req_by_cpu.peer_write.part4
+  unc_iio_data_req_by_cpu.peer_write.part5
+  unc_iio_data_req_by_cpu.peer_write.part6
+  unc_iio_data_req_by_cpu.peer_write.part7
+  unc_iio_data_req_of_cpu.cmpd.all_parts
+  unc_iio_data_req_of_cpu.cmpd.part0
+  unc_iio_data_req_of_cpu.cmpd.part1
+  unc_iio_data_req_of_cpu.cmpd.part2
+  unc_iio_data_req_of_cpu.cmpd.part3
+  unc_iio_data_req_of_cpu.cmpd.part4
+  unc_iio_data_req_of_cpu.cmpd.part5
+  unc_iio_data_req_of_cpu.cmpd.part6
+  unc_iio_data_req_of_cpu.cmpd.part7
+  unc_iio_data_req_of_cpu.mem_read.all_parts
+  unc_iio_data_req_of_cpu.mem_read.part0
+  unc_iio_data_req_of_cpu.mem_read.part1
+  unc_iio_data_req_of_cpu.mem_read.part2
+  unc_iio_data_req_of_cpu.mem_read.part3
+  unc_iio_data_req_of_cpu.mem_read.part4
+  unc_iio_data_req_of_cpu.mem_read.part5
+  unc_iio_data_req_of_cpu.mem_read.part6
+  unc_iio_data_req_of_cpu.mem_read.part7
+  unc_iio_data_req_of_cpu.mem_write.all_parts
+  unc_iio_data_req_of_cpu.mem_write.part0
+  unc_iio_data_req_of_cpu.mem_write.part1
+  unc_iio_data_req_of_cpu.mem_write.part2
+  unc_iio_data_req_of_cpu.mem_write.part3
+  unc_iio_data_req_of_cpu.mem_write.part4
+  unc_iio_data_req_of_cpu.mem_write.part5
+  unc_iio_data_req_of_cpu.mem_write.part6
+  unc_iio_data_req_of_cpu.mem_write.part7
+  unc_iio_data_req_of_cpu.peer_write.part0
+  unc_iio_data_req_of_cpu.peer_write.part1
+  unc_iio_data_req_of_cpu.peer_write.part2
+  unc_iio_data_req_of_cpu.peer_write.part3
+  unc_iio_data_req_of_cpu.peer_write.part4
+  unc_iio_data_req_of_cpu.peer_write.part5
+  unc_iio_data_req_of_cpu.peer_write.part6
+  unc_iio_data_req_of_cpu.peer_write.part7
+  unc_iio_inbound_arb_req.data
+  unc_iio_inbound_arb_req.final_rd_wr
+  unc_iio_inbound_arb_req.iommu_hit
+  unc_iio_inbound_arb_req.iommu_req
+  unc_iio_inbound_arb_req.req_own
+  unc_iio_inbound_arb_req.wr
+  unc_iio_inbound_arb_won.data
+  unc_iio_inbound_arb_won.final_rd_wr
+  unc_iio_inbound_arb_won.iommu_hit
+  unc_iio_inbound_arb_won.iommu_req
+  unc_iio_inbound_arb_won.req_own
+  unc_iio_inbound_arb_won.wr
+  unc_iio_iommu0.1g_hits
+  unc_iio_iommu0.2m_hits
+  unc_iio_iommu0.4k_hits
+  unc_iio_iommu0.ctxt_cache_hits
+  unc_iio_iommu0.ctxt_cache_lookups
+  unc_iio_iommu0.first_lookups
+  unc_iio_iommu0.misses
+  unc_iio_iommu1.num_mem_accesses
+  unc_iio_iommu1.pwc_1g_hits
+  unc_iio_iommu1.pwc_256t_hits
+  unc_iio_iommu1.pwc_2m_hits
+  unc_iio_iommu1.pwc_512g_hits
+  unc_iio_iommu1.pwc_cache_fills
+  unc_iio_iommu1.pwt_cache_lookups
+  unc_iio_iommu1.slpwc_1g_hits
+  unc_iio_iommu1.slpwc_256t_hits
+  unc_iio_iommu1.slpwc_512g_hits
+  unc_iio_iommu3.pwt_occupancy_msb
+  unc_iio_mask_match_and.bus0
+  unc_iio_mask_match_and.bus0_bus1
+  unc_iio_mask_match_and.bus0_not_bus1
+  unc_iio_mask_match_and.bus1
+  unc_iio_mask_match_and.not_bus0_bus1
+  unc_iio_mask_match_and.not_bus0_not_bus1
+  unc_iio_mask_match_or.bus0
+  unc_iio_mask_match_or.bus0_bus1
+  unc_iio_mask_match_or.bus0_not_bus1
+  unc_iio_mask_match_or.bus1
+  unc_iio_mask_match_or.not_bus0_bus1
+  unc_iio_mask_match_or.not_bus0_not_bus1
+  unc_iio_num_req_of_cpu.commit.all
+  unc_iio_num_req_of_cpu_by_tgt.abort
+  unc_iio_num_req_of_cpu_by_tgt.confined_p2p
+  unc_iio_num_req_of_cpu_by_tgt.loc_p2p
+  unc_iio_num_req_of_cpu_by_tgt.mcast
+  unc_iio_num_req_of_cpu_by_tgt.mem
+  unc_iio_num_req_of_cpu_by_tgt.msgb
+  unc_iio_num_req_of_cpu_by_tgt.rem_p2p
+  unc_iio_num_req_of_cpu_by_tgt.ubox
+  unc_iio_num_tgt_matched_req_of_cpu
+  unc_iio_outbound_cl_reqs_issued.to_io
+  unc_iio_outbound_tlp_reqs_issued.to_io
+  unc_iio_pwt_occupancy
+  unc_iio_req_from_pcie_cl_cmpl.data
+  unc_iio_req_from_pcie_cl_cmpl.final_rd_wr
+  unc_iio_req_from_pcie_cl_cmpl.req_own
+  unc_iio_req_from_pcie_cl_cmpl.wr
+  unc_iio_req_from_pcie_cmpl.final_rd_wr
+  unc_iio_req_from_pcie_cmpl.iommu_hit
+  unc_iio_req_from_pcie_cmpl.iommu_req
+  unc_iio_req_from_pcie_cmpl.req_own
+  unc_iio_req_from_pcie_pass_cmpl.data
+  unc_iio_req_from_pcie_pass_cmpl.final_rd_wr
+  unc_iio_req_from_pcie_pass_cmpl.req_own
+  unc_iio_req_from_pcie_pass_cmpl.wr
+  unc_iio_txn_req_by_cpu.mem_read.part0
+  unc_iio_txn_req_by_cpu.mem_read.part1
+  unc_iio_txn_req_by_cpu.mem_read.part2
+  unc_iio_txn_req_by_cpu.mem_read.part3
+  unc_iio_txn_req_by_cpu.mem_read.part4
+  unc_iio_txn_req_by_cpu.mem_read.part5
+  unc_iio_txn_req_by_cpu.mem_read.part6
+  unc_iio_txn_req_by_cpu.mem_read.part7
+  unc_iio_txn_req_by_cpu.mem_write.part0
+  unc_iio_txn_req_by_cpu.mem_write.part1
+  unc_iio_txn_req_by_cpu.mem_write.part2
+  unc_iio_txn_req_by_cpu.mem_write.part3
+  unc_iio_txn_req_by_cpu.mem_write.part4
+  unc_iio_txn_req_by_cpu.mem_write.part5
+  unc_iio_txn_req_by_cpu.mem_write.part6
+  unc_iio_txn_req_by_cpu.mem_write.part7
+  unc_iio_txn_req_by_cpu.peer_write.part0
+  unc_iio_txn_req_by_cpu.peer_write.part1
+  unc_iio_txn_req_by_cpu.peer_write.part2
+  unc_iio_txn_req_by_cpu.peer_write.part3
+  unc_iio_txn_req_by_cpu.peer_write.part4
+  unc_iio_txn_req_by_cpu.peer_write.part5
+  unc_iio_txn_req_by_cpu.peer_write.part6
+  unc_iio_txn_req_by_cpu.peer_write.part7
+  unc_iio_txn_req_of_cpu.cmpd.part0
+  unc_iio_txn_req_of_cpu.cmpd.part1
+  unc_iio_txn_req_of_cpu.cmpd.part2
+  unc_iio_txn_req_of_cpu.cmpd.part3
+  unc_iio_txn_req_of_cpu.cmpd.part4
+  unc_iio_txn_req_of_cpu.cmpd.part5
+  unc_iio_txn_req_of_cpu.cmpd.part6
+  unc_iio_txn_req_of_cpu.cmpd.part7
+  unc_iio_txn_req_of_cpu.mem_read.part0
+  unc_iio_txn_req_of_cpu.mem_read.part1
+  unc_iio_txn_req_of_cpu.mem_read.part2
+  unc_iio_txn_req_of_cpu.mem_read.part3
+  unc_iio_txn_req_of_cpu.mem_read.part4
+  unc_iio_txn_req_of_cpu.mem_read.part5
+  unc_iio_txn_req_of_cpu.mem_read.part6
+  unc_iio_txn_req_of_cpu.mem_read.part7
+  unc_iio_txn_req_of_cpu.mem_write.part0
+  unc_iio_txn_req_of_cpu.mem_write.part1
+  unc_iio_txn_req_of_cpu.mem_write.part2
+  unc_iio_txn_req_of_cpu.mem_write.part3
+  unc_iio_txn_req_of_cpu.mem_write.part4
+  unc_iio_txn_req_of_cpu.mem_write.part5
+  unc_iio_txn_req_of_cpu.mem_write.part6
+  unc_iio_txn_req_of_cpu.mem_write.part7
+  unc_iio_txn_req_of_cpu.peer_write.part0
+  unc_iio_txn_req_of_cpu.peer_write.part1
+  unc_iio_txn_req_of_cpu.peer_write.part2
+  unc_iio_txn_req_of_cpu.peer_write.part3
+  unc_iio_txn_req_of_cpu.peer_write.part4
+  unc_iio_txn_req_of_cpu.peer_write.part5
+  unc_iio_txn_req_of_cpu.peer_write.part6
+  unc_iio_txn_req_of_cpu.peer_write.part7
+  unc_iio_bandwidth_in.part0_freerun
+  unc_iio_bandwidth_in.part1_freerun
+  unc_iio_bandwidth_in.part2_freerun
+  unc_iio_bandwidth_in.part3_freerun
+  unc_iio_bandwidth_in.part4_freerun
+  unc_iio_bandwidth_in.part5_freerun
+  unc_iio_bandwidth_in.part6_freerun
+  unc_iio_bandwidth_in.part7_freerun
+  unc_iio_bandwidth_out.part0_freerun
+  unc_iio_bandwidth_out.part1_freerun
+  unc_iio_bandwidth_out.part2_freerun
+  unc_iio_bandwidth_out.part3_freerun
+  unc_iio_bandwidth_out.part4_freerun
+  unc_iio_bandwidth_out.part5_freerun
+  unc_iio_bandwidth_out.part6_freerun
+  unc_iio_bandwidth_out.part7_freerun
+  unc_iio_clockticks_freerun
+  unc_m2p_clockticks
+  unc_m2p_cms_clockticks
+  unc_m2p_egress_ordering.iv_snoopgo_dn
+  unc_m2p_egress_ordering.iv_snoopgo_up
+  unc_m2p_iio_credits_acquired.drs_0
+  unc_m2p_iio_credits_acquired.drs_1
+  unc_m2p_iio_credits_acquired.ncb_0
+  unc_m2p_iio_credits_acquired.ncb_1
+  unc_m2p_iio_credits_acquired.ncs_0
+  unc_m2p_iio_credits_acquired.ncs_1
+  unc_m2p_iio_credits_reject.drs
+  unc_m2p_iio_credits_reject.ncb
+  unc_m2p_iio_credits_reject.ncs
+  unc_m2p_iio_credits_used.drs_0
+  unc_m2p_iio_credits_used.drs_1
+  unc_m2p_iio_credits_used.ncb_0
+  unc_m2p_iio_credits_used.ncb_1
+  unc_m2p_iio_credits_used.ncs_0
+  unc_m2p_iio_credits_used.ncs_1
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf0_ncb
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf0_ncs
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf1_ncb
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf1_ncs
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf2_ncb
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf2_ncs
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf3_ncb
+  unc_m2p_local_ded_p2p_crd_taken_0.m2iosf3_ncs
+  unc_m2p_local_ded_p2p_crd_taken_1.m2iosf4_ncb
+  unc_m2p_local_ded_p2p_crd_taken_1.m2iosf4_ncs
+  unc_m2p_local_ded_p2p_crd_taken_1.m2iosf5_ncb
+  unc_m2p_local_ded_p2p_crd_taken_1.m2iosf5_ncs
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf0_ncb
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf0_ncs
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf1_ncb
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf1_ncs
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf2_ncb
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf2_ncs
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf3_ncb
+  unc_m2p_local_p2p_ded_returned_0.ms2iosf3_ncs
+  unc_m2p_local_p2p_ded_returned_1.ms2iosf4_ncb
+  unc_m2p_local_p2p_ded_returned_1.ms2iosf4_ncs
+  unc_m2p_local_p2p_ded_returned_1.ms2iosf5_ncb
+  unc_m2p_local_p2p_ded_returned_1.ms2iosf5_ncs
+  unc_m2p_local_p2p_shar_returned.agent_0
+  unc_m2p_local_p2p_shar_returned.agent_1
+  unc_m2p_local_p2p_shar_returned.agent_2
+  unc_m2p_local_shar_p2p_crd_returned.agent_0
+  unc_m2p_local_shar_p2p_crd_returned.agent_1
+  unc_m2p_local_shar_p2p_crd_returned.agent_2
+  unc_m2p_local_shar_p2p_crd_returned.agent_3
+  unc_m2p_local_shar_p2p_crd_returned.agent_4
+  unc_m2p_local_shar_p2p_crd_returned.agent_5
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf0_ncb
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf0_ncs
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf1_ncb
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf1_ncs
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf2_ncb
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf2_ncs
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf3_ncb
+  unc_m2p_local_shar_p2p_crd_taken_0.m2iosf3_ncs
+  unc_m2p_local_shar_p2p_crd_taken_1.m2iosf4_ncb
+  unc_m2p_local_shar_p2p_crd_taken_1.m2iosf4_ncs
+  unc_m2p_local_shar_p2p_crd_taken_1.m2iosf5_ncb
+  unc_m2p_local_shar_p2p_crd_taken_1.m2iosf5_ncs
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf0_ncb
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf0_ncs
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf1_ncb
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf1_ncs
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf2_ncb
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf2_ncs
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf3_ncb
+  unc_m2p_local_shar_p2p_crd_wait_0.m2iosf3_ncs
+  unc_m2p_local_shar_p2p_crd_wait_1.m2iosf4_ncb
+  unc_m2p_local_shar_p2p_crd_wait_1.m2iosf4_ncs
+  unc_m2p_local_shar_p2p_crd_wait_1.m2iosf5_ncb
+  unc_m2p_local_shar_p2p_crd_wait_1.m2iosf5_ncs
+  unc_m2p_p2p_crd_occupancy.all
+  unc_m2p_p2p_crd_occupancy.local_ncb
+  unc_m2p_p2p_crd_occupancy.local_ncs
+  unc_m2p_p2p_crd_occupancy.remote_ncb
+  unc_m2p_p2p_crd_occupancy.remote_ncs
+  unc_m2p_p2p_ded_received.all
+  unc_m2p_p2p_ded_received.local_ncb
+  unc_m2p_p2p_ded_received.local_ncs
+  unc_m2p_p2p_ded_received.remote_ncb
+  unc_m2p_p2p_ded_received.remote_ncs
+  unc_m2p_p2p_shar_received.all
+  unc_m2p_p2p_shar_received.local_ncb
+  unc_m2p_p2p_shar_received.local_ncs
+  unc_m2p_p2p_shar_received.remote_ncb
+  unc_m2p_p2p_shar_received.remote_ncs
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi0_drs
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi0_ncb
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi0_ncs
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi1_drs
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi1_ncb
+  unc_m2p_remote_ded_p2p_crd_taken_0.upi1_ncs
+  unc_m2p_remote_ded_p2p_crd_taken_1.upi2_drs
+  unc_m2p_remote_ded_p2p_crd_taken_1.upi2_ncb
+  unc_m2p_remote_ded_p2p_crd_taken_1.upi2_ncs
+  unc_m2p_remote_p2p_ded_returned.upi0_ncb
+  unc_m2p_remote_p2p_ded_returned.upi0_ncs
+  unc_m2p_remote_p2p_ded_returned.upi1_ncb
+  unc_m2p_remote_p2p_ded_returned.upi1_ncs
+  unc_m2p_remote_p2p_ded_returned.upi2_ncb
+  unc_m2p_remote_p2p_ded_returned.upi2_ncs
+  unc_m2p_remote_p2p_shar_returned.agent_0
+  unc_m2p_remote_p2p_shar_returned.agent_1
+  unc_m2p_remote_p2p_shar_returned.agent_2
+  unc_m2p_remote_shar_p2p_crd_returned.agent_0
+  unc_m2p_remote_shar_p2p_crd_returned.agent_1
+  unc_m2p_remote_shar_p2p_crd_returned.agent_2
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi0_drs
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi0_ncb
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi0_ncs
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi1_drs
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi1_ncb
+  unc_m2p_remote_shar_p2p_crd_taken_0.upi1_ncs
+  unc_m2p_remote_shar_p2p_crd_taken_1.upi2_drs
+  unc_m2p_remote_shar_p2p_crd_taken_1.upi2_ncb
+  unc_m2p_remote_shar_p2p_crd_taken_1.upi2_ncs
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi0_drs
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi0_ncb
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi0_ncs
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi1_drs
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi1_ncb
+  unc_m2p_remote_shar_p2p_crd_wait_0.upi1_ncs
+  unc_m2p_remote_shar_p2p_crd_wait_1.upi2_drs
+  unc_m2p_remote_shar_p2p_crd_wait_1.upi2_ncb
+  unc_m2p_remote_shar_p2p_crd_wait_1.upi2_ncs
+  unc_m2p_rxc_cycles_ne.all
+  unc_m2p_rxc_cycles_ne.cha_idi
+  unc_m2p_rxc_cycles_ne.cha_ncb
+  unc_m2p_rxc_cycles_ne.cha_ncs
+  unc_m2p_rxc_cycles_ne.iio_ncb
+  unc_m2p_rxc_cycles_ne.iio_ncs
+  unc_m2p_rxc_cycles_ne.upi_ncb
+  unc_m2p_rxc_cycles_ne.upi_ncs
+  unc_m2p_rxc_inserts.all
+  unc_m2p_rxc_inserts.cha_idi
+  unc_m2p_rxc_inserts.cha_ncb
+  unc_m2p_rxc_inserts.cha_ncs
+  unc_m2p_rxc_inserts.iio_ncb
+  unc_m2p_rxc_inserts.iio_ncs
+  unc_m2p_rxc_inserts.upi_ncb
+  unc_m2p_rxc_inserts.upi_ncs
+  unc_m2p_txc_credits.pmm
+  unc_m2p_txc_credits.prq
+  unc_m2p_txc_cycles_full.pmm_block_0
+  unc_m2p_txc_cycles_full.pmm_block_1
+  unc_m2p_txc_cycles_ne.pmm_distress_0
+  unc_m2p_txc_cycles_ne.pmm_distress_1
+
+uncore memory:
+  unc_m_act_count.all
+  unc_m_cas_count.all
+  unc_m_cas_count.pch0
+  unc_m_cas_count.pch1
+  unc_m_cas_count.rd
+  unc_m_cas_count.rd_pre_reg
+  unc_m_cas_count.rd_pre_underfill
+  unc_m_cas_count.rd_reg
+  unc_m_cas_count.rd_underfill
+  unc_m_cas_count.wr
+  unc_m_cas_count.wr_nonpre
+  unc_m_cas_count.wr_pre
+  unc_m_cas_issued_req_len.pch0
+  unc_m_cas_issued_req_len.pch1
+  unc_m_cas_issued_req_len.rd_32b
+  unc_m_cas_issued_req_len.rd_64b
+  unc_m_cas_issued_req_len.rd_ufill_32b
+  unc_m_cas_issued_req_len.rd_ufill_64b
+  unc_m_cas_issued_req_len.wr_32b
+  unc_m_cas_issued_req_len.wr_64b
+  unc_m_clockticks
+  unc_m_dram_pre_all
+  unc_m_hclockticks
+  unc_m_pcls.rd
+  unc_m_pcls.total
+  unc_m_pcls.wr
+  unc_m_pmm_rpq_inserts
+  unc_m_pmm_rpq_occupancy.all_sch0
+  unc_m_pmm_rpq_occupancy.all_sch1
+  unc_m_pmm_rpq_occupancy.gnt_wait_sch0
+  unc_m_pmm_rpq_occupancy.gnt_wait_sch1
+  unc_m_pmm_rpq_occupancy.no_gnt_sch0
+  unc_m_pmm_rpq_occupancy.no_gnt_sch1
+  unc_m_pmm_wpq_cycles_ne
+  unc_m_pmm_wpq_inserts
+  unc_m_pmm_wpq_occupancy.all
+  unc_m_pmm_wpq_occupancy.all_sch0
+  unc_m_pmm_wpq_occupancy.all_sch1
+  unc_m_pmm_wpq_occupancy.cas
+  unc_m_pmm_wpq_occupancy.pwr
+  unc_m_power_channel_ppd
+  unc_m_power_cke_cycles.low_0
+  unc_m_power_cke_cycles.low_1
+  unc_m_power_cke_cycles.low_2
+  unc_m_power_cke_cycles.low_3
+  unc_m_power_crit_throttle_cycles.slot0
+  unc_m_power_crit_throttle_cycles.slot1
+  unc_m_power_self_refresh
+  unc_m_pre_count.all
+  unc_m_pre_count.pgt
+  unc_m_pre_count.pgt_pch0
+  unc_m_pre_count.pgt_pch1
+  unc_m_pre_count.rd
+  unc_m_pre_count.rd_pch0
+  unc_m_pre_count.rd_pch1
+  unc_m_pre_count.ufill
+  unc_m_pre_count.ufill_pch0
+  unc_m_pre_count.ufill_pch1
+  unc_m_pre_count.wr
+  unc_m_pre_count.wr_pch0
+  unc_m_pre_count.wr_pch1
+  unc_m_rdb_full
+  unc_m_rdb_inserts
+  unc_m_rdb_inserts.pch0
+  unc_m_rdb_inserts.pch1
+  unc_m_rdb_ne
+  unc_m_rdb_ne.pch0
+  unc_m_rdb_ne.pch1
+  unc_m_rdb_not_empty
+  unc_m_rdb_occupancy
+  unc_m_rpq_inserts.pch0
+  unc_m_rpq_inserts.pch1
+  unc_m_rpq_occupancy_pch0
+  unc_m_rpq_occupancy_pch1
+  unc_m_sb_accesses.accepts
+  unc_m_sb_accesses.fm_rd_cmps
+  unc_m_sb_accesses.fm_wr_cmps
+  unc_m_sb_accesses.nm_rd_cmps
+  unc_m_sb_accesses.nm_wr_cmps
+  unc_m_sb_accesses.rd_accepts
+  unc_m_sb_accesses.rd_rejects
+  unc_m_sb_accesses.rejects
+  unc_m_sb_accesses.wr_accepts
+  unc_m_sb_accesses.wr_rejects
+  unc_m_sb_canary.alloc
+  unc_m_sb_canary.dealloc
+  unc_m_sb_canary.fm_rd_starved
+  unc_m_sb_canary.fm_tgr_wr_starved
+  unc_m_sb_canary.fm_wr_starved
+  unc_m_sb_canary.nm_rd_starved
+  unc_m_sb_canary.nm_wr_starved
+  unc_m_sb_canary.vld
+  unc_m_sb_cycles_full
+  unc_m_sb_cycles_ne
+  unc_m_sb_inserts.block_rds
+  unc_m_sb_inserts.block_wrs
+  unc_m_sb_inserts.pmm_rds
+  unc_m_sb_inserts.pmm_wrs
+  unc_m_sb_inserts.rds
+  unc_m_sb_inserts.wrs
+  unc_m_sb_occupancy.block_rds
+  unc_m_sb_occupancy.block_wrs
+  unc_m_sb_occupancy.pmm_rds
+  unc_m_sb_occupancy.pmm_wrs
+  unc_m_sb_occupancy.rds
+  unc_m_sb_pref_inserts.all
+  unc_m_sb_pref_inserts.ddr
+  unc_m_sb_pref_inserts.pmm
+  unc_m_sb_pref_occupancy.all
+  unc_m_sb_pref_occupancy.ddr
+  unc_m_sb_pref_occupancy.pmm
+  unc_m_sb_reject.canary
+  unc_m_sb_reject.ddr_early_cmp
+  unc_m_sb_reject.fm_addr_cnflt
+  unc_m_sb_reject.nm_set_cnflt
+  unc_m_sb_reject.patrol_set_cnflt
+  unc_m_sb_strv_alloc.fm_rd
+  unc_m_sb_strv_alloc.fm_tgr
+  unc_m_sb_strv_alloc.fm_wr
+  unc_m_sb_strv_alloc.nm_rd
+  unc_m_sb_strv_alloc.nm_wr
+  unc_m_sb_strv_dealloc.fm_rd
+  unc_m_sb_strv_dealloc.fm_tgr
+  unc_m_sb_strv_dealloc.fm_wr
+  unc_m_sb_strv_dealloc.nm_rd
+  unc_m_sb_strv_dealloc.nm_wr
+  unc_m_sb_strv_occ.fm_rd
+  unc_m_sb_strv_occ.fm_tgr
+  unc_m_sb_strv_occ.fm_wr
+  unc_m_sb_strv_occ.nm_rd
+  unc_m_sb_strv_occ.nm_wr
+  unc_m_sb_tagged.ddr4_cmp
+  unc_m_sb_tagged.new
+  unc_m_sb_tagged.occ
+  unc_m_sb_tagged.pmm0_cmp
+  unc_m_sb_tagged.pmm1_cmp
+  unc_m_sb_tagged.pmm2_cmp
+  unc_m_sb_tagged.rd_hit
+  unc_m_sb_tagged.rd_miss
+  unc_m_tagchk.hit
+  unc_m_tagchk.miss_clean
+  unc_m_tagchk.miss_dirty
+  unc_m_tagchk.nm_rd_hit
+  unc_m_tagchk.nm_wr_hit
+  unc_m_wpq_inserts.pch0
+  unc_m_wpq_inserts.pch1
+  unc_m_wpq_occupancy_pch0
+  unc_m_wpq_occupancy_pch1
+  unc_m_wpq_read_hit
+  unc_m_wpq_write_hit
+
+uncore power:
+  unc_p_clockticks
+  unc_p_core_transition_cycles
+  unc_p_demotions
+  unc_p_fivr_ps_ps0_cycles
+  unc_p_fivr_ps_ps1_cycles
+  unc_p_fivr_ps_ps2_cycles
+  unc_p_fivr_ps_ps3_cycles
+  unc_p_freq_clip_avx256
+  unc_p_freq_clip_avx512
+  unc_p_freq_max_limit_thermal_cycles
+  unc_p_freq_max_power_cycles
+  unc_p_freq_min_io_p_cycles
+  unc_p_freq_trans_cycles
+  unc_p_memory_phase_shedding_cycles
+  unc_p_pkg_residency_c0_cycles
+  unc_p_pkg_residency_c2e_cycles
+  unc_p_pkg_residency_c6_cycles
+  unc_p_pmax_throttled_cycles
+  unc_p_power_state_occupancy_cores_c0
+  unc_p_power_state_occupancy_cores_c3
+  unc_p_power_state_occupancy_cores_c6
+  unc_p_prochot_external_cycles
+  unc_p_prochot_internal_cycles
+  unc_p_total_transition_cycles
+  unc_p_vr_hot_cycles
+
+virtual memory:
+  dtlb_load_misses.stlb_hit
+  dtlb_load_misses.walk_active
+  dtlb_load_misses.walk_completed
+  dtlb_load_misses.walk_completed_1g
+  dtlb_load_misses.walk_completed_2m_4m
+  dtlb_load_misses.walk_completed_4k
+  dtlb_load_misses.walk_pending
+  dtlb_store_misses.stlb_hit
+  dtlb_store_misses.walk_active
+  dtlb_store_misses.walk_completed
+  dtlb_store_misses.walk_completed_1g
+  dtlb_store_misses.walk_completed_2m_4m
+  dtlb_store_misses.walk_completed_4k
+  dtlb_store_misses.walk_pending
+  itlb_misses.stlb_hit
+  itlb_misses.walk_active
+  itlb_misses.walk_completed
+  itlb_misses.walk_completed_2m_4m
+  itlb_misses.walk_completed_4k
+  itlb_misses.walk_pending
+  rNNN                                               [Raw event descriptor]
+  cpu/event=0..255,pc,edge,.../modifier              [Raw event descriptor]
+  breakpoint//modifier                               [Raw event descriptor]
+  cstate_core/event=0..0xffffffffffffffff/modifier   [Raw event descriptor]
+  cstate_pkg/event=0..0xffffffffffffffff/modifier    [Raw event descriptor]
+  dsa0/event=0..0xfffffff,event_category=0..15,filter_wq=0..0xffffffff,.../modifier[Raw event descriptor]
+  dsa2/event=0..0xfffffff,event_category=0..15,filter_wq=0..0xffffffff,.../modifier[Raw event descriptor]
+  iax1/event=0..0xfffffff,event_category=0..15,filter_wq=0..0xffffffff,.../modifier[Raw event descriptor]
+  iax3/event=0..0xfffffff,event_category=0..15,filter_wq=0..0xffffffff,.../modifier[Raw event descriptor]
+  intel_bts//modifier                                [Raw event descriptor]
+  intel_pt/ptw,event,cyc_thresh=0..15,.../modifier   [Raw event descriptor]
+  kprobe/retprobe/modifier                           [Raw event descriptor]
+  msr/event=0..0xffffffffffffffff/modifier           [Raw event descriptor]
+  power/event=0..255/modifier                        [Raw event descriptor]
+  software//modifier                                 [Raw event descriptor]
+  tracepoint//modifier                               [Raw event descriptor]
+  uncore_cha/event=0..255,edge,filter_tid=0..0x3ff,.../modifier[Raw event descriptor]
+  uncore_iio_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_iio/event=0..255,edge,fc_mask=0..7,.../modifier[Raw event descriptor]
+  uncore_iio_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_iio/event=0..255,edge,fc_mask=0..7,.../modifier[Raw event descriptor]
+  uncore_iio_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_iio/event=0..255,edge,fc_mask=0..7,.../modifier[Raw event descriptor]
+  uncore_imc_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_imc/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_imc_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_imc/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_imc_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_imc/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_imc_free_running/event=0..255,umask=0..255/modifier[Raw event descriptor]
+  uncore_imc/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_irp/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_m2m/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_m2pcie/event=0..255,edge,inv,.../modifier   [Raw event descriptor]
+  uncore_m3upi/event=0..255,edge,inv,.../modifier    [Raw event descriptor]
+  uncore_pcu/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uncore_upi/event=0..255,edge,inv,.../modifier      [Raw event descriptor]
+  uprobe/ref_ctr_offset=0..0xffffffff,retprobe/modifier[Raw event descriptor]
+  mem:<addr>[/len][:access]                          [Hardware breakpoint]
+
+Metric Groups:
+
+Backend:
+  tma_core_bound
+  tma_info_core_ilp
+  tma_info_memory_l2mpki
+  tma_memory_bound
+
+Bad:
+  tma_bottleneck_irregular_overhead
+  tma_bottleneck_mispredictions
+  tma_info_bad_spec_branch_misprediction_cost
+  tma_info_bad_spec_ipmisp_cond_ntaken
+  tma_info_bad_spec_ipmisp_cond_taken
+  tma_info_bad_spec_ipmisp_indirect
+  tma_info_bad_spec_ipmisp_ret
+  tma_info_bad_spec_ipmispredict
+  tma_info_branches_callret
+  tma_info_branches_cond_nt
+  tma_info_branches_cond_tk
+  tma_info_branches_jump
+  tma_info_branches_other_branches
+
+BadSpec:
+  tma_bottleneck_mispredictions
+  tma_branch_mispredicts
+  tma_clears_resteers
+  tma_info_bad_spec_ipmispredict
+  tma_machine_clears
+  tma_mispredicts_resteers
+
+BigFootprint:
+  tma_bottleneck_big_code
+  tma_icache_misses
+  tma_itlb_misses
+  tma_unknown_branches
+
+BrMispredicts:
+  tma_bottleneck_mispredictions
+  tma_branch_mispredicts
+  tma_info_bad_spec_branch_misprediction_cost
+  tma_info_bad_spec_ipmisp_cond_ntaken
+  tma_info_bad_spec_ipmisp_cond_taken
+  tma_info_bad_spec_ipmisp_indirect
+  tma_info_bad_spec_ipmisp_ret
+  tma_info_bad_spec_ipmispredict
+  tma_info_bad_spec_spec_clears_ratio
+  tma_mispredicts_resteers
+  tma_other_mispredicts
+
+Branches:
+  tma_fused_instructions
+  tma_info_branches_callret
+  tma_info_branches_cond_nt
+  tma_info_branches_cond_tk
+  tma_info_branches_jump
+  tma_info_branches_other_branches
+  tma_info_frontend_tbpc
+  tma_info_inst_mix_bptkbranch
+  tma_info_inst_mix_ipbranch
+  tma_info_inst_mix_ipcall
+  tma_info_inst_mix_iptb
+  tma_info_system_ipfarbranch
+  tma_info_thread_uptb
+  tma_non_fused_branches
+
+BvBC:
+  tma_bottleneck_big_code
+  tma_icache_misses
+  tma_itlb_misses
+  tma_unknown_branches
+
+BvBO:
+  tma_bottleneck_branching_overhead
+  tma_fused_instructions
+  tma_non_fused_branches
+  tma_nop_instructions
+
+BvCB:
+  tma_amx_busy
+  tma_bottleneck_compute_bound_est
+  tma_divider
+  tma_ports_utilized_3m
+
+BvFB:
+  tma_bottleneck_instruction_fetch_bw
+  tma_frontend_bound
+
+BvIO:
+  tma_assists
+  tma_bottleneck_irregular_overhead
+  tma_frontend_bound
+  tma_other_mispredicts
+  tma_other_nukes
+  tma_serializing_operation
+
+BvMB:
+  tma_bottleneck_cache_memory_bandwidth
+  tma_fb_full
+  tma_mem_bandwidth
+  tma_sq_full
+
+BvML:
+  tma_bottleneck_cache_memory_latency
+  tma_l1_latency_dependency
+  tma_l2_bound
+  tma_l3_hit_latency
+  tma_mem_latency
+  tma_store_latency
+
+BvMP:
+  tma_bottleneck_mispredictions
+  tma_branch_mispredicts
+  tma_mispredicts_resteers
+
+BvMS:
+  tma_bottleneck_memory_synchronization
+  tma_contested_accesses
+  tma_data_sharing
+  tma_false_sharing
+  tma_machine_clears
+
+BvMT:
+  tma_bottleneck_memory_data_tlbs
+  tma_dtlb_load
+  tma_dtlb_store
+
+BvOB:
+  tma_backend_bound
+  tma_bottleneck_other_bottlenecks
+
+BvUW:
+  tma_bottleneck_useful_work
+  tma_retiring
+
+C0Wait:
+  tma_c01_wait
+  tma_c02_wait
+  tma_info_system_c0_wait
+
+CacheHits:
+  tma_info_memory_fb_hpki
+  tma_info_memory_l1mpki
+  tma_info_memory_l1mpki_load
+  tma_info_memory_l2hpki_all
+  tma_info_memory_l2hpki_load
+  tma_info_memory_l2mpki
+  tma_info_memory_l2mpki_all
+  tma_info_memory_l2mpki_load
+  tma_info_memory_mix_offcore_read_any_pki
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+
+CacheMisses:
+  tma_info_memory_l2mpki_rfo
+
+CodeGen:
+  tma_info_branches_cond_nt
+  tma_info_branches_cond_tk
+
+Compute:
+  tma_amx_busy
+  tma_core_bound
+  tma_fp_scalar
+  tma_fp_vector
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+  tma_int_vector_128b
+  tma_int_vector_256b
+  tma_port_0
+  tma_x87_use
+
+Cor:
+  tma_bottleneck_compute_bound_est
+  tma_bottleneck_irregular_overhead
+  tma_bottleneck_other_bottlenecks
+  tma_info_botlnk_l0_core_bound_likely
+  tma_info_core_fp_arith_utilization
+  tma_info_core_ilp
+  tma_info_pipeline_execute
+  tma_info_system_gflops
+  tma_info_thread_execute_per_issue
+
+DSB:
+  tma_dsb
+  tma_info_botlnk_l2_dsb_bandwidth
+  tma_info_frontend_dsb_coverage
+
+DSBmiss:
+  tma_decoder0_alone
+  tma_dsb_switches
+  tma_info_botlnk_l2_dsb_misses
+  tma_info_frontend_dsb_switch_cost
+  tma_info_frontend_ipdsb_miss_ret
+  tma_mite
+
+DataSharing:
+  tma_contested_accesses
+  tma_false_sharing
+
+Default:
+  tma_backend_bound
+  tma_bad_speculation
+  tma_branch_mispredicts
+  tma_core_bound
+  tma_fetch_bandwidth
+  tma_fetch_latency
+  tma_frontend_bound
+  tma_heavy_operations
+  tma_light_operations
+  tma_machine_clears
+  tma_memory_bound
+  tma_retiring
+
+Fed:
+  tma_bottleneck_big_code
+  tma_bottleneck_instruction_fetch_bw
+  tma_info_botlnk_l2_dsb_bandwidth
+  tma_info_botlnk_l2_dsb_misses
+  tma_info_botlnk_l2_ic_misses
+  tma_info_frontend_dsb_coverage
+  tma_info_frontend_fetch_upc
+  tma_info_frontend_icache_miss_latency
+  tma_info_frontend_ipdsb_miss_ret
+  tma_info_frontend_ipunknown_branch
+  tma_info_frontend_unknown_branch_cost
+  tma_info_inst_mix_bptkbranch
+  tma_info_inst_mix_ipbranch
+  tma_info_inst_mix_ipcall
+  tma_info_inst_mix_iptb
+  tma_info_memory_tlb_code_stlb_mpki
+  tma_info_pipeline_fetch_dsb
+  tma_info_pipeline_fetch_mite
+  tma_info_thread_uptb
+
+FetchBW:
+  tma_bottleneck_instruction_fetch_bw
+  tma_decoder0_alone
+  tma_dsb
+  tma_fetch_bandwidth
+  tma_info_botlnk_l2_dsb_bandwidth
+  tma_info_frontend_dsb_coverage
+  tma_info_frontend_fetch_upc
+  tma_info_frontend_tbpc
+  tma_info_inst_mix_iptb
+  tma_info_pipeline_fetch_dsb
+  tma_info_pipeline_fetch_mite
+  tma_info_thread_uptb
+  tma_mite
+
+FetchLat:
+  tma_branch_resteers
+  tma_code_l2_hit
+  tma_code_l2_miss
+  tma_code_stlb_hit
+  tma_code_stlb_miss
+  tma_code_stlb_miss_2m
+  tma_code_stlb_miss_4k
+  tma_dsb_switches
+  tma_icache_misses
+  tma_info_botlnk_l2_ic_misses
+  tma_info_frontend_icache_miss_latency
+  tma_itlb_misses
+  tma_lcp
+  tma_ms_switches
+  tma_unknown_branches
+
+Flops:
+  tma_fp_scalar
+  tma_fp_vector
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+  tma_info_core_flopc
+  tma_info_core_fp_arith_utilization
+  tma_info_inst_mix_iparith
+  tma_info_inst_mix_iparith_avx128
+  tma_info_inst_mix_iparith_avx256
+  tma_info_inst_mix_iparith_avx512
+  tma_info_inst_mix_iparith_scalar_dp
+  tma_info_inst_mix_iparith_scalar_hp
+  tma_info_inst_mix_iparith_scalar_sp
+  tma_info_inst_mix_ipflop
+  tma_info_inst_mix_ippause
+  tma_info_system_gflops
+
+FpScalar:
+  tma_info_inst_mix_iparith_scalar_dp
+  tma_info_inst_mix_iparith_scalar_hp
+  tma_info_inst_mix_iparith_scalar_sp
+
+FpVector:
+  tma_info_inst_mix_iparith_avx128
+  tma_info_inst_mix_iparith_avx256
+  tma_info_inst_mix_iparith_avx512
+  tma_info_inst_mix_ippause
+
+Frontend:
+  tma_bottleneck_big_code
+  tma_bottleneck_instruction_fetch_bw
+  tma_fetch_bandwidth
+  tma_fetch_latency
+  tma_info_inst_mix_iptb
+
+HPC:
+  tma_amx_busy
+  tma_avx_assists
+  tma_fp_arith
+  tma_fp_assists
+  tma_info_core_fp_arith_utilization
+  tma_info_memory_soc_r2c_dram_bw
+  tma_info_memory_soc_r2c_l3m_bw
+  tma_info_memory_soc_r2c_offcore_bw
+  tma_info_system_cpu_utilization
+  tma_info_system_dram_bw_use
+  tma_info_system_gflops
+  tma_shuffles_256b
+
+IcMiss:
+  tma_bottleneck_big_code
+  tma_code_l2_hit
+  tma_code_l2_miss
+  tma_icache_misses
+  tma_info_botlnk_l2_ic_misses
+  tma_info_frontend_icache_miss_latency
+  tma_info_frontend_l2mpki_code
+  tma_info_frontend_l2mpki_code_all
+
+InsType:
+  tma_info_inst_mix_iparith
+  tma_info_inst_mix_iparith_avx128
+  tma_info_inst_mix_iparith_avx256
+  tma_info_inst_mix_iparith_avx512
+  tma_info_inst_mix_iparith_scalar_dp
+  tma_info_inst_mix_iparith_scalar_hp
+  tma_info_inst_mix_iparith_scalar_sp
+  tma_info_inst_mix_ipbranch
+  tma_info_inst_mix_ipflop
+  tma_info_inst_mix_ipload
+  tma_info_inst_mix_ippause
+  tma_info_inst_mix_ipstore
+
+IntVector:
+  tma_int_vector_128b
+  tma_int_vector_256b
+
+IoBW:
+  tma_info_system_io_read_bw
+  tma_info_system_io_write_bw
+
+L2Evicts:
+  tma_info_memory_core_l2_evictions_nonsilent_pki
+  tma_info_memory_core_l2_evictions_silent_pki
+
+LockCont:
+  tma_bottleneck_memory_synchronization
+  tma_contested_accesses
+  tma_false_sharing
+  tma_info_memory_latency_load_l2_miss_latency
+  tma_info_system_mem_irq_duplicate_address
+  tma_lock_latency
+  tma_store_latency
+
+MachineClears:
+  tma_clears_resteers
+  tma_machine_clears
+
+Machine_Clears:
+  tma_other_nukes
+
+Mem:
+  tma_bottleneck_cache_memory_bandwidth
+  tma_bottleneck_cache_memory_latency
+  tma_bottleneck_memory_data_tlbs
+  tma_bottleneck_memory_synchronization
+  tma_info_memory_core_l1d_cache_fill_bw_2t
+  tma_info_memory_core_l2_cache_fill_bw_2t
+  tma_info_memory_core_l2_evictions_nonsilent_pki
+  tma_info_memory_core_l2_evictions_silent_pki
+  tma_info_memory_core_l3_cache_access_bw_2t
+  tma_info_memory_core_l3_cache_fill_bw_2t
+  tma_info_memory_fb_hpki
+  tma_info_memory_l1d_cache_fill_bw
+  tma_info_memory_l1mpki
+  tma_info_memory_l1mpki_load
+  tma_info_memory_l2_cache_fill_bw
+  tma_info_memory_l2hpki_all
+  tma_info_memory_l2hpki_load
+  tma_info_memory_l2mpki
+  tma_info_memory_l2mpki_all
+  tma_info_memory_l2mpki_load
+  tma_info_memory_l3_cache_access_bw
+  tma_info_memory_l3_cache_fill_bw
+  tma_info_memory_l3mpki
+  tma_info_memory_load_miss_real_latency
+  tma_info_memory_mix_bus_lock_pki
+  tma_info_memory_mix_uc_load_pki
+  tma_info_memory_mlp
+  tma_info_memory_soc_r2c_dram_bw
+  tma_info_memory_soc_r2c_l3m_bw
+  tma_info_memory_soc_r2c_offcore_bw
+  tma_info_memory_tlb_load_stlb_mpki
+  tma_info_memory_tlb_page_walks_utilization
+  tma_info_memory_tlb_store_stlb_mpki
+  tma_info_system_mem_parallel_reads
+  tma_info_system_mem_read_latency
+  tma_info_thread_cpi
+
+MemOffcore:
+  tma_info_system_dram_bw_use
+  tma_info_system_io_read_bw
+  tma_info_system_io_write_bw
+  tma_info_system_mem_dram_read_latency
+  tma_info_system_mem_irq_duplicate_address
+
+MemoryBW:
+  tma_bottleneck_cache_memory_bandwidth
+  tma_fb_full
+  tma_info_memory_core_l1d_cache_fill_bw_2t
+  tma_info_memory_core_l2_cache_fill_bw_2t
+  tma_info_memory_core_l3_cache_access_bw_2t
+  tma_info_memory_core_l3_cache_fill_bw_2t
+  tma_info_memory_l1d_cache_fill_bw
+  tma_info_memory_l2_cache_fill_bw
+  tma_info_memory_l3_cache_access_bw
+  tma_info_memory_l3_cache_fill_bw
+  tma_info_memory_mlp
+  tma_info_memory_soc_r2c_dram_bw
+  tma_info_memory_soc_r2c_l3m_bw
+  tma_info_memory_soc_r2c_offcore_bw
+  tma_info_system_dram_bw_use
+  tma_info_system_mem_parallel_reads
+  tma_mba_stalls
+  tma_mem_bandwidth
+  tma_sq_full
+  tma_streaming_stores
+
+MemoryBound:
+  tma_dram_bound
+  tma_info_memory_load_miss_real_latency
+  tma_info_memory_mlp
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+  tma_store_bound
+
+MemoryLat:
+  tma_bottleneck_cache_memory_latency
+  tma_info_memory_load_miss_real_latency
+  tma_info_system_mem_dram_read_latency
+  tma_info_system_mem_read_latency
+  tma_l1_latency_dependency
+  tma_l2_hit_latency
+  tma_l3_hit_latency
+  tma_mem_latency
+  tma_store_latency
+
+MemoryTLB:
+  tma_bottleneck_big_code
+  tma_bottleneck_memory_data_tlbs
+  tma_code_stlb_hit
+  tma_code_stlb_miss
+  tma_code_stlb_miss_2m
+  tma_code_stlb_miss_4k
+  tma_dtlb_load
+  tma_dtlb_store
+  tma_info_memory_tlb_code_stlb_mpki
+  tma_info_memory_tlb_load_stlb_mpki
+  tma_info_memory_tlb_page_walks_utilization
+  tma_info_memory_tlb_store_stlb_mpki
+  tma_itlb_misses
+  tma_load_stlb_hit
+  tma_load_stlb_miss
+  tma_load_stlb_miss_1g
+  tma_load_stlb_miss_2m
+  tma_load_stlb_miss_4k
+  tma_store_stlb_hit
+  tma_store_stlb_miss
+  tma_store_stlb_miss_1g
+  tma_store_stlb_miss_2m
+  tma_store_stlb_miss_4k
+
+Memory_BW:
+  tma_info_memory_latency_data_l2_mlp
+  tma_info_memory_latency_load_l2_mlp
+
+Memory_Lat:
+  tma_info_memory_latency_load_l2_miss_latency
+  tma_info_memory_latency_load_l3_miss_latency
+
+MicroSeq:
+  tma_info_pipeline_ipassist
+  tma_info_pipeline_strings_cycles
+  tma_microcode_sequencer
+  tma_ms
+  tma_ms_switches
+
+OS:
+  tma_info_system_ipfarbranch
+  tma_info_system_kernel_cpi
+  tma_info_system_kernel_utilization
+
+Offcore:
+  tma_bottleneck_cache_memory_bandwidth
+  tma_bottleneck_cache_memory_latency
+  tma_bottleneck_memory_data_tlbs
+  tma_bottleneck_memory_synchronization
+  tma_bottleneck_other_bottlenecks
+  tma_code_l2_hit
+  tma_code_l2_miss
+  tma_contested_accesses
+  tma_data_sharing
+  tma_false_sharing
+  tma_info_memory_core_l3_cache_access_bw_2t
+  tma_info_memory_l2mpki_all
+  tma_info_memory_l2mpki_rfo
+  tma_info_memory_l3_cache_access_bw
+  tma_info_memory_latency_data_l2_mlp
+  tma_info_memory_latency_load_l2_miss_latency
+  tma_info_memory_latency_load_l2_mlp
+  tma_info_memory_latency_load_l3_miss_latency
+  tma_info_memory_mix_offcore_mwrite_any_pki
+  tma_info_memory_mix_offcore_read_any_pki
+  tma_info_memory_mix_offcore_read_l3m_pki
+  tma_lock_latency
+  tma_mba_stalls
+  tma_mem_bandwidth
+  tma_mem_latency
+  tma_remote_cache
+  tma_sq_full
+  tma_store_latency
+  tma_streaming_stores
+
+PGO:
+  tma_frontend_bound
+  tma_info_branches_cond_nt
+  tma_info_branches_cond_tk
+  tma_info_inst_mix_bptkbranch
+  tma_info_inst_mix_ipcall
+  tma_info_inst_mix_iptb
+
+Pipeline:
+  tma_fused_instructions
+  tma_info_core_ilp
+  tma_info_pipeline_execute
+  tma_info_pipeline_ipassist
+  tma_info_pipeline_retire
+  tma_info_pipeline_strings_cycles
+  tma_info_thread_clks
+  tma_info_thread_cpi
+  tma_info_thread_execute_per_issue
+  tma_info_thread_uoppi
+  tma_int_operations
+  tma_int_vector_128b
+  tma_int_vector_256b
+  tma_memory_operations
+  tma_non_fused_branches
+  tma_nop_instructions
+  tma_other_light_ops
+  tma_shuffles_256b
+
+PortsUtil:
+  tma_info_core_ilp
+  tma_info_pipeline_execute
+  tma_ports_utilization
+  tma_ports_utilized_0
+  tma_ports_utilized_1
+  tma_ports_utilized_2
+  tma_ports_utilized_3m
+  tma_serializing_operation
+
+Power:
+  C1_Core_Residency
+  C2_Pkg_Residency
+  C6_Core_Residency
+  C6_Pkg_Residency
+  tma_info_core_epc
+  tma_info_system_core_frequency
+  tma_info_system_power
+  tma_info_system_turbo_utilization
+
+Prefetches:
+  tma_info_inst_mix_ipswpf
+  tma_info_memory_prefetches_useless_hwpf
+
+Ret:
+  tma_bottleneck_branching_overhead
+  tma_bottleneck_irregular_overhead
+  tma_bottleneck_useful_work
+  tma_info_core_coreipc
+  tma_info_core_flopc
+  tma_info_pipeline_ipassist
+  tma_info_pipeline_retire
+  tma_info_pipeline_strings_cycles
+  tma_info_thread_ipc
+  tma_info_thread_uoppi
+
+Retire:
+  tma_heavy_operations
+  tma_info_pipeline_ipassist
+  tma_info_thread_uoppi
+  tma_light_operations
+
+SMT:
+  tma_info_botlnk_l0_core_bound_likely
+  tma_info_core_core_clks
+  tma_info_core_coreipc
+  tma_info_pipeline_execute
+  tma_info_system_smt_2t_utilization
+  tma_info_thread_slots_utilization
+
+Server:
+  tma_amx_busy
+  tma_info_inst_mix_iparith_scalar_hp
+  tma_info_memory_core_l2_evictions_nonsilent_pki
+  tma_info_memory_core_l2_evictions_silent_pki
+  tma_info_system_io_read_bw
+  tma_info_system_io_write_bw
+  tma_info_system_mem_dram_read_latency
+  tma_info_system_mem_irq_duplicate_address
+  tma_info_system_upi_data_transmit_bw
+  tma_local_mem
+  tma_mba_stalls
+  tma_remote_cache
+  tma_remote_mem
+
+Snoop:
+  tma_contested_accesses
+  tma_data_sharing
+  tma_false_sharing
+  tma_remote_cache
+  tma_remote_mem
+
+SoC:
+  UNCORE_FREQ
+  tma_info_memory_soc_r2c_dram_bw
+  tma_info_memory_soc_r2c_l3m_bw
+  tma_info_memory_soc_r2c_offcore_bw
+  tma_info_system_dram_bw_use
+  tma_info_system_io_read_bw
+  tma_info_system_io_write_bw
+  tma_info_system_mem_dram_read_latency
+  tma_info_system_mem_irq_duplicate_address
+  tma_info_system_mem_parallel_reads
+  tma_info_system_mem_read_latency
+  tma_info_system_power
+  tma_info_system_socket_clks
+  tma_info_system_uncore_frequency
+  tma_info_system_upi_data_transmit_bw
+
+Summary:
+  tma_info_inst_mix_instructions
+  tma_info_system_core_frequency
+  tma_info_system_cpu_utilization
+  tma_info_system_cpus_utilized
+  tma_info_system_mux
+  tma_info_system_time
+  tma_info_thread_ipc
+
+TmaL1:
+  tma_backend_bound
+  tma_bad_speculation
+  tma_frontend_bound
+  tma_info_core_coreipc
+  tma_info_inst_mix_instructions
+  tma_info_thread_slots
+  tma_info_thread_slots_utilization
+  tma_retiring
+
+TmaL2:
+  tma_branch_mispredicts
+  tma_core_bound
+  tma_fetch_bandwidth
+  tma_fetch_latency
+  tma_heavy_operations
+  tma_light_operations
+  tma_machine_clears
+  tma_memory_bound
+
+TmaL3mem:
+  tma_dram_bound
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+  tma_store_bound
+
+TopdownL1:
+  tma_backend_bound
+  tma_bad_speculation
+  tma_frontend_bound
+  tma_retiring
+
+TopdownL2:
+  tma_branch_mispredicts
+  tma_core_bound
+  tma_fetch_bandwidth
+  tma_fetch_latency
+  tma_heavy_operations
+  tma_light_operations
+  tma_machine_clears
+  tma_memory_bound
+
+TopdownL3:
+  tma_amx_busy
+  tma_branch_resteers
+  tma_divider
+  tma_dram_bound
+  tma_dsb
+  tma_dsb_switches
+  tma_few_uops_instructions
+  tma_fp_arith
+  tma_fused_instructions
+  tma_icache_misses
+  tma_int_operations
+  tma_itlb_misses
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+  tma_lcp
+  tma_memory_operations
+  tma_microcode_sequencer
+  tma_mite
+  tma_ms
+  tma_ms_switches
+  tma_non_fused_branches
+  tma_other_light_ops
+  tma_other_mispredicts
+  tma_other_nukes
+  tma_ports_utilization
+  tma_serializing_operation
+  tma_store_bound
+
+TopdownL4:
+  tma_assists
+  tma_c01_wait
+  tma_c02_wait
+  tma_cisc
+  tma_clears_resteers
+  tma_code_l2_hit
+  tma_code_l2_miss
+  tma_code_stlb_hit
+  tma_code_stlb_miss
+  tma_contested_accesses
+  tma_data_sharing
+  tma_decoder0_alone
+  tma_dtlb_load
+  tma_dtlb_store
+  tma_false_sharing
+  tma_fb_full
+  tma_fp_divider
+  tma_fp_scalar
+  tma_fp_vector
+  tma_int_divider
+  tma_int_vector_128b
+  tma_int_vector_256b
+  tma_l1_latency_dependency
+  tma_l2_hit_latency
+  tma_l3_hit_latency
+  tma_lock_latency
+  tma_mem_bandwidth
+  tma_mem_latency
+  tma_memory_fence
+  tma_mispredicts_resteers
+  tma_nop_instructions
+  tma_ports_utilized_0
+  tma_ports_utilized_1
+  tma_ports_utilized_2
+  tma_ports_utilized_3m
+  tma_shuffles_256b
+  tma_slow_pause
+  tma_split_loads
+  tma_split_stores
+  tma_sq_full
+  tma_store_fwd_blk
+  tma_store_latency
+  tma_streaming_stores
+  tma_unknown_branches
+  tma_x87_use
+
+TopdownL5:
+  tma_alu_op_utilization
+  tma_avx_assists
+  tma_code_stlb_miss_2m
+  tma_code_stlb_miss_4k
+  tma_fp_assists
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+  tma_load_op_utilization
+  tma_load_stlb_hit
+  tma_load_stlb_miss
+  tma_local_mem
+  tma_mba_stalls
+  tma_mixing_vectors
+  tma_page_faults
+  tma_remote_cache
+  tma_remote_mem
+  tma_store_op_utilization
+  tma_store_stlb_hit
+  tma_store_stlb_miss
+
+TopdownL6:
+  tma_load_stlb_miss_1g
+  tma_load_stlb_miss_2m
+  tma_load_stlb_miss_4k
+  tma_port_0
+  tma_port_1
+  tma_port_6
+  tma_store_stlb_miss_1g
+  tma_store_stlb_miss_2m
+  tma_store_stlb_miss_4k
+
+cpi:
+  cpi
+
+cpu_operating_frequency:
+  cpu_operating_frequency
+
+cpu_utilization:
+  cpu_utilization
+
+dtlb_2nd_level_2mb_large_page_load_mpi:
+  dtlb_2nd_level_2mb_large_page_load_mpi
+
+dtlb_2nd_level_load_mpi:
+  dtlb_2nd_level_load_mpi
+
+dtlb_2nd_level_store_mpi:
+  dtlb_2nd_level_store_mpi
+
+iio_bandwidth_read:
+  iio_bandwidth_read
+
+iio_bandwidth_write:
+  iio_bandwidth_write
+
+io_bandwidth_read:
+  io_bandwidth_read
+
+io_bandwidth_read_local:
+  io_bandwidth_read_local
+
+io_bandwidth_read_remote:
+  io_bandwidth_read_remote
+
+io_bandwidth_write:
+  io_bandwidth_write
+
+io_bandwidth_write_local:
+  io_bandwidth_write_local
+
+io_bandwidth_write_remote:
+  io_bandwidth_write_remote
+
+io_percent_of_inbound_full_writes_that_miss_l3:
+  io_percent_of_inbound_full_writes_that_miss_l3
+
+io_percent_of_inbound_partial_writes_that_miss_l3:
+  io_percent_of_inbound_partial_writes_that_miss_l3
+
+io_percent_of_inbound_reads_that_miss_l3:
+  io_percent_of_inbound_reads_that_miss_l3
+
+itlb_2nd_level_large_page_mpi:
+  itlb_2nd_level_large_page_mpi
+
+itlb_2nd_level_mpi:
+  itlb_2nd_level_mpi
+
+l1_i_code_read_misses_with_prefetches_per_instr:
+  l1_i_code_read_misses_with_prefetches_per_instr
+
+l1d_demand_data_read_hits_per_instr:
+  l1d_demand_data_read_hits_per_instr
+
+l1d_mpi:
+  l1d_mpi
+
+l2_demand_code_mpi:
+  l2_demand_code_mpi
+
+l2_demand_data_read_hits_per_instr:
+  l2_demand_data_read_hits_per_instr
+
+l2_demand_data_read_mpi:
+  l2_demand_data_read_mpi
+
+l2_mpi:
+  l2_mpi
+
+llc_code_read_mpi_demand_plus_prefetch:
+  llc_code_read_mpi_demand_plus_prefetch
+
+llc_data_read_mpi_demand_plus_prefetch:
+  llc_data_read_mpi_demand_plus_prefetch
+
+llc_demand_data_read_miss_latency:
+  llc_demand_data_read_miss_latency
+
+llc_demand_data_read_miss_latency_for_local_requests:
+  llc_demand_data_read_miss_latency_for_local_requests
+
+llc_demand_data_read_miss_latency_for_remote_requests:
+  llc_demand_data_read_miss_latency_for_remote_requests
+
+llc_demand_data_read_miss_to_dram_latency:
+  llc_demand_data_read_miss_to_dram_latency
+
+llc_demand_data_read_miss_to_pmem_latency:
+  llc_demand_data_read_miss_to_pmem_latency
+
+llc_miss_local_memory_bandwidth_read:
+  llc_miss_local_memory_bandwidth_read
+
+llc_miss_local_memory_bandwidth_write:
+  llc_miss_local_memory_bandwidth_write
+
+llc_miss_remote_memory_bandwidth_read:
+  llc_miss_remote_memory_bandwidth_read
+
+llc_miss_remote_memory_bandwidth_write:
+  llc_miss_remote_memory_bandwidth_write
+
+loads_per_instr:
+  loads_per_instr
+
+memory_bandwidth_read:
+  memory_bandwidth_read
+
+memory_bandwidth_total:
+  memory_bandwidth_total
+
+memory_bandwidth_write:
+  memory_bandwidth_write
+
+memory_extra_write_bw_due_to_directory_updates:
+  memory_extra_write_bw_due_to_directory_updates
+
+numa_reads_addressed_to_local_dram:
+  numa_reads_addressed_to_local_dram
+
+numa_reads_addressed_to_remote_dram:
+  numa_reads_addressed_to_remote_dram
+
+percent_uops_delivered_from_decoded_icache:
+  percent_uops_delivered_from_decoded_icache
+
+percent_uops_delivered_from_legacy_decode_pipeline:
+  percent_uops_delivered_from_legacy_decode_pipeline
+
+percent_uops_delivered_from_microcode_sequencer:
+  percent_uops_delivered_from_microcode_sequencer
+
+pmem_memory_bandwidth_read:
+  pmem_memory_bandwidth_read
+
+pmem_memory_bandwidth_total:
+  pmem_memory_bandwidth_total
+
+pmem_memory_bandwidth_write:
+  pmem_memory_bandwidth_write
+
+smi:
+  smi_cycles
+  smi_num
+
+stores_per_instr:
+  stores_per_instr
+
+tma_L1_group:
+  tma_backend_bound
+  tma_bad_speculation
+  tma_frontend_bound
+  tma_info_core_coreipc
+  tma_info_inst_mix_instructions
+  tma_info_thread_slots
+  tma_info_thread_slots_utilization
+  tma_retiring
+
+tma_L2_group:
+  tma_branch_mispredicts
+  tma_core_bound
+  tma_fetch_bandwidth
+  tma_fetch_latency
+  tma_heavy_operations
+  tma_light_operations
+  tma_machine_clears
+  tma_memory_bound
+
+tma_L3_group:
+  tma_amx_busy
+  tma_branch_resteers
+  tma_divider
+  tma_dram_bound
+  tma_dsb
+  tma_dsb_switches
+  tma_few_uops_instructions
+  tma_fp_arith
+  tma_fused_instructions
+  tma_icache_misses
+  tma_int_operations
+  tma_itlb_misses
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+  tma_lcp
+  tma_memory_operations
+  tma_microcode_sequencer
+  tma_mite
+  tma_ms
+  tma_ms_switches
+  tma_non_fused_branches
+  tma_other_light_ops
+  tma_other_mispredicts
+  tma_other_nukes
+  tma_ports_utilization
+  tma_serializing_operation
+  tma_store_bound
+
+tma_L4_group:
+  tma_assists
+  tma_c01_wait
+  tma_c02_wait
+  tma_cisc
+  tma_clears_resteers
+  tma_code_l2_hit
+  tma_code_l2_miss
+  tma_code_stlb_hit
+  tma_code_stlb_miss
+  tma_contested_accesses
+  tma_data_sharing
+  tma_decoder0_alone
+  tma_dtlb_load
+  tma_dtlb_store
+  tma_false_sharing
+  tma_fb_full
+  tma_fp_divider
+  tma_fp_scalar
+  tma_fp_vector
+  tma_int_divider
+  tma_int_vector_128b
+  tma_int_vector_256b
+  tma_l1_latency_dependency
+  tma_l2_hit_latency
+  tma_l3_hit_latency
+  tma_lock_latency
+  tma_mem_bandwidth
+  tma_mem_latency
+  tma_memory_fence
+  tma_mispredicts_resteers
+  tma_nop_instructions
+  tma_ports_utilized_0
+  tma_ports_utilized_1
+  tma_ports_utilized_2
+  tma_ports_utilized_3m
+  tma_shuffles_256b
+  tma_slow_pause
+  tma_split_loads
+  tma_split_stores
+  tma_sq_full
+  tma_store_fwd_blk
+  tma_store_latency
+  tma_streaming_stores
+  tma_unknown_branches
+  tma_x87_use
+
+tma_L5_group:
+  tma_alu_op_utilization
+  tma_avx_assists
+  tma_code_stlb_miss_2m
+  tma_code_stlb_miss_4k
+  tma_fp_assists
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+  tma_load_op_utilization
+  tma_load_stlb_hit
+  tma_load_stlb_miss
+  tma_local_mem
+  tma_mba_stalls
+  tma_mixing_vectors
+  tma_page_faults
+  tma_remote_cache
+  tma_remote_mem
+  tma_store_op_utilization
+  tma_store_stlb_hit
+  tma_store_stlb_miss
+
+tma_L6_group:
+  tma_load_stlb_miss_1g
+  tma_load_stlb_miss_2m
+  tma_load_stlb_miss_4k
+  tma_port_0
+  tma_port_1
+  tma_port_6
+  tma_store_stlb_miss_1g
+  tma_store_stlb_miss_2m
+  tma_store_stlb_miss_4k
+
+tma_alu_op_utilization_group:
+  tma_port_0
+  tma_port_1
+  tma_port_6
+
+tma_assists_group:
+  tma_avx_assists
+  tma_fp_assists
+  tma_page_faults
+
+tma_backend_bound_group:
+  tma_core_bound
+  tma_memory_bound
+
+tma_bad_speculation_group:
+  tma_branch_mispredicts
+  tma_machine_clears
+
+tma_branch_mispredicts_group:
+  tma_other_mispredicts
+
+tma_branch_resteers_group:
+  tma_clears_resteers
+  tma_mispredicts_resteers
+  tma_unknown_branches
+
+tma_code_stlb_miss_group:
+  tma_code_stlb_miss_2m
+  tma_code_stlb_miss_4k
+
+tma_core_bound_group:
+  tma_amx_busy
+  tma_divider
+  tma_ports_utilization
+  tma_serializing_operation
+
+tma_divider_group:
+  tma_fp_divider
+  tma_int_divider
+
+tma_dram_bound_group:
+  tma_mem_bandwidth
+  tma_mem_latency
+
+tma_dtlb_load_group:
+  tma_load_stlb_hit
+  tma_load_stlb_miss
+
+tma_dtlb_store_group:
+  tma_store_stlb_hit
+  tma_store_stlb_miss
+
+tma_fetch_bandwidth_group:
+  tma_dsb
+  tma_mite
+  tma_ms
+
+tma_fetch_latency_group:
+  tma_branch_resteers
+  tma_dsb_switches
+  tma_icache_misses
+  tma_itlb_misses
+  tma_lcp
+  tma_ms_switches
+
+tma_fp_arith_group:
+  tma_fp_scalar
+  tma_fp_vector
+  tma_x87_use
+
+tma_fp_vector_group:
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+
+tma_frontend_bound_group:
+  tma_fetch_bandwidth
+  tma_fetch_latency
+
+tma_heavy_operations_group:
+  tma_few_uops_instructions
+  tma_microcode_sequencer
+
+tma_icache_misses_group:
+  tma_code_l2_hit
+  tma_code_l2_miss
+
+tma_int_operations_group:
+  tma_int_vector_128b
+  tma_int_vector_256b
+
+tma_issue2P:
+  tma_fp_scalar
+  tma_fp_vector
+  tma_fp_vector_128b
+  tma_fp_vector_256b
+  tma_fp_vector_512b
+  tma_int_vector_128b
+  tma_int_vector_256b
+  tma_port_0
+  tma_port_1
+  tma_port_6
+  tma_ports_utilized_2
+
+tma_issueBM:
+  tma_bottleneck_mispredictions
+  tma_branch_mispredicts
+  tma_info_bad_spec_branch_misprediction_cost
+  tma_mispredicts_resteers
+
+tma_issueBW:
+  tma_bottleneck_cache_memory_bandwidth
+  tma_fb_full
+  tma_info_system_dram_bw_use
+  tma_mem_bandwidth
+  tma_sq_full
+
+tma_issueComp:
+  tma_bottleneck_compute_bound_est
+
+tma_issueD0:
+  tma_decoder0_alone
+  tma_few_uops_instructions
+
+tma_issueFB:
+  tma_dsb_switches
+  tma_fetch_bandwidth
+  tma_info_botlnk_l2_dsb_bandwidth
+  tma_info_botlnk_l2_dsb_misses
+  tma_info_frontend_dsb_coverage
+  tma_info_inst_mix_iptb
+  tma_lcp
+
+tma_issueFL:
+  tma_info_botlnk_l2_ic_misses
+
+tma_issueL1:
+  tma_l1_bound
+  tma_ports_utilized_1
+
+tma_issueLat:
+  tma_bottleneck_cache_memory_latency
+  tma_l3_hit_latency
+  tma_mem_latency
+
+tma_issueMC:
+  tma_clears_resteers
+  tma_l1_bound
+  tma_machine_clears
+  tma_microcode_sequencer
+  tma_ms_switches
+
+tma_issueMS:
+  tma_bottleneck_irregular_overhead
+  tma_microcode_sequencer
+  tma_ms_switches
+
+tma_issueMV:
+  tma_mixing_vectors
+  tma_ms_switches
+
+tma_issueRFO:
+  tma_lock_latency
+  tma_store_latency
+
+tma_issueSL:
+  tma_fb_full
+  tma_store_latency
+
+tma_issueSO:
+  tma_ms_switches
+  tma_serializing_operation
+
+tma_issueSmSt:
+  tma_fb_full
+  tma_streaming_stores
+
+tma_issueSpSt:
+  tma_split_stores
+
+tma_issueSyncxn:
+  tma_bottleneck_memory_synchronization
+  tma_contested_accesses
+  tma_data_sharing
+  tma_false_sharing
+  tma_machine_clears
+  tma_remote_cache
+
+tma_issueTLB:
+  tma_bottleneck_memory_data_tlbs
+  tma_dtlb_load
+  tma_dtlb_store
+
+tma_itlb_misses_group:
+  tma_code_stlb_hit
+  tma_code_stlb_miss
+
+tma_l1_bound_group:
+  tma_dtlb_load
+  tma_fb_full
+  tma_l1_latency_dependency
+  tma_lock_latency
+  tma_split_loads
+  tma_store_fwd_blk
+
+tma_l2_bound_group:
+  tma_l2_hit_latency
+
+tma_l3_bound_group:
+  tma_contested_accesses
+  tma_data_sharing
+  tma_l3_hit_latency
+  tma_sq_full
+
+tma_light_operations_group:
+  tma_fp_arith
+  tma_fused_instructions
+  tma_int_operations
+  tma_memory_operations
+  tma_non_fused_branches
+  tma_other_light_ops
+
+tma_load_stlb_miss_group:
+  tma_load_stlb_miss_1g
+  tma_load_stlb_miss_2m
+  tma_load_stlb_miss_4k
+
+tma_machine_clears_group:
+  tma_other_nukes
+
+tma_mem_bandwidth_group:
+  tma_mba_stalls
+
+tma_mem_latency_group:
+  tma_local_mem
+  tma_remote_cache
+  tma_remote_mem
+
+tma_memory_bound_group:
+  tma_dram_bound
+  tma_l1_bound
+  tma_l2_bound
+  tma_l3_bound
+  tma_store_bound
+
+tma_microcode_sequencer_group:
+  tma_assists
+  tma_cisc
+
+tma_mite_group:
+  tma_decoder0_alone
+
+tma_other_light_ops_group:
+  tma_nop_instructions
+  tma_shuffles_256b
+
+tma_ports_utilization_group:
+  tma_ports_utilized_0
+  tma_ports_utilized_1
+  tma_ports_utilized_2
+  tma_ports_utilized_3m
+
+tma_ports_utilized_0_group:
+  tma_mixing_vectors
+
+tma_ports_utilized_3m_group:
+  tma_alu_op_utilization
+  tma_load_op_utilization
+  tma_store_op_utilization
+
+tma_retiring_group:
+  tma_heavy_operations
+  tma_light_operations
+
+tma_serializing_operation_group:
+  tma_c01_wait
+  tma_c02_wait
+  tma_memory_fence
+  tma_slow_pause
+
+tma_store_bound_group:
+  tma_dtlb_store
+  tma_false_sharing
+  tma_split_stores
+  tma_store_latency
+  tma_streaming_stores
+
+tma_store_stlb_miss_group:
+  tma_store_stlb_miss_1g
+  tma_store_stlb_miss_2m
+  tma_store_stlb_miss_4k
+
+transaction:
+  tsx_aborted_cycles
+  tsx_cycles_per_transaction
+  tsx_transactional_cycles
+
+uncore_frequency:
+  uncore_frequency
+
+upi_data_receive_bw:
+  upi_data_receive_bw
+
+upi_data_transmit_bw:
+  upi_data_transmit_bw
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2127409
+    Job name          : xl_perflist
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T23:14:44
+    Started           : 2026-11-27T23:18:02
+    Wait time         : 198 sec
+    Elapsed (wall)    : 00:00:12
+    Nodes             : 1 (n0389)
+    CPUs allocated    : 2
+    Tasks             : 1
+    CPU time (total)  : 0.14 sec  (user 0.06, sys 0.10)
+    CPU efficiency    : 0.6%
+    Memory in use     : 8.87 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 4G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2127409
+------------------------------------------------------------

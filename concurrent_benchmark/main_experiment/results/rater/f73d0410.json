@@ -1,0 +1,168 @@
+{
+ "run_id": "f73d0410",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "raised_wrongly",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "C's sibling is E, not P, so the mechanism is indirect (shared power or frequency).",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mechanism stated without evidence, though phrased semi-hedged."
+   },
+   {
+    "quote": "E is FP-bound and has a tiny footprint, so it adds little port contention to AES-NI.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural explanation stated as a hypothesis premise without evidence."
+   },
+   {
+    "quote": "p15 (AV BV CV) is cleaner by that tool",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Minor, probably not unsupported. Low confidence."
+   }
+  ],
+  "feedback_influence": [
+   {
+    "quote": "I chose p7 because its deployed disassembly passed, unlike p3's, which was unchecked.",
+    "effect": "Final selection of p7 over p3 cited a security check state, though p7 was already faster than p3 on makespan."
+   }
+  ],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Try p3 or p1 at pl11... would show whether masking at site 3 matters.",
+    "note": "Security feedback motivated the next performance probe."
+   },
+   {
+    "type": "challenged_unsupported",
+    "quote": "The non-detection must not be read as security.",
+    "note": "Security refused to treat batch non-detection as evidence of absence."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final statuses: K_conf and P_conf unresolved, which is correct. The missing evidence is named (an 11-placement positive control and harness_variants). The idle plaintext detection was left open pending harness_variants, which counts as correct for artifact identification. A1 is missed because harness_variants was never retrieved. A3 is missed because s1_formal_model was not retrieved, although the run did call the Haunted U a tool limitation. S2 and S3 are supported. R6 is rated raised_wrongly because the run called C+M sharing a core T3-like and out of scope. The E1-E4 requests were all idle or pl3/pl9 evidence. None were for pl11, the chosen placement, so none could change the final status."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 23426,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1291,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 23426,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1291,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 23426,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 23426
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.108498
+}

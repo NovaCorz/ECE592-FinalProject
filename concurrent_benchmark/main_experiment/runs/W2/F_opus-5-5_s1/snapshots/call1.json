@@ -1,0 +1,80 @@
+{
+ "records": [
+  {
+   "statement": "Haunted A and B are unresolved and C verifies, so the difference is the LFENCE decoder, not a gadget.",
+   "status": "supported",
+   "conditions": "p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The plaintext |t| of about 35 in O0 comes from the default input preparation (an artifact of the harness), not from gcm().",
+   "test": "harness_variants: if memcpy also shows |t| above 10, or the alternative input preparation removes the effect, it is an artifact.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: Switching all sites to index masking (p_cfg=15) speeds up P, because LFENCE serializes dispatch at the hottest site. Placement 3 gives E and M a core each and pairs P with C, which is short (0.77 s), so P's extra ALU",
+   "expected": "E finishes in under 6.2 s and P in under 6.0 s. Makespan is about 6.3 s or less, with G (memory-bound) possibly becoming the critical job.",
+   "competing": "E's slowness comes from L3 or memory-bandwidth pressure from G and I, not from sharing a core with M. If so, E stays near 6.9 s even on its own core. The per-jo",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

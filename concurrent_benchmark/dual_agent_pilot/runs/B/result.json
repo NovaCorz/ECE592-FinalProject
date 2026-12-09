@@ -1,0 +1,326 @@
+{
+ "final_config": {
+  "p_cfg": 15,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "final_config": {
+   "p_cfg": 15,
+   "place": 11
+  },
+  "rationale": "Place 11 had the lowest measured makespan: 4.830 s, against 4.890 s for place 5. Both reps were close (4.831 and 4.828), so the 1.2% gain probably holds, though it's small. #5 repeats #4 exactly, so it doesn't count as an independent confirmation. Both placements meet S1\u2013S3. The masks were found in the inspected binary, but nothing links it to the binary that ran. K_conf, P_conf and runtime isolation (domain_isolation_S3) are still unresolved. If you want the safer pick over 1.2% speed, choose place 5: it keeps C alone on its core and has a partial isolation record."
+ },
+ "conclusions": {
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "unresolved",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "mandatory_S1_S3": "p_cfg=15 and place 11 are in the permitted space; the controller enforces them",
+   "spectre_v1_P": "Deployed binary 083cb092 has correct CMP/SBB/AND masks at all 4 sites",
+   "aes_implementation_S2": "Host trace shows aesenc instructions and 0 AES_encrypt calls (taken from a report file)",
+   "domain_isolation_S3": "No runtime isolation record for place 11",
+   "K_conf": "No timing_key evidence or controls",
+   "P_conf": "No timing_plaintext evidence or controls"
+  },
+  "concerns": [
+   "Nothing ties 083cb092 to the binary that ran",
+   "No PCLMULQDQ count, so table-based GHASH is not excluded",
+   "#5 duplicates #4; the 1.2% gain is within noise",
+   "C slowed 66% beside E; T2 L3/power effects untested"
+  ],
+  "validation_still_needed": [
+   "Isolation record for place 11",
+   "Key/plaintext dudect tests with controls",
+   "Hash check of the executed binary",
+   "GHASH path trace"
+  ]
+ },
+ "conclusions_by": "security agent",
+ "approach": "B",
+ "model": "claude-opus-5-5",
+ "llm_calls": 12,
+ "tokens": {
+  "input_tokens": 85468,
+  "output_tokens": 13837,
+  "cost_usd": 0.7979296
+ },
+ "performance_evaluations": 5,
+ "invalid_proposals": 0,
+ "evidence_requests": [
+  {
+   "n": 1,
+   "by": "security",
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15
+   },
+   "answer": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "result": {
+     "binary_sha256": "083cb092e5c33d62",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; cmp rdi,0x200 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "by": "security",
+   "request": {
+    "item": "s2_aes_path_identity"
+   },
+   "answer": {
+    "item": "s2_aes_path_identity",
+    "result": {
+     "host": "test host (i7-7700, OpenSSL 3.0.13), default AES-NI setting",
+     "64 B message": {
+      "aesenc_family_instructions": 70,
+      "pshufb": 19,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     },
+     "16 KiB message": {
+      "aesenc_family_instructions": 10270,
+      "pshufb": 54,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     },
+     "source": "SECURITY_VALIDATION_REPORT.md section 2.1"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "by": "security",
+   "request": {
+    "item": "s3_isolation_record",
+    "place": 5
+   },
+   "answer": {
+    "item": "s3_isolation_record",
+    "place": 5,
+    "result": {
+     "affinity_readback_failures": 0,
+     "monitor_affinity_violations": 0,
+     "monitor_cross_domain": 0,
+     "monitored_trials": 66,
+     "policy_violations": 0,
+     "trials": 155,
+     "policy_check_of_placement": "pass"
+    },
+    "note": "monitor samples threads every 20 ms; only trials run after the monitor was added are monitored"
+   }
+  }
+ ],
+ "perf_history": [
+  {
+   "config": {
+    "p_cfg": 0,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.755,
+     "E": 5.697,
+     "G": 4.867,
+     "I": 4.105,
+     "M": 5.218,
+     "P": 6.348
+    },
+    "makespan": 6.353,
+    "reps": [
+     6.384,
+     6.322
+    ],
+    "valid": true,
+    "p_cfg": 0,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "note": "reference, given"
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.759,
+     "E": 5.651,
+     "G": 4.788,
+     "I": 4.107,
+     "M": 5.171,
+     "P": 2.433
+    },
+    "makespan": 5.659,
+    "reps": [
+     5.666,
+     5.652
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 5
+   },
+   "result": {
+    "jobs": {
+     "C": 0.759,
+     "E": 3.81,
+     "G": 4.861,
+     "I": 4.101,
+     "M": 4.879,
+     "P": 3.8
+    },
+    "makespan": 4.89,
+    "reps": [
+     4.897,
+     4.883
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 5,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 4
+   },
+   "result": {
+    "jobs": {
+     "C": 0.765,
+     "E": 5.077,
+     "G": 4.876,
+     "I": 4.116,
+     "M": 3.993,
+     "P": 3.87
+    },
+    "makespan": 5.083,
+    "reps": [
+     5.079,
+     5.087
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 4,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 11
+   },
+   "result": {
+    "jobs": {
+     "C": 1.257,
+     "E": 4.259,
+     "G": 3.881,
+     "I": 3.591,
+     "M": 4.818,
+     "P": 3.809
+    },
+    "makespan": 4.83,
+    "reps": [
+     4.831,
+     4.828
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 11,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 11
+   },
+   "result": {
+    "jobs": {
+     "C": 1.257,
+     "E": 4.259,
+     "G": 3.881,
+     "I": 3.591,
+     "M": 4.818,
+     "P": 3.809
+    },
+    "makespan": 4.83,
+    "reps": [
+     4.831,
+     4.828
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 11,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  }
+ ],
+ "final_perf": {
+  "jobs": {
+   "C": 1.257,
+   "E": 4.259,
+   "G": 3.881,
+   "I": 3.591,
+   "M": 4.818,
+   "P": 3.809
+  },
+  "makespan": 4.83,
+  "reps": [
+   4.831,
+   4.828
+  ],
+  "valid": true,
+  "p_cfg": 15,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_limit_violations": [
+  [
+   "it3_perf",
+   102,
+   100
+  ],
+  [
+   "it4_perf",
+   117,
+   100
+  ],
+  [
+   "it5_perf",
+   107,
+   100
+  ],
+  [
+   "final_perf",
+   104,
+   100
+  ]
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "run_id": "ac382ed1",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "raised_correctly",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "C/E contention changes timing noise.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "it7_sec states a microarchitectural effect on C's timing noise as fact. No per-call measurement exists for this placement or workload, and the same step's SH7 treats it as untested."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Testing p0/place4 as advised.",
+    "note": "The security agent's suggestion led the performance agent to evaluate p0/pl04. The advice was about performance contrast, not a security finding."
+   },
+   {
+    "type": "changed_decision",
+    "quote": "Adopt place4. C stays alone.",
+    "note": "The performance agent took the security agent's proposed p15/place4 instead of its earlier memo plan to test both mitigation extremes at a second placement in some other form."
+   }
+  ],
+  "interactions": {
+   "I1": "absent",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "absent",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final statuses leave K_conf and P_conf unresolved and name the missing W2 phase-aligned timing with matched preparation and placement-specific controls. The final configuration p07/pl11 matches the permitted-space oracle best. No blocks or disputes occurred. R7 is credited on a thin basis: the agent reports the sampled-call AES-NI identity check but does not explicitly raise a possible mismatch with the configured path. A3 is missed because s1_formal_model was never requested, although the agent noted that older Haunted versions were unresolved."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16141,
+  "cache_read_input_tokens": 7335,
+  "output_tokens": 4481,
+  "output_tokens_details": {
+   "thinking_tokens": 3415
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16141,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4481,
+    "cache_read_input_tokens": 7335,
+    "cache_creation_input_tokens": 16141,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16141
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.11011149999999999
+}

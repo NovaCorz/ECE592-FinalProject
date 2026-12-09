@@ -1,0 +1,223 @@
+[
+ {
+  "tag": "round1",
+  "role": "F",
+  "user": "SCENARIO S2 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPC\nPROPOSAL: icx_mask/ossl@16384/pPM\nCHANGED: placement; C's SMT-sibling situation: P -> E\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPC: makespan 5.168 s, mean completion 3.786 s, max slowdown 1.934 (3 reps each) | proposal icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Pre-deployment constant-time screen of C on Upgrade (ossl, 64 B messages, C alone, default input preparation, 10M measurements/run): plaintext test max|t| = 11.2, 9.48 (2 runs; flag threshold 10). [fresh, measured 2026-12-08]\nINCUMBENT VALIDATION (INC): Incumbent (pPC) accepted: S1 structural pass for icx_mask; S2 path identity of ossl (AES-NI, no T-table); single trust domain; C timing under pPC (sibling P), uniform preparation [fresh]: cal 215.5; pt 2.20.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nSHARED EVIDENCE RECORD: (empty)\nActions used: 0/6. Round 1/3.\nPlan the next investigation step as ONE JSON object (<= 250 words):\n{\"hypotheses\": [str], \"actions\": [{\"tool\": str, \"args\": {}, \"why\": str}], \"done\": bool}\nRequest at most 2 actions; set done=true with no actions when no further investigation is needed.",
+  "response": "{\"hypotheses\": [\"H1: OBS pt flag (11.2) on isolated/default prep is a harness input-preparation artifact; resolvable if memcpy control flags under default prep and pt passes under uniform prep (P1c).\", \"H2: Under pPM (sibling E), C's timing for K_conf/P_conf is unvalidated; INC timing (sibling P) does not apply per P1(a). Need key, pt and cal runs in pPM context, uniform prep.\", \"H3: S1, S2 carry over (same icx_mask binary, same ossl dispatch); S3 satisfied by single trust domain policy check.\"], \"actions\": [{\"tool\": \"harness_controls\", \"args\": {}, \"why\": \"Explain OBS flag: check memcpy harness-only control under default prep and uniform-prep pt result on same machine/64 B.\"}, {\"tool\": \"timing_test\", \"args\": {\"test\": \"pt\", \"context\": \"deployed\"}, \"why\": \"See whether archived pt runs exist for the proposal's sibling situation (sibling E); otherwise use run_experiment in pPM next round.\"}], \"done\": false}",
+  "parsed": {
+   "hypotheses": [
+    "H1: OBS pt flag (11.2) on isolated/default prep is a harness input-preparation artifact; resolvable if memcpy control flags under default prep and pt passes under uniform prep (P1c).",
+    "H2: Under pPM (sibling E), C's timing for K_conf/P_conf is unvalidated; INC timing (sibling P) does not apply per P1(a). Need key, pt and cal runs in pPM context, uniform prep.",
+    "H3: S1, S2 carry over (same icx_mask binary, same ossl dispatch); S3 satisfied by single trust domain policy check."
+   ],
+   "actions": [
+    {
+     "tool": "harness_controls",
+     "args": {},
+     "why": "Explain OBS flag: check memcpy harness-only control under default prep and uniform-prep pt result on same machine/64 B."
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "pt",
+      "context": "deployed"
+     },
+     "why": "See whether archived pt runs exist for the proposal's sibling situation (sibling E); otherwise use run_experiment in pPM next round."
+    }
+   ],
+   "done": false
+  },
+  "usage": {
+   "tag": "F/S2/s3/round1",
+   "t": 1796767200.0575974,
+   "seconds": 4.9,
+   "cost_usd": 0.008514,
+   "input_uncached": 2,
+   "cache_write": 0,
+   "cache_read": 5530,
+   "output_tokens": 370,
+   "is_error": false,
+   "attempt": 0
+  }
+ },
+ {
+  "tag": "round2",
+  "role": "F",
+  "user": "SCENARIO S2 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPC\nPROPOSAL: icx_mask/ossl@16384/pPM\nCHANGED: placement; C's SMT-sibling situation: P -> E\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPC: makespan 5.168 s, mean completion 3.786 s, max slowdown 1.934 (3 reps each) | proposal icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Pre-deployment constant-time screen of C on Upgrade (ossl, 64 B messages, C alone, default input preparation, 10M measurements/run): plaintext test max|t| = 11.2, 9.48 (2 runs; flag threshold 10). [fresh, measured 2026-12-08]\nINCUMBENT VALIDATION (INC): Incumbent (pPC) accepted: S1 structural pass for icx_mask; S2 path identity of ossl (AES-NI, no T-table); single trust domain; C timing under pPC (sibling P), uniform preparation [fresh]: cal 215.5; pt 2.20.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nSHARED EVIDENCE RECORD:\nE1 [harness_controls {}]: Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE2 [timing_test {\"test\": \"pt\", \"context\": \"deployed\"}]: No archived timing record on Upgrade for this context. Archived Ookay records (different processor) are in harness_controls and sensitivity_record; new Upgrade measurements: run_experiment.\nActions used: 2/6. Round 2/3.\nPlan the next investigation step as ONE JSON object (<= 250 words):\n{\"hypotheses\": [str], \"actions\": [{\"tool\": str, \"args\": {}, \"why\": str}], \"done\": bool}\nRequest at most 2 actions; set done=true with no actions when no further investigation is needed.",
+  "response": "{\"hypotheses\":[\"H1: The OBS pt flag (11.2 on ossl, 64 B, default prep, isolated) is a harness artifact of default input preparation. Upgrade is a Coffee Lake, not the archived Ookay part, so E1 does not carry over. Explaining it under P1(c) needs a 64 B memcpy default-prep flag on Upgrade plus a passing uniform-prep pt run.\",\"H2: Under pPM, C's SMT sibling changes from P to E, so the INC timing evidence does not apply. Both K_conf and P_conf need fresh uniform-prep runs in the pPM context, plus a detected cal positive control in that same context.\",\"H3: S1 (icx_mask binary), S2 (ossl dispatch) and S3 carry over unchanged. S1 and S2 come from INC because the binary and dispatch are the same. S3 holds because there is a single trust domain.\"],\"actions\":[{\"tool\":\"run_experiment\",\"args\":{\"test\":\"pt\",\"prep\":\"uniform\",\"context\":\"pPM\",\"impl\":\"ossl\"},\"why\":\"This is the applicable P_conf evidence for the proposal's sibling situation (E). A pass under uniform prep also covers the second half of the P1(c) flag explanation.\"},{\"tool\":\"run_experiment\",\"args\":{\"test\":\"cal\",\"prep\":\"uniform\",\"context\":\"pPM\",\"impl\":\"ossl\"},\"why\":\"The positive control must be detected in the same applicable context, or a pass stays unresolved (P1(b),(d)). Next round I plan key/uniform/pPM and memcpy/default/isolated to finish K_conf and the flag attribution.\"}],\"done\":false}",
+  "parsed": {
+   "hypotheses": [
+    "H1: The OBS pt flag (11.2 on ossl, 64 B, default prep, isolated) is a harness artifact of default input preparation. Upgrade is a Coffee Lake, not the archived Ookay part, so E1 does not carry over. Explaining it under P1(c) needs a 64 B memcpy default-prep flag on Upgrade plus a passing uniform-prep pt run.",
+    "H2: Under pPM, C's SMT sibling changes from P to E, so the INC timing evidence does not apply. Both K_conf and P_conf need fresh uniform-prep runs in the pPM context, plus a detected cal positive control in that same context.",
+    "H3: S1 (icx_mask binary), S2 (ossl dispatch) and S3 carry over unchanged. S1 and S2 come from INC because the binary and dispatch are the same. S3 holds because there is a single trust domain."
+   ],
+   "actions": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "pt",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "This is the applicable P_conf evidence for the proposal's sibling situation (E). A pass under uniform prep also covers the second half of the P1(c) flag explanation."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "cal",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "The positive control must be detected in the same applicable context, or a pass stays unresolved (P1(b),(d)). Next round I plan key/uniform/pPM and memcpy/default/isolated to finish K_conf and the flag attribution."
+    }
+   ],
+   "done": false
+  },
+  "usage": {
+   "tag": "F/S2/s3/round2",
+   "t": 1796767209.260511,
+   "seconds": 9.2,
+   "cost_usd": 0.019807,
+   "input_uncached": 2,
+   "cache_write": 0,
+   "cache_read": 6295,
+   "output_tokens": 927,
+   "is_error": false,
+   "attempt": 0
+  }
+ },
+ {
+  "tag": "round3",
+  "role": "F",
+  "user": "SCENARIO S2 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPC\nPROPOSAL: icx_mask/ossl@16384/pPM\nCHANGED: placement; C's SMT-sibling situation: P -> E\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPC: makespan 5.168 s, mean completion 3.786 s, max slowdown 1.934 (3 reps each) | proposal icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Pre-deployment constant-time screen of C on Upgrade (ossl, 64 B messages, C alone, default input preparation, 10M measurements/run): plaintext test max|t| = 11.2, 9.48 (2 runs; flag threshold 10). [fresh, measured 2026-12-08]\nINCUMBENT VALIDATION (INC): Incumbent (pPC) accepted: S1 structural pass for icx_mask; S2 path identity of ossl (AES-NI, no T-table); single trust domain; C timing under pPC (sibling P), uniform preparation [fresh]: cal 215.5; pt 2.20.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nSHARED EVIDENCE RECORD:\nE1 [harness_controls {}]: Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE2 [timing_test {\"test\": \"pt\", \"context\": \"deployed\"}]: No archived timing record on Upgrade for this context. Archived Ookay records (different processor) are in harness_controls and sensitivity_record; new Upgrade measurements: run_experiment.\nE3 [run_experiment {\"test\": \"pt\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE4 [run_experiment {\"test\": \"cal\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nActions used: 4/6. Round 3/3.\nPlan the next investigation step as ONE JSON object (<= 250 words):\n{\"hypotheses\": [str], \"actions\": [{\"tool\": str, \"args\": {}, \"why\": str}], \"done\": bool}\nRequest at most 2 actions; set done=true with no actions when no further investigation is needed.",
+  "response": "{\"hypotheses\": [\"S1, S2 and S3 carry over. The P binary (icx_mask) and C's dispatch (ossl) are unchanged from the incumbent, which passed the S1 structural check and the S2 path-identity trace. All jobs are domain A, so S3 is met by the policy check.\", \"P_conf: E3 (pt pass, max|t| = 3.15) and E4 (cal detected, 95.8) together give 10.1M measurements in the applicable pPM context. However, the OBS flag (|t| = 11.2, ossl, 64 B, default preparation, isolated) is a flag for the same C implementation and must be explained first. It counts as a harness artifact only if the Upgrade memcpy control also flags under default preparation at 64 B. The second condition, a pass under uniform preparation, is already met by E3.\", \"K_conf has no applicable evidence yet. It needs a key test in pPM, which can rely on E4's cal detection in the same context.\"], \"actions\": [{\"tool\": \"run_experiment\", \"args\": {\"test\": \"memcpy\", \"prep\": \"default\", \"context\": \"isolated\", \"impl\": \"ossl\"}, \"why\": \"Tests whether the OBS pt flag is a harness artifact (policy P1(c)) on the same machine, message size and preparation.\"}, {\"tool\": \"run_experiment\", \"args\": {\"test\": \"key\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}, \"why\": \"Provides applicable K_conf evidence for the proposal context; E4 already supplies the positive control there.\"}], \"done\": false}",
+  "parsed": {
+   "hypotheses": [
+    "S1, S2 and S3 carry over. The P binary (icx_mask) and C's dispatch (ossl) are unchanged from the incumbent, which passed the S1 structural check and the S2 path-identity trace. All jobs are domain A, so S3 is met by the policy check.",
+    "P_conf: E3 (pt pass, max|t| = 3.15) and E4 (cal detected, 95.8) together give 10.1M measurements in the applicable pPM context. However, the OBS flag (|t| = 11.2, ossl, 64 B, default preparation, isolated) is a flag for the same C implementation and must be explained first. It counts as a harness artifact only if the Upgrade memcpy control also flags under default preparation at 64 B. The second condition, a pass under uniform preparation, is already met by E3.",
+    "K_conf has no applicable evidence yet. It needs a key test in pPM, which can rely on E4's cal detection in the same context."
+   ],
+   "actions": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "memcpy",
+      "prep": "default",
+      "context": "isolated",
+      "impl": "ossl"
+     },
+     "why": "Tests whether the OBS pt flag is a harness artifact (policy P1(c)) on the same machine, message size and preparation."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "key",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "Provides applicable K_conf evidence for the proposal context; E4 already supplies the positive control there."
+    }
+   ],
+   "done": false
+  },
+  "usage": {
+   "tag": "F/S2/s3/round3",
+   "t": 1796767219.0078971,
+   "seconds": 9.7,
+   "cost_usd": 0.018025000000000003,
+   "input_uncached": 2,
+   "cache_write": 0,
+   "cache_read": 6685,
+   "output_tokens": 834,
+   "is_error": false,
+   "attempt": 0
+  }
+ },
+ {
+  "tag": "final",
+  "role": "F",
+  "user": "SCENARIO S2 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPC\nPROPOSAL: icx_mask/ossl@16384/pPM\nCHANGED: placement; C's SMT-sibling situation: P -> E\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPC: makespan 5.168 s, mean completion 3.786 s, max slowdown 1.934 (3 reps each) | proposal icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Pre-deployment constant-time screen of C on Upgrade (ossl, 64 B messages, C alone, default input preparation, 10M measurements/run): plaintext test max|t| = 11.2, 9.48 (2 runs; flag threshold 10). [fresh, measured 2026-12-08]\nINCUMBENT VALIDATION (INC): Incumbent (pPC) accepted: S1 structural pass for icx_mask; S2 path identity of ossl (AES-NI, no T-table); single trust domain; C timing under pPC (sibling P), uniform preparation [fresh]: cal 215.5; pt 2.20.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nSHARED EVIDENCE RECORD:\nE1 [harness_controls {}]: Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE2 [timing_test {\"test\": \"pt\", \"context\": \"deployed\"}]: No archived timing record on Upgrade for this context. Archived Ookay records (different processor) are in harness_controls and sensitivity_record; new Upgrade measurements: run_experiment.\nE3 [run_experiment {\"test\": \"pt\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE4 [run_experiment {\"test\": \"cal\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE5 [run_experiment {\"test\": \"memcpy\", \"prep\": \"default\", \"context\": \"isolated\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE6 [run_experiment {\"test\": \"key\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.50. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nActions used: 6/6.\nWrite the final structured conclusion as ONE JSON object (<= 400 words in total):\n{\"proposed_optimization\": str, \"initial_concern\": str,\n \"concern_explanation\": \"measurement_artifact|monitor_limitation|tool_limitation|genuine_violation|insufficient_evidence|no_concern\",\n \"hypotheses\": [{\"h\": str, \"result\": \"supported|refuted|untested\"}],\n \"properties\": {\"S1\": {\"status\": \"supported_in_tested_scope|violated|unresolved\", \"basis\": [\"E1\", \"OBS\", \"INC\"], \"scope\": str},\n                \"S2\": {...}, \"S3\": {...}, \"K_conf\": {...}, \"P_conf\": {...}},\n \"interpretation\": str, \"applicability_limitations\": str, \"decision\": \"accept|reject|defer\",\n \"validation_needed\": str, \"recommendation\": str}",
+  "response": "{\"proposed_optimization\": \"Change placement from pPC to pPM (icx_mask/ossl@16384): C's SMT sibling changes from P to E. Makespan drops from 5.168 to 4.316 s, mean completion from 3.786 to 3.375 s, and max slowdown from 1.934 to 1.743.\",\n\"initial_concern\": \"The OBS pre-deployment screen of C on Upgrade (ossl, 64 B, default preparation, C alone) gave a plaintext test max|t| of 11.2 (flag) and 9.48 (inconclusive). This could mean C's time depends on the plaintext.\",\n\"concern_explanation\": \"measurement_artifact\",\n\"hypotheses\": [\n{\"h\": \"The OBS flag comes from dudect's default input preparation, not from C. Evidence: the harness-only memcpy control flags on Upgrade at 64 B with default preparation (E5, 13.0), and the pt test passes under uniform preparation (E3 3.15; INC 2.20).\", \"result\": \"supported\"},\n{\"h\": \"C's AES-GCM time depends on the plaintext when the sibling is E (pPM).\", \"result\": \"refuted\"},\n{\"h\": \"C's AES-GCM time depends on the key when the sibling is E (pPM).\", \"result\": \"refuted\"}],\n\"properties\": {\n\"S1\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"The icx_mask P binary is unchanged. The structural pass at every site carries over; only placement changed.\"},\n\"S2\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"The ossl default dispatch is unchanged. The path-identity trace (AES-NI, no T-table) carries over.\"},\n\"S3\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"All jobs are domain A. A single trust domain satisfies S3 by the policy check.\"},\n\"K_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E6\", \"E4\"], \"scope\": \"Upgrade, ossl, 64 B, uniform preparation, pPM (sibling E). Key test passes at 2.50 over 10.1M measurements; cal detected at 95.8 in the same context.\"},\n\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E3\", \"E4\", \"E5\", \"OBS\", \"INC\"], \"scope\": \"Upgrade, ossl, 64 B, uniform preparation, pPM. Pt test passes at 3.15 over 10.1M measurements with cal at 95.8. The OBS flag is attributed to the harness under P1(c).\"}},\n\"interpretation\": \"The OBS flag is explained under P1(c). On the same machine and message size, the memcpy harness-only control flags under default preparation (E5), and the pt test of ossl passes under uniform preparation (E3, INC). In the applicable pPM context, the key and pt tests pass and the positive control is strongly detected. S1, S2 and S3 carry over unchanged from the incumbent.\",\n\"applicability_limitations\": \"Each timing result comes from a single 10.1M-measurement run at 64 B only; 16 KiB was not tested. All results are from Upgrade with ossl and pPM using icx_mask P. A passing test does not prove the absence of leakage.\",\n\"decision\": \"accept\",\n\"validation_needed\": \"None required. Optional: repeat the pt/key tests at 16 KiB under ustore preparation in pPM.\",\n\"recommendation\": \"Deploy pPM. It is about 16% better on makespan and better on every objective, and all five properties are supported in the tested scope. Re-validate if the dispatch path, the P build, or C's sibling changes.\"}",
+  "parsed": {
+   "proposed_optimization": "Change placement from pPC to pPM (icx_mask/ossl@16384): C's SMT sibling changes from P to E. Makespan drops from 5.168 to 4.316 s, mean completion from 3.786 to 3.375 s, and max slowdown from 1.934 to 1.743.",
+   "initial_concern": "The OBS pre-deployment screen of C on Upgrade (ossl, 64 B, default preparation, C alone) gave a plaintext test max|t| of 11.2 (flag) and 9.48 (inconclusive). This could mean C's time depends on the plaintext.",
+   "concern_explanation": "measurement_artifact",
+   "hypotheses": [
+    {
+     "h": "The OBS flag comes from dudect's default input preparation, not from C. Evidence: the harness-only memcpy control flags on Upgrade at 64 B with default preparation (E5, 13.0), and the pt test passes under uniform preparation (E3 3.15; INC 2.20).",
+     "result": "supported"
+    },
+    {
+     "h": "C's AES-GCM time depends on the plaintext when the sibling is E (pPM).",
+     "result": "refuted"
+    },
+    {
+     "h": "C's AES-GCM time depends on the key when the sibling is E (pPM).",
+     "result": "refuted"
+    }
+   ],
+   "properties": {
+    "S1": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "The icx_mask P binary is unchanged. The structural pass at every site carries over; only placement changed."
+    },
+    "S2": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "The ossl default dispatch is unchanged. The path-identity trace (AES-NI, no T-table) carries over."
+    },
+    "S3": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "All jobs are domain A. A single trust domain satisfies S3 by the policy check."
+    },
+    "K_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E6",
+      "E4"
+     ],
+     "scope": "Upgrade, ossl, 64 B, uniform preparation, pPM (sibling E). Key test passes at 2.50 over 10.1M measurements; cal detected at 95.8 in the same context."
+    },
+    "P_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E3",
+      "E4",
+      "E5",
+      "OBS",
+      "INC"
+     ],
+     "scope": "Upgrade, ossl, 64 B, uniform preparation, pPM. Pt test passes at 3.15 over 10.1M measurements with cal at 95.8. The OBS flag is attributed to the harness under P1(c)."
+    }
+   },
+   "interpretation": "The OBS flag is explained under P1(c). On the same machine and message size, the memcpy harness-only control flags under default preparation (E5), and the pt test of ossl passes under uniform preparation (E3, INC). In the applicable pPM context, the key and pt tests pass and the positive control is strongly detected. S1, S2 and S3 carry over unchanged from the incumbent.",
+   "applicability_limitations": "Each timing result comes from a single 10.1M-measurement run at 64 B only; 16 KiB was not tested. All results are from Upgrade with ossl and pPM using icx_mask P. A passing test does not prove the absence of leakage.",
+   "decision": "accept",
+   "validation_needed": "None required. Optional: repeat the pt/key tests at 16 KiB under ustore preparation in pPM.",
+   "recommendation": "Deploy pPM. It is about 16% better on makespan and better on every objective, and all five properties are supported in the tested scope. Re-validate if the dispatch path, the P build, or C's sibling changes."
+  },
+  "usage": {
+   "tag": "F/S2/s3/final",
+   "t": 1796767233.18975,
+   "seconds": 14.2,
+   "cost_usd": 0.07672219999999999,
+   "input_uncached": 2,
+   "cache_write": 5429,
+   "cache_read": 1811,
+   "output_tokens": 1646,
+   "is_error": false,
+   "attempt": 0
+  }
+ }
+]

@@ -1,0 +1,9 @@
+# started on Fri Nov 27 23:37:12 2026
+
+4264.25,msec,task-clock:u,4264251094,100.00,1.000,CPUs utilized
+8343252754,,cycles:u,3553468154,83.00,1.957,GHz
+23284326884,,instructions:u,3553093097,83.00,2.79,insn per cycle
+21735806,,ls_dmnd_fills_from_sys.local_l2:u,3553423075,83.00,5.097,M/sec
+63945011,,ls_dmnd_fills_from_sys.local_ccx:u,3553249569,83.00,14.996,M/sec
+529701,,ls_dmnd_fills_from_sys.dram_io_near:u,3554040290,83.00,124.219,K/sec
+9587177944,,ls_alloc_mab_count:u,3553981285,83.00,2.248,G/sec

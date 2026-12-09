@@ -1,0 +1,129 @@
+{
+ "records": [],
+ "record_updates": [
+  "K17 -> supported ev [\"#1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The plaintext dudect detection (|t|\u224835) with C alone on an idle machine is a harness or input-preparation artifact, since it disappears under co-running load.",
+   "test": "harness_variants (memcpy, all-zero plaintext), then timing_plaintext on the chosen placement.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "With default input preparation, 64 B memcpy with no AES gives |t| of 44 and 38, and the all-zero plaintext gives 37 to 43. That matches the idle plaintext |t| of about 35. The 64 B uniform-prep plaint",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In reference #0 (P alone on its core, placement 8) E+M sharing a core is the bottleneck (E=6.94). Moving to placement 3 (E and M each alone, C with P) should cut E and M times and makespan, while P+C sharing costs little",
+   "expected": "Placement 3 with p_cfg 0: makespan below 6.947, E noticeably under 6.94; P rises slightly.",
+   "competing": "E is memory-bandwidth bound, so freeing the core gives little. Distinguish by E's time in placement 3 vs #0; a small drop would point to bandwidth.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "Placement 3 with p0 cut makespan from 6.947 to 6.639. E fell from 6.94 to 5.45 and M from 5.07 to 3.22. P rose from 6.42 to 6.63 and C from 0.77 to 1.10, both small.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Masking at all sites may not be verified by Haunted. Tools A and B are already unresolved on LFENCE.",
+   "test": "s1_formal_model for p_cfg=15.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Plaintext timing in placement 3 is clean when the harness artifact is removed.",
+   "test": "timing_plaintext for place 3, compared against the E1 uniform-prep results.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 3, p_cfg=15 (masking at every site) removes the LFENCE stalls on P. P and makespan fall below 6.639, with a small rise in C.",
+   "expected": "P below 6.5 and makespan about 5.5 to 6.3, where E=5.45 and I=4.8 become limiting. C rises modestly above 1.10.",
+   "competing": "The masking uops slow P through port contention with C, so P stays flat. Comparing P and C between #1 and the new row distinguishes the two.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "s1_formal_model p_cfg=0: A: published artifact a3bb479: unresolved sites UUUU aborts=5 violations=0 | B: GitHub HEAD 2508b22: unresolved sites UUUU aborts=5 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl3: unavailable: no measurement in this placement | W2 batch pl3: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "E2",
+    "#1"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

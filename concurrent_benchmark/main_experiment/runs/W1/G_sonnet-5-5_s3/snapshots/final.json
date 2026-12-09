@@ -1,0 +1,245 @@
+{
+ "records": [
+  {
+   "statement": "P is the critical path in reference #0 (P=6.35 s of makespan 6.353 s); reducing the cost of its sites may cut the makespan.",
+   "status": "hypothesized",
+   "conditions": "p00, placement 8 (P alone)",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At p15 and placement 0, E (5.66 s) is the critical path. E+M siblings limit the makespan, not P.",
+   "status": "hypothesized",
+   "conditions": "p15, placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p15, placement 3 has G (4.80 s) as the critical path, with E at 3.87 s and M at 3.98 s.",
+   "status": "supported",
+   "conditions": "p15, placement 3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 3, p07 and p15 give the same makespan (4.836 vs 4.810 s) because G is the critical path. P is faster with p07 (2.76 vs 3.02 s).",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At p15 and placement 10, E (5.11 s) is the critical path, not G (4.21 s).",
+   "status": "supported",
+   "conditions": "p15, placement 10",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At placement 10, p03 gave a higher makespan than p15 (5.223 vs 5.121 s). E was critical and rose from 5.11 to 5.21 s.",
+   "status": "supported",
+   "conditions": "placement 10, p15 vs p03",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At p07 and placement 11, M (4.72 s) is the critical path. G is 3.90 s and E is 4.27 s. The makespan is 4.736 s, below pl03's 4.81 s.",
+   "status": "supported",
+   "conditions": "p07, placement 11",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "At placement 11, p15 gave a higher makespan than p07 (4.830 vs 4.736 s). M rose from 4.72 to 4.82 s and P from 3.23 to 3.81 s.",
+   "status": "supported",
+   "conditions": "placement 11, p07 vs p15",
+   "evidence": [
+    "#6",
+    "#7"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "R2 -> supported ev [\"#1\",\"#2\"] (perf@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C sibling), p_cfg=15 (all masking) lowers P's time and makespan relative to the p00 reference, because P (6.35 s) is the critical path and LFENCE at hot sites dominates its cost.",
+   "expected": "P time drops well below 6.35 s, and the makespan falls toward E (5.70 s) or whichever job becomes the longest. C may slow slightly from the extra ALU uops on th",
+   "competing": "LFENCE cost is hidden by SMT sharing, or masking uops slow P and C on the shared core. Then the makespan would stay flat or rise. Comparing p00 with p15 at plac",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "p15 at placement 0 cut P from 6.35 s to 2.96 s and makespan from 6.353 s to 5.666 s. E (5.66 s) is now the critical path. This compares different placements, so the placement effect is confounded.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p15, moving to placement 3 (E and M each on their own core, P+C still siblings) cuts E well below 5.66 s. The makespan then falls to about max(M, G, I) \u2248 5.2 s.",
+   "expected": "E drops to about 4.5 s or less, P and C stay roughly unchanged, and the makespan is below 5.6 s.",
+   "competing": "E is slow because of package or memory limits and not because of M. In that case E stays at about 5.6 s and the makespan is unchanged.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Moving from placement 0 to 3 at p15 cut E from 5.66 to 3.87 s and M from 5.19 to 3.98 s. Makespan fell from 5.666 to 4.810 s, below the 5.6 s expected. G (4.80 s) is now the critical path.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 3, p_cfg=7 (masking at the three hot sites, LFENCE only at site 3, which runs every 8th iteration) leaves the makespan near 4.81 s. P rises only modestly and G stays the critical path.",
+   "expected": "Makespan is about 4.8 s, within 1% of #2, and G is about 4.8 s. P is no more than about 3.3 s, and C is about 1.4 s.",
+   "competing": "LFENCE at site 3 is more costly than expected, or P and C interfere, so P becomes critical and the makespan rises. P above 4.8 s would show this.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "Makespan was 4.836 s vs 4.810 s at p15 (0.5% apart). G was 4.83 s and was the critical path. P was 2.76 s, below the 3.3 s bound. C was 1.33 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At p15, placement 10 (I | G | P+E | C+M) lowers G below 4.5 s. E and M slow from their siblings, so the makespan is about 4.2 to 4.6 s, below #2's 4.81 s.",
+   "expected": "G is about 4.0 to 4.3 s. E is about 4.3 to 5 s because P's masking uops compete with it. The makespan is below 4.7 s.",
+   "competing": "E+P or C+M contention pushes E or M above 4.8 s and cancels the gain. The per-job times would show which one.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "G fell to 4.21 s as expected. E rose to 5.11 s, and the makespan was 5.121 s, not below 4.7 s and worse than #2's 4.81 s. P+E siblings made E the critical path.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 10, p_cfg=3 (masking at sites 0 and 1, LFENCE at sites 2 and 3) lowers E below 5.11 s, because fewer masking uops compete with E. P rises, but stays below E.",
+   "expected": "E is about 4.7 to 5.0 s, P is about 4.5 s or less, and the makespan is below 5.0 s.",
+   "competing": "E's slowdown comes from the shared FP ports and frontend regardless of p_cfg. Then E stays at about 5.1 s, and the makespan is unchanged within 1%.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "At pl10, p03 gave E=5.21 s against 5.11 s at p15, and the makespan went up (5.223 vs 5.121). Fewer masking uops did not relieve E.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 11 (I | G | P+M | C+E) with p_cfg=7, G drops to about 4.2 s. E stays below 4.5 s because C is light (about 1.3 s) and finishes early. The makespan falls below pl03's 4.81 s.",
+   "expected": "G is about 4.0 to 4.3 s and E is about 3.9 to 4.5 s. M is about 4.5 s or less from sharing with P. The makespan is about 4.5 s or less.",
+   "competing": "M slows a lot next to P, or E slows next to C, so the critical path lands on M or E at 5 s or more. The per-job times in the result would show which one.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#3"
+   ],
+   "reason": "G=3.90 and E=4.27 met expectations. M rose to 4.72 s when it shared a core with P, so the makespan was 4.736 s, not about 4.5 s or less. It only beat #3's 4.836 s by 2%.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 11, M (4.72 s) is critical because P's masking uops slow it. Switching p07 to p15 adds masking at site 3, which runs every 8th iteration. That should change M and the makespan by less than 2%.",
+   "expected": "M is about 4.7 to 4.8 s, P is about 3.2 s or less, and the makespan is within 0.05 s of 4.736 s.",
+   "competing": "If P's cost is dominated by the hot sites, M is insensitive to site 3 and the makespan stays flat. If M drops noticeably below 4.6 s, sibling port pressure from",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#6"
+   ],
+   "reason": "Makespan rose 4.736 to 4.830 s (+0.094, over the 0.05 s bound). M rose 4.72 to 4.82 s and P rose 3.23 to 3.81 s, so the extra masking at site 3 did matter.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At placement 11, p_cfg=3 (masking at sites 0 and 1, LFENCE at sites 2 and 3) lowers M below 4.72 s, because fewer masking uops compete with M. P rises but stays below M.",
+   "expected": "M is about 4.55 to 4.68 s, P is about 4.0 s or less, and the makespan is below 4.736 s (set by M or E at about 4.3 s).",
+   "competing": "M is limited by memory bandwidth rather than ports, so M stays about 4.7 s. Distinguish by M under p03 vs p07 (#6).",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6",
+    "#8"
+   ],
+   "reason": "p03 at pl11 gave makespan 4.915 s, which is above p07's 4.736 s. M rose to 4.90 s, not the expected 4.55-4.68 s, so the prediction failed. Treating it as contradicted would be reasonable too, but only",
+   "judged": "perf@final"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

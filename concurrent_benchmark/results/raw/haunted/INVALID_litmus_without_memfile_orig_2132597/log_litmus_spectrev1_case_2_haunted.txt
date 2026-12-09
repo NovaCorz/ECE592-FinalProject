@@ -1,0 +1,20 @@
+/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/results/raw/haunted/orig_2132597/binsec.sh /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/third_party/haunted_bench/src/litmus-pht/programs/spectrev1 -relse -relse-fp 1 -sse-depth 0 -sse-load-ro-sections -sse-load-sections .got,.got.plt,.data,.plt,.data.rel.ro -fml-solver boolector -fml-solver-timeout 0 -relse-debug-level 0 -relse-paths 0 -x86-handle-seg gs -relse-stat-file /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/results/raw/haunted/orig_2132597/stat_litmus_spectrev1_case_2_haunted.csv -relse-timeout 1200 -entrypoint case_2 -relse-stat-prefix litmus_spectrev1_case_2_haunted -relse-spectre-pht haunted -relse-spectre-dyn-pht full -relse-speculative-window 200 -relse-spectre-stl none -relse-high-sym secretarray
+
+Running relse
+[relse:result] [Insecurity][Violation] Insecure jump
+[relse:result] Address (00001256, 0) :
+               if ! (CF<1>) goto (00001271, 0) else goto 1
+[relse:result] [Insecurity][Violation] Insecure memory access
+[relse:result] Address (00001263, 0) : eax<32>{0, 7} := @[eax<32>,1]
+[relse:result] [Insecurity][Violation] Insecure memory access
+[relse:result] Address (0000120c, 0) :
+               ecx<32>{0, 7} := @[(eax<32> + (96<32> + edx<32>)),1]
+[relse:result] [Insecurity][Violation] Insecure jump
+[relse:result] Address (00001223, 1) : goto @[(esp<32> - 4<32>),4] #return
+[relse:result] [Insecurity][Violation] Insecure memory access
+[relse:result] Address (00001272, 0) : ebx<32> := @[(-4<32> + ebp<32>),4]
+[relse:result] [Insecurity][Violation] Insecure memory access
+[relse:result] Address (00001275, 1) : ebp<32> := @[esp<32>,4]
+[relse:result] [Exploration] End of the RelSE
+[relse:warning] Cannot find sse configuration file memory.txt
+[relse:warning] [Stub] Symbol memset not found

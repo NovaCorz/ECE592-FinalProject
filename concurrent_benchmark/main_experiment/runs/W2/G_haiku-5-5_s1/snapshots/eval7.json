@@ -1,0 +1,207 @@
+{
+ "records": [
+  {
+   "statement": "Masking vs LFENCE cost for P depends on the placement's SMT sibling (H1 under test at place 0).",
+   "status": "hypothesized",
+   "conditions": "p_cfg x placement interaction",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Placement 0 has P+E as SMT siblings, so P's p_cfg cost there is measured under E contention, not solo.",
+   "status": "hypothesized",
+   "conditions": "pl00 only",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 0 is P+C (SMT siblings), not P+E. R2 is wrong.",
+   "status": "supported",
+   "conditions": "pl00 per placement table",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "LFENCE at hot site 0 dominates P's extra cost; masking at the other sites is cheap.",
+   "status": "supported",
+   "conditions": "pl00 and pl08, p_cfg 0 vs 15",
+   "evidence": [
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At pl00, LFENCE at site 0 alone (p14) accounts for about 51% of the P time gap between p00 and p15 (4.86 vs 6.66 and 2.98).",
+   "status": "supported",
+   "conditions": "pl00 only; one evaluation",
+   "evidence": [
+    "#4",
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At placement 3 (P+C siblings), P's p_cfg cost (p00 vs p15) is tested against pl00 to check whether the sibling changes the masking/LFENCE gap.",
+   "status": "hypothesized",
+   "conditions": "pl03 only; needs p00/pl03",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [
+  "R2 -> contradicted ev [\"#1\"] (perf@it3)",
+  "R4 -> unresolved ev [\"#4\"] (perf@it5)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0, p_cfg=15 (masking at all sites) raises P's run time and makespan relative to p_cfg=0 at the same placement.",
+   "expected": "P time and makespan are higher for p15 than p00 at placement 0, with the gap larger than the 0.2-1% noise.",
+   "competing": "Site 0 is hottest, so LFENCE may cost more than masking. Distinguish by comparing P's per-job time across p00 and p15 at the same placement, and checking whethe",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "p15 P=2.98s is far below p00 P=6.66s at pl00, the opposite of the predicted direction.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, p00 gives lower P time and makespan than p15, with the gap above noise.",
+   "expected": "P(p00/pl00) < P(p15/pl00)=2.98 s, and makespan differs by more than 1%.",
+   "competing": "If the P-time gap is near zero, masking cost is hidden by E's contention. Distinguish by comparing the P-only gap with the makespan gap.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "p00 P=6.66s exceeds p15 P=2.98s at pl00, with makespan 6.985 vs 6.885 (about 1.5%, above noise).",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p15 gives lower P time than p00 (6.42 s, #0).",
+   "expected": "P(p15/pl08) < 6.42 s, and the gap is similar in size to pl00's 3.7 s.",
+   "competing": "The gap is placement-specific (pl00 has a C sibling). If P(p15/pl08) \u2248 6.42 s, the cost depends on the sibling, not only on p_cfg.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#0"
+   ],
+   "reason": "At pl08, p15 P=2.46s is below p00 P=6.42s, a gap of about 3.96s, similar to pl00's.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 0, p_cfg=14 (LFENCE only at hot site 0, masking elsewhere) gives P time near p00 (about 6.5 s), not near p15 (2.98 s).",
+   "expected": "P(p14/pl00) > 5 s, close to P(p00/pl00)=6.66 s.",
+   "competing": "Cost scales with total LFENCE count, so p14 would be near p15. Distinguish by whether P is near 6.66 s or 2.98 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "p14 P=4.86s is below the predicted 5s and well below p00's 6.66s, so site-0 LFENCE alone does not reproduce p00's cost.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl08 (P solo on its core), p14 gives P time between p15 and p00, with about half the pl00 p00-vs-p15 gap already present from site-0 LFENCE.",
+   "expected": "P(p14/pl08) in (2.46, 6.42), near 4.9s as at pl00.",
+   "competing": "Site-0 cost is placement-independent only if the solo-core value is near 4.9s; a value near 2.5s or 6.4s would indicate sibling-dependent cost.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#3",
+    "#0"
+   ],
+   "reason": "P(p14/pl08)=4.64 s lies between p15 (2.46 s) and p00 (6.42 s), so site-0 LFENCE alone recovers part of the gap at pl08 as well as at pl00.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 3 (P+C siblings), p15 gives P time close to pl00's p15 (2.98 s) and below p00 at pl03.",
+   "expected": "P(p15/pl03) < P(p00/pl03), with gap of similar size to pl00's 3.7 s.",
+   "competing": "C's AES-NI load on the sibling could slow P, masking the p_cfg effect; distinguished by comparing p00 and p15 at pl03 directly.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6"
+   ],
+   "reason": "p15/pl03 P=3.04 s is close to pl00's p15 (2.98 s), but no p00/pl03 baseline exists yet, so the p15 < p00 comparison cannot be checked.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 3 (P+C siblings), p00 gives P time near pl00's p00 (about 6.66 s), so the LFENCE/masking gap is about 3.6 s, similar to pl00.",
+   "expected": "P(p00/pl03) in roughly 6.2-6.9 s, and P(p00/pl03) - P(p15/pl03)=3.04 s is about 3.4-3.9 s.",
+   "competing": "C's AES-NI load on the shared core shifts P's baseline, so the gap at pl03 differs from pl00 by more than 15%. A gap within 15% of 3.6 s supports placement-inde",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

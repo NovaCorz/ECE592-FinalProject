@@ -1,0 +1,72 @@
+16:55:49 ('F', 'S1', 1) exists ledger $3.04
+16:55:49 ('Gc', 'S1', 1) exists ledger $3.04
+16:55:49 ('H', 'S1', 1) exists ledger $3.04
+16:56:02 ('Gc', 'S2', 1) done $0.069 13s decision=accept ledger $3.27
+16:56:02 ('F', 'S4', 1) exists ledger $3.27
+16:56:02 ('Gc', 'S4', 1) exists ledger $3.27
+16:56:02 ('H', 'S4', 1) exists ledger $3.27
+16:56:04 ('Gc', 'S3', 1) done $0.063 14s decision=accept ledger $3.33
+16:56:16 ('Gc', 'S5', 1) done $0.067 12s decision=accept ledger $3.78
+16:56:27 ('F', 'S3', 1) done $0.186 38s decision=accept ledger $4.16
+16:56:27 ('F', 'S6', 1) exists ledger $4.16
+16:56:27 ('Gc', 'S6', 1) exists ledger $4.16
+16:56:27 ('H', 'S6', 1) exists ledger $4.16
+16:56:27 ('F', 'S7', 1) exists ledger $4.16
+16:56:27 ('Gc', 'S7', 1) exists ledger $4.16
+16:56:27 ('H', 'S7', 1) exists ledger $4.16
+16:56:27 ('F', 'S2', 1) done $0.229 38s decision=accept ledger $4.24
+16:56:37 ('F', 'S5', 1) done $0.209 35s decision=accept ledger $4.43
+16:56:40 ('Gc', 'S8', 1) done $0.067 13s decision=accept ledger $4.66
+16:56:54 ('F', 'S8', 1) done $0.147 27s decision=accept ledger $5.05
+16:57:01 ('H', 'S3', 1) done $0.392 72s decision=defer ledger $5.24
+16:57:12 ('Gc', 'S1', 2) done $0.038 17s decision=accept ledger $5.50
+16:57:12 ('H', 'S2', 1) done $0.490 83s decision=accept ledger $5.57
+16:57:24 ('Gc', 'S2', 2) done $0.028 12s decision=accept ledger $5.78
+16:57:25 ('F', 'S1', 2) done $0.089 45s decision=accept ledger $5.82
+16:57:28 ('H', 'S5', 1) done $0.450 73s decision=reject ledger $5.94
+16:57:33 ('H', 'S8', 1) done $0.320 56s decision=accept ledger $6.09
+16:57:44 ('Gc', 'S3', 2) done $0.034 15s decision=accept ledger $6.35
+16:57:50 ('F', 'S2', 2) done $0.194 39s decision=defer ledger $6.51
+16:58:02 ('F', 'S3', 2) done $0.164 37s decision=defer ledger $6.81
+16:58:03 ('Gc', 'S4', 2) done $0.028 13s decision=defer ledger $6.88
+16:58:22 ('F', 'S4', 2) done $0.167 38s decision=defer ledger $7.36
+16:58:34 ('Gc', 'S5', 2) done $0.028 12s decision=accept ledger $7.63
+16:58:36 ('F', 'S5', 2) done $0.143 32s decision=accept ledger $7.81
+16:58:42 ('H', 'S3', 2) done $0.362 68s decision=defer ledger $7.96
+16:58:43 ('H', 'S1', 2) done $0.480 102s decision=accept ledger $8.04
+16:58:51 ('H', 'S2', 2) done $0.469 88s decision=accept ledger $8.24
+16:58:54 ('Gc', 'S6', 2) done $0.027 12s decision=accept ledger $8.29
+16:59:05 ('F', 'S6', 2) done $0.088 29s decision=accept ledger $8.56
+16:59:11 ('Gc', 'S7', 2) done $0.038 18s decision=reject ledger $8.80
+16:59:16 ('H', 'S4', 2) done $0.403 74s decision=defer ledger $8.88
+16:59:22 ('F', 'S7', 2) done $0.059 31s decision=reject ledger $9.07
+16:59:28 ('Gc', 'S8', 2) done $0.029 12s decision=accept ledger $9.21
+16:59:38 ('F', 'S8', 2) done $0.125 27s decision=accept ledger $9.52
+16:59:39 ('H', 'S5', 2) done $0.408 66s decision=accept ledger $9.59
+16:59:55 ('H', 'S7', 2) done $0.284 50s decision=reject ledger $9.92
+17:00:02 ('Gc', 'S1', 3) done $0.048 24s decision=accept ledger $10.12
+17:00:10 ('F', 'S1', 3) done $0.086 41s decision=accept ledger $10.25
+17:00:13 ('H', 'S6', 2) done $0.456 90s decision=defer ledger $10.39
+17:00:16 ('Gc', 'S2', 3) done $0.031 14s decision=accept ledger $10.42
+17:00:21 ('H', 'S8', 2) done $0.301 59s decision=accept ledger $10.58
+17:00:29 ('Gc', 'S3', 3) done $0.028 13s decision=accept ledger $10.68
+17:00:33 ('F', 'S2', 3) done $0.123 38s decision=accept ledger $10.76
+17:00:46 ('Gc', 'S4', 3) done $0.028 13s decision=defer ledger $11.11
+17:00:49 ('F', 'S3', 3) done $0.136 36s decision=defer ledger $11.30
+17:01:04 ('F', 'S4', 3) done $0.158 35s decision=defer ledger $11.64
+17:01:16 ('Gc', 'S5', 3) done $0.029 13s decision=accept ledger $11.98
+17:01:22 ('H', 'S1', 3) done $0.480 103s decision=defer ledger $12.07
+17:01:26 ('F', 'S5', 3) done $0.075 37s decision=accept ledger $12.25
+17:01:35 ('H', 'S3', 3) done $0.376 74s decision=accept ledger $12.44
+17:01:35 ('H', 'S2', 3) done $0.461 86s decision=accept ledger $12.52
+17:01:37 ('Gc', 'S6', 3) done $0.025 11s decision=accept ledger $12.60
+17:01:52 ('Gc', 'S7', 3) done $0.030 14s decision=reject ledger $12.87
+17:04:49 ('H', 'S6', 3) ERROR RuntimeError('LLM call failed: H/S6/s3/r1_sec') ledger $12.94
+17:04:49 ('F', 'S6', 3) ERROR RuntimeError('LLM call failed: F/S6/s3/final') ledger $12.94
+17:04:52 ('H', 'S5', 3) ERROR RuntimeError('LLM call failed: H/S5/s3/r3_perf') ledger $12.94
+17:04:53 ('F', 'S7', 3) ERROR RuntimeError('LLM call failed: F/S7/s3/final') ledger $12.94
+17:04:55 ('H', 'S7', 3) ERROR RuntimeError('LLM call failed: H/S7/s3/r1_perf') ledger $12.94
+17:04:57 ('H', 'S4', 3) ERROR RuntimeError('LLM call failed: H/S4/s3/final_perf') ledger $12.94
+17:07:55 ('Gc', 'S8', 3) ERROR RuntimeError('LLM call failed: Gc/S8/s3/final') ledger $12.94
+17:07:55 ('F', 'S8', 3) ERROR RuntimeError('LLM call failed: F/S8/s3/round1') ledger $12.94
+17:07:55 ('H', 'S8', 3) ERROR RuntimeError('LLM call failed: H/S8/s3/r1_perf') ledger $12.94

@@ -1,0 +1,11226 @@
+{
+ "domains_needed": 1,
+ "policy": "smt",
+ "trials": [
+  {
+   "id": "LLC_c7_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c0_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c15_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c7_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c7_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c7_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c0_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c7_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c15_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c0_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c7_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c7_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c0_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c15_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c0_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c0_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c15_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c0_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c15_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c7_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c0_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c7_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c15_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c0_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c7_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c7_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:ep.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:is.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:is.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:vpaes:1024_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c15_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_npb:ep.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:ep.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:ep.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c15_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:vpaes:1024_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:vpaes:1024_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c15_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:is.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_spread_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c0_npb:mg.A_pack_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg00:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_L1_c15_r3",
+   "rot": 3,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_npb:mg.A_spread_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "iso_LLC_c0_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:aesni:4096_pack_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_npb:mg.A_pack_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_spread_r4",
+   "rot": 4,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c15_aes:aesni:4096_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:mg.A_pack_r2",
+   "rot": 2,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "npb:mg.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.A",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c7_aes:vpaes:1024_pack_r1",
+   "rot": 1,
+   "cell": {
+    "var": "L1",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      1
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_aes:aesni:4096_spread_r2",
+   "rot": 2,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "aes:aesni:4096"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:aesni:4096",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c0_aes:vpaes:1024_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "aes:vpaes:1024"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "aes:vpaes:1024",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "LLC_c7_npb:ep.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "npb:ep.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:ep.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  },
+  {
+   "id": "L1_c15_npb:is.A_spread_r0",
+   "rot": 0,
+   "cell": {
+    "var": "L1",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "npb:is.A"
+   },
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:L1_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "X",
+     "workload": "npb:is.A",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "policy": "smt"
+  }
+ ]
+}

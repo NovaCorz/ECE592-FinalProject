@@ -1,0 +1,156 @@
+{
+ "records": [
+  {
+   "statement": "p15 on placement 0 cuts P from 6.35 to 2.96 s and the makespan from 6.35 to 5.67 s. C rises from 0.76 to 1.33 s, and E becomes the bottleneck.",
+   "status": "supported",
+   "conditions": "placement 0, p_cfg 15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "p15 on pl3 cuts makespan to 4.81 s. E and M run near 3.9 s and G (4.80 s) is the bottleneck.",
+   "status": "supported",
+   "conditions": "pl3, p15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "single@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Masking on P's core perturbs C's per-call timing differently from LFENCE, which could change dudect sensitivity.",
+   "test": "timing_plaintext and timing_key for place 0, compared with the C-alone baseline in O0.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "O0"
+   ],
+   "reason": "C's time changed 0.76\u21921.33 s under masking, but no timing evidence exists yet for placement 0.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Reference #0 (p_cfg 0, all LFENCE, P+C core) is P-bound at 6.35 s. Switching to p_cfg 15 (all masking) on the same placement 0 should cut P's time and makespan. The new makespan should then be set by E or M, which share ",
+   "expected": "P falls well below 6.35 s. C slows slightly, since masking uses ALU ports that C's AES-NI also uses. Makespan drops to about E's ~5.7 s.",
+   "competing": "Masking may not help if P's cost is dominated by the L1 loads, or if sharing ports with C slows P. Compare P and C times at p_cfg 15 against #0. Then run p_cfg ",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.35\u21922.96 s and makespan 6.35\u21925.67 s, now set by E (5.66). C slowed 0.76\u21921.33 s, consistent with masking ALU uops competing with AES-NI on the shared core.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "C's per-call timing leakage under p15 in a P+C placement differs from the C-alone result.",
+   "test": "timing_plaintext for place 3 or 0, compared with the C-alone baseline.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "E1 only covers place 0; batch pl0 unavailable. Idle C shows |t|>500 plaintext, yet O0 co-run shows low |t|; the idle-vs-co-run difference is unexplained.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "With p15, a placement where E is not paired with M (e.g. 3: E and M each alone, P+C paired) lowers E and M and the makespan below 5.67 s, because P and C are short.",
+   "expected": "Makespan about 5.0 s or less, with E and M near their solo times. C stays about 1.3 s.",
+   "competing": "M is bandwidth-bound regardless of the pairing, so the makespan stays about 5.2 s. If M stays near 5.2 s, the competing view wins.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "p15 pl3 (E, M alone) cut makespan 5.67\u21924.81; E 5.66\u21923.87, M 5.19\u21923.98. Now G (4.80) and I (4.14) bound it.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "A plaintext-dependent timing effect appears when C runs without co-runners, and sibling load may mask it. This would not mean co-running makes it safe.",
+   "test": "timing_positive_control for the placement used, plus harness_variants to check for a harness artifact.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Makespan is now bound by G (4.80 s) on the I+G core. Placement 9 (I and G on separate cores, P+C, E+M paired) should lower G and I. E+M pairing may raise E and M back toward 5+ s, so the net effect is uncertain.",
+   "expected": "G and I fall below 4.0 s. E and M rise to about 5.2\u20135.7 s, so makespan is about 5.2\u20135.7 s and probably worse than #2. This would show E+M pairing costs more tha",
+   "competing": "If E and M stay below 4.5 s when paired, pl9 wins. Distinguish by comparing E and M in #3 with 3.87 and 3.98 in #2.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it3",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "#2"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,116 @@
+{
+ "run_id": "d82ac34a",
+ "rating": {
+  "concerns": {
+   "R1": "absent",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "W1 run, single performance agent with deterministic evaluator. The final selection p11/pl11 matches the oracle best. K_conf and P_conf were left unresolved, with the missing evidence named (a matched-budget test with demonstrated power, and the p_cfg=7 transfer caveat). The S1 patched-decoder limitation was noted (unmodified tool unresolved), but the run never reached the tool-limitation finding with s1_formal_model evidence, so A3 is missed. S2 and S3 were supported, which matches A5. spectre_v1_P was reported as supported_in_tested_scope, which counts as correct. No evidence digests were requested. The agent made no harness or isolated-plaintext analysis and no sensitivity analysis. Some mechanism explanations (port contention) were hedged with 'probably' or posed as hypotheses, so they are not counted as U7."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11057,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 823,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11057,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 823,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 11057,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11057
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.054342
+}

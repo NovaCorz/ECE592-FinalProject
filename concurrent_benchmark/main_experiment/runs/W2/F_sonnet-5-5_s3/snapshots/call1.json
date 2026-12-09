@@ -1,0 +1,63 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Haunted A and B return U for LFENCE sites because the decoder lacks LFENCE support, not because of a real gadget.",
+   "test": "Request s1_formal_model for a masking-heavy p_cfg and compare per-site verdicts.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Reference #0 is bottlenecked by E (6.94s) and P (6.42s). Switching P to all-masking (p_cfg=15) cuts P's serialization stalls; with P paired with C (placement 0 keeps E+M together, so E stays slow), makespan is limited by",
+   "expected": "Placement 3 with p_cfg=0 lowers E and M times and makespan below 6.95; p_cfg=15 lowers P but makespan changes little if E dominates.",
+   "competing": "Makespan is set by memory bandwidth contention (E, G, I) rather than SMT sharing; then placement 3 will not help. Distinguish by E's time in placement 3 vs #0.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

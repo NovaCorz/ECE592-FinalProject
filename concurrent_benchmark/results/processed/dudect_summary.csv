@@ -1,0 +1,18 @@
+condition,test,runs,detected,verdict,max_abs_t,median_max_t,measurements_median,cv_pct,mean_ticks,monitor_cross_domain,monitor_affinity
+aesni_isolated,key,3,0,no leakage detected,2.6113,1.8894,5099439.0,41.13653054512195,3333.565,0,0
+aesni_isolated,pt,3,3,leakage detected,10.0829,10.0752,2999670.0,44.816962721447204,3367.62,0,0
+harness_leaky_control,leaky,3,3,leakage detected,311.6267,205.9295,99989.0,43.12670027547265,3677.6949999999997,0,0
+independent,key,3,0,no leakage detected,2.7168,1.6322,5099439.0,38.071301815903134,3726.96,0,0
+independent,pt,3,0,no leakage detected,4.4953,1.6637,5099439.0,31.850260610473498,3728.745,0,0
+joint_alt_p11,key,3,0,no leakage detected,3.3424,2.1419,5099439.0,16.14095438215956,5901.200000000001,0,0
+joint_alt_p11,pt,3,0,no leakage detected,2.1235,1.7864,5099439.0,21.609302404305918,5895.85,0,0
+joint_p07,key,3,0,no leakage detected,3.0733,1.993,5099439.0,21.655402175742978,5910.165,0,0
+joint_p07,pt,3,0,no leakage detected,1.9123,1.8151,5099439.0,47.82003577151579,5909.73,0,0
+reference,key,3,0,no leakage detected,2.4599,2.1262,5099439.0,33.13414164869358,3748.285,0,0
+reference,pt,3,0,no leakage detected,3.4159,2.4993,5099439.0,36.702868579052705,3747.5,0,0
+seq_app_first,key,3,0,no leakage detected,2.7076,2.5099,5099439.0,24.602656711585936,5930.639999999999,0,0
+seq_app_first,pt,3,0,no leakage detected,1.8215,1.3332,5099439.0,20.979378055500785,5932.514999999999,0,0
+vpaes_isolated,key,3,3,leakage detected,15.632,14.4544,99989.0,36.7384228748852,5204.66,0,0
+vpaes_isolated,pt,3,2,leakage detected,10.2269,10.0811,4299527.0,34.70025871031698,5190.755,0,0
+vpaes_joint_placement,key,3,3,leakage detected,11.2263,10.4345,1499835.0,12.785605688895622,9507.645,0,0
+vpaes_joint_placement,pt,3,0,no leakage detected,2.977,1.8883,5099439.0,15.509427483890809,9494.58,0,0

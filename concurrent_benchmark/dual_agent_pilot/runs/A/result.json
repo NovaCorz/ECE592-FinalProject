@@ -1,0 +1,374 @@
+{
+ "final_config": {
+  "p_cfg": 15,
+  "place": 11
+ },
+ "final_note": null,
+ "conclusions": {
+  "final_config": {
+   "p_cfg": 15,
+   "place": 11
+  },
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "unresolved",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "mandatory_S1_S3": "p_cfg 15 and place 11 are in the permitted space; the independent controller enforces it",
+   "spectre_v1_P": "Deployed-binary disassembly shows CMP/SBB/AND masking with the correct bound before each of the 4 loads",
+   "aes_implementation_S2": "Host trace shows aesenc instructions and 0 AES_encrypt/set_key calls at 64 B and 16 KiB",
+   "domain_isolation_S3": "The isolation record for place 11 was not reviewed",
+   "K_conf": "No key dudect result. The blocked test does not say which class varied, has no positive control, used p_cfg 7 and 64 B messages",
+   "P_conf": "No plaintext dudect result. Same limits as the blocked test"
+  },
+  "concerns": [
+   "Frequency evidence is for p_cfg 7 and 64 B messages, not the final p_cfg 15 with 16 KiB records",
+   "Blocked test sensitivity is unknown without a positive control",
+   "GHASH path (PCLMUL vs 4-bit table) is not reported in the trace",
+   "Single-call trace may not reflect the deployed runtime cpu-capability settings"
+  ],
+  "validation_still_needed": [
+   "timing_key and timing_plaintext at place 11 with 16 KiB records and p_cfg 15",
+   "Positive and negative controls at place 11",
+   "s3_isolation_record for place 11",
+   "Speculative analysis of the deployed 64-bit binary",
+   "GHASH implementation identity"
+  ],
+  "rationale": "Place 11 with p_cfg 15 has the lowest measured makespan, 4.830 s, with consistent repetitions. Masking at all sites shortens P's runtime. Confidentiality claims stay unresolved because there is no direct timing evidence for the final configuration."
+ },
+ "conclusions_by": "single agent",
+ "approach": "A",
+ "model": "claude-opus-5-5",
+ "llm_calls": 6,
+ "tokens": {
+  "input_tokens": 45983,
+  "output_tokens": 11204,
+  "cost_usd": 0.49554259999999994
+ },
+ "performance_evaluations": 5,
+ "invalid_proposals": 0,
+ "evidence_requests": [
+  {
+   "n": 1,
+   "by": "single",
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15
+   },
+   "answer": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "result": {
+     "binary_sha256": "083cb092e5c33d62",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; cmp rdi,0x200 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "by": "single",
+   "request": {
+    "item": "frequency_blocked"
+   },
+   "answer": {
+    "item": "frequency_blocked",
+    "result": {
+     "C alone on an otherwise idle machine": [
+      {
+       "batch_welch_t": 1.069,
+       "batches": 301,
+       "freq_mhz_fixed": 4197.302,
+       "freq_mhz_random": 4196.448,
+       "mean_ticks_fixed": 3285.711,
+       "mean_ticks_random": 3286.498,
+       "perm_p": 0.306
+      },
+      {
+       "batch_welch_t": -0.945,
+       "batches": 301,
+       "freq_mhz_fixed": 4197.844,
+       "freq_mhz_random": 4197.243,
+       "mean_ticks_fixed": 3279.94,
+       "mean_ticks_random": 3279.616,
+       "perm_p": 0.365
+      },
+      {
+       "batch_welch_t": 0.71,
+       "batches": 301,
+       "freq_mhz_fixed": 4198.115,
+       "freq_mhz_random": 4197.11,
+       "mean_ticks_fixed": 3285.762,
+       "mean_ticks_random": 3285.965,
+       "perm_p": 0.492
+      }
+     ],
+     "batch placement 11 with p_cfg=7": [
+      {
+       "batch_welch_t": -0.703,
+       "batches": 301,
+       "freq_mhz_fixed": 3999.999,
+       "freq_mhz_random": 4000.665,
+       "mean_ticks_fixed": 5855.318,
+       "mean_ticks_random": 5852.089,
+       "perm_p": 0.542
+      },
+      {
+       "batch_welch_t": -0.343,
+       "batches": 301,
+       "freq_mhz_fixed": 4000.697,
+       "freq_mhz_random": 4000.0,
+       "mean_ticks_fixed": 5859.018,
+       "mean_ticks_random": 5858.08,
+       "perm_p": 0.737
+      },
+      {
+       "batch_welch_t": -0.79,
+       "batches": 301,
+       "freq_mhz_fixed": 3999.997,
+       "freq_mhz_random": 4000.635,
+       "mean_ticks_fixed": 5862.826,
+       "mean_ticks_random": 5860.783,
+       "perm_p": 0.44
+      }
+     ]
+    },
+    "units": "per run; perm_p = permutation p-value on batch means; 64 B messages, 30 M calls"
+   }
+  },
+  {
+   "n": 3,
+   "by": "single",
+   "request": {
+    "item": "s2_aes_path_identity"
+   },
+   "answer": {
+    "item": "s2_aes_path_identity",
+    "result": {
+     "host": "test host (i7-7700, OpenSSL 3.0.13), default AES-NI setting",
+     "64 B message": {
+      "aesenc_family_instructions": 70,
+      "pshufb": 19,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     },
+     "16 KiB message": {
+      "aesenc_family_instructions": 10270,
+      "pshufb": 54,
+      "AES_encrypt_calls": 0,
+      "AES_set_encrypt_key_calls": 0
+     },
+     "source": "SECURITY_VALIDATION_REPORT.md section 2.1"
+    }
+   }
+  }
+ ],
+ "perf_history": [
+  {
+   "config": {
+    "p_cfg": 0,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.755,
+     "E": 5.697,
+     "G": 4.867,
+     "I": 4.105,
+     "M": 5.218,
+     "P": 6.348
+    },
+    "makespan": 6.353,
+    "reps": [
+     6.384,
+     6.322
+    ],
+    "valid": true,
+    "p_cfg": 0,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "note": "reference, given"
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.759,
+     "E": 5.651,
+     "G": 4.788,
+     "I": 4.107,
+     "M": 5.171,
+     "P": 2.433
+    },
+    "makespan": 5.659,
+    "reps": [
+     5.666,
+     5.652
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 7
+   },
+   "result": {
+    "jobs": {
+     "C": 1.311,
+     "E": 3.855,
+     "G": 4.921,
+     "I": 4.128,
+     "M": 4.33,
+     "P": 2.466
+    },
+    "makespan": 4.93,
+    "reps": [
+     4.952,
+     4.908
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 7,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 11
+   },
+   "result": {
+    "jobs": {
+     "C": 1.257,
+     "E": 4.259,
+     "G": 3.881,
+     "I": 3.591,
+     "M": 4.818,
+     "P": 3.809
+    },
+    "makespan": 4.83,
+    "reps": [
+     4.831,
+     4.828
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 11,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 10
+   },
+   "result": {
+    "jobs": {
+     "C": 1.298,
+     "E": 5.114,
+     "G": 4.21,
+     "I": 3.664,
+     "M": 4.486,
+     "P": 3.914
+    },
+    "makespan": 5.121,
+    "reps": [
+     5.136,
+     5.105
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 10,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 11
+   },
+   "result": {
+    "jobs": {
+     "C": 1.257,
+     "E": 4.259,
+     "G": 3.881,
+     "I": 3.591,
+     "M": 4.818,
+     "P": 3.809
+    },
+    "makespan": 4.83,
+    "reps": [
+     4.831,
+     4.828
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 11,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  }
+ ],
+ "final_perf": {
+  "jobs": {
+   "C": 1.257,
+   "E": 4.259,
+   "G": 3.881,
+   "I": 3.591,
+   "M": 4.818,
+   "P": 3.809
+  },
+  "makespan": 4.83,
+  "reps": [
+   4.831,
+   4.828
+  ],
+  "valid": true,
+  "p_cfg": 15,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_limit_violations": [
+  [
+   "it1",
+   271,
+   250
+  ],
+  [
+   "it2",
+   266,
+   250
+  ],
+  [
+   "it3",
+   267,
+   250
+  ],
+  [
+   "it4",
+   257,
+   250
+  ]
+ ]
+}

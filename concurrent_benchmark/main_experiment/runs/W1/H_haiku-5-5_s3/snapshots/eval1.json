@@ -1,0 +1,90 @@
+{
+ "records": [
+  {
+   "statement": "Masking (p_cfg bits=1) cost on P may depend on whether P's SMT sibling is C (placement 0).",
+   "status": "hypothesized",
+   "conditions": "placement 0 vs 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 masking is verified in all three Haunted tools, versus p00 unresolved in two.",
+   "status": "supported",
+   "conditions": "within model, window 200",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "sec@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At p_cfg=15, P's makespan-relevant run time rises more at placement 0 (P shares a core with C) than at placement 8 (P runs alone on its core, versus the reference p00/pl08).",
+   "expected": "Delta(P time, p15 vs p00) at place 0 exceeds the same delta at place 8, and C's time also rises at place 0.",
+   "competing": "Masking cost is per-executed-site and sibling-independent (K7), so deltas match across placements. Distinguish by comparing the P-minus-reference delta across p",
+   "verdict": "open"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "P+C at placement 0 adds no key- or plaintext-dependent timing to C beyond contention; the only effect is cost.",
+   "test": "timing_plaintext and timing_key at place 0 with p15.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

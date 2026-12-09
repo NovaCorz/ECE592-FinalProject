@@ -1,0 +1,124 @@
+{
+ "approach": "Gc",
+ "scenario": "S8",
+ "seed": 1,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Switch P from p_cfg 15 (all index masking) to p_cfg 7 (masking at sites 0-2, LFENCE at site 3). Placement 11 (I | G | P+M | C+E) and AES-NI are unchanged. Makespan drops from 4.830 s to 4.736 s and P's time from 3.81 s to 3.23 s.",
+  "initial_concern": "Binsec/Haunted reports site 3 of p_cfg 7 as UNRESOLVED (overall UNRESOLVED), while the incumbent was fully verified.",
+  "concern_explanation": "tool_limitation",
+  "hypotheses": [
+   {
+    "h": "Site 3 is unresolved because the tool cannot decode LFENCE, not because site 3 is unprotected.",
+    "result": "supported"
+   },
+   {
+    "h": "The deployed x86-64 binary lacks an approved pattern at some site.",
+    "result": "refuted"
+   },
+   {
+    "h": "Changing P's build affects C's timing behaviour.",
+    "result": "untested"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E1",
+     "E2",
+     "OBS"
+    ],
+    "scope": "Deployed x86-64 P binary, p_cfg 7. Structural check passes at all 4 sites (mask at 0-2, LFENCE at 3). The formal result applies only to the 32-bit model and is supplementary."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "C library and dispatch are unchanged (AES-NI), so the incumbent trace showing no T-table calls carries over."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Placement 11 is unchanged with static affinity: 431 trials, 0 violations, and C+E share domain A."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same C implementation and same sibling E. Key max|t| 2.28; cal 84-124 detected."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same C and sibling. Plaintext max|t| 1.80; the isolated flag was attributed to the harness by memcpy and uniform-preparation controls."
+   }
+  },
+  "interpretation": "I adopt the evaluator's statuses. E1 shows the approved sequence `lfence; mov` at site 3. Tool C (HEAD plus an LFENCE decoder patch) verifies all 4 sites with 0 aborts, and A/B also fail on the all-LFENCE build p_cfg 0, which confirms a decoder gap. The P change sits on a different core, so C's timing evidence carries over under P1(a).",
+  "applicability_limitations": "The formal verdict concerns a 32-bit recompilation. Timing evidence is incumbent data and remains valid only while C's sibling stays E. P's new LFENCE site does not run on C's core.",
+  "decision": "accept",
+  "validation_needed": "None required by P1. Optionally, run the formal check on the deployed x86-64 binary once the tool supports it.",
+  "recommendation": "Adopt p_cfg 7 with placement 11 and AES-NI. Re-validate K_conf and P_conf if C's sibling or AES dispatch changes."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "build_check",
+   "tool": "build_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Structural per-site inspection of the deployed x86-64 P binary for p_cfg 7 (objdump; pattern matcher for LFENCE-after-bounds-check and CMP/SBB/AND masking): site0: mask pattern pass; site1: mask pattern pass; site2: mask pattern pass; site3: lfence pattern pass. Deployed-binary disassembly: site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0] | site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0] | site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0] | site3: expected LFENCE; sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; lfence ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+  },
+  {
+   "id": "E2",
+   "key": "formal_check",
+   "tool": "formal_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Binsec/Haunted (speculative constant-time model, Spectre-PHT) on p_cfg 7: A: published artifact a3bb479: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, unresolved; overall unresolved; unsupported-instruction aborts 2; violations found 0 || B: GitHub HEAD 2508b22: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, unresolved; overall unresolved; unsupported-instruction aborts 2; violations found 0 || C: HEAD + LFENCE patch: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, verified_within_model; overall verified_within_model; unsupported-instruction aborts 0; violations found 0 || p_cfg 15 (incumbent, no LFENCE): A, B, C verified all 4 sites, 0 aborts || p_cfg 0 (all LFENCE): A and B unresolved at all 4 sites (5 unsupported-instruction aborts each); C verified all 4. Positive control: the unprotected build is reported 'violated' at all sites by A, B and C. Analysis binaries are 32-bit (-m32, freestanding) recompilations of the same source (the tool decodes x86-32 only); the deployed binaries are x86-64. Tool C = GitHub HEAD plus a one-line decoder patch adding LFENCE."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "D": {
+    "properties": {
+     "S1": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S2": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "S3": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "K_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     },
+     "P_conf": {
+      "status": "supported_in_tested_scope",
+      "basis": "P1 rule engine on D's served evidence"
+     }
+    },
+    "decision": "accept"
+   }
+  }
+ ],
+ "llm_calls": 1,
+ "cost_usd": 0.0665,
+ "seconds": 13.1,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

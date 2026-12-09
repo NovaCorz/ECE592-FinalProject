@@ -1,0 +1,32 @@
+job=2126885 host=n0399 model name	: AMD EPYC 9654 96-Core Processor
+Cpus_allowed_list:	128-151,184-191
+0-7 104-111 112-119 120-127 128-135 136-143 144-151 152-159 160-167 16-23 168-175 176-183 184-191 24-31 32-39 40-47 48-55 56-63 64-71 72-79 80-87 8-15 88-95 96-103 
+index0 level=1 size=32K shared=0
+index1 level=1 size=32K shared=0
+index2 level=2 size=1024K shared=0
+index3 level=3 size=32768K shared=0-7
+ 21:27:35 up 16 days, 11:48,  0 users,  load average: 162.04, 160.09, 154.01
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2126885
+    Job name          : xl_probe_l3
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T21:27:08
+    Started           : 2026-11-27T21:27:35
+    Wait time         : 27 sec
+    Elapsed (wall)    : 00:00:09
+    Nodes             : 1 (n0399)
+    CPUs allocated    : 32
+    Tasks             : 1
+    CPU time (total)  : 0.76 sec  (user 0.13, sys 0.65)
+    CPU efficiency    : 0.3%
+    Memory in use     : 12.24 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 4G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2126885
+------------------------------------------------------------

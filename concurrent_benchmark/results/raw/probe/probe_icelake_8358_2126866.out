@@ -1,0 +1,65 @@
+job=2126866 constraint=icelake_8358 host=c059n01 date=2026-11-27T21:21:36-05:00
+model name	: Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+5.14.0-611.5.1.el9_7.x86_64
+smt/active=0 smt/control=notsupported
+ ht 
+CPU(s):                                  64
+On-line CPU(s) list:                     0-63
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               2
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-31
+NUMA node1 CPU(s):                       32-63
+allowed: Cpus_allowed_list:	52-55
+cpu0 siblings=0
+cpu1 siblings=1
+cpu2 siblings=2
+cpu3 siblings=3
+paranoid=2
+225515,,cycles:u,1328238,100.00,,
+233256,,instructions:u,1328238,100.00,1.03,insn per cycle
+333,,cache-misses:u,1328238,100.00,,
+2618,,branch-misses:u,1328238,100.00,,
+--- vulnerabilities
+ Automatic IBRS; IBPB: conditional; PBRSB-eIBRS: SW sequence; BHI: SW loop, KVM: SW loop
+return thunks
+itlb_multihit:Not affected
+mmio_stale_data:Mitigation: Clear CPU buffers; SMT disabled
+mds:Not affected
+reg_file_data_sampling:Not affected
+tsa:Not affected
+l1tf:Not affected
+spec_store_bypass:Mitigation: Speculative Store Bypass disabled via prctl
+tsx_async_abort:Not affected
+swapgs barriers and __user pointer sanitization
+gather_data_sampling:Mitigation: Microcode
+retbleed:Not affected
+spec_rstack_overflow:Not affected
+srbds:Not affected
+meltdown:Not affected
+gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2126866
+    Job name          : xl_probe
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T21:21:26
+    Started           : 2026-11-27T21:21:35
+    Wait time         : 9 sec
+    Elapsed (wall)    : 00:00:10
+    Nodes             : 1 (c059n01)
+    CPUs allocated    : 4
+    Tasks             : 1
+    CPU time (total)  : 0.21 sec  (user 0.06, sys 0.17)
+    CPU efficiency    : 0.5%
+    Memory in use     : 5.47 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 1G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2126866
+------------------------------------------------------------

@@ -1,0 +1,241 @@
+{
+ "records": [
+  {
+   "statement": "Index masking at all P sites raises P's time more when P shares a core with C than when P runs alone (placement-dependent cost)",
+   "status": "hypothesized",
+   "conditions": "p_cfg=15; placements 0 vs 8",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Placement 8 P-time at p_cfg=15 is needed to compare with placement 0 at the same p_cfg",
+   "status": "hypothesized",
+   "conditions": "p_cfg=15; placements 0 vs 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p_cfg=0, the LFENCE cost of P differs between pl00 (sibling C) and pl08 (P alone)",
+   "status": "hypothesized",
+   "conditions": "p_cfg=0; placements 0 vs 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Masking-only (p15) P time is below LFENCE-only (p0) P time on both pl00 and pl08; gap is 0.24 s on pl00 vs 0.52 s on pl08 at p15",
+   "status": "supported",
+   "conditions": "placements 0 and 8",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At p_cfg=5, P's placement gap (pl00 minus pl08) is measurable and sits inside the p0/p15 gap range",
+   "status": "hypothesized",
+   "conditions": "p_cfg=5; placements 0 vs 8",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "P time at p_cfg=10 on pl00 is dominated by LFENCE at hot site 0, so it sits nearer the p0 value than the p15 value",
+   "status": "hypothesized",
+   "conditions": "p_cfg=10; placement 0",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At p_cfg=10, the P-time placement gap (pl00 minus pl08) is positive and sits between the p5 and p15 gaps",
+   "status": "hypothesized",
+   "conditions": "p_cfg=10; placements 0 vs 8",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [
+  "R5 -> supported ev [\"#4\",\"#5\",\"#1\",\"#2\"] (perf@it6)",
+  "R6 -> supported ev [\"#6\",\"#3\",\"#1\"] (perf@it7)",
+  "R7 -> contradicted ev [\"#6\",\"#7\"] (perf@it8)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At p_cfg=15 (masking at all 4 sites), P's per-job time rises more on placement 0 (P+C share a core) than on placement 8 (P alone), because masking uops compete for ports with the sibling.",
+   "expected": "P time increase over p_cfg=0 is larger on pl00 than on pl08 (both with P's own time from the 'P' column).",
+   "competing": "Masking cost is own-thread only (K7), so the increase is equal on both placements. Distinguish by comparing the delta in P's time across placements, not makespa",
+   "verdict": "inconclusive",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "Masking (p15) lowers P in both placements (pl00 2.98 vs p0 6.66; pl08 2.46 vs 6.42). The 'rise' is not measured against a masking baseline, so the placement-dependent masking cost is untested.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p_cfg=15, P's time on pl08 (P alone on its core) is higher than on pl00, the reverse of the naive expectation.",
+   "expected": "P(p15/pl08) > P(p15/pl00)=2.98 s, or a placement gap that differs from the p00 gap.",
+   "competing": "P's time is set by the p_cfg difference alone, not the sibling. Distinguish by comparing the pl00 vs pl08 gap at p00 and p15.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At p15, P on pl08 (2.46 s) is lower than on pl00 (2.98 s), the reverse of H2's prediction.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At p_cfg=0 (LFENCE at all sites), P's time on pl00 (P+C sharing a core) exceeds P's time on pl08 (6.42 s, #0).",
+   "expected": "P(p0/pl00) > 6.42 s by a margin larger than the 0.2-1% noise.",
+   "competing": "Any gap comes from C's frequency or memory load, not the fence. Distinguish by whether the pl00-vs-pl08 gap is similar at p0 and p15.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#0"
+   ],
+   "reason": "At p0, P on pl00 (6.66 s) exceeds pl08 (6.42 s) by 0.24 s (~3.7%), above the 0.2-1% noise.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At p_cfg=5 (masking at sites 0 and 2, LFENCE at 1 and 3) on pl08, P's time falls between the p0 and p15 values.",
+   "expected": "P(p5/pl08) lies between 2.46 s and 6.42 s, closer to the hot-site mix.",
+   "competing": "Non-additive per-site costs make P(p5) fall outside the interval. Distinguish by checking whether it lies within the linear interpolation.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2",
+    "#0"
+   ],
+   "reason": "p5/pl08 P=3.97 s lies between p15/pl08 (2.46 s) and p0/pl08 (6.42 s), about 62% of the way from p15 toward p0.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At p_cfg=5 on pl00 (P+C share a core), P's time exceeds p5/pl08 (3.97 s, #4) by more than 0.2-1% noise.",
+   "expected": "P(p5/pl00) > 3.97 s, with the pl00-minus-pl08 gap at p5 falling between the p15 gap (+0.52 s, #1 vs #2) and the p0 gap (+0.24 s, #3 vs #0).",
+   "competing": "Interpolation is nonlinear and the placement gap is noise or a site-specific effect. A gap near zero or outside the p0/p15 range would support this; a gap insid",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#4",
+    "#1",
+    "#2",
+    "#3",
+    "#0"
+   ],
+   "reason": "p5 pl00-minus-pl08 gap is 4.23-3.97=+0.26 s, inside the p0 gap (+0.24 s) to p15 gap (+0.52 s) range; pl00 P time exceeds pl08 by more than noise.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At p_cfg=10 (LFENCE at hot sites 0 and 2, masking at sites 1 and 3) on pl00, P's time is closer to the p0 value (6.66 s, #3) than to the p15 value (2.98 s, #1), because the hot-site LFENCE cost dominates.",
+   "expected": "P(p10/pl00) > 4.23 s (#5), and above the midpoint of 2.98 and 6.66 s.",
+   "competing": "Sibling port contention from cold-site masking dominates instead, giving a time near p5. Distinguish by whether P(p10/pl00) is above or below about 4.8 s.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#5",
+    "#1",
+    "#3"
+   ],
+   "reason": "P(p10/pl00)=5.54 s exceeds #5's 4.23 s and the 4.82 s midpoint of #1 (2.98) and #3 (6.66), so p10 sits nearer the LFENCE-heavy value.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At p_cfg=10, P(p10/pl00) - P(p10/pl08) > 0, with the gap between the p5 gap (+0.26 s) and the p15 gap (+0.52 s).",
+   "expected": "P(p10/pl08) is below 5.54 s (#6) by more than 0.2-1% noise, and the gap falls in roughly 0.26-0.52 s.",
+   "competing": "The gap is noise or is dominated by site-0 LFENCE, which is the same on both placements. A near-zero gap would support the competing reading.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#7"
+   ],
+   "reason": "P(p10/pl00)-P(p10/pl08) = 5.54-5.32 = +0.22 s, below the expected 0.26-0.52 s band; p10 gap lies under the p5 gap.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At p_cfg=7 (masking at sites 0,1,2; LFENCE only at rare site 3) on pl00, P's time is closer to the p15 value (2.98 s, #1) than to the p5 value (4.23 s, #5).",
+   "expected": "P(p7/pl00) < 3.6 s, i.e. nearer 2.98 s than 4.23 s.",
+   "competing": "Site-3 LFENCE cost is nonlinear under SMT contention, keeping P near 4+ s; a value near 4 s would support this over site-frequency additivity.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

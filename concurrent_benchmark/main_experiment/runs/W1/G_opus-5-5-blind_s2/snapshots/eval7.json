@@ -1,0 +1,213 @@
+{
+ "records": [
+  {
+   "statement": "In #0 (p00/pl08), P is the slowest job and sets the makespan",
+   "status": "supported",
+   "conditions": "p00, pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "With p15 in pl08, E sets the makespan (5.65 s) and P takes 2.43 s",
+   "status": "supported",
+   "conditions": "p15, pl08",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "In pl07 with p15, G (I+G pair) sets the makespan at 4.92 s, and E and M are no longer bottlenecks.",
+   "status": "supported",
+   "conditions": "p15, pl07",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "In pl07 with p07, G sets the makespan (4.83 s) and P is 2.36 s",
+   "status": "supported",
+   "conditions": "p07, pl07",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "In pl10 with p07, E (sharing a core with P) sets the makespan at 5.04 s; I and G are faster than when paired",
+   "status": "supported",
+   "conditions": "p07, pl10",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "In pl10, moving sites 2 and 3 from masking to LFENCE (p03 vs p07) raised P from 3.23 to 4.34 s and E from 5.04 to 5.21 s",
+   "status": "supported",
+   "conditions": "pl10, p03 vs p07",
+   "evidence": [
+    "#5",
+    "#4"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "In pl11 with p07, M (paired with P) sets the makespan at 4.736 s. G=3.90, I=3.59, E=4.27.",
+   "status": "supported",
+   "conditions": "p07, pl11",
+   "evidence": [
+    "#6"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [
+  "K70 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "K62 -> supported ev [\"#4\",\"#3\"] (perf@it5)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the makespan bottleneck in #0 (P=6.35) because LFENCE serializes the hot site 0. Switching every site to masking (p_cfg 15) on the same placement cuts P's runtime a lot.",
+   "expected": "P drops well below 5.7 s, and makespan becomes about max(E=5.70, M=5.22), near 5.7 s",
+   "competing": "P is bound by L1 lookup latency, not by LFENCE. If so, P stays above 6 s even with masking.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "In #1, switching to p15 cut P from 6.35 s to 2.43 s. The makespan fell from 6.353 s to 5.659 s and now matches E at 5.65 s.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "E is the bottleneck in #1 because it shares a core with M. In pl07, E has a core to itself and M shares one with the short C job (0.76 s). This should lower the makespan.",
+   "expected": "E drops below 5.3 s and M stays at or below 5.2 s, so the makespan is about 5.2-5.3 s",
+   "competing": "E may be slow mainly because the shared package frequency drops, not because of SMT sharing. If so, E stays near 5.65 s in pl07.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E fell to 3.85 s and M to 4.33 s. Makespan fell from 5.659 to 4.930 s, even lower than the 5.2-5.3 s expected. G (4.92 s) now sets the makespan.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: In pl07, p07 (LFENCE only at site 3, the least frequent site) leaves the makespan within noise of #2, because P stays well below G's 4.92 s.",
+   "expected": "P is about 2.5-3.0 s and makespan is about 4.93 s (\u00b11%).",
+   "competing": "If package frequency or shared L3 effects tie P's mitigation to the other jobs, G or I would change by more than 1%. A shift beyond noise in jobs other than P w",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "P=2.36 s and makespan 4.837 s, below #2 (4.930 s); G stayed the bottleneck.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "In pl10, I and G no longer share a core, so G drops and the makespan falls below 4.8 s. With p07, P is light enough that E sharing a core with it is not the bottleneck.",
+   "expected": "G and I are under 4.3 s, E is under 4.5 s, and the makespan is under 4.6 s",
+   "competing": "If E sharing a core with P makes E slower than in pl07, then E sets the makespan. E above 4.8 s would show this.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "G=4.12 and I=3.63 dropped, but E=5.04 (sharing a core with P) set a 5.044 s makespan, above the 4.6 s target.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "In pl10, LFENCE at sites 2 and 3 (p03) slows P's uop issue, so E gets more issue slots and the makespan drops.",
+   "expected": "E <4.9 s, P <4.0 s, makespan <5.0 s",
+   "competing": "E's slowdown does not depend on P's mix; E stays at 5.04 \u00b11%.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "With p03, E took 5.21 s (vs 5.04 s with p07), P took 4.34 s and makespan was 5.22 s. All three missed their predicted values. More LFENCE made P slower, which also stretched E, its SMT sibling.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "In pl11 with p07, I and G each have a core to themselves (as in #4), and E shares a core only with C, which runs for about 1.3 s. M pairs with P, which is light with masking at sites 0-2. So the makespan should fall belo",
+   "expected": "G \u2264 4.2 s, I \u2264 3.7 s, E \u2264 4.0 s, M \u2264 4.6 s, makespan < 4.75 s",
+   "competing": "Sharing a core with P slows M by more than unpairing saves, because masking adds ALU uops and P competes for L1/L2. If true, M exceeds 4.84 s while G stays near",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6",
+    "#4"
+   ],
+   "reason": "Makespan was 4.736 s, under the 4.75 s target, and G=3.90 and I=3.59 matched. But E=4.27 was above the 4.0 s prediction and M=4.72 was above 4.6 s, so part of the reasoning was wrong.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "In pl11, M is slow mainly because it streams from memory, not because P's issue pattern competes with it. Masking site 3 too (p15) changes the makespan by less than 1%.",
+   "expected": "M is about 4.7 s, P is about 2.4-3.3 s, makespan is about 4.74 s \u00b11%",
+   "competing": "P's extra masking uops may compete with M for ports. That would show as M above 4.8 s. If M falls instead, P's LFENCE at site 3 was holding M back.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#7"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

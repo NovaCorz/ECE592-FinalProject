@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "In #0 (p00/pl08), P is the slowest job and sets the makespan",
+   "status": "supported",
+   "conditions": "p00, pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the makespan bottleneck in #0 (P=6.35) because LFENCE serializes the hot site 0. Switching every site to masking (p_cfg 15) on the same placement cuts P's runtime a lot.",
+   "expected": "P drops well below 5.7 s, and makespan becomes about max(E=5.70, M=5.22), near 5.7 s",
+   "competing": "P is bound by L1 lookup latency, not by LFENCE. If so, P stays above 6 s even with masking.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,169 @@
+{
+ "records": [
+  {
+   "statement": "placement 9 isolates I and G from E+M and P+C, which may shorten makespan versus reference placement 8",
+   "status": "hypothesized",
+   "conditions": "pl09, p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "C per-call time depends on plaintext class in the idle-machine dudect run (|t| 33-40).",
+   "status": "supported",
+   "conditions": "64 B, default input prep, C alone; artifact not yet excluded",
+   "evidence": [
+    "O0"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Within pl09, p_cfg=0 vs pl08 p_cfg=0: makespan is roughly equal (-0.07 s), but P is slower (+0.21 s) when it shares a core with C.",
+   "status": "hypothesized",
+   "conditions": "pl09 vs pl08, p_cfg=0, perf only",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "O0 plaintext class difference is an input-preparation/harness artifact (default prep), not gcm() leakage",
+   "status": "supported",
+   "conditions": "default prep, 64 B and 16 KiB, idle",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  }
+ ],
+ "record_updates": [
+  "R2 -> unresolved ev [\"E1\"] (sec@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C on one core, E+M on another, I and G alone), p_cfg=0 gives a lower makespan than reference #0 (6.947 s).",
+   "expected": "ms < 6.947 and P time below 6.42 s, since I and G no longer share a core with E or M.",
+   "competing": "Makespan is set by E+M sharing a core, so placement 9 gains nothing. A makespan near 6.9 s with E time unchanged would support this.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Makespan fell 6.947 to 6.877 s (about 1%, near the noise band), which is consistent with the first clause. P rose from 6.42 to 6.63 s, which contradicts the second clause, so the expectation is only p",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "The O0 plaintext signal is a harness or input-preparation artifact, not a gcm() leak.",
+   "test": "harness_variants: memcpy and alternative input prep should show no class difference.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy default prep |t|=1312.9 with no AES; ustore prep gives |t|<=2.8.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "P+C co-location in pl09 adds timing noise or shifts C's class distribution.",
+   "test": "timing_plaintext at place 9 compared against O0 idle.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl09, p_cfg=15 (masking at all sites) gives a higher P time than p_cfg=0, because the 3 extra ALU uops per site compete with C's AES-NI ports on the shared core.",
+   "expected": "P time at pl09 p15 exceeds pl09 p0 (6.63 s) by a measurable margin, and makespan changes less than P does.",
+   "competing": "LFENCE serialization dominates at the hot site 0, so p15 is faster. Distinguish by the sign of the P-time difference and by comparing with pl08 p15, where P has",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Masking on the shared P+C core changes C's timing distribution at pl09 but not its plaintext-class dependence.",
+   "test": "timing_negative_control at place 9 for the false-positive baseline.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=9: W1 batch pl9 p7 30M |t| 2.0,1.7,3.4,2.0,3.9 slow f/r 102.3/102.1,100.2/100.2,90.7/90.6,99.5/99.5,91.4/91.3 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W2 batch pl9: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_negative_control place=9: idle 30M |t| 1.3,2.1,2.1 slow f/r 0.9/0.9,0.7/0.7,1.0/0.9 | W1 batch pl9: unavailable: no measurement in this placement | W2 batch pl9: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "O0"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [
+  {
+   "by": "sec",
+   "step": "it2",
+   "assumption": "O0 plaintext |t| 33-40 reflects gcm() plaintext dependence",
+   "resolving_evidence": "E1 memcpy default prep |t|=1312.9; ustore prep |t|<=2.8; E-timing_negative_control place 9",
+   "state": "open"
+  }
+ ],
+ "blocked": {
+  "1": "P_conf violation [\"O0\"]"
+ }
+}

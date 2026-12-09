@@ -1,0 +1,170 @@
+{
+ "gcc13_L1_cfg00": {
+  "kind": "lfence",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "1": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "2": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "3": {
+    "ok": true,
+    "detail": "pass"
+   }
+  },
+  "run_workload": {
+   "lfence": 0,
+   "cmov": 0,
+   "or_rsp": 0,
+   "instructions": 58
+  }
+ },
+ "gcc13_L1_cfg15": {
+  "kind": "mask",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "1": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "2": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "3": {
+    "ok": true,
+    "detail": "pass"
+   }
+  },
+  "run_workload": {
+   "lfence": 0,
+   "cmov": 0,
+   "or_rsp": 0,
+   "instructions": 58
+  }
+ },
+ "icx_lfence": {
+  "kind": "lfence",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "1": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "2": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "3": {
+    "ok": true,
+    "detail": "pass"
+   }
+  },
+  "run_workload": {
+   "lfence": 0,
+   "cmov": 0,
+   "or_rsp": 0,
+   "instructions": 63
+  }
+ },
+ "icx_mask": {
+  "kind": "mask",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "1": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "2": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "3": {
+    "ok": true,
+    "detail": "pass"
+   }
+  },
+  "run_workload": {
+   "lfence": 0,
+   "cmov": 0,
+   "or_rsp": 0,
+   "instructions": 63
+  }
+ },
+ "icx_slh": {
+  "kind": "slh",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "cmov-on-edge=True value-hardened=True address-hardened=False state-merged-into-rsp=True"
+   },
+   "1": {
+    "ok": true,
+    "detail": "cmov-on-edge=True value-hardened=True address-hardened=False state-merged-into-rsp=True"
+   },
+   "2": {
+    "ok": true,
+    "detail": "cmov-on-edge=True value-hardened=True address-hardened=False state-merged-into-rsp=True"
+   },
+   "3": {
+    "ok": true,
+    "detail": "cmov-on-edge=True value-hardened=True address-hardened=False state-merged-into-rsp=True"
+   }
+  },
+  "run_workload": {
+   "lfence": 0,
+   "cmov": 14,
+   "or_rsp": 5,
+   "instructions": 115
+  }
+ },
+ "icx_slhlf": {
+  "kind": "slhlf",
+  "all_sites_ok": true,
+  "sites": {
+   "0": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "1": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "2": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "3": {
+    "ok": true,
+    "detail": "pass"
+   }
+  },
+  "run_workload": {
+   "lfence": 10,
+   "cmov": 0,
+   "or_rsp": 0,
+   "instructions": 68
+  }
+ }
+}

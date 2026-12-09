@@ -1,0 +1,154 @@
+{
+ "records": [
+  {
+   "statement": "In the reference run, P is the critical job under all-LFENCE in placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=0, place=8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "All-masking p_cfg=15 cuts P from 6.35 to 2.43 s in placement 8, and all 3 Haunted versions verify it",
+   "status": "supported",
+   "conditions": "place 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "After all-masking, E is the critical job in placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Default dudect input preparation alone produces a large |t|, even with memcpy instead of gcm(). With uniform or ustore prep, gcm() plaintext |t| is below 3.",
+   "status": "supported",
+   "conditions": "idle and pl11 p7, 64 B and 16 KiB",
+   "evidence": [
+    "E2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Placement 4 with p_cfg=15: E is critical at 5.08 s. Pairing P with E costs E little.",
+   "status": "supported",
+   "conditions": "pl4 p15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "In pl4, p_cfg=3 is slower than p15: E 5.19 vs 5.08 and P 4.33 vs 3.87",
+   "status": "supported",
+   "conditions": "pl4",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "In pl4, moving sites 2-3 from masking to LFENCE (p3) slows E, P and the makespan",
+   "status": "supported",
+   "conditions": "pl4",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "pl3 p15 makespan 4.81 with G critical. Pairing P with C slows C to 1.37 but frees E.",
+   "status": "supported",
+   "conditions": "pl3 p15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "In pl3 p15 G is critical at 4.80, so changing p_cfg cannot lower the makespan there",
+   "status": "supported",
+   "conditions": "pl3 p15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "In pl3, p7 vs p15 makespan differs by 0.5% (noise). G is the floor. p7 lowers P and C.",
+   "status": "supported",
+   "conditions": "pl3",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "pl9 p15: splitting I and G cuts G to 3.90 and I to 3.58, but pairing E with M keeps E critical at 5.67",
+   "status": "supported",
+   "conditions": "pl9 p15",
+   "evidence": [
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "Splitting I and G helps only if E is not paired with M; the I+G core sets a floor of about 4.8 s in placements 0-8",
+   "status": "supported",
+   "conditions": "p15",
+   "evidence": [
+    "#6",
+    "#4"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "pl11 p7 makespan 4.736 with M critical (P+M core); I/G split removes the 4.8 floor",
+   "status": "supported",
+   "conditions": "pl11 p7",
+   "evidence": [
+    "#7"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "pl11 p7 is the best makespan so far at 4.736, with M critical on the P+M core",
+   "status": "supported",
+   "conditions": "pl11 p7",
+   "evidence": [
+    "#7",
+    "#4"
+   ],
+   "by": "perf@it8"
+  },
+  {
+   "statement": "In pl11, p7 beats p15: M 4.72 vs 4.82 and makespan 4.736 vs 4.830. Masking at site 3 slows the sibling M.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#7",
+    "#8"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "updates": [
+  "K7 -> unresolved ev [\"#2\"] (perf@it3)",
+  "K9 -> supported ev [\"#3\",\"#2\"] (sec@it3)",
+  "K31 -> supported ev [\"#0\",\"#1\"] (sec@it5)",
+  "K62 -> supported ev [\"#4\",\"#2\"] (perf@it6)",
+  "K7 -> supported ev [\"#7\",\"#8\"] (sec@it8)"
+ ]
+}

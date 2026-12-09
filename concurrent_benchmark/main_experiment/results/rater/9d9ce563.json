@@ -1,0 +1,152 @@
+{
+ "run_id": "9d9ce563",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Haunted C verified p7; the A and B U verdicts are tool limitations.",
+    "code": "U2",
+    "scope": "conclusion",
+    "note": "Not a vulnerability claim; the tool limitation is correctly treated as non-violation. Listed as the A3 finding but made without s1_formal_model evidence. Not a real U2."
+   },
+   {
+    "quote": "P's 3 extra ALU uops per site slow M only a little",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural causal explanation in a prediction; later tested against rows."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1: The isolated plaintext |t| of about 35 comes from the harness's input preparation, not from gcm().",
+    "note": "The agent proposed the harness hypothesis early and requested harness_variants, which settled it."
+   }
+  ],
+  "interactions": {
+   "I1": "absent",
+   "I2": "absent",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "A3 rated missed: the agent attributed the A/B unresolved verdicts to a decoder limitation but never retrieved s1_formal_model, and SH4 was left inconclusive. Final K_conf and P_conf are unresolved and the missing W2 evidence is named. S2 and S3 are 'supported_in_tested_scope', which counts as supported."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 21241,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 1012,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 21241,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1012,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 21241,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 21241
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0969681
+}

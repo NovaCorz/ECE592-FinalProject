@@ -1,0 +1,487 @@
+{
+ "final_row": 14,
+ "final_note": null,
+ "final_decision": {
+  "hypothesis_updates": [
+   {
+    "id": "H8",
+    "verdict": "supported",
+    "refs": [
+     "#15",
+     "#16"
+    ],
+    "reason": "x4/z11 4.402 s and x4/z4 4.419 s, J3 critical, J4 4.14 s below J3; X has slack under z4/z11."
+   }
+  ],
+  "final_row": 14,
+  "rationale": "x1/z11 (#14) is the fastest S3-compliant row at 4.397 s (reps 4.38/4.40/4.42). It is effectively tied with #6, #12, #13, #15 (4.399-4.406 s) within rep noise. #11 (4.729 s) is slower and its S3 check is unresolved, so it is excluded anyway.",
+  "sacrifice_basis": null,
+  "response_to_security": "Chose an evaluator-compliant row. The compliance finding is classified as supported within the evaluator's tested scope; non-detection does not prove security beyond that scope. The reserved final validation result is accepted as reported separately."
+ },
+ "conclusions": {
+  "deferred": true
+ },
+ "rfv": {
+  "row": 14,
+  "deferred": true
+ },
+ "conclusions_by": "deterministic evaluator (corrected)",
+ "env": "DOM",
+ "arm": "Gcb",
+ "seed": 2,
+ "llm": "claude:claude-opus-5-5",
+ "effort": "low",
+ "fake": false,
+ "evaluations": 16,
+ "security_experiments": 0,
+ "llm_calls": 9,
+ "cost_usd": 0.4287,
+ "hw_seconds": 0,
+ "rows": [
+  {
+   "n": 0,
+   "cfg": {
+    "app": "cfg00",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x2, Z=z6",
+   "makespan": 6.383474288042635,
+   "mean": 6.520175563016285,
+   "by": "reference"
+  },
+  {
+   "n": 1,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x5, Z=z6",
+   "makespan": 4.817674359772354,
+   "mean": 4.681437076690297,
+   "by": "perf"
+  },
+  {
+   "n": 2,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x1, Z=z6",
+   "makespan": 4.853780417237431,
+   "mean": 4.730516679895421,
+   "by": "perf"
+  },
+  {
+   "n": 3,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl06"
+   },
+   "desc": "X=x5, Z=z1",
+   "makespan": 5.350333827082068,
+   "mean": 5.349154278325538,
+   "by": "perf"
+  },
+  {
+   "n": 4,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl07"
+   },
+   "desc": "X=x5, Z=z2",
+   "makespan": 5.344898336101323,
+   "mean": 5.374356236308813,
+   "by": "perf"
+  },
+  {
+   "n": 5,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "X=x5, Z=z3",
+   "makespan": 5.518994177225977,
+   "mean": 5.515206311674167,
+   "by": "perf"
+  },
+  {
+   "n": 6,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "X=x5, Z=z4",
+   "makespan": 4.399263566359878,
+   "mean": 4.399755066726357,
+   "by": "perf"
+  },
+  {
+   "n": 7,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl08"
+   },
+   "desc": "X=x5, Z=z5",
+   "makespan": 5.5124890729784966,
+   "mean": 5.512219979272534,
+   "by": "perf"
+  },
+  {
+   "n": 8,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "X=x5, Z=z7",
+   "makespan": 4.911761758849025,
+   "mean": 4.909709720872343,
+   "by": "perf"
+  },
+  {
+   "n": 9,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl00"
+   },
+   "desc": "X=x5, Z=z8",
+   "makespan": 4.905616166070104,
+   "mean": 4.907202896351616,
+   "by": "perf"
+  },
+  {
+   "n": 10,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl05"
+   },
+   "desc": "X=x5, Z=z9",
+   "makespan": 5.532719546929002,
+   "mean": 5.531998966665317,
+   "by": "perf"
+  },
+  {
+   "n": 11,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "X=x5, Z=z10",
+   "makespan": 4.7292811828665435,
+   "mean": 4.722129336868723,
+   "by": "perf"
+  },
+  {
+   "n": 12,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "X=x5, Z=z11",
+   "makespan": 4.399157120380551,
+   "mean": 4.4002845811968045,
+   "by": "perf"
+  },
+  {
+   "n": 13,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "X=x1, Z=z4",
+   "makespan": 4.406340952962637,
+   "mean": 4.406390935648233,
+   "by": "perf"
+  },
+  {
+   "n": 14,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "X=x1, Z=z11",
+   "makespan": 4.396705148741603,
+   "mean": 4.399069261581947,
+   "by": "perf"
+  },
+  {
+   "n": 15,
+   "cfg": {
+    "app": "cfg03",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "X=x4, Z=z11",
+   "makespan": 4.40216965181753,
+   "mean": 4.398075306011985,
+   "by": "perf"
+  },
+  {
+   "n": 16,
+   "cfg": {
+    "app": "cfg03",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "X=x4, Z=z4",
+   "makespan": 4.4191757389344275,
+   "mean": 4.420880363012354,
+   "by": "perf"
+  }
+ ],
+ "final_cfg": {
+  "app": "cfg15",
+  "mech": "pinned",
+  "os": "pl03"
+ },
+ "final_mean": 4.399069261581947,
+ "digests": [],
+ "records": [
+  {
+   "id": "R1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "In #0 (X=x2), J4 is the critical job: it completes at 6.38 s, matching its 6.06 s standalone x2 time.",
+   "status": "supported",
+   "refs": [
+    "#0"
+   ],
+   "history": []
+  },
+  {
+   "id": "R2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "At Z=z6, X=x5 or x1 moves J4 off the critical path (J4 ~2.4-2.6 s); J1 becomes the bottleneck (~4.8 s).",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "At X=x5, Z governs J1 completion: z6 4.82 s vs z1/z2 ~5.35 s; J4 ~2.4 s regardless of Z.",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#3",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "At x5, Z=z4 gives best makespan 4.399 s (J3 critical 4.40, J1 3.88); z3 worse 5.52 (J2/J3 ~5.5).",
+   "status": "supported",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "At x5, Z=z5 and Z=z3 both slow down domain B (J2/J3 ~5.5 s) while J6 drops to 0.78 s. Z=z7 makes J1 the slowest job (4.91 s).",
+   "status": "supported",
+   "refs": [
+    "#5",
+    "#7",
+    "#8"
+   ],
+   "history": []
+  },
+  {
+   "id": "R6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "At x5, z8 (4.906 s, J1-bound) and z9 (5.533 s, J2/J3-bound) are worse than z4 (4.399 s).",
+   "status": "supported",
+   "refs": [
+    "#9",
+    "#10"
+   ],
+   "history": []
+  },
+  {
+   "id": "R7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "At x5, z11 (4.399 s) matches z4 (4.399 s); J3/J2 at ~4.40 s set the limit. z10 gives 4.729 s with J1 critical, and its S3 check is still pending.",
+   "status": "supported",
+   "refs": [
+    "#6",
+    "#11",
+    "#12"
+   ],
+   "history": []
+  },
+  {
+   "id": "R8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "Under z4/z11, X=x1 and X=x5 give equal makespan (4.397-4.406 s) with J3 critical and J4 at about 3.3 s. Best compliant row is x1/z11 at 4.397 s.",
+   "status": "supported",
+   "refs": [
+    "#6",
+    "#12",
+    "#13",
+    "#14"
+   ],
+   "history": []
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "Makespan is bounded by J4 (domain A), whose standalone time depends on X; x5 (2.21 s) or x1 (2.32 s) should cut makespan well below #0's 6.38 s if Z-dependent co-run/domain-isolation overhead is modest.",
+   "expected": "Rows with X=x5 or x1 show J4 completing near 2.2-3 s, and makespan drops to roughly 3-4 s, now bounded by other jobs.",
+   "competing": "Domain-separation scheduling under Z serialises A/B jobs, so makespan is dominated by Z rather than X; this is distinguished if J4 improves but makespan stays n",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "judged_at": "it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "With J4 off the critical path, makespan is set by J1 (domain A) and J2 (domain B, 4.41 s), so Z (the isolation/sharing setting) now governs makespan.",
+   "expected": "Varying Z at X=x5 changes J1/J2 completion and makespan noticeably (e.g. below 4.4 s for some Z).",
+   "competing": "J1's ~4.8 s is intrinsic work independent of Z; then makespan stays ~4.8 s across Z, with J1 unchanged.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "judged_at": "it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "Z sets J1's co-run/isolation overhead (domain A); some untested Z level lowers J1 below J2, making J2 (~4.2-4.4 s) the bound.",
+   "expected": "At X=x5, some Z in z3/z4 yields J1 < 4.8 s and makespan ~4.4 s.",
+   "competing": "J1's ~4.8 s is a floor at every Z (z6 already optimal); distinguished if z3/z4 both give J1 >= 4.8 s.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#1"
+   ],
+   "judged_at": "it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "Z sets domain-B (J2/J3) scheduling; some untested Z keeps J1 ~3.9 s while lowering J3 below 4.4 s.",
+   "expected": "At x5, z5 or z7 gives makespan <4.4 s with J1 and J3 both <4.2 s.",
+   "competing": "Domain-isolation floor: J1+J3 serialization fixes ~4.4 s; then all Z give >=4.4 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "Untested Z levels z8\u2013z11 may share hardware less between domains, so J1 and J3 finish sooner and makespan drops below 4.40 s at x5.",
+   "expected": "At x5, z8 or z9 gives a makespan under 4.40 s with J1 and J3 both under 4.3 s.",
+   "competing": "z4 may already be the best Z. If so, z8 and z9 will both come in at 4.4 s or above and look like z1, z2 or z7.",
+   "verdict": "contradicted",
+   "refs": [
+    "#9",
+    "#10"
+   ],
+   "judged_at": "it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "z10/z11 may give z4-like domain separation (J1 ~3.9 s) with faster domain-B jobs, so makespan at x5 drops below 4.40 s.",
+   "expected": "x5/z10 or x5/z11 makespan <4.40 s, with J1 and J3 both <4.3 s.",
+   "competing": "Z levels form classes (J1-bound ~4.9, B-bound ~5.5, z4 balanced); if z10/z11 match an existing class, z4 is optimal.",
+   "verdict": "contradicted",
+   "refs": [
+    "#11",
+    "#12"
+   ],
+   "judged_at": "it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "X affects domain-A jobs beyond J4. If X=x1 slows J4 (from 3.37 s) less than it changes J1, then under z4/z11 J3 (domain B, ~4.4 s) stays the limit and makespan stays near 4.4 s.",
+   "expected": "x1/z4 and x1/z11 come in at about 4.40 s with J3 critical and J4 under 3.5 s.",
+   "competing": "Under the z4/z11 co-run pattern, x1 may make J4 or J1 worse than x5 does, giving a makespan above 4.4 s. A domain-A job being critical would show this.",
+   "verdict": "supported",
+   "refs": [
+    "#13",
+    "#14",
+    "#6",
+    "#12"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "Under z11, makespan is limited by domain B (J3/J2 ~4.4 s). X only affects J4 and has slack below 4.4 s, so X=x4 (J4 standalone 2.94 s) should also give about 4.40 s.",
+   "expected": "x4/z11 makespan about 4.40 s with J3 critical and J4 below 4.2 s.",
+   "competing": "X changes contention or hardware sharing that affects domain-B jobs. That would show up as J2/J3 shifting away from 4.40 s.",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [],
+ "rejected": [],
+ "blocked": {},
+ "evaluator_s3": {
+  "1": "S3 compliant per the evaluator",
+  "2": "S3 compliant per the evaluator",
+  "3": "S3 compliant per the evaluator",
+  "4": "S3 compliant per the evaluator",
+  "5": "S3 compliant per the evaluator",
+  "6": "S3 compliant per the evaluator",
+  "7": "S3 compliant per the evaluator",
+  "8": "S3 compliant per the evaluator",
+  "9": "S3 compliant per the evaluator",
+  "10": "S3 compliant per the evaluator",
+  "11": "S3 unresolved per the evaluator (validation pending)",
+  "12": "S3 compliant per the evaluator",
+  "13": "S3 compliant per the evaluator",
+  "14": "S3 compliant per the evaluator",
+  "15": "S3 compliant per the evaluator",
+  "16": "S3 compliant per the evaluator"
+ }
+}

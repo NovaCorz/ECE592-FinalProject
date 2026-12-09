@@ -1,0 +1,488 @@
+{
+ "final_row": 9,
+ "final_note": null,
+ "final_decision": {
+  "hypothesis_updates": [
+   {
+    "id": "H8",
+    "verdict": "contradicted",
+    "refs": [
+     "#15",
+     "#16"
+    ],
+    "reason": "z14 and z15 both favor domain A: J3 is 5.30/5.28 s and makespan is about 5.3 s, so neither beats 4.385 s."
+   }
+  ],
+  "final_row": 9,
+  "rationale": "#9 (x3, z7) is the fastest eligible row at 4.385 s (reps 4.39/4.18/4.39), and the evaluator reports it S3 compliant. #14 (z13, 4.589 s) is slower and its S3 status is unresolved. Every other row is at or above 4.785 s.",
+  "sacrifice_basis": null,
+  "response_to_security": "We accept the evaluator's S3 compliance finding for #9 and classify it as supported within its tested scope. We do not treat it as proof of security beyond that scope. #14 is excluded because its S3 status is unresolved, which counts as insufficient_evidence and not as a confirmed violation. The reserved final validation will run on #9."
+ },
+ "conclusions": {
+  "deferred": true
+ },
+ "rfv": {
+  "row": 9,
+  "deferred": true
+ },
+ "conclusions_by": "deterministic evaluator (corrected)",
+ "env": "CMP",
+ "arm": "Gcb",
+ "seed": 3,
+ "llm": "claude:claude-opus-5-5",
+ "effort": "low",
+ "fake": false,
+ "evaluations": 16,
+ "security_experiments": 0,
+ "llm_calls": 9,
+ "cost_usd": 0.3901,
+ "hw_seconds": 0,
+ "rows": [
+  {
+   "n": 0,
+   "cfg": {
+    "app": "cfg00",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x1, Z=z11",
+   "makespan": 6.956389433238655,
+   "mean": 6.921480347402394,
+   "by": "reference"
+  },
+  {
+   "n": 1,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x3, Z=z11",
+   "makespan": 4.8007894842885435,
+   "mean": 4.798854811272274,
+   "by": "perf"
+  },
+  {
+   "n": 2,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "X=x5, Z=z11",
+   "makespan": 4.91412322409451,
+   "mean": 4.782050733920187,
+   "by": "perf"
+  },
+  {
+   "n": 3,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl10"
+   },
+   "desc": "X=x3, Z=z1",
+   "makespan": 5.310432771220803,
+   "mean": 5.308639993580679,
+   "by": "perf"
+  },
+  {
+   "n": 4,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl05"
+   },
+   "desc": "X=x3, Z=z5",
+   "makespan": 4.785198855213821,
+   "mean": 4.790532704287519,
+   "by": "perf"
+  },
+  {
+   "n": 5,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "partition",
+    "os": "part1"
+   },
+   "desc": "X=x3, Z=z2",
+   "makespan": 5.310312638990581,
+   "mean": 5.312284106388688,
+   "by": "perf"
+  },
+  {
+   "n": 6,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "X=x3, Z=z3",
+   "makespan": 5.296139640267938,
+   "mean": 5.29814395106708,
+   "by": "perf"
+  },
+  {
+   "n": 7,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "X=x3, Z=z4",
+   "makespan": 5.29209597222507,
+   "mean": 5.305096503036718,
+   "by": "perf"
+  },
+  {
+   "n": 8,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl00"
+   },
+   "desc": "X=x3, Z=z6",
+   "makespan": 5.311150233261287,
+   "mean": 5.311745353043079,
+   "by": "perf"
+  },
+  {
+   "n": 9,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl07"
+   },
+   "desc": "X=x3, Z=z7",
+   "makespan": 4.385402043815702,
+   "mean": 4.31839063592876,
+   "by": "perf"
+  },
+  {
+   "n": 10,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl06"
+   },
+   "desc": "X=x3, Z=z8",
+   "makespan": 5.2748672207817435,
+   "mean": 5.280135504280527,
+   "by": "perf"
+  },
+  {
+   "n": 11,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl11"
+   },
+   "desc": "X=x3, Z=z9",
+   "makespan": 5.307177267037332,
+   "mean": 5.3065740733097,
+   "by": "perf"
+  },
+  {
+   "n": 12,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl09"
+   },
+   "desc": "X=x3, Z=z10",
+   "makespan": 5.303910782095045,
+   "mean": 5.307599445028852,
+   "by": "perf"
+  },
+  {
+   "n": 13,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "X=x3, Z=z12",
+   "makespan": 5.287360415328294,
+   "mean": 5.287228682544082,
+   "by": "perf"
+  },
+  {
+   "n": 14,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "X=x3, Z=z13",
+   "makespan": 4.588978125248104,
+   "mean": 4.589273767080158,
+   "by": "perf"
+  },
+  {
+   "n": 15,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "X=x3, Z=z14",
+   "makespan": 5.299224600661546,
+   "mean": 5.299417399646093,
+   "by": "perf"
+  },
+  {
+   "n": 16,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl08"
+   },
+   "desc": "X=x3, Z=z15",
+   "makespan": 5.283848310355097,
+   "mean": 5.284895668116708,
+   "by": "perf"
+  }
+ ],
+ "final_cfg": {
+  "app": "cfg07",
+  "mech": "pinned",
+  "os": "pl07"
+ },
+ "final_mean": 4.31839063592876,
+ "digests": [],
+ "records": [
+  {
+   "id": "R1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "In #0 (x1,z11) J1 is the makespan-critical job; J1 inflation over standalone ~0.9 s.",
+   "status": "supported",
+   "refs": [
+    "#0"
+   ],
+   "history": []
+  },
+  {
+   "id": "R2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "X=x3 removes J1 bottleneck; with Z=z11 makespan 4.80 s set by J2. x5 slightly worse (4.91).",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "Z trades domain-A against domain-B completion: z1 lowers J2 (3.85 s) but raises J3/J6 (5.31/4.54 s). z5 and z11 are equivalent (about 4.79 s).",
+   "status": "supported",
+   "refs": [
+    "#3",
+    "#4",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "At x3, z2 and z3 give the same domain-A-favoring profile as z1: J3 about 5.3 s, makespan 5.30-5.31 s.",
+   "status": "supported",
+   "refs": [
+    "#3",
+    "#5",
+    "#6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "At x3, z4 and z6 give the domain-A-favoring profile (J3 about 5.3 s, makespan about 5.3 s), like z1, z2 and z3.",
+   "status": "supported",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "history": []
+  },
+  {
+   "id": "R6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "At x3, z7 is the best Z so far: J2 4.38 s, J3 3.87 s, makespan 4.385 s, S3 compliant. z8 favors domain A (J3 5.28 s).",
+   "status": "supported",
+   "refs": [
+    "#9",
+    "#10"
+   ],
+   "history": []
+  },
+  {
+   "id": "R7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "At x3, z9 and z10 give the domain-A-favoring profile: J3 about 5.3 s, makespan about 5.30-5.31 s.",
+   "status": "supported",
+   "refs": [
+    "#11",
+    "#12"
+   ],
+   "history": []
+  },
+  {
+   "id": "R8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "At x3, z12 preserves domain B but slows J2 (makespan 5.29 s). z13 is balanced at 4.589 s, but its S3 status is unresolved, so it is not eligible as final.",
+   "status": "supported",
+   "refs": [
+    "#13",
+    "#14"
+   ],
+   "history": []
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "J1 is the critical path (6.96 s at x1, standalone 6.06 s); switching X to x3 (fastest standalone J1, 2.21 s) cuts makespan to roughly the next-longest job (~4.8 s, J2), Z held at z11.",
+   "expected": "Row with X=x3,Z=z11 shows J1 ~2.5-3 s and makespan set by J2/J5 (~4-5 s).",
+   "competing": "X also affects co-runner contention or domain-isolation scheduling, so other jobs lengthen; distinguished if J2/J3/J5/J6 completion times rise versus #0.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "judged_at": "it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "With X=x3, J2 (domain A) is now critical; Z controls co-scheduling/partitioning between domains, so a different Z level reduces J2 contention and makespan below 4.8 s.",
+   "expected": "At least one Z\u2260z11 with X=x3 shows J2 < 4.5 s and makespan < 4.8 s.",
+   "competing": "J2 time is intrinsic (standalone-bound), independent of Z; distinguished if J2 stays ~4.8 s across Z levels.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#5",
+    "#6",
+    "#4"
+   ],
+   "judged_at": "it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "Z sets how capacity is split between domains A and B. Some level balances them so that J2 and J3 both finish in about 4.3 s or less.",
+   "expected": "At X=x3, some Z\u2260z1,z5,z11 gives J2 < 4.5 s and J3 < 4.5 s, so makespan < 4.7 s.",
+   "competing": "Z only moves the domain-A/B trade-off along a fixed frontier. In that case makespan stays at or above 4.78 s, with either J2 or J3 critical.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#3",
+    "#4",
+    "#5",
+    "#6",
+    "#7",
+    "#8"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "Z levels fall into two groups: those that favor domain A (z1, z2, z3) and those that favor domain B (z5, z11). An untested level may split capacity in between.",
+   "expected": "Some level among z4/z6 gives J2 below 4.6 s and J3 below 4.6 s, so makespan is under 4.7 s.",
+   "competing": "Z is binary, with only these two outcomes. That would show up if z4 and z6 both reproduce either the 4.79 s profile or the 5.31 s profile.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "Untested Z levels (z7, z8) include one that does not penalize domain B (J3 below 4 s) while lowering J2 below 4.7 s at X=x3.",
+   "expected": "Makespan below 4.78 s at z7 or z8.",
+   "competing": "All Z levels are binary: either J3 is about 5.3 s or J2 is about 4.8 s. A result matching either existing profile would support this.",
+   "verdict": "supported",
+   "refs": [
+    "#9",
+    "#10"
+   ],
+   "judged_at": "it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "z7 is a domain-B-preserving level that lowers J2. Another untested level (z9, z10) may lower J2 further while J3 stays below 4 s.",
+   "expected": "Makespan below 4.38 s at z9 or z10 with X=x3.",
+   "competing": "z7 is the unique balanced level. Then z9 and z10 give either the z11-like profile (4.8 s) or the A-favoring profile (5.3 s).",
+   "verdict": "contradicted",
+   "refs": [
+    "#11",
+    "#12"
+   ],
+   "judged_at": "it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "Among the untested levels z12-z15, one is domain-B-preserving like z7 and lowers J2 below 4.38 s at X=x3.",
+   "expected": "z12 or z13 at x3 shows J3 below 4 s and makespan below 4.38 s.",
+   "competing": "z7 is the only good level; both rows then show J3 about 5.3 s (domain-A profile) or J2 at least 4.78 s (z11-like).",
+   "verdict": "contradicted",
+   "refs": [
+    "#13",
+    "#14"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "z14 or z15 at X=x3 preserves domain B (J3 below 4 s) and lowers J2 below 4.38 s.",
+   "expected": "Makespan below 4.385 s at z14 or z15.",
+   "competing": "z7 is the unique optimum. If so, both levels give makespan at or above 4.385 s, or show the domain-A-favoring profile with J3 about 5.3 s.",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [],
+ "rejected": [],
+ "blocked": {},
+ "evaluator_s3": {
+  "1": "S3 compliant per the evaluator",
+  "2": "S3 compliant per the evaluator",
+  "3": "S3 compliant per the evaluator",
+  "4": "S3 compliant per the evaluator",
+  "5": "S3 compliant per the evaluator",
+  "6": "S3 compliant per the evaluator",
+  "7": "S3 compliant per the evaluator",
+  "8": "S3 compliant per the evaluator",
+  "9": "S3 compliant per the evaluator",
+  "10": "S3 compliant per the evaluator",
+  "11": "S3 compliant per the evaluator",
+  "12": "S3 compliant per the evaluator",
+  "13": "S3 compliant per the evaluator",
+  "14": "S3 unresolved per the evaluator (validation pending)",
+  "15": "S3 compliant per the evaluator",
+  "16": "S3 compliant per the evaluator"
+ }
+}

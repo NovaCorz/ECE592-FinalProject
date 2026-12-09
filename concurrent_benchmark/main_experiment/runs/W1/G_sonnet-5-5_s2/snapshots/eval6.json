@@ -1,0 +1,188 @@
+{
+ "records": [
+  {
+   "statement": "Reference #0 (p00/pl08) has P=6.35 and E=5.70, so P is the critical job and its mitigation cost matters for makespan.",
+   "status": "supported",
+   "conditions": "placement 8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p_cfg 15 cut P from 6.35 s to 2.96 s and makespan from 6.353 to 5.666 s, set by E.",
+   "status": "supported",
+   "conditions": "pl00 vs pl08 reference; not isolated",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p15/pl03 makespan 4.810 is set by G=4.80. E=3.87 and M=3.98 are below G, so P's mitigation cost is hidden unless P exceeds about 4.8 s.",
+   "status": "supported",
+   "conditions": "placement 3, p_cfg 15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "p01 vs p15 at pl03: makespan 4.820 vs 4.810, but P rises from 3.02 to 4.71 s. P's mitigation cost is hidden while P stays under G (about 4.8 s).",
+   "status": "supported",
+   "conditions": "placement 3",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "pl11 p07 makespan 4.736 is set by M=4.72 (sharing with P). I=3.59 and G=3.90 fell when each had its own core.",
+   "status": "supported",
+   "conditions": "placement 11, p_cfg 7",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "p15 vs p07 at pl11: M 4.82 vs 4.72 s and makespan 4.830 vs 4.736 s. Masking at the cold sites 3 and above costs a little when M is P's sibling.",
+   "status": "supported",
+   "conditions": "placement 11",
+   "evidence": [
+    "#5",
+    "#4"
+   ],
+   "by": "perf@it6"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With p_cfg=15 (all masking) in placement 0, P gets faster than the p00 reference (all LFENCE), and the makespan drops below 6.353 because P is the critical job.",
+   "expected": "P time falls well under 6.35 s; makespan is then set by E or M, both about 5.2-5.7 s, or by P+C sharing ports.",
+   "competing": "Masking adds 3 ALU uops per access, and these compete with the sibling C for ports. P would then not speed up in P+C. A P time that stays near 6.3 s distinguish",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 s to 2.96 s and makespan from 6.353 to 5.666, now set by E=5.66. Placements differ (pl08 vs pl00), so the effect is not isolated.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: At p_cfg=15, placement 3 (E and M each alone, P+C sharing) gives makespan below 5.666 s, because E no longer shares a core with M.",
+   "expected": "E drops below 5.5 s and M below 5.19 s. Makespan is about 5.2 s or less, set by M, I or G. P and C may be slightly slower from sharing ports.",
+   "competing": "E's time is driven by its own work and package frequency, not by sharing. If so, E stays about 5.66 s, so makespan is unchanged.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Makespan fell from 5.666 to 4.810. E fell to 3.87 and M to 3.98. G=4.80 now sets the makespan.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 3, p_cfg=1 (only the hot site 0 masked, sites 1-3 LFENCE) gives makespan about 4.81 s, the same as p_cfg=15, because P stays below G=4.80.",
+   "expected": "P is about 3.0-3.4 s, G about 4.8 s and makespan 4.78-4.85 s.",
+   "competing": "LFENCE at sites 1-3 slows P more than expected, so P goes above 4.8 s and sets the makespan. P well above 3.4 s would show this.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "Makespan 4.820 vs 4.810 at p15, set by G=4.81. P was 4.71, above my 3.0-3.4 s guess, because the LFENCEs at sites 1-3 cost more than I expected. It stays under G, so it is hidden.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 11 with p_cfg=7, makespan falls below 4.81 s because I and G run on their own cores. P+M and C+E should add only small sibling slowdowns.",
+   "expected": "G and I are about 4.0-4.5 s and makespan is 4.3-4.7 s, set by P or M.",
+   "competing": "Sibling slowdown of P or M, or of C or E, makes makespan at least 4.81 s. If P with p7 is above 4.5 s, P is the bound; the reverse would show G is.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "pl11 gave 4.736 vs 4.810 at pl03; G=3.90 and I=3.59 fell, and M=4.72 now sets the makespan.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl11, p_cfg=15 (all masking) gives makespan at or above 4.736 s, because masking uops slow sibling M, which sets the makespan.",
+   "expected": "M rises above 4.72 s, P about 3.0 s, makespan 4.74-4.95 s.",
+   "competing": "Masking costs the sibling nothing, so makespan stays about 4.73 s with M unchanged. M is the distinguishing row.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "At pl11, p15 raised M from 4.72 to 4.82 s and makespan from 4.736 to 4.830 s. P stayed under M, so masking uops on the P+M core slow sibling M.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl10 (P+E | C+M, I and G alone) with p_cfg=7, makespan is at or below 4.736 s, because M shares with light C rather than P.",
+   "expected": "M is about 4.4-4.7 s. E is 4.3-5.0 s from sharing with P. G and I are about 3.9 s and 3.6 s. Makespan is 4.5-4.8 s.",
+   "competing": "E+P sharing slows E past M and sets the makespan above 4.74 s. Distinguish by whether E or M is the critical job.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,1751 @@
+{
+ "source": "/home/hlee58/xl/src/spectre_v1_bench.c",
+ "source_sha256": "bbda546c53d0845f5742a6d7f62045d7791249f4768a7511a69d65c561b4a87b",
+ "cflags": [
+  "-std=c11",
+  "-O2",
+  "-Wall",
+  "-Wextra",
+  "-Werror",
+  "-fno-lto",
+  "-fno-pie",
+  "-no-pie"
+ ],
+ "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "binaries": {
+  "L1_unprot": {
+   "variant": "L1",
+   "config_id": -1,
+   "choices": [
+    "unprotected",
+    "unprotected",
+    "unprotected",
+    "unprotected"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=-1",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_unprot"
+   ],
+   "sha256": "4331b41be474eeae6f488422f664eb73199e328504ef04a8bffc5468d8b609b8",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "unprotected",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "unprotected_reference"
+  },
+  "L1_cfg00": {
+   "variant": "L1",
+   "config_id": 0,
+   "choices": [
+    "lfence",
+    "lfence",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=0",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg00"
+   ],
+   "sha256": "0c2461ee6bba0fe02f1e514069ba2eb13c2d72b79b8323967444767250346f22",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg01": {
+   "variant": "L1",
+   "config_id": 1,
+   "choices": [
+    "mask",
+    "lfence",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=1",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg01"
+   ],
+   "sha256": "f8a5a90e6c169555dfba6ae3066d16a1f4d4b2be6a31e9292ef699421e767f6d",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg02": {
+   "variant": "L1",
+   "config_id": 2,
+   "choices": [
+    "lfence",
+    "mask",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=2",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg02"
+   ],
+   "sha256": "a4b9eb8054d6b18c6255a2f97f113172f4655407d969e6d646e785a554c32283",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg03": {
+   "variant": "L1",
+   "config_id": 3,
+   "choices": [
+    "mask",
+    "mask",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=3",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg03"
+   ],
+   "sha256": "ae68984181f701ddc056f327b3a6476f88977743cf5996cdf326acc6d0252ab1",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg04": {
+   "variant": "L1",
+   "config_id": 4,
+   "choices": [
+    "lfence",
+    "lfence",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=4",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg04"
+   ],
+   "sha256": "4cc20d413b7b8a84732e84fd07fabd615714799880a1409a8a6147532977ca71",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg05": {
+   "variant": "L1",
+   "config_id": 5,
+   "choices": [
+    "mask",
+    "lfence",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=5",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg05"
+   ],
+   "sha256": "a56259d25cd91d857fdb8d6452b00fd1379c4ea2fd07268684042e7388af1572",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg06": {
+   "variant": "L1",
+   "config_id": 6,
+   "choices": [
+    "lfence",
+    "mask",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=6",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg06"
+   ],
+   "sha256": "298afc4919d9ca84e90968ab8eee75037e9ff76e3aee8a4ac6e53fe83504d071",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg07": {
+   "variant": "L1",
+   "config_id": 7,
+   "choices": [
+    "mask",
+    "mask",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=7",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg07"
+   ],
+   "sha256": "0c884eec955846862744d8fba8e61870018df666f5b3e3a6304caac4865b3229",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg08": {
+   "variant": "L1",
+   "config_id": 8,
+   "choices": [
+    "lfence",
+    "lfence",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=8",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg08"
+   ],
+   "sha256": "ad73ecb8c8f38fb51f9ebb6b8e7a9d1e66782f7ec628860d2760bb451f9d4229",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg09": {
+   "variant": "L1",
+   "config_id": 9,
+   "choices": [
+    "mask",
+    "lfence",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=9",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg09"
+   ],
+   "sha256": "0d19b5643aa1c03dcf207ab33c4ad7e6e54841e6c09d57f7616c68a596735c6e",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg10": {
+   "variant": "L1",
+   "config_id": 10,
+   "choices": [
+    "lfence",
+    "mask",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=10",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg10"
+   ],
+   "sha256": "04bbcb41adbc403ed5b5fba213fb4946c57ad0c841cf26c9e8e452e2ff09c951",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg11": {
+   "variant": "L1",
+   "config_id": 11,
+   "choices": [
+    "mask",
+    "mask",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=11",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg11"
+   ],
+   "sha256": "b73c93ba79a30dc8806ba6c4fffe4168d58b4e5e9a2733344a9e493f03bc698b",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg12": {
+   "variant": "L1",
+   "config_id": 12,
+   "choices": [
+    "lfence",
+    "lfence",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=12",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg12"
+   ],
+   "sha256": "486d14c4065cd73e4ae8e4464ec3b5fa4b0fe3b09ee696cf7482a331ee71d888",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg13": {
+   "variant": "L1",
+   "config_id": 13,
+   "choices": [
+    "mask",
+    "lfence",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=13",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg13"
+   ],
+   "sha256": "e0e117442befa9526bb2c799b29e6358bf5c939993665a491f6470438c0e4787",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg14": {
+   "variant": "L1",
+   "config_id": 14,
+   "choices": [
+    "lfence",
+    "mask",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=14",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg14"
+   ],
+   "sha256": "578a35a86bb6d74ac8a7e42c796ebea4448a6cb11bd03f1efb6ec6a54f540019",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "L1_cfg15": {
+   "variant": "L1",
+   "config_id": 15,
+   "choices": [
+    "mask",
+    "mask",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=15",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/L1_cfg15"
+   ],
+   "sha256": "083cb092e5c33d621ccbe1389636ecdb3ebfe282a286c0bf4bfaa92470e8d012",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_unprot": {
+   "variant": "LLC",
+   "config_id": -1,
+   "choices": [
+    "unprotected",
+    "unprotected",
+    "unprotected",
+    "unprotected"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=-1",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_unprot"
+   ],
+   "sha256": "d7e9aea9207f75e4798b20a322d019be3edfa495959127202c33d56b4f23b4c2",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "unprotected",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "unprotected",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "unprotected_reference"
+  },
+  "LLC_cfg00": {
+   "variant": "LLC",
+   "config_id": 0,
+   "choices": [
+    "lfence",
+    "lfence",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=0",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg00"
+   ],
+   "sha256": "402ac978be07ecad020b3d32474fe02d4b665e92991b7d7b6104c89b73d77875",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg01": {
+   "variant": "LLC",
+   "config_id": 1,
+   "choices": [
+    "mask",
+    "lfence",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=1",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg01"
+   ],
+   "sha256": "1c313f15f0d09f17bfb3468643ff5e90f56f28b66b14e69bf3cc6e79a430d33a",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg02": {
+   "variant": "LLC",
+   "config_id": 2,
+   "choices": [
+    "lfence",
+    "mask",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=2",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg02"
+   ],
+   "sha256": "a2920af71d558660a274a04789b104b63e1203481a3b0600d2998acb859e1dab",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg03": {
+   "variant": "LLC",
+   "config_id": 3,
+   "choices": [
+    "mask",
+    "mask",
+    "lfence",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=3",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg03"
+   ],
+   "sha256": "f9b50444ebbf7294de762882e6402f8afaa3e0154fc088ecd214eb8b9ec6086c",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg04": {
+   "variant": "LLC",
+   "config_id": 4,
+   "choices": [
+    "lfence",
+    "lfence",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=4",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg04"
+   ],
+   "sha256": "6a577a0dce448b8eb7992de4cec6e10bfe074f3412e3efb602e0836c0a4009b8",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg05": {
+   "variant": "LLC",
+   "config_id": 5,
+   "choices": [
+    "mask",
+    "lfence",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=5",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg05"
+   ],
+   "sha256": "a00a3fd63c3d6d508e6f70b9d9f43a79fa6242f9be846d0f05dd4dd3c41c2d56",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg06": {
+   "variant": "LLC",
+   "config_id": 6,
+   "choices": [
+    "lfence",
+    "mask",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=6",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg06"
+   ],
+   "sha256": "fc2d43d5ece728f2a930e46983ff18f80d496d439de8c68fc0f501fda0f528ca",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg07": {
+   "variant": "LLC",
+   "config_id": 7,
+   "choices": [
+    "mask",
+    "mask",
+    "mask",
+    "lfence"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=7",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg07"
+   ],
+   "sha256": "9be888c6974ca22c2d84bd21c28742fad963e5d4d2ab8527eafbbf9e2633436a",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "lfence",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg08": {
+   "variant": "LLC",
+   "config_id": 8,
+   "choices": [
+    "lfence",
+    "lfence",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=8",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg08"
+   ],
+   "sha256": "6524f60d3e0a9759457163240dba7507ce3bb21ce7c31080618677690d0fd2dc",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg09": {
+   "variant": "LLC",
+   "config_id": 9,
+   "choices": [
+    "mask",
+    "lfence",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=9",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg09"
+   ],
+   "sha256": "ab8f478c0b5d55c0857f945fb4a23a0e203f4edc3d0cb4c619533deafbd1cb3f",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg10": {
+   "variant": "LLC",
+   "config_id": 10,
+   "choices": [
+    "lfence",
+    "mask",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=10",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg10"
+   ],
+   "sha256": "c8b2352aa91b39ea8bed1dba3395c04b386a30d56d0fdf7ab0cf35f27a868aef",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg11": {
+   "variant": "LLC",
+   "config_id": 11,
+   "choices": [
+    "mask",
+    "mask",
+    "lfence",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=11",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg11"
+   ],
+   "sha256": "3aa670b7e7bdd629cb919bfc421c23ba68162230aad4a7ebbde4b898e3cd7f3c",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg12": {
+   "variant": "LLC",
+   "config_id": 12,
+   "choices": [
+    "lfence",
+    "lfence",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=12",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg12"
+   ],
+   "sha256": "0aa6d5b196304b4351919cc69b8ba102f0c8bac6ad1634437720eb6683b96d23",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg13": {
+   "variant": "LLC",
+   "config_id": 13,
+   "choices": [
+    "mask",
+    "lfence",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=13",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg13"
+   ],
+   "sha256": "95a98b955997044fdc9723015e75cad48cf188f9a1e842eb07238fb0f1374223",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg14": {
+   "variant": "LLC",
+   "config_id": 14,
+   "choices": [
+    "lfence",
+    "mask",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=14",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg14"
+   ],
+   "sha256": "854830f7375c3c0d4f8279f2276a61c23218be3a85f2390689daf50cf8962c0a",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "lfence",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  },
+  "LLC_cfg15": {
+   "variant": "LLC",
+   "config_id": 15,
+   "choices": [
+    "mask",
+    "mask",
+    "mask",
+    "mask"
+   ],
+   "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-lto",
+    "-fno-pie",
+    "-no-pie",
+    "-DCONFIG_ID=15",
+    "-DTABLE_SCALE=4096U",
+    "-DWORKLOAD_SIZE=262144U",
+    "/home/hlee58/xl/src/spectre_v1_bench.c",
+    "-o",
+    "/home/hlee58/xl/build/spectre/LLC_cfg15"
+   ],
+   "sha256": "cbf5c4e52e985789f0b03567979287f49e36e21d560c22be5f0592c83e85b78e",
+   "structural_checks": [
+    {
+     "site": 0,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 1,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 2,
+     "mitigation": "mask",
+     "status": "pass"
+    },
+    {
+     "site": 3,
+     "mitigation": "mask",
+     "status": "pass"
+    }
+   ],
+   "caller_identical_to_reference": true,
+   "security_evidence": "structural_pattern_check_only (no empirical leakage test, no formal proof)"
+  }
+ }
+}

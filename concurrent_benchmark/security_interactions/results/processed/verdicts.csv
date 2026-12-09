@@ -1,0 +1,10 @@
+test,cond,sibling,effect_present,conventional,verdict,discriminating,artifact_flags
+key,A_isolated,isolated,False,not detected,reference condition,,none
+key,E_joint,E,False,not detected,unresolved: no estimand has power to discriminate,none,none
+pt,A_isolated,isolated,True,detected,reference condition,,none
+pt,B_reference,none,False,not detected,H-A supported,band,none
+pt,C_independent,none,False,not detected,H-A supported,band,none
+pt,D_sequential,E,False,not detected,unresolved: no estimand has power to discriminate,none,sign inconsistent across runs
+pt,E_joint,E,False,not detected,unresolved: no estimand has power to discriminate,none,sign inconsistent across runs
+pt,F1_sibling_M,M,False,not detected,unresolved: no estimand has power to discriminate,none,sign inconsistent across runs
+pt,F2_sibling_P,P,False,not detected,unresolved: no estimand has power to discriminate,none,sign inconsistent across runs

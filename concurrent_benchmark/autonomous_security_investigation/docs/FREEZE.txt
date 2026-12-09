@@ -1,0 +1,24 @@
+b61e3ceeb70d249dd91be6748408b160  docs/PROTOCOL.md
+4d63ec8e899e7b4a517b96375bd89395  docs/BRIEF.md
+frozen 2026-12-08 16:37:47 EST before fresh measurements and before any agent call
+fc441222ae84048de4bed426213fee2b  docs/PROTOCOL.md
+amendment 1 appended 2026-12-08 16:46:02
+612a837e12f297720800aff496297020  scenarios/scenarios.json
+f66590dbdd53e35187729f52baad2080  scenarios/truth.json
+3a67335d68b447f713e578d65c774ffb  scripts/asi.py
+0beaaf104623c048f7e741c1be4310ab  scripts/build_scenarios.py
+9d90c545138e2f186b734ab39e70f3d6  scripts/fresh_upgrade.py
+9efae968e2956cd72b76ee054e55e1bd  scripts/p1.py
+scenarios+truth+scripts frozen 2026-12-08 16:51:38 before any agent call
+4fc872b0337b4759d9e8c34a68b428f2  scenarios/scenarios.json
+f66590dbdd53e35187729f52baad2080  scenarios/truth.json
+b4e7d005d7d351038de685c4d1bc77e3  scripts/build_scenarios.py
+re-frozen 2026-12-08 16:51:59: display truncation fix (4.495 was shown as 4.50); labels unchanged; still before any agent call
+8ee433fc062d39da661e9815b44c0a2a  scripts/asi.py
+7da815fcc651377124a4fbec3a61c429  scripts/score.py
+score.py frozen 2026-12-08 16:54:16 before inspecting any pilot outcome
+c9196e2581fdc0b10ddd77532a203a35  scripts/score.py
+2026-12-08 16:55:49 score.py fix: D has no concern field -> concern_ok not applicable (was scored False). Pilot reviewed: no infrastructure faults; full run launched.
+9cc3d9c769186e326d07154be3a8f4fb  scripts/rate.py
+360dd5c671435cf0b180b08c53447bfd  scripts/figures.py
+rate.py anchors frozen 2026-12-08 16:57:04 (anchors = §4 reference reasoning)

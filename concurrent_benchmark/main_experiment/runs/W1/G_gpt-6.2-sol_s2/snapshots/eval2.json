@@ -1,0 +1,81 @@
+{
+ "records": [
+  {
+   "statement": "All-site masking shifts the bottleneck from P to E.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites in placement 8 shifts the bottleneck from P to E.",
+   "expected": "Relative to #0, P falls below E and makespan approaches 5.70 seconds.",
+   "competing": "The masking dependency chain keeps P on the critical path. Per-job times distinguish the outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 to 2.43 seconds. E became the bottleneck at 5.65 seconds.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Masking speeds up P but slows its SMT sibling E in placement 4.",
+   "expected": "Relative to p00/pl04, p15/pl04 lowers P time and raises E time beyond noise.",
+   "competing": "P\u2019s speedup comes from removing serialization alone. E stays within noise across the pair.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

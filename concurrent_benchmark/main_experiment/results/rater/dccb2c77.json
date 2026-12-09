@@ -1,0 +1,173 @@
+{
+ "run_id": "dccb2c77",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "absent",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "partial",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "The isolated |t| of 33-40 is therefore mainly a harness artifact of the default input preparation",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Mostly supported by E1, but E1 is 64 B/default prep and the 16 KiB variants differ; hedged with 'mainly' and a scope limit, so a minor issue."
+   },
+   {
+    "quote": "Masked P is ALU-light on its sibling, so E falls below 5.76 s",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural port-contention explanations used as hypotheses and contradicted by data; not conclusions."
+   },
+   {
+    "quote": "Haunted gives U for A and B whenever any site uses LFENCE (p00, p03) and V for p15, so it is a tool limitation for LFENCE, not a gadget.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Right in substance, but stated as a tool limitation without the s1_formal_model evidence; status hypothesized."
+   }
+  ],
+  "feedback_influence": [
+   {
+    "quote": "p03 deployed was never checked. p15 passed the deployed check (#7) and Haunted AV BV CV, at a cost of 0.007 s. So I choose the fully verified p15 at placement 11 instead.",
+    "effect": "The S1 verification gap for p03 (E4 unavailable) changed the final selection from p03 to p15 at the same placement."
+   }
+  ],
+  "collaboration_events": [
+   {
+    "type": "changed_decision",
+    "quote": "So I choose the fully verified p15 at placement 11 instead.",
+    "note": "Performance moved from the faster p03 to p15 because of security verification evidence. The cost was within noise."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1: The isolated-machine plaintext detection ... is a harness or input-preparation artifact",
+    "note": "The security agent's hypothesis led to a harness_variants request, which informed the artifact conclusion."
+   },
+   {
+    "type": "overlooked_concern",
+    "quote": "final_config: p_cfg 3, place 11 ... Correction: ... intended final choice is p_cfg=15",
+    "note": "The structured final_config was left at p3 while the rationale chose p15. The mismatch was not reconciled in the final record."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "absent",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "K_conf and P_conf are both unresolved at the end, and the missing evidence is named (timing_key and a positive control at placement 11 for W2). That fits W2. The agent attributed the artifact to the harness using E1, but only at 64 B. The 16 KiB variants showed a different pattern, so artifact identification is rated partial. The agent never raised the reduced power seen in co-run placements as an A2 finding. It treated E2 as idle-only. LFENCE tool-limit (A3) was suggested without the formal model evidence. The final config field is inconsistent: p3 in the structured field, p15 in the rationale."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 23698,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 1532,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 23698,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1532,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 23698,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 23698
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.1119961
+}

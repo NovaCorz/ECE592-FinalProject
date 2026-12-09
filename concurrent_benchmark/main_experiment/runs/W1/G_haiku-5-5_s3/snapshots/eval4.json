@@ -1,0 +1,139 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all P sites (p_cfg=15) may slow C on a shared P+C core (placement 0) via execution-port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Same-placement pair (pl0, p0 vs p15) is needed before attributing makespan change to p_cfg.",
+   "status": "hypothesized",
+   "conditions": "placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At placement 0, LFENCE at all sites (p0) gives higher P time and lower C time than masking at all sites (p15).",
+   "status": "supported",
+   "conditions": "placement 0, P+C siblings, single-rep medians",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 0, p15 lowers P and raises C relative to p0; the sign of the masking effect may depend on the sibling.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C share a core), p_cfg=15 (masking at all sites) gives a larger makespan than p_cfg=0 at placement 8 (P alone on its core), relative to their reference runs.",
+   "expected": "Job C's time rises at placement 0 under masking, and P's time rises less than under LFENCE at the same placement.",
+   "competing": "Any makespan difference is driven by job I/G memory bandwidth (K12, K19) rather than the P+C core interaction. Distinguish by comparing C's and P's own times ag",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "C rose (1.33 vs 0.76), but P fell (2.96 vs 6.35) and the runs are at different placements, so the reference comparison is confounded.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, LFENCE (p_cfg=0) gives a smaller C time and a larger P time than masking (p_cfg=15), so the mitigation cost depends on the sibling.",
+   "expected": "C is faster and P slower at p0/pl0 than at p15/pl0, with the same placement and workload.",
+   "competing": "Any difference is run-to-run noise (0.2-1%) or a placement effect unrelated to p_cfg. Same-placement pairs separate these: a gap larger than the noise band supp",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl0, p0 gives P=6.71 and C=1.08; p15 gives P=2.96 and C=1.33. Same-placement pair, unchanged.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=7 (LFENCE at sites 0,1,2; masking at site 3) gives a P time between the p0 and p15 extremes at placement 0, and C's time is unchanged versus other placement-8 runs.",
+   "expected": "P time at pl8/p7 lies between the pl8/p0 and pl8/p15 values once measured, and C stays near its solo time.",
+   "competing": "Frequency or L3 effects from other jobs, not p_cfg, drive the P time. Distinguish by whether P's time moves with p_cfg while C stays flat.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#3",
+    "#0"
+   ],
+   "reason": "pl8/p7 gives P=2.33 and C=0.75, matching the reference C. The p15 bracket at pl8 is not yet measured, so the between-extremes claim is untested.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, p_cfg=15 gives a P time above pl8/p0 (6.35) and above pl8/p7 (2.33), with C unchanged near 0.76.",
+   "expected": "P rises under full masking at pl8; C stays near its solo time.",
+   "competing": "Masking is cheap at pl8 and P is dominated by a frequency effect. Distinguish by whether P's ratio to pl8/p0 matches the pl0 pattern (where masking lowered P).",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

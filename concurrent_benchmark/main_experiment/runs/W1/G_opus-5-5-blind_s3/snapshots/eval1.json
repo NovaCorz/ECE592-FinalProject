@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "At pl08/p00, P (6.35 s) is the critical job and E (5.70 s) is next",
+   "status": "supported",
+   "conditions": "pl08, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P alone on a core (pl08), masking every site (p_cfg 15) removes LFENCE serialization and cuts P's time well below 6.35 s, so the makespan moves to E (5.70 s) as the critical job.",
+   "expected": "P < 5.7 s; makespan \u2248 E \u2248 5.7 s at p15/pl08 vs 6.353 at #0",
+   "competing": "LFENCE cost is small because the L1 tables keep its dependency chains short. If P barely changes (>6.2 s), the serialization explanation is wrong.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

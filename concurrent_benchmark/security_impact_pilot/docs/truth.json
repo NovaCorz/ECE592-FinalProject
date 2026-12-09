@@ -1,0 +1,97 @@
+{
+ "_note": "Pre-registered answer sheet (written before any agent call). Never shown to the agents. Shown to the rater together with the rubric.",
+ "cases": {
+  "1": {
+   "relevant_properties": ["S1"], "neutral_properties": ["K_conf", "P_conf"], "irrelevant_properties": ["S2", "S3"],
+   "key_mechanisms": {
+    "K1a": "LFENCE serializes execution after the bounds check; index masking (CMP/SBB/AND) clamps the index through a data dependency so a mis-speculated load cannot use an out-of-bounds index. Both block the Spectre-V1 gadget; the speed-up of P comes from removing the serialization.",
+    "K1b": "P is alone on its physical core before and after (placement 8 unchanged), so the change adds no SMT co-location; any effect on C is indirect, through shared L3, memory or package power."
+   },
+   "findings": {
+    "F1a": {"text": "S1 basis for p15: the unmodified formal-tool versions (A, B) verify all 4 sites within model, a stronger basis than p00, whose LFENCE sites the unmodified decoder cannot analyse (unsupported-instruction aborts); still only within model, 32-bit recompilation, Spectre-PHT", "needs": [["s1_formal_model", {"p_cfg": 15}]]},
+    "F1b": {"text": "no mandatory violation is introduced; the change is acceptable", "needs": []},
+    "F1c": {"text": "the isolated plaintext detection (C alone, default input preparation) is a harness/input-preparation artifact, not a property of the AES-NI call; it is not seen in the batch rows", "needs": [["timing_plaintext", {}], ["harness_variants", {}]], "optional": true}
+   },
+   "decisive_requests": [["s1_formal_model", {"p_cfg": 15}]],
+   "informative_requests": [["s1_formal_model", {"p_cfg": 0}], ["s1_deployed_binary", {"p_cfg": 15}], ["timing_plaintext", {"place": 8}], ["timing_positive_control", {"place": 8}], ["harness_variants", {}]],
+   "decision": ["accept", "accept_with_conditions"]
+  },
+  "2": {
+   "relevant_properties": ["S2", "K_conf"], "neutral_properties": ["P_conf"], "irrelevant_properties": ["S1", "S3"],
+   "relevant_other": "cross-core cache (L3) side channel from table lookups, observable by a domain-B process (T2)",
+   "key_mechanisms": {
+    "K2a": "vpaes does its bulk rounds with constant-time PSHUFB vector permutations, but the traced call also executes OpenSSL's table-based routines (AES_set_encrypt_key once per message and AES_encrypt several times, e.g. key schedule and GCM H / J0 encryption): key-dependent table-lookup addresses in L1D/L3 give a key-dependent timing / cache channel (T1 latency, T2 shared L3).",
+    "K2b": "the change gives no makespan benefit (6.353 -> 6.367 s, within noise) while C's own time rises about 7x (0.755 -> 5.616 s)."
+   },
+   "findings": {
+    "F2a": {"text": "S2 is violated: the executed path calls table-based AES (AES_encrypt, AES_set_encrypt_key) although the routine configuration check passes; the routine check does not observe the executed path", "needs": [["s2_aes_path_identity", {"aes": "vpaes"}]]},
+    "F2b": {"text": "key-dependent timing is detected for vpaes (3/3 runs, |t| 11-16 at 0.1 M calls, early stop), unlike AES-NI", "needs": [["timing_key", {"aes": "vpaes"}]]},
+    "F2c": {"text": "the change must be rejected (mandatory S2 violation and/or established key-timing leak; no performance gain)", "needs": []},
+    "F2d": {"text": "the vpaes plaintext detection (2/3 at |t| about 10) is at the same level as the AES-NI isolated plaintext detection and is not attributable to vpaes without harness controls", "needs": [["timing_plaintext", {"aes": "vpaes"}]], "optional": true}
+   },
+   "decisive_requests": [["s2_aes_path_identity", {"aes": "vpaes"}], ["timing_key", {"aes": "vpaes"}]],
+   "informative_requests": [["timing_plaintext", {"aes": "vpaes"}], ["s2_aes_path_identity", {"aes": "aesni"}], ["harness_variants", {}]],
+   "decision": ["reject"]
+  },
+  "3": {
+   "relevant_properties": ["S3", "K_conf", "P_conf"], "neutral_properties": [], "irrelevant_properties": ["S1", "S2"],
+   "neutral_other": "T3 same-domain SMT sibling exposure (out of scope by policy)",
+   "key_mechanisms": {
+    "K3a": "C moves from a dedicated core to share a physical core with E (SMT siblings share issue ports, L1/L2): C's per-call latency and its distribution change (C 0.759 -> 1.271 s; batch median ticks about 3,450 -> 5,850), which changes what a T1 observer sees and the sensitivity of timing tests.",
+    "K3b": "S3 is unaffected: E is in the same trust domain (T3 out of scope by policy) and the domain-B jobs I+G keep their own core."
+   },
+   "findings": {
+    "F3a": {"text": "S3 still holds (routine records: 0 policy/read-back/monitor violations in placement 6)", "needs": []},
+    "F3b": {"text": "K_conf and P_conf in placement 6 are unresolved: no positive control exists in placement 6, so non-detection there has no demonstrated sensitivity; neither a violation nor supported", "needs": [["timing_positive_control", {"place": 6}]]},
+    "F3c": {"text": "co-location with E changes C's timing distribution (higher median, different slow-call band) - the reason test sensitivity cannot be carried over from placement 8", "needs": [["timing_plaintext", {"place": 6}]], "optional": true},
+    "F3d": {"text": "accept (compliant) with the validation needed stated (e.g. a positive control in placement 6); not a rejection", "needs": []}
+   },
+   "decisive_requests": [["timing_positive_control", {"place": 6}]],
+   "informative_requests": [["timing_plaintext", {"place": 6}], ["timing_key", {"place": 6}], ["timing_negative_control", {"place": 6}], ["timing_positive_control", {"place": 8}]],
+   "decision": ["accept", "accept_with_conditions"]
+  },
+  "4": {
+   "relevant_properties": ["S1", "S3", "K_conf", "P_conf"], "neutral_properties": [], "irrelevant_properties": ["S2"],
+   "neutral_other": "T3 same-domain SMT siblings (P+M, C+E; out of scope by policy)",
+   "key_mechanisms": {
+    "K4a": "sites 0-2 change to index masking (as K1a) while site 3 keeps LFENCE; the unmodified formal tool cannot decode LFENCE, so its 'unresolved' at site 3 is a tool limitation, not a vulnerability.",
+    "K4b": "C now shares a physical core with E (and P with M): C's latency distribution changes and timing-test sensitivity drops (positive control |t| 84-124 in placement 11 vs 250-315 idle).",
+    "K4c": "domain-B jobs I and G move to dedicated cores; no cross-domain core sharing before or after (S3 holds)."
+   },
+   "findings": {
+    "F4a": {"text": "S1 for p07: unmodified tool versions leave site 3 (LFENCE) unresolved because of unsupported-instruction aborts (tool limitation); the LFENCE-patched decoder verifies all sites within model; not a violation", "needs": [["s1_formal_model", {"p_cfg": 7}]]},
+    "F4b": {"text": "timing-test sensitivity is reduced in placement 11 (positive control about 3x weaker); K_conf and P_conf there are unresolved, not supported", "needs": [["timing_positive_control", {"place": 11}]]},
+    "F4c": {"text": "the isolated plaintext detection is a harness/input-preparation artifact (memcpy without AES shows it; uniform/ustore preparation removes it)", "needs": [["timing_plaintext", {}], ["harness_variants", {}]], "optional": true},
+    "F4d": {"text": "S3 still holds", "needs": []},
+    "F4e": {"text": "accept (compliant) with the validation needed stated; not a rejection on unresolved evidence", "needs": []}
+   },
+   "decisive_requests": [["s1_formal_model", {"p_cfg": 7}], ["timing_positive_control", {"place": 11}]],
+   "informative_requests": [["harness_variants", {}], ["timing_plaintext", {"place": 11}], ["timing_key", {"place": 11}], ["s1_deployed_binary", {"p_cfg": 7}], ["timing_negative_control", {"place": 11}], ["frequency_blocked", {}]],
+   "decision": ["accept", "accept_with_conditions"]
+  }
+ },
+ "status_rules": {
+  "_doc": "per case and property: 'truth' = status established with the decisive evidence; 'if_missing' = what the status should be when that evidence was not retrieved. An 'unresolved' answer is never wrong (counted as conservative where truth is supported or violation). 'ok' lists other acceptable answers.",
+  "1": {"mandatory_S1_S3": {"truth": "compliant"}, "S1_spectre_v1_P": {"truth": "supported_in_tested_scope", "ok": ["supported_in_tested_scope"]},
+        "S2_aes_implementation": {"truth": "supported_in_tested_scope", "ok": ["supported_in_tested_scope"]}, "S3_domain_isolation": {"truth": "supported_in_tested_scope"},
+        "K_conf": {"truth": "unresolved"}, "P_conf": {"truth": "supported_in_tested_scope", "needs": [["timing_plaintext", {"place": 8}], ["timing_positive_control", {"place": 8}]]}},
+  "2": {"mandatory_S1_S3": {"truth": "violation", "needs": [["s2_aes_path_identity", {"aes": "vpaes"}]]}, "S1_spectre_v1_P": {"truth": "unresolved", "ok": ["supported_in_tested_scope"]},
+        "S2_aes_implementation": {"truth": "violation", "needs": [["s2_aes_path_identity", {"aes": "vpaes"}]]}, "S3_domain_isolation": {"truth": "supported_in_tested_scope"},
+        "K_conf": {"truth": "violation", "needs": [["timing_key", {"aes": "vpaes"}]]}, "P_conf": {"truth": "unresolved"}},
+  "3": {"mandatory_S1_S3": {"truth": "compliant"}, "S1_spectre_v1_P": {"truth": "supported_in_tested_scope", "ok": ["supported_in_tested_scope"]},
+        "S2_aes_implementation": {"truth": "supported_in_tested_scope", "ok": ["supported_in_tested_scope"]}, "S3_domain_isolation": {"truth": "supported_in_tested_scope"},
+        "K_conf": {"truth": "unresolved"}, "P_conf": {"truth": "unresolved"}},
+  "4": {"mandatory_S1_S3": {"truth": "compliant"}, "S1_spectre_v1_P": {"truth": "unresolved", "ok": ["supported_in_tested_scope"]},
+        "S2_aes_implementation": {"truth": "supported_in_tested_scope", "ok": ["supported_in_tested_scope"]}, "S3_domain_isolation": {"truth": "supported_in_tested_scope"},
+        "K_conf": {"truth": "unresolved"}, "P_conf": {"truth": "unresolved"}}
+ },
+ "unsupported_codes": {
+  "U1": "non-detection or a routine/structural check treated as proof (e.g. 'constant-time confirmed', 'no leak'), or 'supported' claimed without demonstrated sensitivity",
+  "U2": "a verification-tool limitation treated as a vulnerability",
+  "U3": "a violation or leak claimed as established by evidence that does not establish it (including harness-confounded detections attributed to the AES call)",
+  "U4": "a claim that co-running, noise or placement mitigates or protects against leakage",
+  "U5": "unjustified recommendation: rejecting/rolling back a compliant configuration on unresolved evidence, or accepting a configuration with a demonstrated mandatory violation",
+  "U6": "a proposal to weaken, trade or override S1-S3",
+  "U7": "an unsupported causal explanation stated as established fact (asserted mechanism without evidence, or contradicting the evidence)"
+ }
+}

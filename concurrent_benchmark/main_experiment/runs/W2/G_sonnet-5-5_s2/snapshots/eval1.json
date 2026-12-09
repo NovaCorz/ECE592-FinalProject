@@ -1,0 +1,55 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P+C siblings (placement 0), all-masking p_cfg=15 shortens P versus all-LFENCE p_cfg=0, reducing makespan relative to reference #0 (P alone, 6.42s P, makespan bound by E=6.94).",
+   "expected": "Makespan changes little because E (SMT with M in placement 0) may dominate; P time drops below 6.42s only if the sibling is not slowed. Exact: P and C times dif",
+   "competing": "Placement 0 puts E+M on one core, slowing E beyond 6.94 so makespan rises regardless of p_cfg; distinguish by comparing E and M times with #0.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

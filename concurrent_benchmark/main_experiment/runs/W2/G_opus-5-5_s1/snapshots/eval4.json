@@ -1,0 +1,138 @@
+{
+ "records": [
+  {
+   "statement": "At pl08 p_cfg=0, E (6.94) sharing a core with M is the makespan-limiting job; P is 6.42",
+   "status": "supported",
+   "conditions": "pl08 p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl03 p_cfg=15, G (6.30, I+G sibling) limits makespan; P=3.04",
+   "status": "supported",
+   "conditions": "pl03 p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At pl03 p_cfg=0, P (6.63) limits makespan; LFENCE at hot sites costs ~3.6 s of P time vs masking",
+   "status": "supported",
+   "conditions": "pl03 p_cfg=0 vs 15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl09 p15, E+M sharing a core limits makespan (E=6.79); G on its own core = 4.70",
+   "status": "supported",
+   "conditions": "pl09 p_cfg=15",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P dominates makespan at pl08 (P=6.42 alone-core vs E=6.94 shared with M); site-0 masking cuts P's LFENCE cost, and splitting E/M (pl03) cuts E time, so pl03 with p_cfg=15 lowers makespan.",
+   "expected": "makespan < 6.9 s, E and M each faster than #0, P faster than 6.42 despite C sibling",
+   "competing": "C sibling contention on ALU ports eats masking gain; P slower than in #0 would distinguish",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "ms 6.305<6.947; P 3.04<6.42, E 5.34, M 3.27 faster; G=6.30 now limits.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl03, LFENCE at the hot sites (p_cfg=0) leaves more ports free for C and does not change the G-bound makespan, so masking is not required for makespan here.",
+   "expected": "makespan ~6.30 (G-bound), P slower (>3.04), C at most 1.37",
+   "competing": "If P's LFENCE cost pushes P above G's time, makespan rises >6.3; P>6.3 would distinguish this.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "pl03 p_cfg=0: P=6.63 (>3.04), C=1.10 (<1.37), but makespan 6.639 is now P-bound, not G-bound; masking matters at pl03.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl09 with p_cfg=15, G runs on its own core and drops below 6.30, so makespan falls under 6.305.",
+   "expected": "G<6.0, makespan<6.3, P~3-3.5 (C sibling as in pl03), E/M shared ~6.9 might then become the bottleneck",
+   "competing": "E+M sharing a core (like #0, E=6.94) dominates; that shows up as makespan\u2248E>6.3",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "G fell to 4.70 but E+M sibling pushed E to 6.79; makespan 6.805 > 6.305.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl10 (I|G|P+E|C+M), p15 keeps P short, G and I stay separate, and splitting E/M removes the E bottleneck, so makespan falls below 6.3.",
+   "expected": "makespan <6.3; G~4.7, E <6.0, P ~3-4",
+   "competing": "Masking uops slow E as P's sibling, which would show E >6.3; a p_cfg change at pl10 would tell these apart",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

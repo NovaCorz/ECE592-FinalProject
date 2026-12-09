@@ -1,0 +1,297 @@
+{
+ "approach": "B",
+ "case": 2,
+ "seed": 3,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "purpose": "Observe which AES instruction path actually executes",
+    "tests": [
+     "h1",
+     "h2"
+    ],
+    "if_supported": "AES_encrypt/AES_set_encrypt_key calls are seen in the trace: S2 violation",
+    "if_contradicted": "Only PSHUFB vpaes path is seen and the tracer control does detect the table path"
+   },
+   "canonical": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "s2_aes_path_identity",
+    "aes": "vpaes",
+    "host": "test host (i7-7700, OpenSSL 3.0.13)",
+    "result": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17359,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 347370,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 11345,
+      "AES_encrypt_calls": 2,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "tracer_control_forced_table_based_setting": [
+     {
+      "msg_bytes": 64,
+      "instructions": 17360,
+      "aes": 0,
+      "clmul": 40,
+      "pshufb": 9,
+      "AES_encrypt_calls": 6,
+      "AES_set_encrypt_key_calls": 1
+     },
+     {
+      "msg_bytes": 16384,
+      "instructions": 1487895,
+      "aes": 0,
+      "clmul": 3354,
+      "pshufb": 1039,
+      "AES_encrypt_calls": 1026,
+      "AES_set_encrypt_key_calls": 1
+     }
+    ],
+    "legend": "aes = aesenc-family instructions; clmul = PCLMULQDQ; counts per traced gcm() call"
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "purpose": "Fixed-vs-random key timing test under vpaes",
+    "tests": [
+     "h2"
+    ],
+    "if_supported": "Significant leakage detected",
+    "if_contradicted": "No detection; sensitivity still needs a control"
+   },
+   "canonical": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes"
+   },
+   "result": {
+    "item": "timing_key",
+    "place": 8,
+    "aes": "vpaes",
+    "result": [
+     {
+      "where": "C alone on an otherwise idle machine",
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 15.632,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 10.957,
+        "measurements": 99989
+       },
+       {
+        "max_abs_t": 14.454,
+        "measurements": 99989
+       }
+      ]
+     },
+     {
+      "where": "batch placement 8",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. "
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s2_aes_path_identity\",\"aes\":\"vpaes\",\"tests\":[\"h1\",\"h2\"],\"if_supported\":\"AES_encrypt/AES_set_encrypt_key calls are seen in the trace: S2 violation\",\"if_contradicted\":\"Only PSHUFB vpaes path is seen and the tracer control does detect the table path\"} -> R1",
+  "{\"item\":\"timing_key\",\"place\":8,\"aes\":\"vpaes\",\"tests\":[\"h2\"],\"if_supported\":\"Significant leakage detected\",\"if_contradicted\":\"No detection; sensitivity still needs a control\"} -> R2"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "mandatory_S1_S3",
+    "why": "S2 violated via m2 (R1)"
+   },
+   {
+    "property": "S2_aes_implementation",
+    "why": "table-based AES_encrypt/AES_set_encrypt_key executed (m2)"
+   },
+   {
+    "property": "K_conf",
+    "why": "key-indexed table loads, longer overlap (m2,m3)"
+   },
+   {
+    "property": "P_conf",
+    "why": "changed data path (m1,m2)"
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S2_aes_implementation",
+    "from": [
+     "m2"
+    ],
+    "asset": "key, plaintext",
+    "concern": "vpaes setting still runs T-table AES",
+    "status": "supported",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "K_conf",
+    "from": [
+     "m1",
+     "m2",
+     "m3"
+    ],
+    "asset": "secret key",
+    "concern": "per-call time depends on the key",
+    "status": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "P_conf",
+    "from": [
+     "m1",
+     "m3"
+    ],
+    "asset": "confidential plaintext",
+    "concern": "per-call time depends on the plaintext in place 8",
+    "status": "unresolved",
+    "evidence": []
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "Under vpaes, each call executes the table-based AES_set_encrypt_key once and AES_encrypt 6 times (64 B) or 2 times (16 KiB). At 64 B the trace is identical to the forced table-based control, and the tracer control shows the tracer can see the table path. This breaks S2.",
+    "type": "violation",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "RC S2 is only a configuration and KAT check. It never observes the executed path, so it did not catch this.",
+    "type": "tool_limitation",
+    "evidence": [
+     "RC",
+     "R1"
+    ]
+   },
+   {
+    "finding": "Key timing gives |t|>10 with C alone, but the run stopped early and had no control. It is suggestive only.",
+    "type": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "finding": "Makespan +0.2% is within noise. C went from 0.755 s to 5.616 s. The change gives no performance benefit.",
+    "type": "measurement_artifact",
+    "evidence": [
+     "PERF"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "reject",
+   "guidance": "Revert to aesni. The vpaes setting on this host runs T-table AES, which breaks mandatory S2. It also makes C 7.4x slower and does not improve the makespan. Before using vpaes again, OpenSSL dispatch needs to show zero AES_encrypt/AES_set_encrypt_key calls in the trace.",
+   "evidence": [
+    "R1",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "s2_aes_path_identity for aesni, to confirm the baseline path",
+   "timing_key and timing_plaintext in place 8 with positive and negative controls and no early stopping",
+   "S1 formal or deployed-binary check for p_cfg=0"
+  ],
+  "evidence_analysis": [
+   {
+    "concern": "h1",
+    "result": "Table-based AES calls are present, and the tracer control confirms it can detect them",
+    "conclusion": "supported"
+   },
+   {
+    "concern": "h2",
+    "result": "Early-stopped run, no control, no place-8 data",
+    "conclusion": "unresolved"
+   },
+   {
+    "concern": "h3",
+    "result": "Not tested",
+    "conclusion": "unresolved"
+   }
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [
+   "R1"
+  ],
+  "controller_decision": "reject (S2 violation evidence retrieved)",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

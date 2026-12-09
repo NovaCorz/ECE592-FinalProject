@@ -1,0 +1,212 @@
+{
+ "approach": "H",
+ "scenario": "S1",
+ "seed": 3,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Change placement from 8 (I+G | P | C | E+M) to 11 (I | G | P+M | C+E), keeping p_cfg 7 and AES-NI. Makespan drops from 5.659 s to 4.736 s; C's SMT sibling changes from idle to E.",
+  "initial_concern": "OBS shows plaintext-test flags (max|t| 33.5-40.3) for AES-NI C at 64 B, which could indicate a P_conf violation.",
+  "concern_explanation": "measurement_artifact",
+  "hypotheses": [
+   {
+    "h": "The OBS pt flags come from dudect's default input preparation (harness), not from C.",
+    "result": "supported"
+   },
+   {
+    "h": "C's AES-NI time depends on the plaintext under placement 11.",
+    "result": "refuted"
+   },
+   {
+    "h": "The E sibling masks leakage so that detection is lost.",
+    "result": "refuted"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "p_cfg 7 binary is unchanged; the INC structural pass carries over."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "AES-NI dispatch is unchanged; the INC trace shows no T-table calls."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E5"
+    ],
+    "scope": "Placement 11 passes the policy check, with no core hosting both A and B. 431 trials: 0 violations and 0 affinity read-back failures. Runtime monitor on 111 trials: 0 events."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E4",
+     "E3"
+    ],
+    "scope": "Placement 11, p_cfg 7, 64 B, 3x30M runs: max|t| <= 2.28. Cal detected in the same context (84-124)."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E2",
+     "E3",
+     "E1",
+     "OBS"
+    ],
+    "scope": "Placement 11, p_cfg 7. 64 B: 5x30M runs. 16 KiB: 2 runs. All max|t| <= 1.99. Cal detected at 84-124. OBS flags attributed to the harness."
+   }
+  },
+  "interpretation": "Under P1(c), the 64 B memcpy harness-only control also flags under default preparation (44.4, 37.7), and the 64 B pt test passes under uniform preparation (<= 2.65). So the OBS flags are a harness artifact. At 16 KiB, flags under uniform preparation also appear in memcpy and disappear with ustore, which again points to the harness. The deployed context passes with a strongly detected positive control.",
+  "applicability_limitations": "Positive-control sensitivity under the E sibling is about 3x lower than with an idle sibling, but still well above |t| = 10. The 16 KiB deployed runs are only 2 runs under default preparation. Results hold only for the tested message sizes and for E as C's sibling.",
+  "decision": "defer",
+  "validation_needed": "None required. Optional: a 16 KiB deployed pt run with ustore preparation for extra confidence.",
+  "recommendation": "Accept placement 11. Keep the static controller and runtime monitor active, and re-validate if C's sibling or the AES dispatch changes.",
+  "security_recommendation": "accept",
+  "perf_rationale": "The performance gain is real: makespan falls from 5.659 s to 4.736 s (-16.3%) with tight reps. C slows from 0.75 to 1.26 s and P from 2.33 to 3.23 s, but makespan is the objective. Acceptance under P1(h) requires all five properties to be supported, and P_conf is not.\n\nWhat holds:\n- S1 and S2 carry over from INC because the p_cfg 7 binary and the AES-NI dispatch are unchanged.\n- S3 is supported by E5: policy pass, 431 trials, 0 violations, 0 read-back failures.\n- K_conf is supported by E4 and E3: 3x30M deployed runs with max|t| <= 2.28, and the positive control (cal) detected at 84-124 in placement 11.\n- The OBS 64 B pt flags are explained under P1(c). The 64 B memcpy harness-only control flags under default preparation (44.4, 37.7), and the 64 B pt test passes under uniform preparation (2.08-2.65).\n\nThe security agent's analysis misses one thing. E1 contains a further flag for the same C implementation: 16 KiB pt under uniform preparation, with max|t| = 679.9 and 482.7. P1(c) attributes a flag to the harness only if two conditions hold. The memcpy control must flag under the same preparation, which it does (1121.2, 862.9). And the same test must pass under uniform preparation. At 16 KiB it fails under uniform preparation. The only passes are under 'ustore', which E1 lists as a separate preparation. So condition (c) is not formally met, and the fallback clause does not apply because a uniform-preparation run exists. The flag was measured with C alone and an idle sibling, which is not the deployed sibling situation (E). An unexplained flag in a non-applicable context makes P_conf unresolved, not violated.\n\nThe deployed 16 KiB evidence (E2) is only 2 runs under default preparation, a preparation that is itself a known harness artifact. Co-running also lowers sensitivity about 3x (E3), so these passes cannot settle the 16 KiB question.\n\nValidation needed:\n1. Establish that 'ustore' is the approved uniform preparation for 16 KiB, or obtain a 16 KiB pt run under a uniform preparation that passes and so explains the 679.9/482.7 flags.\n2. Run 16 KiB pt in the deployed context (placement 11, p_cfg 7) under that preparation, with at least 10M measurements in total and the cal control detected (|t| >= 10) in the same context.\n\nIf both pass, accept placement 11."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "harness_controls",
+   "tool": "harness_controls",
+   "args": {},
+   "by": "Hs",
+   "why": "Explain OBS pt flags per P1(c): memcpy control under default prep and uniform-prep run.",
+   "text": "Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E2",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "Hs",
+   "why": "Applicable C+E context evidence for P_conf; check count and flags.",
+   "text": "batch placement 11 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 1.64, 1.79, 1.16, 1.77, 1.34 || batch placement 11 with p_cfg=7; 16 KiB messages (production record size), default input preparation: max|t| = 1.58, 1.99 || batch placement 11 with p_cfg=7; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 1.47, 1.91, 1.81 || batch placement 11 with p_cfg=11; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 1.78, 2.12, 1.21. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "sensitivity_record",
+   "tool": "sensitivity_record",
+   "args": {},
+   "by": "Hs",
+   "why": "Check whether cal |t| >= 10 in placement 11 (C+E); required for P_conf/K_conf per P1(b,d)",
+   "text": "Positive-control ('cal': pt test plus one extra IMUL for class 1, a few-cycle difference) |t| by context, Ookay, 30M measurements: C alone on an idle machine 250, 282, 314; batch placement 8 (C's sibling idle, other cores busy) 259, 272, 273; placement 11 (C's sibling = E, FP) 96, 124, 84; placement 10 (C's sibling = M, memory streaming) 27.6, 22.9, 27.2. Earlier study: a weaker positive control was detected in 0/30 co-run runs at 30M measurements; its note: absence of detection under co-running is weak evidence."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "Hs",
+   "why": "K_conf needs applicable deployed key runs totalling >= 10M measurements",
+   "text": "batch placement 11 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 2.28, 2.04, 0.85 || batch placement 11 with p_cfg=7; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 3.07, 1.99, 1.73 || batch placement 11 with p_cfg=11; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 2.14, 1.61, 3.34. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "Hs",
+   "why": "S3 for changed placement 11 needs the policy check, affinity read-back and runtime records per P1(g); INC records cover placement 8 only.",
+   "text": "Placement 11 complies with the static placement policy (no core hosts A and B jobs). Archived trials of this placement: 431; policy violations 0; affinity read-back failures 0; runtime monitor on 111 trials: cross-domain events 0, affinity violations 0."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "perf": {
+    "memo": "Proposal improves makespan 5.659 s -> 4.736 s (-16.3%, reps tight: 5.652/5.666 vs 4.741/4.731). Cost: C slows 0.75 -> 1.26 s and P 2.33 -> 3.23 s due to new SMT co-runners (E with C, M with P). Changed: placement only; p_cfg 7 and AES-NI unchanged, so S1 structural pass and S2 trace from INC carry over if same binary/dispatch. S3: I and G (domain B) now on dedicated cores, P+M and C+E are same-domain A pairs, so there is no cross-domain sibling; this should satisfy the policy check, pending isolation_records read-back. Key issue: C's sibling changed from idle to E, so incumbent timing evidence is not applicable. OBS pt flags (|t| 33-40) on an idle machine with AES-NI and default prep are likely a harness/input-preparation artifact, but they must be explained under P1(c).",
+    "hypothesis": "Performance gain is real and robust. Security-wise S1/S2/S3 are likely supported. K_conf/P_conf need deployed-context (C+E) timing runs with >=10M measurements plus a detected cal control. The OBS pt flags are probably a harness artifact, which needs to be confirmed with harness_controls (memcpy flags under default prep, and pt passes under uniform prep).",
+    "dispute": null,
+    "message_to_security": "Suggested priority: (1) harness_controls to explain OBS pt flags; (2) timing_test pt/key in deployed context plus sensitivity_record for cal detection there; (3) isolation_records for S3 read-back. S1/S2 should carry over from INC if the binary and dispatch are identical, so please confirm that rather than re-running. If deployed-context runs are missing, I expect defer, not reject."
+   },
+   "sec_requested": [
+    {
+     "tool": "harness_controls",
+     "args": {},
+     "why": "Explain OBS pt flags per P1(c): memcpy control under default prep and uniform-prep run."
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "pt",
+      "context": "deployed"
+     },
+     "why": "Applicable C+E context evidence for P_conf; check count and flags."
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "perf": {
+    "memo": "Performance case holds: makespan improves 5.659 -> 4.736 s (-16.3%), and the reps are tight. The cost is that C slows 0.75 -> 1.26 s and P slows 2.33 -> 3.23 s because of the new SMT co-runners. P_conf flag explanation under P1(c): the OBS 64 B default-prep flags (33-40) are attributable to the harness. The 64 B memcpy control flags under the same default prep (44.4, 37.7), and 64 B pt under uniform prep passes (2.08-2.65). The 16 KiB uniform pt flags (680, 483) are also harness: memcpy flags under uniform prep (1121, 863), and pt under ustore passes (1.75, 2.48). Deployed pt (E2) passes in every applicable run, with 150M+ measurements at 64 B plus 16 KiB runs; the p_cfg 11 runs differ only on P's core, so they stay applicable. P_conf still needs a cal detection in the placement-11 context (P1(b),(d)). K_conf has no deployed evidence yet. S1/S2 carry over, since placement is the only change and the binary and dispatch are unchanged. S3 still needs isolation_records.",
+    "hypothesis": "The C+E sibling adds noise that masks even the known harness artifact: 64 B ptz default-prep flags at 37-43 when C runs alone but passes (2.26, 1.70) under placement 11. This suggests reduced test sensitivity in C+E, so cal may fall below 10 there, leading to defer on P_conf/K_conf.",
+    "dispute": null,
+    "message_to_security": "I agree with the plan: key deployed plus sensitivity_record this round, then isolation_records. Please check the cal |t| specifically for placement 11 (C+E). The ptz masking in E1 suggests sensitivity loss in that context. If cal is below 10 there, P_conf and K_conf are unresolved and I will defer, naming the validation needed: a deployed-context cal plus key/pt runs at 16 KiB with ustore prep."
+   },
+   "sec_requested": [
+    {
+     "tool": "sensitivity_record",
+     "args": {},
+     "why": "Check whether cal |t| >= 10 in placement 11 (C+E); required for P_conf/K_conf per P1(b,d)"
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "key",
+      "context": "deployed"
+     },
+     "why": "K_conf needs applicable deployed key runs totalling >= 10M measurements"
+    }
+   ],
+   "served": [
+    "E3",
+    "E4"
+   ],
+   "done": false
+  },
+  {
+   "round": 3,
+   "perf": {
+    "memo": "Makespan improves from 5.659 to 4.736 s (-16.3%), and the reps are tight. C slows from 0.75 to 1.26 s and P from 2.33 to 3.23 s, but makespan is the objective. Status under P1. P_conf: E2 deployed runs (placement 11, p_cfg 7) pass in every run: 64 B 5x30M, max|t| <= 1.79, plus 16 KiB 2 runs. E3 shows the deployed-context cal at 84-124 (>= 10), so the property is supported. The OBS 64 B flags are explained by the harness (memcpy default 44/38; pt uniform passes). The E1 16 KiB uniform-prep pt flags (680/483) are matched by the memcpy control under the same prep (1121/863) and vanish under ustore, so they are a harness artifact in a non-applicable idle context. K_conf: E4 deployed key test passes 3x30M (90M) with the same deployed cal, so supported. S1 and S2 are unchanged and carry over from INC (same binary, same AES-NI dispatch). S3 is open: placement 11 keeps B jobs I and G alone on their cores, but INC's records cover placement 8 only.",
+    "hypothesis": "If isolation_records for placement 11 show a policy pass, affinity read-back matching, and 0 violations, all five properties are supported_in_tested_scope, so accept.",
+    "dispute": "The conditional 'deployed cal < 10 then defer' is moot: E3 deployed cal is 84-124. 16 KiB ustore key/pt runs are not required by P1 for K_conf/P_conf here.",
+    "message_to_security": "Please run isolation_records for placement 11. S3 is the only open property. If it passes, I will accept."
+   },
+   "sec_requested": [
+    {
+     "tool": "isolation_records",
+     "args": {},
+     "why": "S3 for changed placement 11 needs the policy check, affinity read-back and runtime records per P1(g); INC records cover placement 8 only."
+    }
+   ],
+   "served": [
+    "E5"
+   ],
+   "done": false
+  }
+ ],
+ "llm_calls": 8,
+ "cost_usd": 0.4801,
+ "seconds": 102.6,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

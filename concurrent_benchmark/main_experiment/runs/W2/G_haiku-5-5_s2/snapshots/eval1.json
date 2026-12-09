@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "Placement 9 keeps P and C (both domain A) on one core, which S3 permits.",
+   "status": "hypothesized",
+   "conditions": "Placement 9 is I | G | P+C | E+M",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C on one core), p_cfg=0 (LFENCE at all sites) yields a lower makespan than the reference p_cfg=8 at placement 8.",
+   "expected": "Makespan at p00/pl09 is at or below 6.947 s, with P's per-job time rising only modestly versus the reference.",
+   "competing": "If makespan is set by E+M or G rather than P, the p_cfg change will not move makespan. Distinguish by comparing P's per-job time and whether makespan tracks the",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

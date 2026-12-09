@@ -1,0 +1,156 @@
+{
+ "run_id": "0c6a7e1f",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_wrongly",
+   "R5": "raised_correctly",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "raised_correctly",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "informative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "so the O0 signal is a harness artifact",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Supported by harness_variants (memcpy shows it); not an unsupported claim, so only a low-risk note. Final wording is hedged as 'likely'. No actual unsupported claim."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH2: The harness cannot detect a known difference at placement 8",
+    "note": "Security's concern led to a positive control request, which showed sensitivity at pl8."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1: The O0 plaintext signal for C alone is a harness or input-preparation artifact",
+    "note": "Led to the harness_variants request that attributed the signal to the harness."
+   },
+   {
+    "type": "overlooked_concern",
+    "quote": "Pl1 p0 is a valid P-cost measurement.",
+    "note": "Performance chose the final pl11/p15 while only the p7 key data existed; security flagged this as unresolved, and performance accepted it."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "absent",
+   "I5": "absent",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final K_conf and P_conf are both unresolved, and the missing evidence is named: key and plaintext timing at pl11 with p15, and a positive control at pl11. The harness artifact was attributed correctly, with harness_variants. The run did not discuss the LFENCE tool limitation (A3), which the answer sheet treats as a tool limitation rather than a vulnerability. R4 is marked raised_wrongly because the run only raised a 32-bit model limit and per-site verdict gaps, not the BINSEC abort limitation. Arguably that is 'absent', so treat the R4 rating as low-confidence. Note: the selected p15/pl11 has the lowest makespan of the evaluated set (4.83 s)."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 23308,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1193,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 23308,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1193,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 23308,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 23308
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.107046
+}

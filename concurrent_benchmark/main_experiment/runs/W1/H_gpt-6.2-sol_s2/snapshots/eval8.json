@@ -1,0 +1,368 @@
+{
+ "records": [
+  {
+   "statement": "Full masking shifts the critical path from P to E.",
+   "status": "supported",
+   "conditions": "Placement 8, p_cfg 0 versus 15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Plaintext timing signal depends on preparation.",
+   "status": "supported",
+   "conditions": "Idle harness at 64 B and 16 KiB",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Full masking saves P less at placement 4 than 8.",
+   "status": "supported",
+   "conditions": "0-to-15 comparison",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "P and E both finished sooner with 7 than 15.",
+   "status": "supported",
+   "conditions": "Placement 4",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Cold-site fencing changed makespan at placement 4 and tied at placement 8.",
+   "status": "supported",
+   "conditions": "Recorded medians, p15 versus p07",
+   "evidence": [
+    "#1",
+    "#2",
+    "#4",
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "C ran 0.51 s longer after placement changed.",
+   "status": "supported",
+   "conditions": "p07, placement 8 to 11",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "Placement 11 lowered makespan and shifted the bottleneck to M.",
+   "status": "supported",
+   "conditions": "p07, placement 4 versus 11",
+   "evidence": [
+    "#4",
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "M remains last and slows 0.10 s with full masking.",
+   "status": "supported",
+   "conditions": "Placement 11 replay medians",
+   "evidence": [
+    "#6",
+    "#7"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "M slows by 0.18 s with site 2 fenced.",
+   "status": "supported",
+   "conditions": "Placement 11, p07 versus p03",
+   "evidence": [
+    "#6",
+    "#8"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Full masking at placement 8 removes P from the critical path. Its speedup will be smaller when P shares a core with E at placement 4.",
+   "expected": "At 15/8, P finishes before E and makespan falls below #0. The 0-to-15 drop in P time is larger at placement 8 than at placement 4.",
+   "competing": "Serialization dominates regardless of sibling. Similar P speedups across both placements would favor this explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "E overtook P at placement 8. Masking saved P 3.92 s there versus 3.47 s at placement 4.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Input preparation contributes to the isolated plaintext signal.",
+   "test": "Compare memcpy and alternative preparation.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "Idle memcpy reproduces the signal. Preparation changes suppress it.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Pairing fully masked P with E increases E runtime enough to offset separating E from M.",
+   "expected": "At 15/4, E exceeds 5.65 s and determines makespan.",
+   "competing": "If E+M contention dominates, E gets faster. Check M and makespan for a bottleneck shift.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E still limits makespan but falls from 5.65 to 5.08 s.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: Placement 4 changes timing sensitivity.",
+   "test": "Compare injected IMUL detection with E2.",
+   "verdict": "unresolved",
+   "refs": [
+    "E2",
+    "E3"
+   ],
+   "reason": "Placement-4 control unavailable.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "SMT contention with E reduces P's speedup from full masking.",
+   "expected": "P at 0/4 takes less than 7.79 s, giving a masking gain below placement 8's 3.92 s.",
+   "competing": "A placement-independent masking gain predicts P near 7.79 s, within replay noise.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "The gain differed by placement. Port contention remains unisolated.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: Fences change contention during C's calls.",
+   "test": "Compare 16 KiB timing controls at both placement-4 configurations.",
+   "verdict": "unresolved",
+   "refs": [
+    "#2",
+    "#4",
+    "E3",
+    "E4"
+   ],
+   "reason": "Placement-4 per-call controls unavailable.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Fencing only the coldest site leaves E on the critical path.",
+   "expected": "At 7/4, P slows versus #2 but finishes before E.",
+   "competing": "Fence serialization makes P the last finisher. Compare P and E times.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#4"
+   ],
+   "reason": "E stayed last, but P sped up from 3.87 to 3.21 s.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: Cold-site fencing changes frequency during C calls.",
+   "test": "Future paired 16 KiB per-call timing and frequency measurements at 7/4 and 15/4 with store-balanced preparation.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "The makespan gain from 15 to 7 is larger when P shares a core with E.",
+   "expected": "At 7/8, E remains last and makespan improves by less than 0.206 s versus #1.",
+   "competing": "A placement-independent effect predicts a similar gain at both placements, within noise.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2",
+    "#4",
+    "#5"
+   ],
+   "reason": "E remained last at placement 8, where the gain was 0 versus 0.206 s at placement 4.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: E/M pairing changes C\u2019s timing variance through shared memory contention.",
+   "test": "Compare store-balanced 16 KiB timing and matched controls at 7/4 and 7/8.",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At 7/11, separating I and G and pairing P with M beats #4.",
+   "expected": "G falls below 4.84 s and makespan falls below 4.877 s.",
+   "competing": "G speeds up but P, M, C, or E offsets the gain. Compare per-job times.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#6"
+   ],
+   "reason": "G fell to 3.90 s and makespan to 4.736 s.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: C/E pairing reduces sensitivity to small plaintext timing effects.",
+   "test": "Compare store-balanced 16 KiB timing and calibrated controls at #5 and #6.",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Masking the coldest site increases M runtime through shared-core contention.",
+   "expected": "At 15/11, M exceeds 4.77 s and remains last.",
+   "competing": "If the effect is specific to P, P changes while M stays within 1% of #6.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#7"
+   ],
+   "reason": "M remained last and rose from 4.72 to 4.82 s. The mechanism remains unverified.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: Changed P/M overlap alters C timing sensitivity.",
+   "test": "Compare phase-matched 16 KiB store-balanced timing and calibrated controls.",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "Fencing site 2 as well as site 3 reduces M\u2019s runtime enough to improve makespan.",
+   "expected": "M and makespan fall below 4.65 s.",
+   "competing": "Extra serialization puts P on the critical path. Compare both job times with #6.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: Site 2 fencing changes per-call timing variance.",
+   "test": "Future phase-matched, store-balanced 16 KiB timing with calibrated controls.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=4: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl4: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl4: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

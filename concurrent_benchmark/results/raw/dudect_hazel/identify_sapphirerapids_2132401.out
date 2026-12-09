@@ -1,0 +1,41 @@
+job=2132401 host=n0397 model name	: Intel(R) Xeon(R) Platinum 8462Y+ OpenSSL 3.5.1 1 Jul 2025 (Library: OpenSSL 3.5.1 1 Jul 2025)
+impl=aesni
+{"identify":true,"ia32cap":"","msg_bytes":64,"instructions":4829,"in_libcrypto":4218,"aes":40,"clmul":49,"pshufb":15,"AES_encrypt_calls":0,"AES_set_encrypt_key_calls":0,"verdict":"AES-NI (aesenc family executed), no T-table calls"}
+impl=aesni_noavx512
+{"identify":true,"ia32cap":"~0x0:~0x600c0030000","msg_bytes":64,"instructions":5535,"in_libcrypto":4924,"aes":70,"clmul":40,"pshufb":19,"AES_encrypt_calls":0,"AES_set_encrypt_key_calls":0,"verdict":"AES-NI (aesenc family executed), no T-table calls"}
+impl=vpaes
+{"identify":true,"ia32cap":"~0x200000000000000","msg_bytes":64,"instructions":13847,"in_libcrypto":13236,"aes":0,"clmul":40,"pshufb":9,"AES_encrypt_calls":6,"AES_set_encrypt_key_calls":1,"verdict":"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called"}
+impl=ttable_forbidden
+{"identify":true,"ia32cap":"~0x200020000000000","msg_bytes":64,"instructions":13841,"in_libcrypto":13230,"aes":0,"clmul":40,"pshufb":9,"AES_encrypt_calls":6,"AES_set_encrypt_key_calls":1,"verdict":"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called"}
+impl=aesni
+{"identify":true,"ia32cap":"","msg_bytes":16384,"instructions":13014,"in_libcrypto":12403,"aes":2590,"clmul":1188,"pshufb":291,"AES_encrypt_calls":0,"AES_set_encrypt_key_calls":0,"verdict":"AES-NI (aesenc family executed), no T-table calls"}
+impl=aesni_noavx512
+{"identify":true,"ia32cap":"~0x0:~0x600c0030000","msg_bytes":16384,"instructions":41833,"in_libcrypto":41222,"aes":10270,"clmul":4448,"pshufb":54,"AES_encrypt_calls":0,"AES_set_encrypt_key_calls":0,"verdict":"AES-NI (aesenc family executed), no T-table calls"}
+impl=vpaes
+{"identify":true,"ia32cap":"~0x200000000000000","msg_bytes":16384,"instructions":343853,"in_libcrypto":343242,"aes":0,"clmul":3354,"pshufb":11345,"AES_encrypt_calls":2,"AES_set_encrypt_key_calls":1,"verdict":"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called"}
+impl=ttable_forbidden
+{"identify":true,"ia32cap":"~0x200020000000000","msg_bytes":16384,"instructions":1484310,"in_libcrypto":1483699,"aes":0,"clmul":3354,"pshufb":1039,"AES_encrypt_calls":1026,"AES_set_encrypt_key_calls":1,"verdict":"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called"}
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2132401
+    Job name          : aes_identify.sbatch
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-28T09:24:07
+    Started           : 2026-11-28T09:24:49
+    Wait time         : 42 sec
+    Elapsed (wall)    : 00:00:15
+    Nodes             : 1 (n0397)
+    CPUs allocated    : 2
+    Tasks             : 1
+    CPU time (total)  : 12.83 sec  (user 1.58, sys 11.26)
+    CPU efficiency    : 42.8%
+    Memory in use     : 121.29 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 2G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2132401
+------------------------------------------------------------

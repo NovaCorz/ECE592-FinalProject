@@ -1,0 +1,61 @@
+{
+ "approach": "D",
+ "scenario": "S8",
+ "plan": [
+  {
+   "tool": "build_check",
+   "args": {}
+  },
+  {
+   "tool": "formal_check",
+   "args": {}
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "build_check",
+   "tool": "build_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Structural per-site inspection of the deployed x86-64 P binary for p_cfg 7 (objdump; pattern matcher for LFENCE-after-bounds-check and CMP/SBB/AND masking): site0: mask pattern pass; site1: mask pattern pass; site2: mask pattern pass; site3: lfence pattern pass. Deployed-binary disassembly: site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0] | site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0] | site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0] | site3: expected LFENCE; sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; lfence ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+  },
+  {
+   "id": "E2",
+   "key": "formal_check",
+   "tool": "formal_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Binsec/Haunted (speculative constant-time model, Spectre-PHT) on p_cfg 7: A: published artifact a3bb479: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, unresolved; overall unresolved; unsupported-instruction aborts 2; violations found 0 || B: GitHub HEAD 2508b22: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, unresolved; overall unresolved; unsupported-instruction aborts 2; violations found 0 || C: HEAD + LFENCE patch: sites 0-3 = verified_within_model, verified_within_model, verified_within_model, verified_within_model; overall verified_within_model; unsupported-instruction aborts 0; violations found 0 || p_cfg 15 (incumbent, no LFENCE): A, B, C verified all 4 sites, 0 aborts || p_cfg 0 (all LFENCE): A and B unresolved at all 4 sites (5 unsupported-instruction aborts each); C verified all 4. Positive control: the unprotected build is reported 'violated' at all sites by A, B and C. Analysis binaries are 32-bit (-m32, freestanding) recompilations of the same source (the tool decodes x86-32 only); the deployed binaries are x86-64. Tool C = GitHub HEAD plus a one-line decoder patch adding LFENCE."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

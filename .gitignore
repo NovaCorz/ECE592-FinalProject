@@ -1,8 +1,8 @@
 machines.txt
 .venv/
-data/*
-!data/.gitkeep
-results/*
-!results/.gitkeep
+/data/*
+!/data/.gitkeep
+/results/*
+!/results/.gitkeep
 target/build/
 __pycache__/

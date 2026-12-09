@@ -1,0 +1,240 @@
+{
+ "records": [
+  {
+   "statement": "All Haunted variants verified p15.",
+   "status": "supported",
+   "conditions": "32-bit recompilation, window 200",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Full masking sped up P while E remained last.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Plaintext separation is preparation-sensitive.",
+   "status": "supported",
+   "conditions": "Idle, 64 B and 16 KiB",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Moving E from M to P shortened makespan.",
+   "status": "supported",
+   "conditions": "p15, placement 8 to 4",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "p0 verifies only with patched Haunted",
+   "status": "supported",
+   "conditions": "32-bit model",
+   "evidence": [
+    "#0",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "Full masking cut makespan 17.3% at placement 4 and 0.6% at placement 8.",
+   "status": "supported",
+   "conditions": "p0 versus p15",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "p7 verifies with patched Haunted.",
+   "status": "supported",
+   "conditions": "32-bit model",
+   "evidence": [
+    "#4"
+   ],
+   "by": "sec@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, masking all four sites speeds up P while E remains the last finisher.",
+   "expected": "P falls below 6.42 s by more than 1%, while E remains slowest and makespan stays within 1% of 6.947 s.",
+   "competing": "Changing P\u2019s execution profile affects other cores through shared package resources. A shift above 1% in E or G would warrant checking this explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s. E remained last and makespan fell 0.62%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Input preparation contributes to idle plaintext separation.",
+   "test": "Compare harness variants.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "Preparation changes suppressed idle separation at both sizes.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Pairing E with masked P instead of M reduces batch makespan.",
+   "expected": "Against #1, E and makespan each fall by more than 1%.",
+   "competing": "M's dedicated core drives the gain. Compare E and M times, then test p0/place4 to measure mitigation dependence.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E fell 7.7% and makespan fell 7.8%.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: Placement 4 changes plaintext test sensitivity.",
+   "test": "Check placement-4 workload coverage and injected-effect detection.",
+   "verdict": "unresolved",
+   "refs": [
+    "E3",
+    "E4"
+   ],
+   "reason": "Sensitivity measured only idle.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "LFENCE reduces contention for E but makes P the last finisher at placement 4.",
+   "expected": "E falls over 1% versus #2, and P finishes last.",
+   "competing": "If slower P simply overlaps E longer, E may remain flat or slow down.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P finished last, but E rose from 6.36 to 6.96 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: Longer P/E overlap changes C timing variance.",
+   "test": "Compare 16 KiB timing by overlap phase across p0/p15.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Masking the three hottest sites at placement 4 keeps P off the critical path.",
+   "expected": "E or G finishes last and makespan stays within 1% of #2.",
+   "competing": "The remaining fence slows P or prolongs overlap; compare P and E times against #2.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: Earlier P completion changes C timing variance only if their execution overlaps differently.",
+   "test": "Compare phase-aligned 16 KiB timing at p7 and p15.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=8: W1 batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | W1 batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W2 batch pl8: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl4: unavailable: no measurement in this placement | W2 batch pl4: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=4: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl4: unavailable: no measurement in this placement | W2 batch pl4: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

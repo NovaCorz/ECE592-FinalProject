@@ -1,0 +1,158 @@
+{
+ "records": [
+  {
+   "statement": "At p00/pl08 P (6.35 s) sets the makespan. E (5.70 s) is next.",
+   "status": "supported",
+   "conditions": "p_cfg=0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl08, p_cfg=3 cuts P from 6.35 s to 3.00 s, and E (5.66 s) becomes the critical job.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "The O0 plaintext |t| of about 35 at 64 B comes from default input preparation, not from gcm().",
+   "status": "supported",
+   "conditions": "idle, 64 B",
+   "evidence": [
+    "E2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "pl07 (C+M on one core) slows C from 0.75 to 1.31 s. G becomes critical at 4.87 s.",
+   "status": "supported",
+   "conditions": "p_cfg=3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "sec@it2"
+  }
+ ],
+ "record_updates": [
+  "K28 -> supported ev [\"#0\",\"#1\"] (sec@it1)",
+  "K17 -> supported ev [\"#0\",\"#1\"] (perf@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the bottleneck because LFENCE at hot site 0 (and site 1) serializes it. Switching sites 0-1 to masking (p_cfg=3) shortens P a lot while P has a core to itself.",
+   "expected": "On pl08, p_cfg=3 gives P well under 6.35 s. Makespan then drops toward E's 5.70 s.",
+   "competing": "If P's time comes from something other than the fences, such as table lookups or branch mispredictions, P barely changes (<2 %).",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "At pl08, P dropped from 6.35 s to 3.00 s and the makespan dropped to 5.669 s. E (5.66 s) now sets the makespan.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: the plaintext |t| of about 35 in the idle run comes from the dudect input preparation, not from gcm() itself.",
+   "test": "Run harness_variants: memcpy in place of gcm(), alternative input preparation, and an all-zero fixed plaintext.",
+   "verdict": "supported",
+   "refs": [
+    "E2",
+    "O0"
+   ],
+   "reason": "memcpy with default prep gives |t| 38-44. Uniform prep with gcm gives |t| about 2. The |t| of about 35 is a harness artifact.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: E is slow because it shares a core with M. On pl07 E has its own core and P stays alone, so the makespan falls to the next job, M (about 5.2 s) or G.",
+   "expected": "p03/pl07 gives E under 5.0 s, P about 3.0 s and a makespan of 5.3 s or less.",
+   "competing": "E is slow on its own, compute-bound with no SMT effect. That would show as E still near 5.6 s on pl07.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: under pl07 the dudect harness cannot detect a one-IMUL difference, so non-detection there carries no weight.",
+   "test": "timing_positive_control pl07",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "s1_deployed_binary p_cfg=3: unavailable: not checked for this p_cfg"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=7: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl7: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=7: batch pl7: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#2",
+    "E1"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

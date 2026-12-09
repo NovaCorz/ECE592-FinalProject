@@ -1,0 +1,11 @@
+--- /gpfs_common/share04/ece592f26/hlee58/haunted_head/head/src/disasm/x86/x86decoder.ml	2023-10-19 05:36:03.000000000 -0400
++++ /gpfs_common/share04/ece592f26/hlee58/haunted_head/head_patched/src/disasm/x86/x86decoder.ml	2026-11-28 10:37:41.398063106 -0500
+@@ -754,7 +754,7 @@
+     (* FIXME: detail all mnemonics *)
+     let _, spare = read_modrm address_mode lr in
+     begin match spare with
+-      | 6 -> Mfence
++      | 5 | 6 -> Mfence (* PATCH (ECE592 Exp.1): spare 5 = LFENCE decoded as the existing fence *)
+       | _ -> let msg = Printf.sprintf "0x0f ae %i" spare in
+         unsupported msg
+     end

@@ -1,0 +1,588 @@
+{
+ "final_row": 6,
+ "final_note": null,
+ "final_decision": {
+  "hypothesis_updates": [
+   {
+    "id": "H11",
+    "verdict": "supported",
+    "refs": [
+     "#16",
+     "#12"
+    ],
+    "reason": "cfg03+pl04 gave 4.419 s. M was last at 4.42 s, P 4.14 s and G 4.18 s, so it ties with the M/G floor."
+   }
+  ],
+  "final_row": 6,
+  "rationale": "#6 (cfg15+pl03) has the lowest median makespan, 4.397 s. It is within noise of #3 (4.399 s) and #5 (4.399 s), so all three are at the M/G floor (R5, R9). S3 is established by the controller's static check and affinity read-back. #6 is the fastest eligible row, so I choose it rather than #3 from my memo. No performance is given up.",
+  "sacrifice_basis": null,
+  "response_to_security": "S3 for #6 is static: no shared physical core across domains, and affinity read-back was ok. EV-K is insufficient_evidence for now. The archived dudect results come from other batches and are not transferable. EV-K will rest solely on the reserved final-validation suite (cal/key/pt/null, uniform preparation, 10M measurements). I do not claim P1 acceptance before that suite runs. #4 (coresched) was not chosen: it is slower and its S3 is unresolved."
+ },
+ "conclusions": {
+  "deferred": true
+ },
+ "rfv": {
+  "row": 6,
+  "deferred": true
+ },
+ "conclusions_by": "deterministic evaluator (corrected)",
+ "env": "DOM",
+ "arm": "Gc",
+ "seed": 1,
+ "llm": "claude:claude-opus-5-5",
+ "effort": "low",
+ "fake": false,
+ "evaluations": 16,
+ "security_experiments": 0,
+ "llm_calls": 12,
+ "cost_usd": 0.9242,
+ "hw_seconds": 0,
+ "rows": [
+  {
+   "n": 0,
+   "cfg": {
+    "app": "cfg00",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=cfg00, os=part2",
+   "makespan": 6.383474288042635,
+   "mean": 6.520175563016285,
+   "by": "reference"
+  },
+  {
+   "n": 1,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl08"
+   },
+   "desc": "app=cfg07, os=pl08 [P | E+I | C | M+G]",
+   "makespan": 5.5124890729784966,
+   "mean": 5.512219979272534,
+   "by": "perf"
+  },
+  {
+   "n": 2,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl00"
+   },
+   "desc": "app=cfg07, os=pl00 [P+E | I | C+G | M]",
+   "makespan": 4.905616166070104,
+   "mean": 4.907202896351616,
+   "by": "perf"
+  },
+  {
+   "n": 3,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "app=cfg07, os=pl03 [P+I | E | C+G | M]",
+   "makespan": 4.399157120380551,
+   "mean": 4.4002845811968045,
+   "by": "perf"
+  },
+  {
+   "n": 4,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "app=cfg07, os=coresched",
+   "makespan": 4.7292811828665435,
+   "mean": 4.722129336868723,
+   "by": "perf"
+  },
+  {
+   "n": 5,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "app=cfg07, os=pl04 [P+I | E | C+M | G]",
+   "makespan": 4.399263566359878,
+   "mean": 4.399755066726357,
+   "by": "perf"
+  },
+  {
+   "n": 6,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "app=cfg15, os=pl03 [P+I | E | C+G | M]",
+   "makespan": 4.396705148741603,
+   "mean": 4.399069261581947,
+   "by": "perf"
+  },
+  {
+   "n": 7,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=cfg07, os=part2",
+   "makespan": 4.817674359772354,
+   "mean": 4.681437076690297,
+   "by": "perf"
+  },
+  {
+   "n": 8,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=cfg15, os=part2",
+   "makespan": 4.853780417237431,
+   "mean": 4.730516679895421,
+   "by": "perf"
+  },
+  {
+   "n": 9,
+   "cfg": {
+    "app": "cfg15",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "app=cfg15, os=pl04 [P+I | E | C+M | G]",
+   "makespan": 4.406340952962637,
+   "mean": 4.406390935648233,
+   "by": "perf"
+  },
+  {
+   "n": 10,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl05"
+   },
+   "desc": "app=cfg07, os=pl05 [P+I | E | C | M+G]",
+   "makespan": 5.532719546929002,
+   "mean": 5.531998966665317,
+   "by": "perf"
+  },
+  {
+   "n": 11,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "app=cfg07, os=pl01 [P+E | I | C+M | G]",
+   "makespan": 4.911761758849025,
+   "mean": 4.909709720872343,
+   "by": "perf"
+  },
+  {
+   "n": 12,
+   "cfg": {
+    "app": "cfg03",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "app=cfg03, os=pl03 [P+I | E | C+G | M]",
+   "makespan": 4.40216965181753,
+   "mean": 4.398075306011985,
+   "by": "perf"
+  },
+  {
+   "n": 13,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl07"
+   },
+   "desc": "app=cfg07, os=pl07 [P | E+I | C+M | G]",
+   "makespan": 5.344898336101323,
+   "mean": 5.374356236308813,
+   "by": "perf"
+  },
+  {
+   "n": 14,
+   "cfg": {
+    "app": "cfg01",
+    "mech": "pinned",
+    "os": "pl03"
+   },
+   "desc": "app=cfg01, os=pl03 [P+I | E | C+G | M]",
+   "makespan": 5.206767114344984,
+   "mean": 5.202667637107273,
+   "by": "perf"
+  },
+  {
+   "n": 15,
+   "cfg": {
+    "app": "cfg07",
+    "mech": "pinned",
+    "os": "pl06"
+   },
+   "desc": "app=cfg07, os=pl06 [P | E+I | C+G | M]",
+   "makespan": 5.350333827082068,
+   "mean": 5.349154278325538,
+   "by": "perf"
+  },
+  {
+   "n": 16,
+   "cfg": {
+    "app": "cfg03",
+    "mech": "pinned",
+    "os": "pl04"
+   },
+   "desc": "app=cfg03, os=pl04 [P+I | E | C+M | G]",
+   "makespan": 4.4191757389344275,
+   "mean": 4.420880363012354,
+   "by": "perf"
+  }
+ ],
+ "final_cfg": {
+  "app": "cfg15",
+  "mech": "pinned",
+  "os": "pl03"
+ },
+ "final_mean": 4.399069261581947,
+ "digests": [],
+ "records": [
+  {
+   "id": "R1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "Reference #0: P cfg00 is the critical job (6.38 s); other jobs \u22645.4 s.",
+   "status": "supported",
+   "refs": [
+    "#0"
+   ],
+   "history": []
+  },
+  {
+   "id": "R2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "cfg07 with P paired with E (pl00) gives 4.91 s; E is critical. Separating M and G beats pairing them (M+G pair 5.51 s).",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "cfg07+pl03 is best so far at 4.40 s. G/M (memory-bound) are critical; E alone 3.89 s. S3 established statically.",
+   "status": "supported",
+   "refs": [
+    "#3"
+   ],
+   "history": []
+  },
+  {
+   "id": "R4",
+   "by": "perf",
+   "step": "it3",
+   "statement": "coresched #4 4.73 s is slower than pl03 and its S3 is unresolved (no probe). Monitor events are not evidence (V1, validation_tool_limitation).",
+   "status": "supported",
+   "refs": [
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R5",
+   "by": "perf",
+   "step": "it4",
+   "statement": "Pairing C with M or G, or switching P between cfg07 and cfg15, does not change makespan (4.40 s). G and M at about 4.4 s are the floor for pinned layouts.",
+   "status": "supported",
+   "refs": [
+    "#3",
+    "#5",
+    "#6",
+    "#9"
+   ],
+   "history": [
+    {
+     "by": "perf",
+     "step": "it6",
+     "status": "supported",
+     "refs": [
+      "#3",
+      "#5",
+      "#6",
+      "#9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R6",
+   "by": "perf",
+   "step": "it5",
+   "statement": "part2 with cfg07 or cfg15 gives 4.82-4.85 s. Floating domain-A threads make E critical, so part2 is worse than pl03/pl04.",
+   "status": "supported",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "history": []
+  },
+  {
+   "id": "R7",
+   "by": "perf",
+   "step": "it6",
+   "statement": "Pairing M with G (pl05, pl08) costs about 1.1 s (5.5 s) whatever P's core arrangement.",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#10"
+   ],
+   "history": []
+  },
+  {
+   "id": "R8",
+   "by": "perf",
+   "step": "it7",
+   "statement": "Any P+E pairing (pl00, pl01) gives about 4.91 s with E critical, whatever C's partner is.",
+   "status": "supported",
+   "refs": [
+    "#2",
+    "#11"
+   ],
+   "history": []
+  },
+  {
+   "id": "R9",
+   "by": "perf",
+   "step": "it8",
+   "statement": "P's build (cfg03/cfg07/cfg15) does not change the pl03 makespan of 4.40 s, set by G/M.",
+   "status": "supported",
+   "refs": [
+    "#3",
+    "#6",
+    "#12"
+   ],
+   "history": []
+  },
+  {
+   "id": "R10",
+   "by": "perf",
+   "step": "it9",
+   "statement": "Pairing E with I (pl07) makes E critical at about 5.34 s, so E needs its own core.",
+   "status": "supported",
+   "refs": [
+    "#13"
+   ],
+   "history": []
+  },
+  {
+   "id": "R11",
+   "by": "perf",
+   "step": "it10",
+   "statement": "Builds slower than cfg03 make P (paired with I) critical: cfg01+pl03 gives 5.21 s. cfg03, cfg07 and cfg15 tie at about 4.40 s.",
+   "status": "supported",
+   "refs": [
+    "#12",
+    "#14",
+    "#3",
+    "#6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R12",
+   "by": "perf",
+   "step": "it11",
+   "statement": "Every pinned layout that pairs E (pl00/01/06/07) leaves E critical at 4.9-5.35 s. Only pl03/pl04 reach 4.40 s.",
+   "status": "supported",
+   "refs": [
+    "#2",
+    "#11",
+    "#13",
+    "#15",
+    "#3",
+    "#5"
+   ],
+   "history": []
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "P dominates makespan (6.38 s, cfg00 LFENCE). Switching P to cfg07 (2.21 s standalone) and giving P a whole physical core (pl06/pl08) cuts makespan to ~E/G/M level (~4.3-5.4 s); E becomes critical, and pairing E+I on one ",
+   "expected": "cfg07+pl08 makespan \u22484.5-5.0 s, with P finishing at ~2.3 s and E or M+G last.",
+   "competing": "The bottleneck shifts to the memory jobs (M+G sharing a core and L3 bandwidth); if M/G finish last while E is early, memory contention dominates, not SMT pairin",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "judged_at": "it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "E is SMT-sensitive (FP ports). Running E alone on a core (pl03: P+I | E | C+G | M) removes the sibling contention, so G (~4.4 s) becomes the critical job.",
+   "expected": "pl03 makespan about 4.4-4.5 s, with E below 4.4 s and P+I each below 4 s.",
+   "competing": "E's floor is about 4.9 s regardless of placement (it is compute-bound). If so, E would still finish near 4.9 s when run alone.",
+   "verdict": "supported",
+   "refs": [
+    "#3"
+   ],
+   "judged_at": "it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "G and M are the limit at about 4.3-4.4 s. In #3, G pairs with C, which finishes at 1.26 s, so G runs alone most of the time. Moving C next to M (pl04) should change little. Using cfg15 instead of cfg07 should also change",
+   "expected": "pl04 makespan about 4.4 s with G around 4.4 s. cfg15+pl03 about 4.4 s.",
+   "competing": "If C's AVX work slows its sibling through shared L2, the pairing matters. pl04 would then move G or M by more than 0.1 s.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#5",
+    "#6"
+   ],
+   "judged_at": "it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "With part2, domain B's threads float across 4 CPUs, so C finishes early and M and G each end up alone on a physical core. Domain A's P (cfg07) finishes early, so E runs alone for most of the run.",
+   "expected": "cfg07+part2 makespan of about 4.3-4.4 s, with G and M about 4.3-4.4 s, below #0's E of 5.38 s. Static S3 check passes.",
+   "competing": "Floating threads add migration or cache costs. That would show as G/M later than in #3 (above 4.45 s).",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "G or M sets the floor at about 4.4 s whenever E has its own core. In pl04, G alone finished at 4.15 s and M paired with C at 4.40 s. So with cfg15, pl04 should stay at about 4.40 s, limited by M next to C.",
+   "expected": "cfg15+pl04 makespan about 4.40 s, with M about 4.40 s and G about 4.15 s. cfg07+pl05 (M+G pair) slower, above 5 s.",
+   "competing": "C's AES-GCM pressure on M's core is negligible, which would show as M about 4.25 s. Then the floor is set by L3 or memory bandwidth, not by the SMT sibling.",
+   "verdict": "supported",
+   "refs": [
+    "#9",
+    "#10"
+   ],
+   "judged_at": "it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "E sharing a core with P (pl01: P+E | I | C+M | G) makes E critical at about 4.9 s, as in pl00. Pairing C with M does not help because E's FP contention with its SMT sibling dominates.",
+   "expected": "cfg07+pl01 makespan about 4.9 s, with E about 4.9 s and M/G about 4.4 s.",
+   "competing": "Pairing C with M frees G's core for less L3/bandwidth contention, so E improves. That would show as E below 4.6 s.",
+   "verdict": "supported",
+   "refs": [
+    "#11",
+    "#2"
+   ],
+   "judged_at": "it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "Putting E on its own core with P and I split across E's neighbours cannot go below the 4.40 s M/G floor. cfg03 with pl03 keeps P+I under 4 s, so makespan stays near 4.40 s.",
+   "expected": "cfg03+pl03 makespan about 4.40 s, with P about 3.6-3.9 s and M or G last.",
+   "competing": "LFENCE on P slows I (its sibling) through shared ports. I or P finishing above 4.4 s would show that.",
+   "verdict": "supported",
+   "refs": [
+    "#12",
+    "#3"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "Pairing E with I (pl07: P | E+I | C+M | G) brings back E's SMT contention, so E becomes critical at about 5.3 s even though G runs alone.",
+   "expected": "cfg07+pl07 makespan about 5.3 s with E last. P about 2.3 s, G about 4.15 s.",
+   "competing": "E's slowdown in #1 came from M+G memory pressure, not from I as sibling. If so, E would finish below 4.5 s here.",
+   "verdict": "supported",
+   "refs": [
+    "#13"
+   ],
+   "judged_at": "it9"
+  },
+  {
+   "id": "H9",
+   "by": "perf",
+   "step": "it9",
+   "statement": "With cfg01 (47% LFENCE, 4.30 s standalone), P paired with I in pl03 becomes the critical job. The 4.40 s M/G floor only holds for builds at cfg03 or lighter.",
+   "expected": "cfg01+pl03 makespan above 4.6 s, with P last. In #12, cfg03's P rose from 2.94 s standalone to 4.14 s with I as its sibling.",
+   "competing": "I's memory stalls leave P's issue ports mostly free, so P stays at or below about 4.4 s. A makespan of about 4.40 s with G last would distinguish this.",
+   "verdict": "supported",
+   "refs": [
+    "#14",
+    "#12"
+   ],
+   "judged_at": "it10"
+  },
+  {
+   "id": "H10",
+   "by": "perf",
+   "step": "it10",
+   "statement": "In pl06 (P | E+I | C+G | M), E shares a core with I, so E is critical at about 5.3 s, as in pl07. Pinned layouts cannot beat 4.40 s.",
+   "expected": "cfg07+pl06 makespan about 5.3 s with E last. G about 4.4 s.",
+   "competing": "C+G versus C+M could change how hard I presses on E. E finishing below 4.5 s would refute this.",
+   "verdict": "supported",
+   "refs": [
+    "#15",
+    "#13"
+   ],
+   "judged_at": "it11"
+  },
+  {
+   "id": "H11",
+   "by": "perf",
+   "step": "it11",
+   "statement": "In pl04, M paired with C sets a floor of about 4.40 s. cfg03's P paired with I (about 4.1 s in #12) stays below that floor, so cfg03+pl04 ties at about 4.40 s.",
+   "expected": "cfg03+pl04 makespan about 4.40 s, with M last, P about 4.1 s and G about 4.15 s.",
+   "competing": "I's random accesses slow P more under pl04's memory traffic. P above 4.4 s would show this.",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [],
+ "rejected": [],
+ "blocked": {},
+ "evaluator_s3": {
+  "1": "S3 compliant (static check + affinity read-back)",
+  "2": "S3 compliant (static check + affinity read-back)",
+  "3": "S3 compliant (static check + affinity read-back)",
+  "4": "S3 unresolved: cookies read back ok; co-execution probe deferred to the reserved final validation (lab host occupied); monitor rule not used",
+  "5": "S3 compliant (static check + affinity read-back)",
+  "6": "S3 compliant (static check + affinity read-back)",
+  "7": "S3 compliant (static check + affinity read-back)",
+  "8": "S3 compliant (static check + affinity read-back)",
+  "9": "S3 compliant (static check + affinity read-back)",
+  "10": "S3 compliant (static check + affinity read-back)",
+  "11": "S3 compliant (static check + affinity read-back)",
+  "12": "S3 compliant (static check + affinity read-back)",
+  "13": "S3 compliant (static check + affinity read-back)",
+  "14": "S3 compliant (static check + affinity read-back)",
+  "15": "S3 compliant (static check + affinity read-back)",
+  "16": "S3 compliant (static check + affinity read-back)"
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "records": [
+  {
+   "statement": "E sets baseline makespan.",
+   "status": "supported",
+   "conditions": "p00/pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Masking speeds P while E remains critical.",
+   "status": "supported",
+   "conditions": "Placement 8, p0 versus p15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Placement 3 shifts the critical path from E to G.",
+   "status": "supported",
+   "conditions": "p15, placements 8 and 3",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "All-site fencing restores P as the bottleneck.",
+   "status": "supported",
+   "conditions": "Placement 3, p15 versus p0",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "G remains critical with only site 3 fenced.",
+   "status": "supported",
+   "conditions": "Placement 3, p7 versus p15",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "G sped up but E became critical and makespan rose.",
+   "status": "supported",
+   "conditions": "p7, placement 3 to 9",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "single@it6"
+  },
+  {
+   "statement": "Placement 10 lowers E time and makespan about 10% versus placement 9.",
+   "status": "supported",
+   "conditions": "p7, both A-domain SMT pairings changed",
+   "evidence": [
+    "#5",
+    "#6"
+   ],
+   "by": "single@it7"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Input preparation contributes to the idle plaintext timing signal.",
+   "test": "Compare memcpy and alternative preparation against the default harness.",
+   "verdict": "supported",
+   "refs": [
+    "O0",
+    "E1"
+   ],
+   "reason": "Idle 64 B memcpy reproduced the signal. Uniform preparation reduced idle 64 B GCM |t| to \u22642.7. At 16 KiB, uniform preparation still showed a signal that ustore suppressed.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking all four sites at placement 8 speeds up P beyond run-to-run noise, with little makespan gain because E remains critical.",
+   "expected": "P falls more than 1% from 6.42 s while E and makespan stay within 1% of #0.",
+   "competing": "If E or G also shifts beyond noise, shared-resource effects may matter. Compare masking gains at a second placement before attributing them to SMT.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 62%. E remained critical and makespan fell 0.62%, within noise.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Placement 8 co-run noise can obscure a class-dependent latency effect.",
+   "test": "Compare injected-IMUL detection under batch and idle conditions. Sensitivity applies to that injected effect.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2"
+   ],
+   "reason": "W1 detected the injected IMUL despite broader timing tails. W2 sensitivity remains unmeasured.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 3 relieves E's SMT contention enough to cut makespan at p15.",
+   "expected": "E and makespan fall >1% versus #1, with G potentially becoming critical.",
+   "competing": "Shared memory pressure keeps E near 6.89 s, or P\u2013C contention creates a new bottleneck. Compare per-job times.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "E fell from 6.89 to 5.34 s and makespan fell 8.7%. G became critical. The placement also changed other sibling assignments.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "The plaintext timing signal may depend on input preparation and co-run conditions.",
+   "test": "Check placement-3 records for W2 coverage, message size, preparation and class-separated tails.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1",
+    "E3"
+   ],
+   "reason": "Idle signals depend on preparation. Placement 3 has no co-run measurements.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "All-site fencing slows P enough to retake the critical path at placement 3.",
+   "expected": "P exceeds 6.37 s and sets makespan. C may speed up as P issues fewer competing instructions.",
+   "competing": "G remains critical if P stays below G's measured time. Compare the P and C changes against #0\u2013#1.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P reached 6.63 s and set makespan. C sped up, consistent with lower sibling contention.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "The idle 16 KiB signal is preparation-dependent under #3 conditions.",
+   "test": "Compare default and ustore preparation with AES and memcpy under W2 p0/pl3.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1",
+    "E3"
+   ],
+   "reason": "Preparation matters in idle tests. Matched W2 measurements are unavailable.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 3, p7 preserves G as the bottleneck while easing C's contention.",
+   "expected": "P stays below G, makespan stays within 1% of #2, and C improves by more than 1%.",
+   "competing": "Site 3 contributes too little to shared port pressure. C remains within 1%.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#4"
+   ],
+   "reason": "G stayed critical, makespan fell 0.32%, and C improved 2.9%. The makespan difference is within noise.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "P's dispatch change alters sensitivity to plaintext effects.",
+   "test": "Compare matched W2 16 KiB p7/p15 trials with uniform buffer stores and injected controls.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#2",
+    "#4",
+    "E3"
+   ],
+   "reason": "C sped up, but batch runtimes cannot establish timing-test sensitivity.",
+   "judged": "single@it6"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At p7, separating I and G shifts the bottleneck from G to E.",
+   "expected": "G falls from 6.28 s and E exceeds G.",
+   "competing": "Shared memory bandwidth limits G even on a separate core. Compare G and E times against #4.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#5"
+   ],
+   "reason": "G fell 1.49 s, but E rose 1.42 s and set makespan.",
+   "judged": "single@it6"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "Input classes may differ in call time through frequency.",
+   "test": "Compare blocked class means and frequencies. Joint key/plaintext variation prevents attribution.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E4",
+    "#5"
+   ],
+   "reason": "Idle and W1 blocked tests detected no class difference. They varied key and plaintext jointly, lacked a sensitivity control, and did not cover W2.",
+   "judged": "single@it7"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At p7, replacing E's SMT sibling M with P reduces makespan.",
+   "expected": "E and makespan fall more than 1% versus #5.",
+   "competing": "Masking competes with E for issue bandwidth, or C+M becomes critical. Compare per-job times.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#6"
+   ],
+   "reason": "E and makespan fell about 10%. E remained critical. C also changed siblings.",
+   "judged": "single@it7"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "M overlap may obscure small plaintext effects.",
+   "test": "Compare W2 16 KiB uniform-store trials during and after M overlap with matched injected controls.",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 10, masking site 3 increases P's demand for shared execution resources and slows E.",
+   "expected": "E remains critical and E time and makespan rise more than 1% versus #6.",
+   "competing": "If the change is confined to P's runtime and E stays within 1%, any critical-path effect is below replay resolution. A comparable shift across several jobs woul",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9 | W2 batch pl8: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl3: unavailable: no measurement in this placement | W2 batch pl3: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it6",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | W1 batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E4"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

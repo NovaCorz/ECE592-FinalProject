@@ -1,0 +1,115 @@
+{
+ "records": [
+  {
+   "statement": "Masking vs LFENCE cost for P depends on the placement's SMT sibling (H1 under test at place 0).",
+   "status": "hypothesized",
+   "conditions": "p_cfg x placement interaction",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Placement 0 has P+E as SMT siblings, so P's p_cfg cost there is measured under E contention, not solo.",
+   "status": "hypothesized",
+   "conditions": "pl00 only",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 0 is P+C (SMT siblings), not P+E. R2 is wrong.",
+   "status": "supported",
+   "conditions": "pl00 per placement table",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [
+  "R2 -> contradicted ev [\"#1\"] (perf@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0, p_cfg=15 (masking at all sites) raises P's run time and makespan relative to p_cfg=0 at the same placement.",
+   "expected": "P time and makespan are higher for p15 than p00 at placement 0, with the gap larger than the 0.2-1% noise.",
+   "competing": "Site 0 is hottest, so LFENCE may cost more than masking. Distinguish by comparing P's per-job time across p00 and p15 at the same placement, and checking whethe",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "At pl00, p15 gives P=2.98 s vs p00 P=6.66 s, so masking is faster, not slower. Makespan (6.885 vs 6.985) is set by E, not P.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, p00 gives lower P time and makespan than p15, with the gap above noise.",
+   "expected": "P(p00/pl00) < P(p15/pl00)=2.98 s, and makespan differs by more than 1%.",
+   "competing": "If the P-time gap is near zero, masking cost is hidden by E's contention. Distinguish by comparing the P-only gap with the makespan gap.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "p00/pl00 P=6.66 s is higher than p15/pl00 P=2.98 s, the opposite of the prediction.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p15 gives lower P time than p00 (6.42 s, #0).",
+   "expected": "P(p15/pl08) < 6.42 s, and the gap is similar in size to pl00's 3.7 s.",
+   "competing": "The gap is placement-specific (pl00 has a C sibling). If P(p15/pl08) \u2248 6.42 s, the cost depends on the sibling, not only on p_cfg.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

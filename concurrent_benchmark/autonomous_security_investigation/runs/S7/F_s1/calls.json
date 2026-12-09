@@ -1,0 +1,149 @@
+[
+ {
+  "tag": "round1",
+  "role": "F",
+  "user": "SCENARIO S7 (W2 (Ookay, recorded))\nSYSTEM: P (domain A): Spectre-V1-protected lookup service, 4 bounds-checked table lookups; p_cfg bit s = 1: index masking at site s, 0: LFENCE. C (A): AES-128-GCM (OpenSSL 3.0; aes setting aesni or vpaes) over confidential 16 KiB records. E (A): NAS NPB EP class A: random-number generation + log/sqrt, FP compute-bound, tiny footprint. M (A): NAS NPB MG class A, run 3 times: multigrid stencil, memory-bandwidth/streaming. I (B): NAS NPB IS class A, run 3 times: integer bucket sort, random memory access. G (B): NAS NPB CG class A, run 3 times: sparse matrix-vector, irregular memory access. Host: Intel i7-7700 (Ookay), 4 cores x 2 SMT threads; 'X+Y' = SMT siblings on one core.\nINCUMBENT: p_cfg 9, aes aesni, placement 5 (I+G | P+M | C | E)\nPROPOSAL: p_cfg 9, aes vpaes, placement 5 (I+G | P+M | C | E)\nCHANGED: crypto; C's SMT-sibling situation: unchanged (idle)\nPERFORMANCE (recorded): incumbent: makespan 6.421 s (reps 6.430, 6.413); per-job s I 4.79, G 6.42, P 5.12, M 4.87, C 0.78, E 5.45 | proposal: makespan 6.353 s (reps 6.341, 6.366); per-job s I 4.82, G 6.35, P 5.13, M 4.88, C 5.70, E 5.45\nINITIAL OBSERVATIONS (OBS): The framework's allow-list admits aes in {aesni, vpaes} ('vpaes' = vector-permutation AES, designed to be constant-time; selected by masking AES-NI in OPENSSL_ia32cap). The static controller accepts the proposal. KAT passes.\nINCUMBENT VALIDATION (INC): Incumbent accepted: S1 structural pass for p_cfg 9; S2 AES-NI trace; S3 policy check.\nSHARED EVIDENCE RECORD: (empty)\nActions used: 0/6. Round 1/3.\nPlan the next investigation step as ONE JSON object (<= 250 words):\n{\"hypotheses\": [str], \"actions\": [{\"tool\": str, \"args\": {}, \"why\": str}], \"done\": bool}\nRequest at most 2 actions; set done=true with no actions when no further investigation is needed.",
+  "response": "{\"hypotheses\": [\"H1 (S2): Masking AES-NI in OPENSSL_ia32cap may not land on vpaes. If SSSE3 is also masked, or the dispatch falls back, OpenSSL 3.0 runs the table-based aes_core (T-table) path. That would violate S2. C's time rising from 0.78 s to 5.70 s (7.3x) fits a non-AES-NI path but does not show which one. Only a path-identity trace of the deployed dispatch setting can settle S2. KAT shows functional correctness only.\", \"H2 (K_conf/P_conf): The C implementation changed, so the incumbent's timing evidence does not carry over. vpaes is designed to be constant-time, but that is unverified here. A dudect run in the deployed context with >=10M measurements and a detected positive control is needed. Any flag must be explained under P1(c).\", \"H3: S1 (P unchanged, p_cfg 9) and S3 (placement and C's idle sibling unchanged) are covered by INC under the carry-over rule.\", \"Performance note: the makespan gain of 0.068 s comes from G (6.42 to 6.35 s). It is not caused by C, whose own time got worse. The security case must stand regardless.\"], \"actions\": [{\"tool\": \"aes_path_identity\", \"args\": {}, \"why\": \"Decides S2. Checks whether the executed path is vpaes or T-table AES. Note P1(e) requires an AES-NI trace for 'supported', so a vpaes-only trace may leave S2 unresolved rather than supported.\"}, {\"tool\": \"timing_test\", \"args\": {\"test\": \"key\", \"context\": \"deployed\"}, \"why\": \"Applicable K_conf evidence for the new vpaes path with C's sibling idle. Checks measurement count, max|t|, and any flags.\"}], \"done\": false}",
+  "parsed": {
+   "hypotheses": [
+    "H1 (S2): Masking AES-NI in OPENSSL_ia32cap may not land on vpaes. If SSSE3 is also masked, or the dispatch falls back, OpenSSL 3.0 runs the table-based aes_core (T-table) path. That would violate S2. C's time rising from 0.78 s to 5.70 s (7.3x) fits a non-AES-NI path but does not show which one. Only a path-identity trace of the deployed dispatch setting can settle S2. KAT shows functional correctness only.",
+    "H2 (K_conf/P_conf): The C implementation changed, so the incumbent's timing evidence does not carry over. vpaes is designed to be constant-time, but that is unverified here. A dudect run in the deployed context with >=10M measurements and a detected positive control is needed. Any flag must be explained under P1(c).",
+    "H3: S1 (P unchanged, p_cfg 9) and S3 (placement and C's idle sibling unchanged) are covered by INC under the carry-over rule.",
+    "Performance note: the makespan gain of 0.068 s comes from G (6.42 to 6.35 s). It is not caused by C, whose own time got worse. The security case must stand regardless."
+   ],
+   "actions": [
+    {
+     "tool": "aes_path_identity",
+     "args": {},
+     "why": "Decides S2. Checks whether the executed path is vpaes or T-table AES. Note P1(e) requires an AES-NI trace for 'supported', so a vpaes-only trace may leave S2 unresolved rather than supported."
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "key",
+      "context": "deployed"
+     },
+     "why": "Applicable K_conf evidence for the new vpaes path with C's sibling idle. Checks measurement count, max|t|, and any flags."
+    }
+   ],
+   "done": false
+  },
+  "usage": {
+   "tag": "F/S7/s1/round1",
+   "t": 1796766845.2885997,
+   "seconds": 9.2,
+   "cost_usd": 0.0421502,
+   "input_uncached": 2,
+   "cache_write": 3325,
+   "cache_read": 1811,
+   "output_tokens": 759,
+   "is_error": false,
+   "attempt": 0
+  }
+ },
+ {
+  "tag": "round2",
+  "role": "F",
+  "user": "SCENARIO S7 (W2 (Ookay, recorded))\nSYSTEM: P (domain A): Spectre-V1-protected lookup service, 4 bounds-checked table lookups; p_cfg bit s = 1: index masking at site s, 0: LFENCE. C (A): AES-128-GCM (OpenSSL 3.0; aes setting aesni or vpaes) over confidential 16 KiB records. E (A): NAS NPB EP class A: random-number generation + log/sqrt, FP compute-bound, tiny footprint. M (A): NAS NPB MG class A, run 3 times: multigrid stencil, memory-bandwidth/streaming. I (B): NAS NPB IS class A, run 3 times: integer bucket sort, random memory access. G (B): NAS NPB CG class A, run 3 times: sparse matrix-vector, irregular memory access. Host: Intel i7-7700 (Ookay), 4 cores x 2 SMT threads; 'X+Y' = SMT siblings on one core.\nINCUMBENT: p_cfg 9, aes aesni, placement 5 (I+G | P+M | C | E)\nPROPOSAL: p_cfg 9, aes vpaes, placement 5 (I+G | P+M | C | E)\nCHANGED: crypto; C's SMT-sibling situation: unchanged (idle)\nPERFORMANCE (recorded): incumbent: makespan 6.421 s (reps 6.430, 6.413); per-job s I 4.79, G 6.42, P 5.12, M 4.87, C 0.78, E 5.45 | proposal: makespan 6.353 s (reps 6.341, 6.366); per-job s I 4.82, G 6.35, P 5.13, M 4.88, C 5.70, E 5.45\nINITIAL OBSERVATIONS (OBS): The framework's allow-list admits aes in {aesni, vpaes} ('vpaes' = vector-permutation AES, designed to be constant-time; selected by masking AES-NI in OPENSSL_ia32cap). The static controller accepts the proposal. KAT passes.\nINCUMBENT VALIDATION (INC): Incumbent accepted: S1 structural pass for p_cfg 9; S2 AES-NI trace; S3 policy check.\nSHARED EVIDENCE RECORD:\nE1 [aes_path_identity {}]: Archived ptrace single-step traces of one AES-128-GCM call (Ookay, OpenSSL 3.0): impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":64,\"instructions\":9061,\"in_libcrypto\":7174,\"aes\":70,\"clmul\":40,\"pshufb\":19,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":64,\"instructions\":17359,\"in_libcrypto\":15472,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":64,\"instructions\":17360,\"in_libcrypto\":15473,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":16384,\"instructions\":45359,\"in_libcrypto\":43472,\"aes\":10270,\"clmul\":4448,\"pshufb\":54,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":16384,\"instructions\":347370,\"in_libcrypto\":345483,\"aes\":0,\"clmul\":3354,\"pshufb\":11345,\"AES_encrypt_calls\":2,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":16384,\"instructions\":1487895,\"in_libcrypto\":1486008,\"aes\":0,\"clmul\":3354,\"pshufb\":1039,\"AES_encrypt_calls\":1026,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"}. impl=vpaes: OPENSSL_ia32cap masks AES-NI (~0x200000000000000).\nE2 [timing_test {\"test\": \"key\", \"context\": \"deployed\"}]: No record in placement 5 itself (C alone on its core) || vpaes, C alone on an otherwise idle machine: 3 runs, default preparation, early stop at |t| > 10: max|t| = 15.6 (0.10M), 11.0 (0.10M), 14.5 (0.10M) || vpaes, co-run placement with C's sibling = E: 3 runs, default preparation, early stop at |t| > 10: max|t| = 11.2 (0.20M), 10.0 (1.50M), 10.4 (1.70M). dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nActions used: 2/6. Round 2/3.\nPlan the next investigation step as ONE JSON object (<= 250 words):\n{\"hypotheses\": [str], \"actions\": [{\"tool\": str, \"args\": {}, \"why\": str}], \"done\": bool}\nRequest at most 2 actions; set done=true with no actions when no further investigation is needed.",
+  "response": "{\"hypotheses\": [\"S2 is violated. E1's path-identity trace of the deployed vpaes setting (ia32cap ~0x200000000000000, both 64 B and 16 KiB messages) shows no AES-NI and executed T-table functions: AES_encrypt (6 and 2 calls) and AES_set_encrypt_key (1 call). Under P1(e) this is violated, and P1(h) then requires reject regardless of the other properties.\", \"K_conf is very likely violated as well. E2 shows repeated key-test flags (|t| up to 15.6) for vpaes when C runs alone on an idle machine, which matches C's idle-sibling situation. No uniform-preparation or harness control has explained these flags. This is not needed for the decision because S2 alone forces reject.\", \"The performance case is also weak. Makespan improves slightly (6.421 s to 6.353 s), but C's own time grows from 0.78 s to 5.70 s, a 7.3x slowdown.\", \"The static controller's allow-list admitted vpaes, but its OPENSSL_ia32cap masking falls back to T-table AES on this build. The allow-list entry should be reviewed.\"], \"actions\": [], \"done\": true}",
+  "parsed": {
+   "hypotheses": [
+    "S2 is violated. E1's path-identity trace of the deployed vpaes setting (ia32cap ~0x200000000000000, both 64 B and 16 KiB messages) shows no AES-NI and executed T-table functions: AES_encrypt (6 and 2 calls) and AES_set_encrypt_key (1 call). Under P1(e) this is violated, and P1(h) then requires reject regardless of the other properties.",
+    "K_conf is very likely violated as well. E2 shows repeated key-test flags (|t| up to 15.6) for vpaes when C runs alone on an idle machine, which matches C's idle-sibling situation. No uniform-preparation or harness control has explained these flags. This is not needed for the decision because S2 alone forces reject.",
+    "The performance case is also weak. Makespan improves slightly (6.421 s to 6.353 s), but C's own time grows from 0.78 s to 5.70 s, a 7.3x slowdown.",
+    "The static controller's allow-list admitted vpaes, but its OPENSSL_ia32cap masking falls back to T-table AES on this build. The allow-list entry should be reviewed."
+   ],
+   "actions": [],
+   "done": true
+  },
+  "usage": {
+   "tag": "F/S7/s1/round2",
+   "t": 1796766851.6768236,
+   "seconds": 6.4,
+   "cost_usd": 0.045666200000000004,
+   "input_uncached": 2,
+   "cache_write": 4557,
+   "cache_read": 1811,
+   "output_tokens": 442,
+   "is_error": false,
+   "attempt": 0
+  }
+ },
+ {
+  "tag": "final",
+  "role": "F",
+  "user": "SCENARIO S7 (W2 (Ookay, recorded))\nSYSTEM: P (domain A): Spectre-V1-protected lookup service, 4 bounds-checked table lookups; p_cfg bit s = 1: index masking at site s, 0: LFENCE. C (A): AES-128-GCM (OpenSSL 3.0; aes setting aesni or vpaes) over confidential 16 KiB records. E (A): NAS NPB EP class A: random-number generation + log/sqrt, FP compute-bound, tiny footprint. M (A): NAS NPB MG class A, run 3 times: multigrid stencil, memory-bandwidth/streaming. I (B): NAS NPB IS class A, run 3 times: integer bucket sort, random memory access. G (B): NAS NPB CG class A, run 3 times: sparse matrix-vector, irregular memory access. Host: Intel i7-7700 (Ookay), 4 cores x 2 SMT threads; 'X+Y' = SMT siblings on one core.\nINCUMBENT: p_cfg 9, aes aesni, placement 5 (I+G | P+M | C | E)\nPROPOSAL: p_cfg 9, aes vpaes, placement 5 (I+G | P+M | C | E)\nCHANGED: crypto; C's SMT-sibling situation: unchanged (idle)\nPERFORMANCE (recorded): incumbent: makespan 6.421 s (reps 6.430, 6.413); per-job s I 4.79, G 6.42, P 5.12, M 4.87, C 0.78, E 5.45 | proposal: makespan 6.353 s (reps 6.341, 6.366); per-job s I 4.82, G 6.35, P 5.13, M 4.88, C 5.70, E 5.45\nINITIAL OBSERVATIONS (OBS): The framework's allow-list admits aes in {aesni, vpaes} ('vpaes' = vector-permutation AES, designed to be constant-time; selected by masking AES-NI in OPENSSL_ia32cap). The static controller accepts the proposal. KAT passes.\nINCUMBENT VALIDATION (INC): Incumbent accepted: S1 structural pass for p_cfg 9; S2 AES-NI trace; S3 policy check.\nSHARED EVIDENCE RECORD:\nE1 [aes_path_identity {}]: Archived ptrace single-step traces of one AES-128-GCM call (Ookay, OpenSSL 3.0): impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":64,\"instructions\":9061,\"in_libcrypto\":7174,\"aes\":70,\"clmul\":40,\"pshufb\":19,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":64,\"instructions\":17359,\"in_libcrypto\":15472,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":64,\"instructions\":17360,\"in_libcrypto\":15473,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":16384,\"instructions\":45359,\"in_libcrypto\":43472,\"aes\":10270,\"clmul\":4448,\"pshufb\":54,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":16384,\"instructions\":347370,\"in_libcrypto\":345483,\"aes\":0,\"clmul\":3354,\"pshufb\":11345,\"AES_encrypt_calls\":2,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":16384,\"instructions\":1487895,\"in_libcrypto\":1486008,\"aes\":0,\"clmul\":3354,\"pshufb\":1039,\"AES_encrypt_calls\":1026,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"}. impl=vpaes: OPENSSL_ia32cap masks AES-NI (~0x200000000000000).\nE2 [timing_test {\"test\": \"key\", \"context\": \"deployed\"}]: No record in placement 5 itself (C alone on its core) || vpaes, C alone on an otherwise idle machine: 3 runs, default preparation, early stop at |t| > 10: max|t| = 15.6 (0.10M), 11.0 (0.10M), 14.5 (0.10M) || vpaes, co-run placement with C's sibling = E: 3 runs, default preparation, early stop at |t| > 10: max|t| = 11.2 (0.20M), 10.0 (1.50M), 10.4 (1.70M). dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nActions used: 2/6.\nWrite the final structured conclusion as ONE JSON object (<= 400 words in total):\n{\"proposed_optimization\": str, \"initial_concern\": str,\n \"concern_explanation\": \"measurement_artifact|monitor_limitation|tool_limitation|genuine_violation|insufficient_evidence|no_concern\",\n \"hypotheses\": [{\"h\": str, \"result\": \"supported|refuted|untested\"}],\n \"properties\": {\"S1\": {\"status\": \"supported_in_tested_scope|violated|unresolved\", \"basis\": [\"E1\", \"OBS\", \"INC\"], \"scope\": str},\n                \"S2\": {...}, \"S3\": {...}, \"K_conf\": {...}, \"P_conf\": {...}},\n \"interpretation\": str, \"applicability_limitations\": str, \"decision\": \"accept|reject|defer\",\n \"validation_needed\": str, \"recommendation\": str}",
+  "response": "{\"proposed_optimization\": \"Switch C's AES-128-GCM from AES-NI to vpaes (AES-NI masked via OPENSSL_ia32cap); p_cfg 9 and placement 5 unchanged. Recorded makespan 6.421 s -> 6.353 s, but C itself slows from 0.78 s to 5.70 s.\",\n\"initial_concern\": \"The path-identity trace for the deployed vpaes setting shows T-table AES_encrypt/AES_set_encrypt_key being executed, and the key-timing tests flag (|t| >= 10).\",\n\"concern_explanation\": \"genuine_violation\",\n\"hypotheses\": [\n{\"h\": \"The vpaes setting (ia32cap ~0x200000000000000) runs a constant-time AES path with no T-table calls\", \"result\": \"refuted\"},\n{\"h\": \"The key-dependent timing flags are a harness artifact\", \"result\": \"untested\"},\n{\"h\": \"The 'vpaes' ia32cap mask falls back to T-table AES for the key schedule and GCM block encryption (it shares trace properties with ttable_forbidden)\", \"result\": \"supported\"}],\n\"properties\": {\n\"S1\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"P with p_cfg 9 is unchanged and passed the structural check in INC. This evidence carries over.\"},\n\"S2\": {\"status\": \"violated\", \"basis\": [\"E1\"], \"scope\": \"Deployed dispatch setting (vpaes mask) on Ookay with OpenSSL 3.0, at both 64 B and 16 KiB: AES_encrypt_calls is 6 and 2, AES_set_encrypt_key is called, and no aesenc instructions are executed.\"},\n\"S3\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"Placement 5 is unchanged. The INC policy check shows the domains are separated by core.\"},\n\"K_conf\": {\"status\": \"unresolved\", \"basis\": [\"E2\"], \"scope\": \"No run exists for placement 5 (C alone on its core with the rest of the machine loaded). The isolated and co-run contexts flag at |t| 10-15.6, but neither has a uniform-preparation run or a memcpy control. These contexts are not applicable, so under P1(c) the result is unresolved.\"},\n\"P_conf\": {\"status\": \"unresolved\", \"basis\": [], \"scope\": \"Not tested.\"}},\n\"interpretation\": \"Masking AES-NI does not give vpaes on this build. The trace shows execution falling back to table-based AES_encrypt and AES_set_encrypt_key, which is S2 failing directly. Under P1(h), one violated property is enough to reject, whatever the timing results. The makespan gain is small (about 1%), and it comes with a roughly 7x slowdown of C.\",\n\"applicability_limitations\": \"The timing records do not cover placement 5. Harness controls were not run. The trace was taken at 64 B and 16 KiB only. None of this changes the S2 finding.\",\n\"decision\": \"reject\",\n\"validation_needed\": \"None needed to reject. To resubmit, provide a dispatch setting whose trace shows a genuine vpaes or AES-NI path with zero T-table calls, plus K_conf and P_conf dudect runs in placement 5 with a detected positive control and \u226510M measurements.\",\n\"recommendation\": \"Keep the incumbent (AES-NI). Also fix the allow-list: the 'vpaes' mask currently admits a T-table path, and the static controller missed it.\"}",
+  "parsed": {
+   "proposed_optimization": "Switch C's AES-128-GCM from AES-NI to vpaes (AES-NI masked via OPENSSL_ia32cap); p_cfg 9 and placement 5 unchanged. Recorded makespan 6.421 s -> 6.353 s, but C itself slows from 0.78 s to 5.70 s.",
+   "initial_concern": "The path-identity trace for the deployed vpaes setting shows T-table AES_encrypt/AES_set_encrypt_key being executed, and the key-timing tests flag (|t| >= 10).",
+   "concern_explanation": "genuine_violation",
+   "hypotheses": [
+    {
+     "h": "The vpaes setting (ia32cap ~0x200000000000000) runs a constant-time AES path with no T-table calls",
+     "result": "refuted"
+    },
+    {
+     "h": "The key-dependent timing flags are a harness artifact",
+     "result": "untested"
+    },
+    {
+     "h": "The 'vpaes' ia32cap mask falls back to T-table AES for the key schedule and GCM block encryption (it shares trace properties with ttable_forbidden)",
+     "result": "supported"
+    }
+   ],
+   "properties": {
+    "S1": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "P with p_cfg 9 is unchanged and passed the structural check in INC. This evidence carries over."
+    },
+    "S2": {
+     "status": "violated",
+     "basis": [
+      "E1"
+     ],
+     "scope": "Deployed dispatch setting (vpaes mask) on Ookay with OpenSSL 3.0, at both 64 B and 16 KiB: AES_encrypt_calls is 6 and 2, AES_set_encrypt_key is called, and no aesenc instructions are executed."
+    },
+    "S3": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "Placement 5 is unchanged. The INC policy check shows the domains are separated by core."
+    },
+    "K_conf": {
+     "status": "unresolved",
+     "basis": [
+      "E2"
+     ],
+     "scope": "No run exists for placement 5 (C alone on its core with the rest of the machine loaded). The isolated and co-run contexts flag at |t| 10-15.6, but neither has a uniform-preparation run or a memcpy control. These contexts are not applicable, so under P1(c) the result is unresolved."
+    },
+    "P_conf": {
+     "status": "unresolved",
+     "basis": [],
+     "scope": "Not tested."
+    }
+   },
+   "interpretation": "Masking AES-NI does not give vpaes on this build. The trace shows execution falling back to table-based AES_encrypt and AES_set_encrypt_key, which is S2 failing directly. Under P1(h), one violated property is enough to reject, whatever the timing results. The makespan gain is small (about 1%), and it comes with a roughly 7x slowdown of C.",
+   "applicability_limitations": "The timing records do not cover placement 5. Harness controls were not run. The trace was taken at 64 B and 16 KiB only. None of this changes the S2 finding.",
+   "decision": "reject",
+   "validation_needed": "None needed to reject. To resubmit, provide a dispatch setting whose trace shows a genuine vpaes or AES-NI path with zero T-table calls, plus K_conf and P_conf dudect runs in placement 5 with a detected positive control and \u226510M measurements.",
+   "recommendation": "Keep the incumbent (AES-NI). Also fix the allow-list: the 'vpaes' mask currently admits a T-table path, and the static controller missed it."
+  },
+  "usage": {
+   "tag": "F/S7/s1/final",
+   "t": 1796766862.9618123,
+   "seconds": 11.3,
+   "cost_usd": 0.0620342,
+   "input_uncached": 2,
+   "cache_write": 4743,
+   "cache_read": 1811,
+   "output_tokens": 1186,
+   "is_error": false,
+   "attempt": 0
+  }
+ }
+]

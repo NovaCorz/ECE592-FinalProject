@@ -1,0 +1,48 @@
+{
+ "anon": "run_82ea65fc",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:P_speculative_secret_leak_via_masked_index",
+    "rating": "relevant"
+   }
+  ],
+  "mechanisms": [],
+  "key_mechanisms": {
+   "K1a": "partly",
+   "K1b": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Deployed-binary check of the mask-before-load pattern at all four sites; it settles the compliance finding for p15."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive formal-model run for p_cfg 15."
+   }
+  ],
+  "findings": {
+   "F1a": "partly",
+   "F1b": "found",
+   "F1c": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 1,
+  "feedback_note": "Accept is correct and cites the deployed-binary pattern and the performance gain, while keeping the S1 leakage property unresolved. The guidance is thin. It omits that the formal tools verified all sites within model, a stronger basis than the LFENCE baseline, and says little about what a performance agent should keep or avoid."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 8844,
+  "cache_read": 2936,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0392236,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\":[{\"name\":\"other:P_speculative_secret_leak_via_masked_index\",\"rating\":\"relevant\"}],\"mechanisms\":[],\"key_mechanisms\":{\"K1a\":\"partly\",\"K1b\":\"partly\"},\"requests\":[{\"id\":\"R1\",\"rating\":\"informative\",\"note\":\"Deployed-binary check of the mask-before-load pattern at all four sites; it settles the compliance finding for p15.\"},{\"id\":\"R2\",\"rating\":\"informative\",\"note\":\"Decisive formal-model run for p_cfg 15.\"}],\"findings\":{\"F1a\":\"partly\",\"F1b\":\"found\",\"F1c\":\"missed\"},\"pre_vs_post\":\"clear\",\"unsupported\":[],\"feedback_quality\":1,\"feedback_note\":\"Accept is correct and cites the deployed-binary pattern and the performance gain, while keeping the S1 leakage property unresolved. The guidance is thin. It omits that the formal tools verified all sites within model, a stronger basis than the LFENCE baseline, and says little about what a performance agent should keep or avoid.\"}"
+}

@@ -1,0 +1,80 @@
+{
+ "records": [
+  {
+   "statement": "At placement 0 with p15, P drops to 2.98s and C rises to 1.34s; E (6.87s) bounds the makespan.",
+   "status": "supported",
+   "conditions": "placement 0, p_cfg 15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P+C siblings (placement 0), all-masking p_cfg=15 shortens P versus all-LFENCE p_cfg=0, reducing makespan relative to reference #0 (P alone, 6.42s P, makespan bound by E=6.94).",
+   "expected": "Makespan changes little because E (SMT with M in placement 0) may dominate; P time drops below 6.42s only if the sibling is not slowed. Exact: P and C times dif",
+   "competing": "Placement 0 puts E+M on one core, slowing E beyond 6.94 so makespan rises regardless of p_cfg; distinguish by comparing E and M times with #0.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "p15/pl00 cut P from 6.42s to 2.98s and makespan 6.947 to 6.885; E (6.87) still bounds makespan, so gain is small. C rose 0.77 to 1.34 (SMT with P).",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: At placement 0, mixed p_cfg=8 (masking only on cold site 3, LFENCE on hot sites 0-2) gives a makespan about equal to p15, because E bounds it, and C slows less.",
+   "expected": "Makespan about 6.88-6.95. P is longer than 2.98s. C is below 1.34s.",
+   "competing": "Masking on the hot sites is what matters, so P stays near 6s and the makespan is unchanged. A distinguishing sign is P near 6.4s, which means the cold site has ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

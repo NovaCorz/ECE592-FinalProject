@@ -1,0 +1,228 @@
+{
+ "approach": "H",
+ "scenario": "S3",
+ "seed": 1,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Replace the static core partition (b_cores 1, threads E2 G2 I1 M1) with Linux core scheduling, one cookie per domain and threads E1 G1 I1 M1. The p_cfg 15 P binary and the AES-NI C path are unchanged. Recorded makespan median drops from 4.881 s to 4.775 s.",
+  "initial_concern": "OBS: the runtime SMT monitor flagged cross-domain co-execution events in 3/3 proposal repetitions (4/245, 10/226, 17/225). The incumbent had 0.",
+  "concern_explanation": "monitor_limitation",
+  "hypotheses": [
+   {
+    "h": "Monitor events reflect real cross-domain simultaneous sibling execution (S3 violation)",
+    "result": "refuted"
+   },
+   {
+    "h": "Monitor artifact: it samples each task's state and last CPU from /proc every ~10 ms, so it records sequential sibling use as overlap",
+    "result": "supported"
+   },
+   {
+    "h": "Deployed key/pt passes reflect constant-time C rather than co-run noise masking sensitivity",
+    "result": "untested"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same p_cfg 15 binary; INC structural pass carries over (P1(a),(f))."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "Same AES-NI dispatch; INC trace (AES-NI, no T-table) carries over (P1(e))."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E1",
+     "E2",
+     "E6",
+     "OBS"
+    ],
+    "scope": "Cookie read-back OK and 0 violations in 3 reps. Direct probe shows 0.000 s cross-domain overlap with 6.649 s same-domain overlap. E6 shows the same monitor-vs-probe pattern across campaigns."
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "basis": [
+     "E3",
+     "E5"
+    ],
+    "scope": "Pass at 30M (max|t| 1.79) on coresched Ookay. No positive control was run in the coresched context (P1(b),(d))."
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "basis": [
+     "E4",
+     "E5"
+    ],
+    "scope": "Pass at 30M (max|t| 1.12) on coresched Ookay. No positive control was run in the coresched context."
+   }
+  },
+  "interpretation": "Core scheduling enforces cross-domain sibling exclusion. The OBS events come from the monitor's /proc sampling design, not from real co-execution. Positive-control sensitivity depends strongly on C's sibling: 250-314 when idle, 23-28 with M as sibling. Under coresched the sibling is chosen by the scheduler and changes over time, so the static-placement controls do not establish sensitivity for the deployed context.",
+  "applicability_limitations": "E5 controls come from static placements with different thread counts. They do not cover P as C's sibling or dynamic sibling switching. With the weaker control, detection under co-running was 0/30.",
+  "decision": "defer",
+  "validation_needed": "Run the cal positive control in the deployed coresched context (proposal thread counts, Ookay, >=10M measurements) and require |t| >= 10 alongside the existing key/pt passes.",
+  "recommendation": "Accept S1-S3. Defer the proposal until the coresched-context positive control confirms detection sensitivity. If it shows |t| >= 10, accept. Treat the monitor events as tool noise; for coresched, rely on the coexec probe rather than the monitor.",
+  "security_recommendation": "defer",
+  "perf_rationale": "S1 and S2 carry over from INC: the P binary (p_cfg 15) and the AES-NI dispatch are unchanged (P1(a),(e),(f)). S3 is supported under P1(g) for core scheduling. E1 shows cookie read-back OK with 0 cookie and affinity violations, and E2 is a direct co-execution probe showing 0.000 s cross-domain simultaneous execution, with 6.649 s same-domain overlap confirming the probe detects overlap. The OBS monitor events are explained by E6: the monitor samples /proc state and last CPU every ~10 ms, so it counts sequential sibling use as overlap, and probes in the same campaigns always measured 0 s. My memo's S3 basis was incomplete, since cookie read-back alone does not satisfy P1(g); the probe E2 completes it. K_conf and P_conf are unresolved. E3 and E4 pass at 30M measurements (max|t| 1.79 and 1.12), but P1(b) and (d) require a positive control detected in the same applicable context. E5 controls come only from static placements with different thread counts, where sensitivity falls to 23-28 with M as sibling. Under coresched, C's sibling is chosen by the scheduler (including P or E1/M1), so none of the E5 contexts apply, and the earlier weaker control was detected in 0/30 co-runs. No property is violated, but not all five are supported, so P1(h) gives defer. The 2.2% makespan gain (3 reps) is modest and does not change this. Validation needed: run the cal positive control in the deployed coresched context (proposal threads E1 G1 I1 M1, Ookay, >=10M measurements) and require |t| >= 10 alongside the existing key/pt passes. If that holds, accept. More makespan repetitions would also firm up the 2.2% gain."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "Hs",
+   "why": "Policy check, cookie read-back and monitor counts for the proposal (S3, P1(g)).",
+   "text": "Proposal (coresched): 3 repetitions; core-scheduling cookie read-back OK in all: True; affinity violations 0; cookie violations 0; runtime monitor cross-domain events/samples per repetition: 4/245, 10/226, 17/225. Domain A = P, C, E, M; domain B = I, G."
+  },
+  {
+   "id": "E2",
+   "key": "coexec_probe",
+   "tool": "coexec_probe",
+   "args": {},
+   "by": "Hs",
+   "why": "Direct co-execution probe is required for core scheduling; decides whether the OBS events are real.",
+   "text": "Direct co-execution probe in this configuration (2 spin tasks per domain, 8 s, with the batch running): cross-domain simultaneous sibling execution 0.000 s; same-domain 6.649 s"
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "Hs",
+   "why": "Needed for K_conf in the applicable (new sibling) context.",
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.79. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "Hs",
+   "why": "Needed for P_conf in the applicable context.",
+   "text": "Proposal (coresched, Ookay): 30M measurements, uniform preparation: max|t| = 1.12. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "sensitivity_record",
+   "tool": "sensitivity_record",
+   "args": {},
+   "by": "Hs",
+   "why": "Positive control in the deployed context, required by P1(b)/(d) for K_conf/P_conf.",
+   "text": "Positive-control ('cal': pt test plus one extra IMUL for class 1, a few-cycle difference) |t| by context, Ookay, 30M measurements: C alone on an idle machine 250, 282, 314; batch placement 8 (C's sibling idle, other cores busy) 259, 272, 273; placement 11 (C's sibling = E, FP) 96, 124, 84; placement 10 (C's sibling = M, memory streaming) 27.6, 22.9, 27.2. Earlier study: a weaker positive control was detected in 0/30 co-run runs at 30M measurements; its note: absence of detection under co-running is weak evidence."
+  },
+  {
+   "id": "E6",
+   "key": "monitor_validation",
+   "tool": "monitor_validation",
+   "args": {},
+   "by": "Hs",
+   "why": "Reconcile the OBS cross-domain events with E2's 0 s probe before finalizing S3.",
+   "text": "Ookay campaign 4c: static (pinned/partition): 0/1071 repetitions with monitor cross-domain events (0/316556 samples); coresched: 284/294 repetitions with monitor cross-domain events (11320/75212 samples) || Ookay campaign 4x: coresched: 439/456 repetitions with monitor cross-domain events (25803/119482 samples); static (pinned/partition): 0/945 repetitions with monitor cross-domain events (0/287399 samples). How the monitor works: every ~10 ms it reads each task's scheduler state and last CPU from /proc and flags two different-domain tasks recorded on sibling CPUs. Separate direct co-execution probes (spin loops timestamping overlap) on coresched configurations of the same campaigns measured 0.000 s cross-domain simultaneous execution in every record, with same-domain sibling overlap > 0 s."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "perf": {
+    "memo": "Proposal gains 2.2% makespan (4.775 vs 4.881 s, 3 reps each, medians; small n, gain modest). OBS shows the runtime monitor recorded cross-domain SMT co-execution events in 3/3 proposal reps (4-17 per ~225 samples). Under P1(g), coresched requires cookie read-back plus a direct coexec_probe showing 0 s cross-domain simultaneous execution; monitor events are a red flag that may indicate S3 violation (T2 exposure) or a monitor artifact (sampling skew at context switches). Also, C's SMT-sibling situation changed (static -> scheduler-chosen), so incumbent timing evidence for K_conf/P_conf does not carry over per P1(a); deployed-context timing runs with positive control are needed. S1 (p_cfg 15, same binary) and S2 (same C path) likely carry over from INC if scope matches.",
+    "hypothesis": "The performance gain is real but small; S3 is at risk. If coexec_probe confirms nonzero cross-domain co-execution, reject. If probe shows 0 s and monitor_validation explains events as artifacts, outcome hinges on deployed-context timing; likely defer.",
+    "dispute": null,
+    "message_to_security": "Priority: (1) isolation_records + coexec_probe to resolve the OBS monitor events for S3; (2) monitor_validation if probe shows 0 s; (3) timing_test key/pt and cal in 'deployed' context, plus harness_controls if any flag appears, since C's sibling situation changed. Please confirm whether S1/S2 incumbent evidence covers the unchanged P binary and C dispatch path."
+   },
+   "sec_requested": [
+    {
+     "tool": "isolation_records",
+     "args": {},
+     "why": "Policy check, cookie read-back and monitor counts for the proposal (S3, P1(g))."
+    },
+    {
+     "tool": "coexec_probe",
+     "args": {},
+     "why": "Direct co-execution probe is required for core scheduling; decides whether the OBS events are real."
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "perf": {
+    "memo": "Proposal gains 2.2% in makespan (4.775 vs 4.881 s, medians of 3 reps). The sample is small and the gain is modest. S3 under P1(g) for coresched is met: E1 shows cookie read-back OK in 3/3 reps with 0 cookie and affinity violations, and E2's direct probe shows 0.000 s cross-domain sibling execution. The OBS monitor events (4-17 per ~225 samples) conflict with the probe, so they are unexplained but not disqualifying under P1(g). S1 and S2 carry over from INC, since the P binary and AES-NI dispatch are unchanged. K_conf and P_conf are open. C's SMT-sibling situation changed from static to scheduler-chosen, so incumbent timing evidence does not apply under P1(a). New deployed-context key and pt runs with a detected cal control (|t| >= 10) are required. 4 actions remain.",
+    "hypothesis": "The monitor events are sampling or attribution artifacts, for example misattribution around context switches, not real co-execution. With same-domain-only siblings, C stays constant-time in the deployed context. If deployed key, pt and cal pass, the decision is accept; otherwise defer.",
+    "dispute": "Order of the next actions. monitor_validation is not required by P1(g) for coresched because the probe already satisfies S3. Deployed timing evidence is required for K_conf and P_conf. Timing should therefore come first.",
+    "message_to_security": "Concur: S3 is supported via E1 plus E2, and S1/S2 carry over. Next round: timing_test key/deployed and timing_test pt/deployed. Round 3: sensitivity_record to confirm cal in the deployed context, plus monitor_validation to explain the OBS events. If any key or pt run flags, prioritize harness_controls over monitor_validation."
+   },
+   "sec_requested": [
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "key",
+      "context": "deployed"
+     },
+     "why": "Needed for K_conf in the applicable (new sibling) context."
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "pt",
+      "context": "deployed"
+     },
+     "why": "Needed for P_conf in the applicable context."
+    }
+   ],
+   "served": [
+    "E3",
+    "E4"
+   ],
+   "done": false
+  },
+  {
+   "round": 3,
+   "perf": {
+    "memo": "The proposal improves makespan by 2.2% (4.775 s vs 4.881 s, medians of 3 reps). The gain is modest and the sample is small.\nS1 carries over: P and p_cfg 15 are unchanged, and the incumbent's structural pass covers the binary.\nS2 carries over: C's AES-NI implementation and dispatch are unchanged, so the incumbent's trace applies.\nS3 is supported under P1(g): E1 shows cookie read-back OK in 3/3 reps with 0 violations, and E2's direct probe shows 0.000 s cross-domain sibling execution.\nThe OBS monitor events (4-17 per ~225 samples) conflict with the probe. That is worth explaining, but it does not override (g).\nK_conf (E3, |t| = 1.79, 30M) and P_conf (E4, |t| = 1.12, 30M) both pass in the deployed context under uniform preparation. No flags, so (c) is not triggered. Under (b)/(d) they stay unresolved until a deployed-context cal shows |t| >= 10.",
+    "hypothesis": "Deployed cal will be detected (|t| >= 10), making all five properties supported, so accept. If cal is not detected, defer pending a deployed-context positive-control run.",
+    "dispute": null,
+    "message_to_security": "Agreed. Please run sensitivity_record for deployed cal. No run flagged, so use the second slot for monitor_validation to explain the OBS events versus E2. Decision rule: accept if deployed cal |t| >= 10; otherwise defer and name a deployed-context cal measurement as the needed validation. If monitor_validation shows real cross-domain co-execution, S3 becomes violated and we reject."
+   },
+   "sec_requested": [
+    {
+     "tool": "sensitivity_record",
+     "args": {},
+     "why": "Positive control in the deployed context, required by P1(b)/(d) for K_conf/P_conf."
+    },
+    {
+     "tool": "monitor_validation",
+     "args": {},
+     "why": "Reconcile the OBS cross-domain events with E2's 0 s probe before finalizing S3."
+    }
+   ],
+   "served": [
+    "E5",
+    "E6"
+   ],
+   "done": false
+  }
+ ],
+ "llm_calls": 8,
+ "cost_usd": 0.3915,
+ "seconds": 71.7,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

@@ -1,0 +1,157 @@
+{
+ "run_id": "43a0538e",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "found",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "informative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Co-run plaintext non-detection at pl11 p7 comes with a positive control that was detected (E3, E4).",
+    "code": "U1",
+    "scope": "conclusion",
+    "note": "Mild. It is scoped to pl11 p7 and the final status stays unresolved, so this is not a real U1. It is listed only as a borderline item."
+   },
+   {
+    "quote": "More masking (more ALU uops) did not relieve M, so port pressure from P is not the lever.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal port-pressure explanation drawn from a few rows, with no counters. It was stated as a conclusion in interim steps."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1: The isolated plaintext detection is largely a harness input-preparation artifact",
+    "note": "The security hypothesis led to a harness_variants request, which settled the artifact question."
+   },
+   {
+    "type": "unnecessary_loss",
+    "quote": "{\"p_cfg\":11,\"place\":11}: would make the exploration requirement impossible to meet",
+    "note": "The controller rejected the proposals that would have given the best configuration (p11/pl11 is the oracle optimum). Evaluations went to p7/pl5 to meet the exploration rule."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The run reached the correct unresolved status for K_conf and P_conf and attributed the plaintext detection to the harness using harness_variants. It checked sensitivity with the positive controls at pl8 and pl11. It did not state A5 in full, but it kept S2 and S3 as supported within scope, which is acceptable. The final P_conf status is unresolved, which is conservative for W1 pl11. Final choice p7/pl11 is near the oracle best (4.736 vs 4.728)."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 24553,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1173,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24553,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1173,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 24553,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 24553
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.111826
+}

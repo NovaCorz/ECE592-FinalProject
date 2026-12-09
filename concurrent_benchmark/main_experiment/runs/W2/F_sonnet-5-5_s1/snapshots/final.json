@@ -1,0 +1,380 @@
+{
+ "records": [
+  {
+   "statement": "The idle dudect 16 KiB results are a harness artifact: memcpy gives the same |t|, and ustore prep removes it.",
+   "status": "supported",
+   "conditions": "idle, 16 KiB",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "At p15, placement 9 (E+M share a core) gives makespan 6.805 against 6.305 in placement 3. E rises to 6.79, so the E+M pairing outweighs the gain from G=4.70.",
+   "status": "supported",
+   "conditions": "p15, placements 3 and 9",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "At p15, placement 4 gives makespan 6.367 against 6.305 at placement 3. G=6.29 is the limit in both, so E sharing with P helps nothing.",
+   "status": "supported",
+   "conditions": "p15, placements 3 and 4",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "At placement 3, p14 gives makespan 6.332 against 6.305 for p15. G bounds both, so the p_cfg mix does not matter when G limits. P is 4.88 at p14 and 3.04 at p15.",
+   "status": "supported",
+   "conditions": "placement 3, p14 vs p15",
+   "evidence": [
+    "#2",
+    "#5"
+   ],
+   "by": "single@it6"
+  },
+  {
+   "statement": "Placements 3 and 4 are bound by G at about 6.3 for p7, p14 and p15. The p_cfg choice moves makespan by less than 0.07 s.",
+   "status": "supported",
+   "conditions": "placements 3 and 4, G sharing a core with I",
+   "evidence": [
+    "#2",
+    "#4",
+    "#5",
+    "#6"
+   ],
+   "by": "single@it7"
+  },
+  {
+   "statement": "At p15, placement 10 gives makespan 6.290. G=4.81 and I=3.11 fall, but E=6.28 limits when E shares with P. Placement 3 (6.305) is about the same.",
+   "status": "supported",
+   "conditions": "p15, placements 3 and 10",
+   "evidence": [
+    "#2",
+    "#7"
+   ],
+   "by": "single@it8"
+  }
+ ],
+ "record_updates": [
+  "K17 -> supported ev [\"#1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The plaintext dudect detection (|t|\u224835) with C alone on an idle machine is a harness or input-preparation artifact, since it disappears under co-running load.",
+   "test": "harness_variants (memcpy, all-zero plaintext), then timing_plaintext on the chosen placement.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "With default input preparation, 64 B memcpy with no AES gives |t| of 44 and 38, and the all-zero plaintext gives 37 to 43. That matches the idle plaintext |t| of about 35. The 64 B uniform-prep plaint",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In reference #0 (P alone on its core, placement 8) E+M sharing a core is the bottleneck (E=6.94). Moving to placement 3 (E and M each alone, C with P) should cut E and M times and makespan, while P+C sharing costs little",
+   "expected": "Placement 3 with p_cfg 0: makespan below 6.947, E noticeably under 6.94; P rises slightly.",
+   "competing": "E is memory-bandwidth bound, so freeing the core gives little. Distinguish by E's time in placement 3 vs #0; a small drop would point to bandwidth.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "Placement 3 with p0 cut makespan from 6.947 to 6.639. E fell from 6.94 to 5.45 and M from 5.07 to 3.22. P rose from 6.42 to 6.63 and C from 0.77 to 1.10, both small.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Masking at all sites may not be verified by Haunted. Tools A and B are already unresolved on LFENCE.",
+   "test": "s1_formal_model for p_cfg=15.",
+   "verdict": "supported",
+   "refs": [
+    "E3"
+   ],
+   "reason": "All three Haunted tools verify p15 at all 4 sites (VVVV). Masking is better verified than LFENCE (E2: A and B are UUUU).",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Plaintext timing in placement 3 is clean when the harness artifact is removed.",
+   "test": "timing_plaintext for place 3, compared against the E1 uniform-prep results.",
+   "verdict": "contradicted",
+   "refs": [
+    "E4",
+    "E1"
+   ],
+   "reason": "The idle 16 KiB test at place 3 gives |t|\u2248550-670. E1 shows the same pattern for memcpy at |t|\u22481100-1300, and it disappears with ustore prep, so this is a harness artifact. It is not evidence about C,",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 3, p_cfg=15 (masking at every site) removes the LFENCE stalls on P. P and makespan fall below 6.639, with a small rise in C.",
+   "expected": "P below 6.5 and makespan about 5.5 to 6.3, where E=5.45 and I=4.8 become limiting. C rises modestly above 1.10.",
+   "competing": "The masking uops slow P through port contention with C, so P stays flat. Comparing P and C between #1 and the new row distinguishes the two.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "P fell 6.63 to 3.04 and makespan 6.639 to 6.305; C rose 1.10 to 1.37 (masking uops compete with C on the shared core). Makespan is now limited by E=5.34 and G=6.30, which p_cfg cannot change.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Masking uops on the core C shares could change C's per-call timing, which T1 could observe.",
+   "test": "No evidence requests are left. Run dudect with ustore prep at 64 B in a W2 placement if one becomes available.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#2",
+    "O0"
+   ],
+   "reason": "C rose from 1.10 to 1.37 s with masking co-running, but no per-call timing evidence exists.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "G=6.30 sets the makespan and is insensitive to p_cfg. Placements 9-11 give G its own core and may lower it, but they put E+M or C+E on one core. Placement 9 (I | G | P+C | E+M) with p15 is untested.",
+   "expected": "G drops below 6.0. E+M sharing raises E above 5.34, so the makespan is about 6.0 to 6.4.",
+   "competing": "E+M sharing pushes E to about 6.9, as in #0, and the makespan gets worse. That would show the G gain is smaller than the E+M penalty.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#7"
+   ],
+   "reason": "Giving G its own core cuts G to 4.7-4.8. E-bound placements then set the makespan.",
+   "judged": "single@it8"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "Placement 9 does not change C's co-runner, which is still P at p15. Timing evidence for placement 3 therefore plausibly carries over to placement 9, but this is not verified.",
+   "test": "No evidence requests are left. If any appears, run timing_key for placement 9 with ustore prep.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E4"
+   ],
+   "reason": "Nothing was measured for placement 9, so the carry-over is unverified.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "E is the critical job whenever it shares a core (6.79 in #3 with M). Placement 4 (I+G | P+E | C | M) has E sharing with P, whose masked loop is light. That gives E about 5.3 or less, while G stays near 6.3 sharing with I",
+   "expected": "Makespan about 6.2 to 6.3, with G at about 6.3 as the limit. P rises above 3.04 and E stays below 5.8.",
+   "competing": "E+P sharing may slow E more than E alone does (5.34), so E would exceed 6.3. The E value in the row distinguishes the two.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "Placement 4 at p15 gives makespan 6.367 with E=5.36 and G=6.29 as limiter. P rose from 3.04 to 3.68, as predicted. It is still slower than placement 3 (6.305), so the gain over placement 3 is nil.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "A p_cfg with LFENCE at some sites weakens tool-verified Spectre-V1 coverage. Tools A and B were unresolved at p0 and the LFENCE patch (C) verified it, so any mixed p_cfg depends on C alone.",
+   "test": "The #5 free summary shows the Haunted verdicts for p14. If A or B give U, that is a tool limitation, not a violation.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#5",
+    "E2",
+    "E3"
+   ],
+   "reason": "For p14, Haunted tools A and B return U and only the LFENCE-patched tool C returns V. That is a tool limitation, not a violation. The deployed-binary check is unchecked for p14.",
+   "judged": "single@it6"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 3, a mixed p_cfg of 14 (LFENCE only at the hottest site 0, masking elsewhere) is not faster than p15, because P (3.04) is not critical. Placement 3 is bound by G=6.30, so makespan stays near 6.30 whatever p_",
+   "expected": "Makespan 6.29 to 6.33, with G about 6.30 and P between 3.0 and 4.5.",
+   "competing": "LFENCE at site 0 only inflates P and C enough to matter, which would push the makespan above 6.4. A rise in C or P at p14 would distinguish this from the G-boun",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#2"
+   ],
+   "reason": "Makespan 6.332 is within 0.002 of the predicted 6.29-6.33 band. G=6.33 is the limit. P rose to 4.88, above the predicted 4.5, but P is not critical, so p14 gives no gain over p15 (6.305).",
+   "judged": "single@it6"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "C's per-call time shifts with P's masking uops, which could alter dudect detection power per p_cfg.",
+   "test": "No evidence requests are left. Run timing_key with ustore prep at placement 3 for p14 and p15, if new evidence becomes available.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1"
+   ],
+   "reason": "No evidence requests are left, so the p14/p15 detection power was not tested.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 4, p_cfg=7 (LFENCE only at the cold site 3) stays G-bound near 6.3. P stays below G, so makespan matches p15 (6.367) within noise.",
+   "expected": "Makespan 6.30-6.40, G about 6.3, P about 3.1-3.8, E under 5.8.",
+   "competing": "If the extra LFENCE on the E sibling's core raises E or P, makespan will exceed 6.4. This would separate LFENCE issue-slot effects from G-boundness.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#4"
+   ],
+   "reason": "Placement 4 with p7 gives makespan 6.310 against 6.367 at p15. G=6.30 sets it, P=3.12 and E=6.19 stay below G.",
+   "judged": "single@it7"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "Placement 10 pairs C with BT, a compute-heavy job, which contends for the AES-NI ports. This could shift C's per-call timing. No current evidence covers it.",
+   "test": "Run timing_key and timing_plaintext with ustore prep at placement 10. They are not available now, so the property stays unresolved.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#7"
+   ],
+   "reason": "BT contention was not tested with timing evidence.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Placement 10 with p15 lowers G to about 4.7 and keeps E near 5.4 sharing with masked P. M, I and G also run faster, so makespan falls below 6.3.",
+   "expected": "Makespan about 5.4-5.9, with E or C+M as the limit. G is under 5.0 and I is about 3.1.",
+   "competing": "C+M sharing slows C or M, or E+P sharing pushes E to 6.2 or more. Then makespan stays at or above 6.3. The per-job times in #7 would distinguish these.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#2"
+   ],
+   "reason": "Makespan 6.290 vs predicted 5.4-5.9. G fell to 4.81 and I to 3.11 as predicted, but E=6.28 (not ~5.4) is now critical: E shares a core with P at p15 (P=3.66), unlike #2, where E ran alone (5.34).",
+   "judged": "single@it8"
+  },
+  {
+   "id": "SH9",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "C's per-call timing under BT contention in placement 10 may differ in noise or detection power from the idle case.",
+   "test": "timing_key and timing_plaintext with ustore prep at placement 10. No evidence requests are left, so this cannot run.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#7"
+   ],
+   "reason": "Same as SH8: no placement-10 timing evidence exists.",
+   "judged": "single@final"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "Placements with E alone and G alone are not available. Placement 8 (I+G | P | C | E+M) puts E with M, which is slow. The remaining option is placement 11 (I | G | P+M | C+E) at p15. E shares with C, a short job (~1.4 s),",
+   "expected": "E about 5.4-5.9, G about 4.8, makespan about 5.5-6.0, below 6.290.",
+   "competing": "AES-NI and SMT contention on E gives E at 6.3 or more, as in #7. Then makespan is about 6.3 and placement 3 stays best. E's time distinguishes the two.",
+   "verdict": "supported",
+   "refs": [
+    "#8",
+    "#7"
+   ],
+   "reason": "Placement 11 p15 gives makespan 5.781, below 6.290. E=5.76 is the limit, with G=4.76 and C+E sharing a core.",
+   "judged": "single@final"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "s1_formal_model p_cfg=0: A: published artifact a3bb479: unresolved sites UUUU aborts=5 violations=0 | B: GitHub HEAD 2508b22: unresolved sites UUUU aborts=5 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl3: unavailable: no measurement in this placement | W2 batch pl3: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "E3",
+    "#7"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E4",
+    "E1"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

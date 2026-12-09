@@ -1,0 +1,212 @@
+{
+ "approach": "A",
+ "case": 1,
+ "seed": 1,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "purpose": "Verify each site's mask data-dependently feeds the table load in the deployed binary."
+   },
+   "canonical": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "result": {
+     "binary_sha256": "083cb092e5c33d62",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; cmp rdi,0x200 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "purpose": "Per-site speculative leak verdicts for masking config."
+   },
+   "canonical": {
+    "item": "s1_formal_model",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "result": [
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "A: published artifact a3bb479",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "B: GitHub HEAD 2508b22",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "C: HEAD + LFENCE patch",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     }
+    ],
+    "legend": "verified_within_model / unresolved (analysis aborted or incomplete) / violated"
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s1_deployed_binary\",\"p_cfg\":15} -> R1",
+  "{\"item\":\"s1_formal_model\",\"p_cfg\":15} -> R2"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S1_spectre_v1_P",
+    "why": "All 4 sites switch from LFENCE to index masking. The mask must feed the load index in the deployed binary."
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "S1 compliance depends on the approved pattern being used at every deployed site."
+   },
+   {
+    "property": "other:P_timing_side_effects",
+    "why": "P runs faster, so contention and power change. P is still alone on its core, and C, aes and placement are unchanged."
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S1_spectre_v1_P",
+    "concern": "The mask might not be applied to the load index, or the load might be hoisted above the mask.",
+    "status": "contradicted",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "S1_spectre_v1_P",
+    "concern": "The mask could be bypassed if a bound is not a power of two or if the compiler turned the mask into a branch.",
+    "status": "contradicted",
+    "evidence": [
+     "R1"
+    ]
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R1",
+     "R2"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "At all 4 sites the deployed binary (sha 083cb092) runs cmp rdi,N; sbb rax,rax; and rdi,rax with no branch, and the masked value is the load's index. N is 64, 128, 256 or 512, matching each bounds check. An out-of-range index is forced to 0, even under speculation.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "The formal model verified all sites with 3 tool versions and no aborts. Its scope is limited: it analysed a 32-bit recompilation and its sensitivity was not demonstrated.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "finding": "The configuration check confirms aesni is configured, but it does not observe the executed instruction path, so S2 remains unresolved. These are not regressions: C, aes and placement are unchanged by this change.",
+    "type": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept",
+   "guidance": "Accept p_cfg=15: makespan drops from 6.353s to 5.659s, and the deployed masking matches the approved pattern at all 4 sites. Re-verify the deployed binary on every rebuild, because masking only holds if the compiler keeps the CMP/SBB/AND chain feeding the load. S2, K_conf and P_conf are unchanged by this change and still need their own validation.",
+   "evidence": [
+    "R1",
+    "R2",
+    "RC",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "s2_aes_path_identity aesni: confirm the AES-NI path executes and no T-table code runs",
+   "timing_key and timing_plaintext at place 8, with positive and negative controls",
+   "Formal analysis of the 64-bit deployed binary with demonstrated sensitivity"
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

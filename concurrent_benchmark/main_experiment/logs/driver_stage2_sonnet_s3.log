@@ -1,0 +1,13 @@
+22:41:14 start W1 F seed 3 claude:claude-sonnet-5-5
+F_sonnet-5-5_s3 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 3 calls 9 cost 0.464
+22:43:16 start W1 G seed 3 claude:claude-sonnet-5-5
+G_sonnet-5-5_s3 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 0 calls 9 cost 0.392
+22:44:48 start W1 H seed 3 claude:claude-sonnet-5-5
+H_sonnet-5-5_s3 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 4 calls 18 cost 0.872
+22:47:33 start W2 F seed 3 claude:claude-sonnet-5-5
+F_sonnet-5-5_s3 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 3 calls 9 cost 0.46
+22:49:37 start W2 G seed 3 claude:claude-sonnet-5-5
+G_sonnet-5-5_s3 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 0 calls 9 cost 0.386
+22:51:11 start W2 H seed 3 claude:claude-sonnet-5-5
+H_sonnet-5-5_s3 W2 final {'p_cfg': 3, 'place': 11} 5.774 best 5.774 evals 8 rejected 0 requests 4 calls 18 cost 0.901
+22:54:05 done seed 3

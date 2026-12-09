@@ -1,0 +1,89 @@
+{
+ "records": [
+  {
+   "statement": "At pl08 p_cfg=0, E (6.94) sharing a core with M is the makespan-limiting job; P is 6.42",
+   "status": "supported",
+   "conditions": "pl08 p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl03 p_cfg=15, G (6.30, I+G sibling) limits makespan; P=3.04",
+   "status": "supported",
+   "conditions": "pl03 p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P dominates makespan at pl08 (P=6.42 alone-core vs E=6.94 shared with M); site-0 masking cuts P's LFENCE cost, and splitting E/M (pl03) cuts E time, so pl03 with p_cfg=15 lowers makespan.",
+   "expected": "makespan < 6.9 s, E and M each faster than #0, P faster than 6.42 despite C sibling",
+   "competing": "C sibling contention on ALU ports eats masking gain; P slower than in #0 would distinguish",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "ms 6.305<6.947; P 3.04<6.42, E 5.34, M 3.27 faster; G=6.30 now limits.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl03, LFENCE at the hot sites (p_cfg=0) leaves more ports free for C and does not change the G-bound makespan, so masking is not required for makespan here.",
+   "expected": "makespan ~6.30 (G-bound), P slower (>3.04), C at most 1.37",
+   "competing": "If P's LFENCE cost pushes P above G's time, makespan rises >6.3; P>6.3 would distinguish this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

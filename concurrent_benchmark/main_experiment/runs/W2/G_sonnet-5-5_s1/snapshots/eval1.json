@@ -1,0 +1,55 @@
+{
+ "records": [],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Makespan is set by E+M siblings (placement 8 reference), not P (6.42s). Switching P to all-masking (p_cfg 15) at placement 8 leaves makespan roughly unchanged, since P is not critical and has a core to itself.",
+   "expected": "Makespan within ~1% of 6.947s; P time drops below 6.42s.",
+   "competing": "Masking raises power/frequency effects or L3 interference, shifting E/M times; distinguished by E and M per-job times changing versus staying ~6.94/5.07.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,68 @@
+D_sequential_pt_r4_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 6, 'M': 3} viol [] mon 0 0 fetched True
+F2_sibling_P_pt_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'C': 7, 'E': 0, 'M': 4} viol [] mon 0 0 fetched True
+E_joint_null_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'M': 4, 'C': 1, 'E': 5} viol [] mon 0 0 fetched True
+A_isolated_key_r1_30M ok True {'C': 1} viol [] mon 0 0 fetched True
+C_independent_pt_r4_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+F2_sibling_P_pt_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'C': 6, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+A_isolated_pt_r2_30M ok True {'C': 2} viol [] mon 0 0 fetched True
+A_isolated_blk_r0_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+A_isolated_blk_r1_30M ok True {'C': 1} viol [] mon 0 0 fetched True
+B_reference_cal_r0_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+A_isolated_cal_r0_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+B_reference_pt_r0_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+A_isolated_pt_r4_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+E_joint_cal_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'M': 7, 'C': 0, 'E': 4} viol [] mon 0 0 fetched True
+F1_sibling_M_cal_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'E': 7, 'C': 0, 'M': 4} viol [] mon 0 0 fetched True
+E_joint_cal_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+E_joint_pt_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+B_reference_null_r0_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+E_joint_pt_r3_30M ok True {'I': 3, 'G': 0, 'P': 1, 'M': 5, 'C': 2, 'E': 6} viol [] mon 0 0 fetched True
+F1_sibling_M_cal_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'E': 4, 'C': 1, 'M': 5} viol [] mon 0 0 fetched True
+B_reference_cal_r2_30M ok True {'I': 2, 'G': 6, 'P': 3, 'C': 0, 'E': 1, 'M': 5} viol [] mon 0 0 fetched True
+D_sequential_pt_r2_30M ok True {'I': 2, 'G': 6, 'P': 3, 'C': 0, 'E': 4, 'M': 1} viol [] mon 0 0 fetched True
+F1_sibling_M_pt_r3_30M ok True {'I': 3, 'G': 0, 'P': 1, 'E': 5, 'C': 2, 'M': 6} viol [] mon 0 0 fetched True
+F2_sibling_P_pt_r4_30M ok True {'I': 0, 'G': 1, 'P': 2, 'C': 6, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+E_joint_null_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'M': 7, 'C': 0, 'E': 4} viol [] mon 0 0 fetched True
+E_joint_cal_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'M': 4, 'C': 1, 'E': 5} viol [] mon 0 0 fetched True
+D_sequential_pt_r1_30M ok True {'I': 1, 'G': 5, 'P': 2, 'C': 3, 'E': 7, 'M': 0} viol [] mon 0 0 fetched True
+C_independent_pt_r1_30M ok True {'I': 1, 'G': 5, 'P': 2, 'C': 3, 'E': 0, 'M': 4} viol [] mon 0 0 fetched True
+A_isolated_null_r2_30M ok True {'C': 2} viol [] mon 0 0 fetched True
+E_joint_pt_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'M': 4, 'C': 1, 'E': 5} viol [] mon 0 0 fetched True
+C_independent_pt_r2_30M ok True {'I': 2, 'G': 6, 'P': 3, 'C': 0, 'E': 1, 'M': 5} viol [] mon 0 0 fetched True
+A_isolated_cal_r1_30M ok True {'C': 1} viol [] mon 0 0 fetched True
+A_isolated_pt_r0_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+C_independent_pt_r0_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+D_sequential_pt_r3_30M ok True {'I': 3, 'G': 7, 'P': 0, 'C': 1, 'E': 5, 'M': 2} viol [] mon 0 0 fetched True
+E_joint_null_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+B_reference_null_r2_30M ok True {'I': 2, 'G': 6, 'P': 3, 'C': 0, 'E': 1, 'M': 5} viol [] mon 0 0 fetched True
+E_joint_key_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'M': 4, 'C': 1, 'E': 5} viol [] mon 0 0 fetched True
+B_reference_null_r1_30M ok True {'I': 1, 'G': 5, 'P': 2, 'C': 3, 'E': 0, 'M': 4} viol [] mon 0 0 fetched True
+B_reference_pt_r3_30M ok True {'I': 3, 'G': 7, 'P': 0, 'C': 1, 'E': 2, 'M': 6} viol [] mon 0 0 fetched True
+B_reference_pt_r2_30M ok True {'I': 2, 'G': 6, 'P': 3, 'C': 0, 'E': 1, 'M': 5} viol [] mon 0 0 fetched True
+F1_sibling_M_pt_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'E': 6, 'C': 3, 'M': 7} viol [] mon 0 0 fetched True
+F2_sibling_P_pt_r3_30M ok True {'I': 3, 'G': 0, 'P': 1, 'C': 5, 'E': 2, 'M': 6} viol [] mon 0 0 fetched True
+A_isolated_cal_r2_30M ok True {'C': 2} viol [] mon 0 0 fetched True
+A_isolated_null_r1_30M ok True {'C': 1} viol [] mon 0 0 fetched True
+E_joint_pt_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'M': 7, 'C': 0, 'E': 4} viol [] mon 0 0 fetched True
+D_sequential_pt_r0_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 6, 'M': 3} viol [] mon 0 0 fetched True
+B_reference_cal_r1_30M ok True {'I': 1, 'G': 5, 'P': 2, 'C': 3, 'E': 0, 'M': 4} viol [] mon 0 0 fetched True
+E_joint_blk_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'M': 4, 'C': 1, 'E': 5} viol [] mon 0 0 fetched True
+E_joint_blk_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+F1_sibling_M_pt_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'E': 4, 'C': 1, 'M': 5} viol [] mon 0 0 fetched True
+F1_sibling_M_pt_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'E': 7, 'C': 0, 'M': 4} viol [] mon 0 0 fetched True
+A_isolated_key_r2_30M ok True {'C': 2} viol [] mon 0 0 fetched True
+E_joint_blk_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'M': 7, 'C': 0, 'E': 4} viol [] mon 0 0 fetched True
+A_isolated_key_r0_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+F2_sibling_P_pt_r2_30M ok True {'I': 2, 'G': 3, 'P': 0, 'C': 4, 'E': 1, 'M': 5} viol [] mon 0 0 fetched True
+A_isolated_pt_r1_30M ok True {'C': 1} viol [] mon 0 0 fetched True
+A_isolated_blk_r2_30M ok True {'C': 2} viol [] mon 0 0 fetched True
+E_joint_key_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+C_independent_pt_r3_30M ok True {'I': 3, 'G': 7, 'P': 0, 'C': 1, 'E': 2, 'M': 6} viol [] mon 0 0 fetched True
+A_isolated_pt_r3_30M ok True {'C': 3} viol [] mon 0 0 fetched True
+B_reference_pt_r4_30M ok True {'I': 0, 'G': 4, 'P': 1, 'C': 2, 'E': 3, 'M': 7} viol [] mon 0 0 fetched True
+E_joint_pt_r4_30M ok True {'I': 0, 'G': 1, 'P': 2, 'M': 6, 'C': 3, 'E': 7} viol [] mon 0 0 fetched True
+A_isolated_null_r0_30M ok True {'C': 0} viol [] mon 0 0 fetched True
+E_joint_key_r1_30M ok True {'I': 1, 'G': 2, 'P': 3, 'M': 7, 'C': 0, 'E': 4} viol [] mon 0 0 fetched True
+F1_sibling_M_pt_r4_30M ok True {'I': 0, 'G': 1, 'P': 2, 'E': 6, 'C': 3, 'M': 7} viol [] mon 0 0 fetched True
+B_reference_pt_r1_30M ok True {'I': 1, 'G': 5, 'P': 2, 'C': 3, 'E': 0, 'M': 4} viol [] mon 0 0 fetched True
+F1_sibling_M_cal_r0_30M ok True {'I': 0, 'G': 1, 'P': 2, 'E': 6, 'C': 3, 'M': 7} viol [] mon 0 0 fetched True

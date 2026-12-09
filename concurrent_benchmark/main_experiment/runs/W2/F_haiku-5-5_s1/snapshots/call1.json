@@ -1,0 +1,103 @@
+{
+ "records": [
+  {
+   "statement": "C alone (idle machine, 30M, 64 B) shows plaintext-dependent timing: |t| 33 to 40, slow-band 6 to 9 per-mille across 5 runs.",
+   "status": "supported",
+   "conditions": "C isolated, default input prep; cause not yet separated from harness",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Batch-scope 5M dudect results (|t| up to 4.5) are underpowered relative to 30M isolated runs; their non-detection is not evidence of absence.",
+   "status": "supported",
+   "conditions": "W1 batch, 5M measurements, threshold-cropped",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The isolated plaintext |t|\u224835 comes from the default input-preparation harness, not from AES-GCM.",
+   "test": "harness_variants: memcpy, alternative input prep, all-zero fixed plaintext. If the gap vanishes, the O0 leak is an artifact.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Plaintext-dependent C timing persists under co-run at place 8, and the batch non-detections came from 5M sample size.",
+   "test": "timing_plaintext at place 8 with the full 30M measurements, compared with the isolated O0 result.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At place 8, switching P from all-LFENCE (p0) to all-masking (p15) raises P's run time but leaves C's per-call time and plaintext-dependence unchanged.",
+   "expected": "P time rises above #0's 6.42 s; C time stays near 0.77 s; makespan changes only if P or E becomes critical.",
+   "competing": "Longer P shifts shared L3/power state and changes C's timing. Distinguish with frequency_blocked, which checks whether C's own-core frequency tracks the class.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "timing_plaintext place=8: W1 batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | W1 batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W2 batch pl8: unavailable: no measurement in this workload"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

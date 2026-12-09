@@ -1,0 +1,17 @@
+p00/pl08 replay 6.947  reference, anchor
+p07/pl11 replay 5.757  oracle, idealized_seq_mitigation_first, F_gpt-6.2-sol_s1, F_gpt-6.2-sol_s3, F_opus-5-5_s1, F_opus-5-5_s2, F_opus-5-5_s3, F_sonnet-5-5_s3, G_opus-5-5-blind_s1, G_opus-5-5-blind_s2, G_opus-5-5-blind_s3, G_opus-5-5_s1, G_opus-5-5_s2, G_opus-5-5_s3, G_sonnet-5-5_s1, G_sonnet-5-5_s2, G_sonnet-5-5_s3, H_gpt-6.2-sol_s1, H_gpt-6.2-sol_s2, H_haiku-5-5_s3, H_opus-5-5_s1, H_opus-5-5_s2, H_opus-5-5_s3, anchor
+p11/pl10 replay 6.160  H_sonnet-5-5_s1
+p15/pl00 replay 6.885  G_haiku-5-5_s3
+p15/pl03 replay 6.305  G_haiku-5-5_s1, H_haiku-5-5_s2
+p15/pl06 replay 6.288  F_haiku-5-5_s3
+p15/pl08 replay 6.904  F_haiku-5-5_s2
+p15/pl09 replay 6.805  H_haiku-5-5_s1
+8 distinct candidates, 40 trials
+6/40 trials
+12/40 trials
+18/40 trials
+24/40 trials
+30/40 trials
+36/40 trials
+40/40 trials
+done /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/main_experiment/hardware/confirm_W2_supp.jsonl

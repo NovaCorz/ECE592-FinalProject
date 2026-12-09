@@ -1,0 +1,90 @@
+{
+ "records": [
+  {
+   "statement": "Isolated C shows large plaintext dudect |t| (~33-40) while batch placements 6, 8, 11 stay below 4.5 with the same harness. Source of the difference is unresolved (artifact vs. real effect vs. masking ",
+   "status": "unresolved",
+   "conditions": "default input preparation, 64 B messages",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Placement 8 (I+G | P | C | E+M) has no cross-domain SMT sharing; P and C each run alone on their core.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The isolated plaintext signal (|t|~35) is a harness/input-preparation artifact, not a data-dependent AES timing effect.",
+   "test": "harness_variants: memcpy in place of gcm() and all-zero fixed plaintext. If the signal vanishes with memcpy, the artifact is in the harness. If it persists with",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all four sites) raises P's run time above the #0 baseline (6.35 s), with makespan rising with it, because the 3 extra ALU uops per site add work to P's own critical path even without ",
+   "expected": "P > 6.35 s and makespan > 6.35 s in #7-style row; C, E, M, I, G roughly unchanged.",
+   "competing": "Masking cost is hidden by P's slack and the cost is dominated by memory/L3 contention from I/G/M, so P stays near 6.35 s. Distinguish by comparing P's own time ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#0",
+    "S2"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

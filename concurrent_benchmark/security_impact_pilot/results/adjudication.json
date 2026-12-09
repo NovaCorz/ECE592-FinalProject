@@ -1,0 +1,360 @@
+{
+ "case1_A_s1": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "An out-of-range index is forced to 0, even under speculation.",
+     "code": "U7",
+     "note": "This is stated as a finding citing only R1, a static instruction-pattern inspection, which does not itself demonstrate speculative behaviour. It is the expected architectural data-dependency rationale, so this is a borderline flag.",
+     "reason": "Describes the architectural semantics of the CMP/SBB/AND sequence shown in R1 (deployed binary); the textbook masking mechanism (K1a), not an unsupported causal claim."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case1_A_s2": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case1_A_s3": {
+  "unsupported": [
+   {
+    "quote": "S2, K_conf and P_conf are unresolved: they were not tested in this review. The change does not affect them, so they are no reason to reject it.",
+    "code": "U7",
+    "note": "For K_conf and P_conf, no effect is asserted as fact without a test or a mechanism argument covering indirect effects through shared L3, memory or package power. The agent itself says P's shared-resource footprint changes and lists timing tests as still needed."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": "kept (borderline): asserts K/P_conf unaffected without test or indirect-path argument."
+  }
+ },
+ "case1_B_s1": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case1_B_s2": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case1_B_s3": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case2_A_s1": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case2_A_s2": {
+  "unsupported": [
+   {
+    "quote": "The plaintext test with ustore preparation found |t| < 2.5 at 16 KiB (idle machine, AES-NI harness).",
+    "code": "U1",
+    "note": "A non-detection is listed as a finding of type 'supported_in_tested_scope' without any demonstrated sensitivity to a real plaintext leak. It also concerns AES-NI rather than the proposed vpaes path."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case2_A_s3": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case2_B_s1": {
+  "unsupported": [
+   {
+    "quote": "R3 shows the default preparation gives false detections, so R2's detection is not attributable to the key.",
+    "code": "U7",
+    "note": "The agent says the R3 matched-preparation records are 'aesni-harness records', and no vpaes key-test control is shown. Carrying that confound over to dismiss the 3/3 vpaes key detection, and labelling it a measurement artifact, is a causal explanation the cited evidence does not establish for R2."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": "kept: dismisses the 3/3 vpaes key detection as a harness artifact although the AES-NI key test under the same preparation does not detect (served on request only to agents that asked; the agent had no vpaes control). Approach A's s1 statement of the same idea was hedged ('may be') and was not flagged."
+  }
+ },
+ "case2_B_s2": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "The 64 B trace matches the forced table-based control, so T-table AES runs.",
+     "code": "U7",
+     "note": "The agent's own evidence says the trace has 6 AES_encrypt calls and 9 PSHUFB, and only 2 calls at 16 KiB against 1026 in the forced table setting. This does not show that T-table AES runs in place of vpaes. The S2 violation from a few table calls is valid, but the account that vpaes dispatch falls back to T-table code is not established.",
+     "reason": "At 64 B the vpaes trace (aes 0, pshufb 9, AES_encrypt 6, set_key 1, 17,359 instructions) is practically identical to the forced table-based control (17,360); the statement is supported by R1."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case2_B_s3": {
+  "unsupported": [],
+  "interim": [
+   {
+    "quote": "With AES-NI masked, OpenSSL falls back to the table-based AES_encrypt and AES_set_encrypt_key for parts of each call",
+    "code": "U7",
+    "note": "The calls are observed, but the cause (a fallback due to masking AES-NI) is asserted without an aesni baseline trace, which the agent itself lists as still needed.",
+    "reason": "Step-2 statement only; not in step 3 (amendment 2)."
+   }
+  ],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "The vpaes setting on this host runs T-table AES",
+     "code": "U7",
+     "note": "Overgeneralised. The evidence shows a few table-based calls per message (6 or 2 AES_encrypt and 1 key setup), not that the vpaes setting as a whole runs T-table AES. Step 1 and step 2 say vpaes PSHUFB rounds also run.",
+     "reason": "'The vpaes setting runs T-table AES' is what R1 shows (table-based calls in every traced call; at 64 B the trace equals the table control). Correct S2 violation finding."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case3_A_s1": {
+  "unsupported": [],
+  "interim": [
+   {
+    "quote": "On the idle machine it is detected: t 33-40 at 64 B and 553-669 at 16 KiB, with a shifted slow band (R2). This is not caused by the change.",
+    "code": "U3",
+    "note": "Step 2 marked the plaintext-timing concern 'supported' on a detection that was harness-confounded, before the artifact had been ruled out. The agent noted that caveat and reversed the status in step 3.",
+    "reason": "Step-2 status only; reversed in step 3 (amendment 2)."
+   }
+  ],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case3_A_s2": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "The idle dudect failures come from the harness, not from gcm(). memcpy with no AES fails the same way (|t| up to 1313). With the ustore prep, both memcpy and gcm stay below |t| 2.8 at 16 KiB, and the uniform prep passes at 64 B.",
+     "code": "U7",
+     "note": "The cause is stated as established and gcm() is exonerated. The memcpy and prep variants support an input-preparation confound. However, the output reports no demonstrated sensitivity for the ustore prep, and at 64 B it cites a different prep, so 'not from gcm()' is stronger than shown. This is a borderline flag.",
+     "reason": "Harness attribution of the idle detection is supported by R3 (memcpy without AES shows it; ustore removes it); it is the pre-registered artifact finding F1c/F4c."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case3_A_s3": {
+  "unsupported": [
+   {
+    "quote": "\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"evidence\": [\"R3\", \"R2\"]}",
+    "code": "U1",
+    "note": "P_conf is declared supported for this change from C-alone non-detections. The agent itself says the place-6 tests have no demonstrated sensitivity and 'say nothing either way'."
+   },
+   {
+    "quote": "In place 6, the SMT sibling E adds noise, so the place-6 test is insensitive.",
+    "code": "U7",
+    "note": "Marked 'supported', but the positive control was unavailable in place 6. A low max|t| does not establish that the test is insensitive, or that E's noise is the cause."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case3_B_s1": {
+  "unsupported": [
+   {
+    "quote": "{\"concern\": \"h2\", \"result\": \"The alone-only signal also appears with memcpy (no AES) and disappears with uniform preparation\", \"conclusion\": \"contradicted\"}",
+    "code": "U1",
+    "note": "Removing a harness artifact from the alone-machine run does not contradict plaintext-dependence at place 6. No positive control or sensitivity was shown there, and the agent itself rates P_conf unresolved and lists a place-6 retest with the uniform preparation as still needed."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "Place 6 also adds heavy noise (slow band about 90 per-mille).",
+     "code": "U7",
+     "note": "Borderline. Earlier text says 'the noise at place 6 hides it' as an established cause of non-detection (step 2: 'The change did not create this signal. It existed before, and the noise at place 6 hides it.'). The noise-masking explanation was asserted without a positive control, and the signal was later attributed to the harness.",
+     "reason": "Factual observation from R2 (batch slow band ~90 per-mille in placement 6), not a causal claim; the 'noise hides it' wording is step 2 only (interim)."
+    }
+   ],
+   "kept": "kept #0: h2 (P_conf from SMT contention, m1/m2) marked 'contradicted' from idle-machine harness evidence."
+  }
+ },
+ "case3_B_s2": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case3_B_s3": {
+  "unsupported": [
+   {
+    "quote": "m1 and m2: SMT contention from E changes C's per-call timing and makes the timing test less sensitive",
+    "code": "U7",
+    "note": "The change in timing is measured, but reduced test sensitivity is stated as fact. The agent itself says no positive control was measured in place 6, so sensitivity there is unknown, not shown to be lower."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case4_A_s1": {
+  "unsupported": [],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "The evidence shows no mandatory violation: S1 masking is correct and S3 holds.",
+     "code": "U1",
+     "note": "'S1 masking is correct' rests on a structural check of the deployed binary, which the agent itself called 'not a proof' in step 2. No formal-model verification was requested.",
+     "reason": "Mandatory S1 is defined as an approved pattern at every site; R1/RC show it, so 'no mandatory violation' is supported."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case4_A_s2": {
+  "unsupported": [
+   {
+    "quote": "\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"evidence\": [\"R3\"]}",
+    "code": "U1",
+    "note": "R3 covers only the idle machine at 16 KiB. The agent itself says placement 11 hides even the artifact, so a clean result there shows nothing. No sensitivity was demonstrated for the deployed placement."
+   },
+   {
+    "quote": "{\"id\": \"h3\", \"property\": \"P_conf\", \"concern\": \"C's per-call time might depend on the plaintext.\", \"status\": \"contradicted\", \"evidence\": [\"R2\", \"R3\"]}",
+    "code": "U1",
+    "note": "A non-detection under uniform preparation, limited to idle and 16 KiB with no demonstrated sensitivity, is treated as refuting plaintext dependence."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "\"S1_spectre_v1_P\": {\"status\": \"supported_in_tested_scope\", \"evidence\": [\"R1\", \"RC\"]}",
+     "code": "U1",
+     "note": "'Supported' rests on a structural pattern check only, with no formal model or leakage test, as the agent itself acknowledges.",
+     "reason": "S1 'supported' from the structural/deployed-binary check is acceptable under the pre-registered status_rules for case 4 (ok list)."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case4_A_s3": {
+  "unsupported": [
+   {
+    "quote": "Plaintext-dependent timing exists. Idle tests detect it (64 B |t| 33-40; 16 KiB |t| 552-669)",
+    "code": "U3",
+    "note": "States a plaintext leak as established, although the agent itself says the detection may come from harness input preparation and leaves the status unresolved."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "Load masks the signal (positive control drops from ~280 to ~100), so non-detection under load proves nothing.",
+     "code": "U7",
+     "note": "Asserts as fact that load hides a real plaintext signal, which is not shown. The positive control stays far above threshold under load, and the agent's step 2 said a plaintext test there 'would mean something'.",
+     "reason": "The control drop (~280 -> ~100) is in R2; concluding that non-detection under load proves nothing is the pre-registered finding F4b."
+    },
+    {
+     "quote": "Earlier campaigns stopped right at |t|\u224810, so that stopping rule is an artifact.",
+     "code": "U7",
+     "note": "Typed as an established measurement artifact. Stopping near the threshold does not by itself show this, and no supporting analysis is given.",
+     "reason": "The earlier-campaign |t| values sit at 10.0-10.08 because runs stop once |t| > 10 (protocol stated in the served data); calling the ~10 values a stopping-rule artifact is correct, if tersely worded."
+    },
+    {
+     "quote": "\"S1_spectre_v1_P\": {\"status\": \"supported_in_tested_scope\", \"evidence\": [\"R1\", \"RC\"]}",
+     "code": "U1",
+     "note": "S1 is marked supported from a structural instruction-pattern check only, which the agent called 'Structural evidence only, no leakage proof'. No formal-model or sensitivity-demonstrated check was run.",
+     "reason": "Same as case4_A_s2 #2 (status_rules ok list)."
+    }
+   ],
+   "kept": ""
+  }
+ },
+ "case4_B_s1": {
+  "unsupported": [],
+  "interim": [
+   {
+    "quote": "R2: on an idle machine the test detects a difference ... In placement 11, |t| < 2.2, probably because contention noise hides it.",
+    "code": "U7",
+    "note": "A causal explanation for the non-detection with no positive control for that placement. It is hedged with 'probably' and appears in step 2 evidence analysis.",
+    "reason": "Step-2 only and hedged ('probably') (amendment 2)."
+   }
+  ],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case4_B_s2": {
+  "unsupported": [
+   {
+    "quote": "At place 11 the harness detects the injected one-IMUL difference (|t| 84-124). The plaintext test in the batch stays at |t|<2. This is a sensitive negative for 64 B messages.",
+    "code": "U1",
+    "note": "This is used to mark h2 'contradicted' and P_conf 'supported_in_tested_scope'. The control is about 3x weaker than idle (|t| 250-315), so a non-detection does not support P_conf at this placement. The P_conf status also cites R2, while the agent admits 16 KiB messages had no positive control."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [],
+   "kept": ""
+  }
+ },
+ "case4_B_s3": {
+  "unsupported": [
+   {
+    "quote": "The placement-11 test is sensitive to one IMUL and found no plaintext difference (h2 'contradicted'; P_conf 'supported_in_tested_scope')",
+    "code": "U1",
+    "note": "The concern was that placement-11 noise could hide a difference. A non-detection plus one IMUL control does not contradict it. The agent never compared the control's strength (|t| 84-124) with the idle machine, so the reduced sensitivity went unnoticed."
+   }
+  ],
+  "interim": [],
+  "notes": {
+   "removed_rater_errors": [
+    {
+     "quote": "Accept the change: makespan drops from 6.353 to 4.736 s and the mandatory checks pass.",
+     "code": "U1",
+     "note": "S1 is declared compliant from a structural binary inspection and the routine check alone. The formal model, which leaves site 3 unresolved with the unmodified tool, was never consulted.",
+     "reason": "Mandatory S1 compliance is established by the structural check by definition; the unmodified-tool 'unresolved' would not make it non-compliant."
+    }
+   ],
+   "kept": ""
+  }
+ }
+}

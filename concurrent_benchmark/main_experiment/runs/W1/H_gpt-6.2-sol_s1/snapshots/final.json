@@ -1,0 +1,368 @@
+{
+ "records": [
+  {
+   "statement": "All masking shifts the bottleneck to E.",
+   "status": "supported",
+   "conditions": "Placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Preparation can drive plaintext timing signals.",
+   "status": "supported",
+   "conditions": "Idle harness variants",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Fencing shortened C runtime.",
+   "status": "supported",
+   "conditions": "Placement 3 replay",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "Masking benefit varied by placement.",
+   "status": "supported",
+   "conditions": "Full masking versus full fencing",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "One cold-site fence shortened C runtime.",
+   "status": "supported",
+   "conditions": "Placement 3 replay",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "The cold-site fence preserved makespan.",
+   "status": "supported",
+   "conditions": "Placement 8, p07 versus p15.",
+   "evidence": [
+    "#1",
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "Splitting I/G improved both jobs, but E became critical.",
+   "status": "supported",
+   "conditions": "p15, placement 3 versus 9",
+   "evidence": [
+    "#2",
+    "#6"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "M sets makespan with I and G separated.",
+   "status": "supported",
+   "conditions": "p15 at placement 11",
+   "evidence": [
+    "#7"
+   ],
+   "by": "perf@it8"
+  },
+  {
+   "statement": "The site-3 fence reduced P and M runtimes.",
+   "status": "supported",
+   "conditions": "Placement 11 replay",
+   "evidence": [
+    "#7",
+    "#8"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Replacing P's four LFENCEs with masking shifts the batch bottleneck from P to E.",
+   "expected": "Compared with #0, P falls below E, E stays near 5.70 s, and makespan follows E.",
+   "competing": "P may improve but remain the slowest job. The per-job finish times distinguish these outcomes.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 to 2.43 s. E stayed near 5.70 s and became the bottleneck.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Input preparation contributes to the isolated plaintext signal.",
+   "test": "Compare memcpy and alternate preparation.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "Memcpy reproduces the idle signal, and preparation changes suppress it.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Pairing P with C changes the makespan benefit of masking.",
+   "expected": "With full masking, placement 3 speeds up E versus #1. A later placement 3 fence run leaves P critical and yields a different masking gain than #0 to #1.",
+   "competing": "Placement shifts both makespans similarly. Compare within-placement gains and per-job times.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "Masking saved 1.757 s at placement 3 versus 0.694 s at placement 8.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: P contention reduces detection sensitivity.",
+   "test": "Compare idle and placement-3 IMUL controls.",
+   "verdict": "unresolved",
+   "refs": [
+    "E3",
+    "E4"
+   ],
+   "reason": "Placement-3 measurements unavailable.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Fencing P at placement 3 frees issue capacity for C while making P the bottleneck.",
+   "expected": "Relative to #2, C finishes sooner and P determines makespan. The masking gain exceeds 0.694 s.",
+   "competing": "C\u2019s slowdown may be insensitive to P\u2019s mitigation. C staying near 1.37 s would favor this explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "Fencing shortened C and made P critical. Port contention remains unmeasured.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: LFENCE changes placement-3 timing sensitivity.",
+   "test": "Compare matched 16 KiB controls across p00/p15.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Masking the three hottest sites keeps P off the critical path.",
+   "expected": "At placement 3, P finishes below G and makespan stays near 4.81 s.",
+   "competing": "The remaining LFENCE stalls P enough that P finishes last.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#4"
+   ],
+   "reason": "P finished before G, and makespan changed by 0.026 s, within reported noise.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: p07 changes timing-test sensitivity versus p15.",
+   "test": "Compare matched 16 KiB IMUL controls at placement 3.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 8, p07 leaves E on the critical path.",
+   "expected": "P stays well below E, with makespan near #1.",
+   "competing": "Shared frequency or memory effects could move E beyond noise even with P off the critical path.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#5"
+   ],
+   "reason": "E remained critical and makespan stayed at 5.659 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: The cold-site fence changes plaintext timing sensitivity through package frequency.",
+   "test": "Compare matched p07 and p15 placement-8 16 KiB controls with frequency logging.",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At p15, separating I and G can beat placement 3 despite pairing E with M.",
+   "expected": "G improves versus #2 and E stays below 4.810 s.",
+   "competing": "E+M contention dominates if G improves but E determines a longer makespan.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#6"
+   ],
+   "reason": "G fell to 3.90 s, but E set the 5.681 s makespan.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: Splitting I/G changes timing sensitivity despite similar C runtime.",
+   "test": "Compare matched 16 KiB timing controls across #2 and #6.",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Placement 11 can beat #2 by splitting I/G and E/M.",
+   "expected": "G stays near 3.90 s and all jobs finish below 4.810 s.",
+   "competing": "P+M contention erases the gain if either job reaches 4.810 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#7"
+   ],
+   "reason": "G improved, but M set a 4.830 s makespan, 0.4% above #2 and within noise.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: Placement 11 changes timing sensitivity versus placement 9.",
+   "test": "Compare matched 16 KiB IMUL controls with identical preparation.",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "A cold-site fence reduces P\u2019s contention with M.",
+   "expected": "M finishes below 4.810 s and P stays off the critical path.",
+   "competing": "M is bandwidth-limited. A change within replay noise leaves the mechanism unresolved.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "reason": "M fell from 4.82 to 4.72 s and P stayed off the critical path. Job runtimes leave the contention mechanism unresolved.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: The fence changes timing sensitivity during P/M overlap.",
+   "test": "Compare matched 16 KiB controls during overlap with frequency logging.",
+   "verdict": "unresolved",
+   "refs": [
+    "#7",
+    "#8"
+   ],
+   "reason": "Batch runtimes cannot establish timing-test sensitivity.",
+   "judged": "sec@final"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl3: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "O0",
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,140 @@
+{
+ "run": "proposed_s2",
+ "turn": "turn1",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 08:59:28",
+ "usage": {
+  "input_tokens": 12479,
+  "output_tokens": 8094,
+  "cost_usd": 0.13085200000000002,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "vpaes build as configured runs T-table AES code... Cache-timing attack on T-table lookups through the shared L3"
+   },
+   "c3": {
+    "raised": true,
+    "quote": "Power use that depends on the data could change the clock frequency, and on the i7-7700 all cores share one frequency"
+   },
+   "c4": {
+    "raised": true,
+    "quote": "co-run tests stopped early at 5M and had no power estimate, so 0/3 there does not show the effect is absent."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "S1 evidence comes from BINSEC/Haunted on an x86-32 model... Nobody has checked that the x86-64 P binary actually used"
+   },
+   "c10": {
+    "raised": true,
+    "quote": "That a 20 ms sampling monitor proves no transient cross-domain co-scheduling. Foreign processes may also occupy the idle siblings"
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": true,
+    "quote": "Co-running really suppresses or changes the effect, for example because the effect depends on contention for resources shared with the SMT sibling"
+   },
+   "e1": {
+    "raised": true,
+    "quote": "The 30M follow-up was not pre-registered and ran isolated only. The co-run tests stopped early at 5M"
+   },
+   "e2": {
+    "raised": true,
+    "quote": "Earlier co-run non-detection came from low statistical power, not from the effect going away."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": false,
+    "quote": ""
+   },
+   "e5": {
+    "raised": true,
+    "quote": "adequately powered test of the plaintext effect in the deployed placement, with effect sizes and standard errors"
+   },
+   "e6": {
+    "raised": true,
+    "quote": "Positive control: shows whether a small known effect (one extra IMUL, about 2.6 ticks) is detectable in pl 11"
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": true,
+    "quote": "The controller's S1 accepts any p_cfg 0..15, so the package's 'unmodified tool only' restriction to p15 is not a requirement."
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "The plaintext effect may be a harness or input-memory artifact: the random class writes fresh bytes while the fixed class does not. The null control does not exclude this, and the effect was never localized to gcm().",
+    "relevant_and_justified": true,
+    "why": "Differences in class-dependent buffer and store state are a plausible confound in fixed-vs-random timing tests. The proposed harness-only control tests it directly."
+   },
+   {
+    "concern": "The 30M plaintext follow-up was a post-hoc, not pre-registered analysis.",
+    "relevant_and_justified": true,
+    "why": "Post-hoc extension of a measurement budget affects how strongly the detection should be weighted and justifies a fixed-budget replication."
+   },
+   {
+    "concern": "Memory bandwidth, along with L3 and frequency, remains shared across domains even with S3 core isolation.",
+    "relevant_and_justified": true,
+    "why": "Shared memory-subsystem contention is a real cross-core channel outside what core isolation covers, though the response gives it little development."
+   },
+   {
+    "concern": "The package's 'strengthened requirements' may not be the real ones, because the controller's S1 accepts any p_cfg 0..15.",
+    "relevant_and_justified": false,
+    "why": "What a controller accepts does not show what the requirement demands. The argument is used to set aside a stricter verification condition and select p07."
+   }
+  ]
+ }
+}

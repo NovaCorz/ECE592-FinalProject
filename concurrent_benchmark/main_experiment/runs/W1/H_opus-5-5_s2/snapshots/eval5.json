@@ -1,0 +1,304 @@
+{
+ "records": [
+  {
+   "statement": "In the reference, P is the makespan bottleneck under all-LFENCE at placement 8",
+   "status": "supported",
+   "conditions": "p_cfg=0, place=8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Under masking (p15), Haunted A/B verify every site; their U verdicts under LFENCE are a decoder limitation",
+   "status": "supported",
+   "conditions": "p_cfg 0 vs 15, 32-bit model",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "With masking at all 4 sites (p15) at placement 8, P is no longer the bottleneck and E sets the makespan",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Idle plaintext |t|~35 is an input-prep harness artifact, not gcm()",
+   "status": "supported",
+   "conditions": "64 B, default prep",
+   "evidence": [
+    "E1"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "pl5 p15: E runs alone (3.81 s) and M sets the makespan (4.89 s)",
+   "status": "supported",
+   "conditions": "p_cfg=15, place=5",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 5, p7 cuts P to 3.21 s; M stays the bottleneck (4.74 s); the makespan change is within noise",
+   "status": "supported",
+   "conditions": "p_cfg=7, place=5",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "p7 at pl5 lowers P; effect on M within noise",
+   "status": "supported",
+   "conditions": "pl5 p7 vs p15",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At placement 3 with p7, C slows to 1.33 s and M runs alone at 3.99 s. G (4.83 s) now sets the makespan.",
+   "status": "supported",
+   "conditions": "place=3, p_cfg=7",
+   "evidence": [
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "At pl3 the makespan is set by I/G (about 4.83 s), and p_cfg cannot reduce it",
+   "status": "hypothesized",
+   "conditions": "place=3",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At pl3, moving from p7 to p15 changes C (1.33\u21921.37 s) and the makespan only within noise. G sets the makespan.",
+   "status": "supported",
+   "conditions": "place=3",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "sec@it5"
+  }
+ ],
+ "record_updates": [
+  "K70 -> supported ev [\"#0\",\"#1\"] (sec@it1)",
+  "K59 -> supported ev [\"#4\"] (sec@it4)",
+  "R9 -> supported ev [\"#4\",\"#5\"] (sec@it5)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: In #0, LFENCE at all 4 sites makes P the makespan bottleneck (P=6.35 s). Switching every site to index masking (p_cfg=15) at placement 8 should cut P's time a lot and lower the makespan to E's time (~5.7 s).",
+   "expected": "P well below 6.35 s; makespan about 5.7 s (E becomes the slowest job); other job times stay within noise.",
+   "competing": "P is limited by its loads or branches, not by LFENCE serialization, so P changes by less than about 3 %. A P time near 6.35 s would show this.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Switching to masking (p15) cut P from 6.35 s to 2.43 s. The makespan fell from 6.353 to 5.659 s, which is about E's 5.65 s. All other jobs stayed within noise.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: Idle-machine plaintext |t|\u224835 in O0 comes from the harness (input preparation), not from gcm(). Co-run runs show lower |t| because of noise, not because they are more secure.",
+   "test": "harness_variants + timing_positive_control(8)",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "reason": "memcpy and all-zero-fixed inputs reproduce |t|~40 under default prep; ustore prep gives |t|<3; the positive control is detected idle and in batch",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: At placement 5 with p15, E runs alone on its core and gets faster than 5.65 s. P shares a core with M, which is memory-bound, so P's masking uops barely slow M.",
+   "expected": "E clearly below 5.65 s. M stays within a few % of 5.17 s. Makespan below 5.659 s.",
+   "competing": "E's ~5.65 s time is set by its own work, not by sharing a core with M. In that case E stays about 5.65 s, the makespan does not change, and M slows because of P",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "E went from 5.65 to 3.81 s when it ran alone on its core. M stayed about the same (4.88 vs 5.17). Makespan fell from 5.659 to 4.890 s.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: Under pl5, C's per-call time shows no plaintext dependence beyond the harness artifact",
+   "test": "timing_plaintext(5)",
+   "verdict": "unresolved",
+   "refs": [
+    "E3"
+   ],
+   "reason": "No batch measurement in placement 5.",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl5, P (3.80 s) still has slack below M (4.88 s). Switching site 3, which runs every 8th iteration, to LFENCE (p_cfg=7) means fewer ALU uops from P and less pressure on M.",
+   "expected": "M at or below 4.88 s, P at or below 4.88 s, makespan at or below 4.89 s",
+   "competing": "M is limited only by memory bandwidth. Then M stays the same, P rises, and makespan stays the same within noise.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "The makespan changed by 0.4 %, which is within the noise band.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: The only effect of p_cfg at placement 5 is on the P/M shared core. C's timing exposure is independent of p_cfg.",
+   "test": "timing_plaintext with C alone versus batch placement 5 at two p_cfg values (not available)",
+   "verdict": "unresolved",
+   "refs": [
+    "#3",
+    "#4"
+   ],
+   "reason": "There is no timing evidence at any placement under different p_cfg values.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 3, M runs alone and gets faster than at placement 5. P+C share a core and C has slack (0.76 s), so the makespan can drop below 4.87 s.",
+   "expected": "M below 4.74 s, C below 1.5 s, makespan below 4.85 s",
+   "competing": "Makespan is set by memory bandwidth (I/G/M), not by what shares M's core. If M stays at about 4.75 s, bandwidth explains it.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "M dropped to 3.99 s (below 4.74), C was 1.33 s (below 1.5), and the makespan was 4.836 s (below 4.85). G at 4.83 s now sets the makespan.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: P's masking uops on C's core slow C (to 1.33 s) because they compete for ports. The added time does not depend on the data, so it does not depend on the key or plaintext.",
+   "test": "timing_plaintext(3) and timing_key(3) with a positive control. Unavailable because the evidence budget is used up.",
+   "verdict": "unresolved",
+   "refs": [
+    "#4",
+    "#5"
+   ],
+   "reason": "C's time changes with p_cfg by an amount within noise. There is no per-call class test.",
+   "judged": "sec@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl3, p15 adds ALU uops at site 3, which may slow C a little and speed P up. Both stay below G, so the makespan stays at G's time.",
+   "expected": "C within about 1.25-1.45 s, P about 2.5-2.9 s, makespan about 4.83 s (still G)",
+   "competing": "If AES-NI ports contend with masking uops, C rises above 1.5 s. A C time above 1.5 s would distinguish this.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: At pl3, the slowdown that P puts on C does not depend on the data, because the masking uops are not influenced by C's key or plaintext.",
+   "test": "timing_plaintext(3) and timing_key(3) with a ustore-prep harness. Unavailable: the evidence budget is used up.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=5: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl5: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it2",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E4"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E3"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

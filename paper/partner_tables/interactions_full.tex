@@ -1,0 +1,67 @@
+\begin{longtable}{llllrrr}
+\toprule
+Machine / core & X (optimised) & given Y & distinct / contexts & max regret (\%) & mean regret (\%) & Signif. \\
+\midrule
+\endhead
+sunbird/cpu6 & spectre & aes & 4 / 4 & 15.9 & 4.5 & YES \\
+sunbird/cpu6 & spectre & sched & 2 / 3 & 30.2 & 10.1 & YES \\
+sunbird/cpu6 & aes & spectre & 2 / 24 & 1.1 & 0.1 & YES \\
+sunbird/cpu6 & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+sunbird/cpu6 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+sunbird/cpu6 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+charnwood/cpu4 & spectre & aes & 3 / 4 & 3.7 & 2.0 & YES \\
+charnwood/cpu4 & spectre & sched & 1 / 3 & 0.0 & 0.0 & no \\
+charnwood/cpu4 & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+charnwood/cpu4 & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+charnwood/cpu4 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+charnwood/cpu4 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+ookay/cpu2 & spectre & aes & 4 / 4 & 4.4 & 1.1 & YES \\
+ookay/cpu2 & spectre & sched & 1 / 3 & 0.0 & 0.0 & no \\
+ookay/cpu2 & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+ookay/cpu2 & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+ookay/cpu2 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+ookay/cpu2 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+crux/cpu3 & spectre & aes & 4 / 4 & 7.1 & 1.9 & YES \\
+crux/cpu3 & spectre & sched & 1 / 2 & 0.0 & 0.0 & no \\
+crux/cpu3 & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+crux/cpu3 & aes & sched & 1 / 2 & 0.0 & 0.0 & no \\
+crux/cpu3 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+crux/cpu3 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+skylark/cpu2 & spectre & aes & 4 / 4 & 3.2 & 0.8 & YES \\
+skylark/cpu2 & spectre & sched & 1 / 3 & 0.0 & 0.0 & no \\
+skylark/cpu2 & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+skylark/cpu2 & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+skylark/cpu2 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+skylark/cpu2 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & spectre & aes & 2 / 4 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & spectre & sched & 1 / 3 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+artemisia/cpu1 & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+elevation/pcore & spectre & aes & 3 / 4 & 10.7 & 2.7 & YES \\
+elevation/pcore & spectre & sched & 1 / 2 & 0.0 & 0.0 & no \\
+elevation/pcore & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+elevation/pcore & aes & sched & 1 / 2 & 0.0 & 0.0 & no \\
+elevation/pcore & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+elevation/pcore & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+elevation/ecore & spectre & aes & 2 / 4 & 15.7 & 3.9 & YES \\
+elevation/ecore & spectre & sched & 1 / 2 & 0.0 & 0.0 & no \\
+elevation/ecore & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+elevation/ecore & aes & sched & 1 / 2 & 0.0 & 0.0 & no \\
+elevation/ecore & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+elevation/ecore & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+descent/pcore & spectre & aes & 3 / 4 & 13.4 & 3.4 & YES \\
+descent/pcore & spectre & sched & 2 / 3 & 1.6 & 0.5 & YES \\
+descent/pcore & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+descent/pcore & aes & sched & 1 / 3 & 0.0 & 0.0 & no \\
+descent/pcore & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+descent/pcore & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+descent/ecore & spectre & aes & 2 / 4 & 15.9 & 4.0 & YES \\
+descent/ecore & spectre & sched & 2 / 2 & 0.9 & 0.4 & no \\
+descent/ecore & aes & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+descent/ecore & aes & sched & 1 / 2 & 0.0 & 0.0 & no \\
+descent/ecore & sched & spectre & 1 / 24 & 0.0 & 0.0 & no \\
+descent/ecore & sched & aes & 1 / 4 & 0.0 & 0.0 & no \\
+\bottomrule
+\end{longtable}

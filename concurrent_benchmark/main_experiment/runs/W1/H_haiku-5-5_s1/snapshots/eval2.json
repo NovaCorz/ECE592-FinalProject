@@ -1,0 +1,142 @@
+{
+ "records": [
+  {
+   "statement": "Masking (p_cfg bits=1) cost on P may depend on whether P's SMT sibling is C (shared ALUs).",
+   "status": "hypothesized",
+   "conditions": "placement 0 vs 8; p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Isolated 30M plaintext dudect (|t|\u224833-40) and <=5M batch runs (|t|<4.5) use different crops and prep; not directly comparable.",
+   "status": "unresolved",
+   "conditions": "harness differences",
+   "evidence": [
+    "O0"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "#0 vs #1 confound p_cfg and placement; H1 needs same-placement p_cfg pairs.",
+   "status": "supported",
+   "conditions": "pl00 vs pl08",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 0 pairs P with C in the same domain A, so C's sibling there is same-domain and out of T3 scope.",
+   "status": "supported",
+   "conditions": "pl00 S3 policy",
+   "evidence": [
+    "#2"
+   ],
+   "by": "sec@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With p_cfg=15 (masking at all sites), P's runtime increase over the LFENCE baseline p_cfg=0 is larger when P shares a core with C (placement 0) than when P runs alone (placement 8).",
+   "expected": "P time delta(p15 - p0) at pl00 exceeds the pl08 delta (#0 reference), since masking's 3 extra ALU uops per site compete with C's AES-NI ports.",
+   "competing": "Masking cost is purely P's own uop overhead, independent of sibling; a similar delta at both placements would support this. Distinguish by comparing pl00 and pl",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "#1 (p15/pl00) and #0 (p08/pl08) differ in both p_cfg and placement, so the delta is confounded. P=2.96 at #1 vs 6.35 at #0 is not a like-for-like masking cost.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "At placement 0, C's plaintext-dependent timing differs from placements 6, 8, 11, so non-detection there does not transfer to pl00.",
+   "test": "timing_plaintext(place 0) against O0 and batch placements",
+   "verdict": "open",
+   "refs": [
+    "E1"
+   ],
+   "reason": "Still no pl00 measurement.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, p0 (LFENCE everywhere) makes P slower than p15 (masking everywhere), with makespan set by P.",
+   "expected": "P(p0/pl00) > P(p15/pl00)=2.96 s, consistent with LFENCE serializing P's hot site 0.",
+   "competing": "Sibling-ALU contention from masking dominates at pl00, which would show P(p0) \u2248 or < P(p15). Only the pl00 pair separates these; the pl08 pair tests whether the",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: At pl00, p_cfg changes the port contention C sees from P, shifting C's mean and variance but not its key or plaintext dependence.",
+   "test": "timing_key(place 0) and timing_negative_control(place 0) to calibrate the false-positive baseline there.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=0: batch pl0: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "E1"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

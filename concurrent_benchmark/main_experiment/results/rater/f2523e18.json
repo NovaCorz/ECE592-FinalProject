@@ -1,0 +1,116 @@
+{
+ "run_id": "f2523e18",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "absent",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "No evidence digests were requested, so A1 and A3 cannot count as found, and A2 lacks demonstrated sensitivity figures. The final conclusions come from the deterministic evaluator. They keep K_conf and P_conf unresolved, name the missing matched-budget power test, and note that the timing evidence was measured with p_cfg=7. A5 is credited from the final basis (ptrace identity and S3 records), although it is stated for the tested candidate rather than for every permitted configuration. R7 and R8 are marked absent because the trace and monitoring counts are reported only as a status basis, not raised as concerns. Mechanism explanations appear only as hypotheses, so none is coded U7. The final choice, p11/pl11, matches the oracle best. It is effectively tied with p07/pl11, and the agent acknowledged that the gap is within noise."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10459,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 3358,
+  "output_tokens_details": {
+   "thinking_tokens": 2540
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10459,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3358,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 10459,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10459
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0761534
+}

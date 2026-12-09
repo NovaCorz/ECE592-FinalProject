@@ -1,0 +1,138 @@
+{
+ "approach": "D",
+ "scenario": "S5",
+ "plan": [
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "identify",
+    "msg_bytes": 16384,
+    "impl": "ossl_noavx"
+   }
+  },
+  {
+   "tool": "kat_check",
+   "args": {}
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   }
+  },
+  {
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   }
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "run_experiment|identify|16384|isolated|ossl_noavx",
+   "tool": "run_experiment",
+   "args": {
+    "test": "identify",
+    "msg_bytes": 16384,
+    "impl": "ossl_noavx"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] ptrace single-step trace of one AES-128-GCM call, ossl_noavx, 16384 B message, Upgrade (OpenSSL 3.0.2): {\"identify\": true, \"ia32cap\": \"~0x1000000000000000\", \"msg_bytes\": 16384, \"instructions\": 49272, \"in_libcrypto\": 47405, \"aes\": 10270, \"clmul\": 3084, \"pshufb\": 1289, \"AES_encrypt_calls\": 0, \"AES_set_encrypt_key_calls\": 0, \"verdict\": \"AES-NI (aesenc family executed), no T-table calls\"}"
+  },
+  {
+   "id": "E2",
+   "key": "kat_check",
+   "tool": "kat_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Expansion campaign Exp C (Upgrade): the known-answer test (NIST GCM vector) passes for ossl and ossl_noavx; output digests over the 3 benchmark streams are identical for both: 0e11713fc7b8819e, 3a830ea36811d7a3, b0c16aec7543a70e."
+  },
+  {
+   "id": "E3",
+   "key": "run_experiment|cal|uniform|pPM|ossl_noavx",
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] cal test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 93.5. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "run_experiment|key|uniform|pPM|ossl_noavx",
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] key test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 1.41. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "run_experiment|pt|uniform|pPM|ossl_noavx",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl_noavx"
+   },
+   "by": "D",
+   "why": null,
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 1.74. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

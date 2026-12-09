@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "At p00/pl08 the slowest job is E (6.94 s), with P next (6.42 s). Both bound the makespan.",
+   "status": "supported",
+   "conditions": "p_cfg 0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: With P alone on its core, all-masking (p_cfg 15) runs faster than all-LFENCE (p00) because it does not stall dispatch. This lowers P's time below E's 6.94 s, so makespan ends up bounded by E.",
+   "expected": "P drops well below 6.42 s, with the biggest gain from site 0, and makespan is about 6.94 s, set by E.",
+   "competing": "If LFENCE's serialization costs little on L1-resident lookups, P stays near 6.4 s. A P time within the 1% noise band of #0 would point to this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

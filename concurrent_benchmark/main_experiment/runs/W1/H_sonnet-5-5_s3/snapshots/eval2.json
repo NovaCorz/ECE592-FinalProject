@@ -1,0 +1,130 @@
+{
+ "records": [
+  {
+   "statement": "P's makespan-critical cost is dominated by hottest site 0; masking beats LFENCE when P runs alone",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 0 vs 15",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 reduced P from 6.35 s to 2.43 s and makespan from 6.353 to 5.659 s at pl8. Haunted verdicts AU BU CV (p0) became AV BV CV (p15).",
+   "status": "supported",
+   "conditions": "pl8, P alone, p0 vs p15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Masking at p15 cuts P by 3.9 s vs LFENCE at pl08 and makespan is now E-limited (~5.65 s).",
+   "status": "supported",
+   "conditions": "pl08, P alone",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At pl03 with p15, P=3.02 s and C=1.37 s versus 2.43 s and 0.76 s at pl08. Sharing a core with masking P slows C by about 80 %.",
+   "status": "supported",
+   "conditions": "pl03 vs pl08, p15",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "sec@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "All-masking (p_cfg=15) lowers P's time versus all-LFENCE (p_cfg=0) in placement 8 where P runs alone, cutting makespan since P=6.35 s is near the critical path (E=5.70).",
+   "expected": "At pl08 p15: P drops noticeably (<5.5 s) and makespan falls to ~E or M-limited (~5.7 s).",
+   "competing": "LFENCE cost is small for cold sites (sites 1-3 rarely run) so only site 0 matters; distinguish later by p_cfg=1 at pl08 (only site 0 masked).",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "At pl08 p15 P fell 6.35\u21922.43 s and makespan 6.353\u21925.659 s, now limited by E (5.65 s).",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: masking P shares a core with C in placements 0, 3 and 9. That does not create a C per-call timing dependence on key or plaintext.",
+   "test": "timing_plaintext and timing_key at place 9 or 0, plus the positive control at the same place.",
+   "verdict": "open",
+   "refs": [
+    "#2"
+   ],
+   "reason": "No timing evidence has been requested yet.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In pl03 (P+C siblings, E and M alone), p15 masking still beats p00 LFENCE for P, but P slows more than when alone because of port contention with C.",
+   "expected": "At pl03 p15: P above 2.43 s (about 2.6-3.5 s), C above 0.76 s, makespan about 5.6-5.7 s, limited by E or M.",
+   "competing": "No sibling effect: P about 2.4 s and C about 0.76 s as at pl08. That would mean masking uops don't contend with AES-NI. Compare P and C at pl03 with #1.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: C's slowdown at pl03 comes from sharing ports with masking P. It adds timing noise that hides a real plaintext effect, so a co-run non-detection would be a measurement artifact.",
+   "test": "timing_plaintext at place 3, plus timing_positive_control at place 3.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl3: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

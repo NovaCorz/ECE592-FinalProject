@@ -1,0 +1,5 @@
+A_isolated_memcpy_r1_30M_16k_uniform ok True {'C': 1} viol [] mon 0 0 fetched True
+A_isolated_memcpy_r0_30M_16k_uniform ok True {'C': 0} viol [] mon 0 0 fetched True
+A_isolated_memcpy_r0_30M_16kus_uniform ok True {'C': 0} viol [] mon 0 0 fetched True
+A_isolated_pt_r0_30M_16kus_uniform ok True {'C': 0} viol [] mon 0 0 fetched True
+A_isolated_pt_r1_30M_16kus_uniform ok True {'C': 1} viol [] mon 0 0 fetched True

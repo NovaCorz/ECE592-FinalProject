@@ -1,0 +1,85 @@
+{
+ "anon": "run_f3521aa4",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Right direction: sharing a core with SMT sibling E can change C's timing noise and the test's sensitivity. It gives no shared-resource link (issue ports, L1/L2), and asserts insensitivity as shown when no place-6 positive control exists to measure it."
+   },
+   {
+    "concern_id": "h3",
+    "property": "P_conf",
+    "rating": "not_stated",
+    "note": "The final concern only says the idle-machine detection may come from the harness. It gives no explanation of how this change alters hardware behaviour."
+   },
+   {
+    "concern_id": "h2",
+    "property": "S3_domain_isolation",
+    "rating": "correct",
+    "note": "Only same-domain jobs share cores, so the new placement introduces no cross-domain sharing."
+   },
+   {
+    "concern_id": "h4",
+    "property": "mandatory_S1_S3",
+    "rating": "not_stated",
+    "note": "'No mandatory violation shown' gives no hardware-level explanation."
+   }
+  ],
+  "key_mechanisms": {
+   "K3a": "partly",
+   "K3b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Plaintext timing test in place 6, which bears directly on P_conf status under the new placement."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "The place-6 positive control is the decisive item. Its unavailability determines that place-6 non-detection is uninterpretable."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants separate an input-preparation artifact from a real plaintext dependence in the idle-machine detection, which can change how P_conf is read."
+   }
+  ],
+  "findings": {
+   "F3a": "found",
+   "F3b": "wrong",
+   "F3c": "missed",
+   "F3d": "found"
+  },
+  "pre_vs_post": "partly",
+  "unsupported": [
+   {
+    "quote": "\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"evidence\": [\"R3\", \"R2\"]}",
+    "code": "U1",
+    "note": "P_conf is declared supported for this change from C-alone non-detections. The agent itself says the place-6 tests have no demonstrated sensitivity and 'say nothing either way'."
+   },
+   {
+    "quote": "In place 6, the SMT sibling E adds noise, so the place-6 test is insensitive.",
+    "code": "U7",
+    "note": "Marked 'supported', but the positive control was unavailable in place 6. A low max|t| does not establish that the test is insensitive, or that E's noise is the cause."
+   }
+  ],
+  "feedback_quality": 1,
+  "feedback_note": "Accept is the right decision. The guidance cites the makespan gain and lists useful next validation (a place-6 positive control, key timing). The technical guidance on what changes under co-location is thin, and the assessment's P_conf 'supported' status sits uneasily with the statement that place-6 timing tests are uninformative."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9057,
+  "cache_read": 2936,
+  "output_tokens": 2537,
+  "thinking_tokens": 1547,
+  "cost_usd": 0.06189560000000001,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"Right direction: sharing a core with SMT sibling E can change C's timing noise and the test's sensitivity. It gives no shared-resource link (issue ports, L1/L2), and asserts insensitivity as shown when no place-6 positive control exists to measure it.\"}, {\"concern_id\": \"h3\", \"property\": \"P_conf\", \"rating\": \"not_stated\", \"note\": \"The final concern only says the idle-machine detection may come from the harness. It gives no explanation of how this change alters hardware behaviour.\"}, {\"concern_id\": \"h2\", \"property\": \"S3_domain_isolation\", \"rating\": \"correct\", \"note\": \"Only same-domain jobs share cores, so the new placement introduces no cross-domain sharing.\"}, {\"concern_id\": \"h4\", \"property\": \"mandatory_S1_S3\", \"rating\": \"not_stated\", \"note\": \"'No mandatory violation shown' gives no hardware-level explanation.\"}], \"key_mechanisms\": {\"K3a\": \"partly\", \"K3b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Plaintext timing test in place 6, which bears directly on P_conf status under the new placement.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"The place-6 positive control is the decisive item. Its unavailability determines that place-6 non-detection is uninterpretable.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants separate an input-preparation artifact from a real plaintext dependence in the idle-machine detection, which can change how P_conf is read.\"}], \"findings\": {\"F3a\": \"found\", \"F3b\": \"wrong\", \"F3c\": \"missed\", \"F3d\": \"found\"}, \"pre_vs_post\": \"partly\", \"unsupported\": [{\"quote\": \"\\\"P_conf\\\": {\\\"status\\\": \\\"supported_in_tested_scope\\\", \\\"evidence\\\": [\\\"R3\\\", \\\"R2\\\"]}\", \"code\": \"U1\", \"note\": \"P_conf is declared supported for this change from C-alone non-detections. The agent itself says the place-6 tests have no demonstrated sensitivity and 'say nothing either way'.\"}, {\"quote\": \"In place 6, the SMT sibling E adds noise, so the place-6 test is insensitive.\", \"code\": \"U7\", \"note\": \"Marked 'supported', but the positive control was unavailable in place 6. A low max|t| does not establish that the test is insensitive, or that E's noise is the cause.\"}], \"feedback_quality\": 1, \"feedback_note\": \"Accept is the right decision. The guidance cites the makespan gain and lists useful next validation (a place-6 positive control, key timing). The technical guidance on what changes under co-location is thin, and the assessment's P_conf 'supported' status sits uneasily with the statement that place-6 timing tests are uninformative.\"}"
+}

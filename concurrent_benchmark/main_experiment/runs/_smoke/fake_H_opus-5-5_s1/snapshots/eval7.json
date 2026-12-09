@@ -1,0 +1,211 @@
+{
+ "records": [
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "x",
+   "status": "supported",
+   "conditions": "",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "supported",
+   "refs": [
+    "#1"
+   ],
+   "reason": "",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "h",
+   "expected": "e",
+   "competing": "c",
+   "verdict": "open"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "s",
+   "test": "t",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  }
+ ],
+ "status": {
+  "P_conf": [
+   "unresolved (no valid ref)",
+   [],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

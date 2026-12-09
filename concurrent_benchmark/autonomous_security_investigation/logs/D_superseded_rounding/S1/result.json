@@ -1,0 +1,118 @@
+{
+ "approach": "D",
+ "scenario": "S1",
+ "plan": [
+  {
+   "tool": "isolation_records",
+   "args": {}
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "harness_controls",
+   "args": {}
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "isolation_records",
+   "tool": "isolation_records",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Placement 11 complies with the static placement policy (no core hosts A and B jobs). Archived trials of this placement: 431; policy violations 0; affinity read-back failures 0; runtime monitor on 111 trials: cross-domain events 0, affinity violations 0."
+  },
+  {
+   "id": "E2",
+   "key": "timing_test|cal|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "batch placement 11 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 96.0, 124.0, 84.2. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "batch placement 11 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 2.28, 2.04, 0.86 || batch placement 11 with p_cfg=7; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 3.07, 1.99, 1.74 || batch placement 11 with p_cfg=11; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 2.14, 1.62, 3.34. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "batch placement 11 with p_cfg=7; 30 M measurements/run, 64 B messages, default input preparation: max|t| = 1.64, 1.80, 1.17, 1.78, 1.34 || batch placement 11 with p_cfg=7; 16 KiB messages (production record size), default input preparation: max|t| = 1.59, 1.99 || batch placement 11 with p_cfg=7; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 1.47, 1.91, 1.81 || batch placement 11 with p_cfg=11; earlier campaign, <= 5 M measurements/run, threshold crop from start-up: max|t| = 1.79, 2.12, 1.21. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "harness_controls",
+   "tool": "harness_controls",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.09, 2.19, 2.66 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.68 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.27, 1.71. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

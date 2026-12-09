@@ -1,0 +1,89 @@
+{
+ "records": [
+  {
+   "statement": "With p00/pl08, E (sharing a core with M) is the makespan bottleneck at 6.94; G is 6.33 and P is 6.42.",
+   "status": "supported",
+   "conditions": "p00 pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "With p15/pl03, G (6.30) is the makespan bottleneck; E fell to 5.34 and P to 3.04.",
+   "status": "supported",
+   "conditions": "p15 pl03",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In #0, E (6.94) sets the makespan because it shares a core with M. Placement 3 gives E and M their own cores. With p_cfg=15, P uses masking at every site instead of serializing at the hot sites. Together these should low",
+   "expected": "Makespan below 6.9; E below 6.5; P below 6.42; C slows slightly but stays far from the makespan; G (about 6.3) may become the bottleneck.",
+   "competing": "If E is limited by memory bandwidth rather than by sharing a core, E stays near 6.9 regardless of placement. If masking's extra uops slow C more than LFENCE doe",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Makespan fell from 6.947 to 6.305. E fell from 6.94 to 5.34 and P from 6.42 to 3.04. G (6.30) is now the bottleneck.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 11 gives G and I their own cores, which should lower G. With p15, P and M can share a core without either becoming the bottleneck.",
+   "expected": "Makespan below 6.2; G below 6.0; P, M, C and E all below 6.",
+   "competing": "G may be limited by memory bandwidth rather than by sharing a core. If so, G stays near 6.3 while the other jobs change.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

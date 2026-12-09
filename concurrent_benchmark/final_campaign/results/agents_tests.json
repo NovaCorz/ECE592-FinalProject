@@ -1,0 +1,93 @@
+[
+ {
+  "env": "AMEM",
+  "arm": "Gc",
+  "vs": "seq:app>os",
+  "agent": [
+   3,
+   2,
+   3
+  ],
+  "baseline_median": 7.0,
+  "p_one_sided": 0.003311838344512082,
+  "p_holm": 0.023039899366423828
+ },
+ {
+  "env": "AMEM",
+  "arm": "Gcb",
+  "vs": "seq:app>os",
+  "agent": [
+   2,
+   2,
+   2
+  ],
+  "baseline_median": 7.0,
+  "p_one_sided": 0.003291414195203404,
+  "p_holm": 0.023039899366423828
+ },
+ {
+  "env": "CMP",
+  "arm": "Gc",
+  "vs": "seq:app>os",
+  "agent": [
+   5,
+   5,
+   3
+  ],
+  "baseline_median": 13.0,
+  "p_one_sided": 0.007325090165681045,
+  "p_holm": 0.03662545082840522
+ },
+ {
+  "env": "CMP",
+  "arm": "Gcb",
+  "vs": "seq:app>os",
+  "agent": [
+   6,
+   10,
+   9
+  ],
+  "baseline_median": 13.0,
+  "p_one_sided": 0.07062243508826307,
+  "p_holm": 0.14124487017652615
+ },
+ {
+  "env": "DMEM",
+  "arm": "Gc",
+  "vs": "seq:app>crypto>os",
+  "agent": [
+   4,
+   6,
+   2
+  ],
+  "baseline_median": 7.0,
+  "p_one_sided": 0.031033878975296175,
+  "p_holm": 0.09310163692588852
+ },
+ {
+  "env": "DOM",
+  "arm": "Gc",
+  "vs": "seq:app>os",
+  "agent": [
+   3,
+   4,
+   5
+  ],
+  "baseline_median": 6.5,
+  "p_one_sided": 0.007985752756931568,
+  "p_holm": 0.03662545082840522
+ },
+ {
+  "env": "DOM",
+  "arm": "Gcb",
+  "vs": "seq:app>os",
+  "agent": [
+   6,
+   6,
+   7
+  ],
+  "baseline_median": 6.5,
+  "p_one_sided": 0.518757421785078,
+  "p_holm": 0.518757421785078
+ }
+]

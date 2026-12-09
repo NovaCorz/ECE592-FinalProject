@@ -1,0 +1,2219 @@
+{
+ "MIX": {
+  "n_cfg": 54,
+  "complete": true,
+  "methods": {
+   "baseline": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@16384",
+     "part2"
+    ],
+    "makespan": 7.104788332246244,
+    "sd": 0.21834292297210614,
+    "n": 3,
+    "improvement_vs_baseline": 0.0,
+    "gap_to_joint": 0.5186398184371568,
+    "boot_gap_median": 0.5195388061841124,
+    "boot_gap_ci95": [
+     0.4666854665842037,
+     0.5498241468739444
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.0,
+     0.0
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 7.104788332246244,
+     "C": 2.6152009665966034,
+     "E": 5.4059900706633925,
+     "M": 4.842243283521384,
+     "I": 3.6073213019408286,
+     "G": 4.031427035263429
+    }
+   },
+   "independent": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 5.700884558570881,
+    "sd": 0.010191898430085838,
+    "n": 3,
+    "improvement_vs_baseline": 0.19759966209035607,
+    "gap_to_joint": 0.21855710347701485,
+    "boot_gap_median": 0.21970724548407783,
+    "boot_gap_ci95": [
+     0.21534560118708956,
+     0.22752922828427946
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.1682283793689976,
+     0.21205759159559234
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.2506247563287616,
+     "C": 1.6488370983861387,
+     "E": 5.700884558570881,
+     "M": 5.224022381318112,
+     "I": 4.149143477280934,
+     "G": 4.8787713612740236
+    }
+   },
+   "seq:app>crypto>os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.712984115040551,
+    "sd": 0.05924030944063141,
+    "n": 3,
+    "improvement_vs_baseline": 0.33664679443722456,
+    "gap_to_joint": 0.007394591655559113,
+    "boot_gap_median": 0.009983080817070888,
+    "boot_gap_ci95": [
+     0.0,
+     0.023726654431129424
+    ],
+    "boot_P_gap_pos": 0.88,
+    "boot_P_gap_gt1pct": 0.4995,
+    "boot_improvement_ci95": [
+     0.31328992871667766,
+     0.35341021332450406
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.732181024737656,
+     "C": 1.7814490880506735,
+     "E": 4.338042113929987,
+     "M": 4.585482884819309,
+     "I": 3.9510069244230785,
+     "G": 4.515541745349765
+    }
+   },
+   "seq:app>os>crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 4.678389336292942,
+    "sd": 0.011902643779063698,
+    "n": 3,
+    "improvement_vs_baseline": 0.3415160146208288,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.016506527912147413
+    ],
+    "boot_P_gap_pos": 0.222,
+    "boot_P_gap_gt1pct": 0.044,
+    "boot_improvement_ci95": [
+     0.31730459060920313,
+     0.3543129041279146
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.5211071053830287,
+     "C": 2.313567079914113,
+     "E": 4.506960489942382,
+     "M": 4.583233724348247,
+     "I": 3.955468960572034,
+     "G": 4.520594277263929
+    }
+   },
+   "seq:crypto>app>os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.712984115040551,
+    "sd": 0.05924030944063141,
+    "n": 3,
+    "improvement_vs_baseline": 0.33664679443722456,
+    "gap_to_joint": 0.007394591655559113,
+    "boot_gap_median": 0.007394591655559113,
+    "boot_gap_ci95": [
+     0.0,
+     0.022668811176386416
+    ],
+    "boot_P_gap_pos": 0.801,
+    "boot_P_gap_gt1pct": 0.3595,
+    "boot_improvement_ci95": [
+     0.31375353639120007,
+     0.35406015851048467
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.732181024737656,
+     "C": 1.7814490880506735,
+     "E": 4.338042113929987,
+     "M": 4.585482884819309,
+     "I": 3.9510069244230785,
+     "G": 4.515541745349765
+    }
+   },
+   "seq:crypto>os>app": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 5.700884558570881,
+    "sd": 0.010191898430085838,
+    "n": 3,
+    "improvement_vs_baseline": 0.19759966209035607,
+    "gap_to_joint": 0.21855710347701485,
+    "boot_gap_median": 0.21939325533328047,
+    "boot_gap_ci95": [
+     0.21527729863013145,
+     0.2267237931061119
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.1682283793689976,
+     0.21215055095624324
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.2506247563287616,
+     "C": 1.6488370983861387,
+     "E": 5.700884558570881,
+     "M": 5.224022381318112,
+     "I": 4.149143477280934,
+     "G": 4.8787713612740236
+    }
+   },
+   "seq:os>app>crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 5.700884558570881,
+    "sd": 0.010191898430085838,
+    "n": 3,
+    "improvement_vs_baseline": 0.19759966209035607,
+    "gap_to_joint": 0.21855710347701485,
+    "boot_gap_median": 0.21879936400341593,
+    "boot_gap_ci95": [
+     0.21515298679693107,
+     0.2263745272086397
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.16838151953853314,
+     0.2127253093526852
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.2506247563287616,
+     "C": 1.6488370983861387,
+     "E": 5.700884558570881,
+     "M": 5.224022381318112,
+     "I": 4.149143477280934,
+     "G": 4.8787713612740236
+    }
+   },
+   "seq:os>crypto>app": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 5.700884558570881,
+    "sd": 0.010191898430085838,
+    "n": 3,
+    "improvement_vs_baseline": 0.19759966209035607,
+    "gap_to_joint": 0.21855710347701485,
+    "boot_gap_median": 0.21928205733149553,
+    "boot_gap_ci95": [
+     0.21527729863013145,
+     0.22637507506021531
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.16819691835763861,
+     0.2126005181238656
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.2506247563287616,
+     "C": 1.6488370983861387,
+     "E": 5.700884558570881,
+     "M": 5.224022381318112,
+     "I": 4.149143477280934,
+     "G": 4.8787713612740236
+    }
+   },
+   "pair:app+crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "part2"
+    ],
+    "makespan": 4.808411623506497,
+    "sd": 0.08104637919580181,
+    "n": 3,
+    "improvement_vs_baseline": 0.3232153586219122,
+    "gap_to_joint": 0.0277921049034755,
+    "boot_gap_median": 0.024664372573839133,
+    "boot_gap_ci95": [
+     0.015722953148531227,
+     0.03906707236962142
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.30369485617659037,
+     0.3418881339635551
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.747129450707386,
+     "C": 2.7607703553512692,
+     "E": 4.808411623506497,
+     "M": 4.648522042048474,
+     "I": 3.6100814677774906,
+     "G": 4.003200815369685
+    }
+   },
+   "pair:app+os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.712984115040551,
+    "sd": 0.05924030944063141,
+    "n": 3,
+    "improvement_vs_baseline": 0.33664679443722456,
+    "gap_to_joint": 0.007394591655559113,
+    "boot_gap_median": 0.007394591655559113,
+    "boot_gap_ci95": [
+     0.0,
+     0.018228406246786445
+    ],
+    "boot_P_gap_pos": 0.888,
+    "boot_P_gap_gt1pct": 0.323,
+    "boot_improvement_ci95": [
+     0.3156393867311693,
+     0.35341021332450406
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.732181024737656,
+     "C": 1.7814490880506735,
+     "E": 4.338042113929987,
+     "M": 4.585482884819309,
+     "I": 3.9510069244230785,
+     "G": 4.515541745349765
+    }
+   },
+   "pair:crypto+os": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 6.365223652372758,
+    "sd": 0.004047458652329176,
+    "n": 3,
+    "improvement_vs_baseline": 0.10409383718257315,
+    "gap_to_joint": 0.360558772437787,
+    "boot_gap_median": 0.36110389861914527,
+    "boot_gap_ci95": [
+     0.35704069866286536,
+     0.3692745423347146
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.07150619519795298,
+     0.12079893820467424
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 6.365223652372758,
+     "C": 1.6477611858087282,
+     "E": 5.747580884334941,
+     "M": 5.267702254777153,
+     "I": 4.158381196049352,
+     "G": 4.920241778716445
+    }
+   },
+   "joint": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 4.678389336292942,
+    "sd": 0.011902643779063698,
+    "n": 3,
+    "improvement_vs_baseline": 0.3415160146208288,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.0
+    ],
+    "boot_P_gap_pos": 0.0,
+    "boot_P_gap_gt1pct": 0.0,
+    "boot_improvement_ci95": [
+     0.31819055616504666,
+     0.35476550548200014
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.5211071053830287,
+     "C": 2.313567079914113,
+     "E": 4.506960489942382,
+     "M": 4.583233724348247,
+     "I": 3.955468960572034,
+     "G": 4.520594277263929
+    }
+   }
+  },
+  "anova": {
+   "app": {
+    "ss": 121.25367751835753,
+    "df": 2,
+    "F": 15302.104929267942,
+    "p": 3.0909017146375126e-133,
+    "partial_eta2": 0.9964834832629282,
+    "share_of_explained": 0.8363486942277895,
+    "noise_expected_share": 5.465579396388316e-05
+   },
+   "crypto": {
+    "ss": 0.046690642555439865,
+    "df": 2,
+    "F": 5.892317051498215,
+    "p": 0.003725828184153873,
+    "partial_eta2": 0.09838185165606007,
+    "share_of_explained": 0.00032204926673656196,
+    "noise_expected_share": 5.465579396388316e-05
+   },
+   "os": {
+    "ss": 6.907550693136166,
+    "df": 5,
+    "F": 348.690671240398,
+    "p": 6.4658239215198785e-65,
+    "partial_eta2": 0.9416674475550669,
+    "share_of_explained": 0.04764491371110828,
+    "noise_expected_share": 0.0001366394849097079
+   },
+   "appxcrypto": {
+    "ss": 0.009520907452621685,
+    "df": 4,
+    "F": 0.6007649740759782,
+    "p": 0.6628837943981948,
+    "partial_eta2": 0.021766243603764123,
+    "share_of_explained": 6.567057328762854e-05,
+    "noise_expected_share": 0.00010931158792776632
+   },
+   "appxos": {
+    "ss": 16.669677344202125,
+    "df": 10,
+    "F": 420.73965438186855,
+    "p": 1.253686286323674e-81,
+    "partial_eta2": 0.9749733312099214,
+    "share_of_explained": 0.11497929931165408,
+    "noise_expected_share": 0.0002732789698194158
+   },
+   "cryptoxos": {
+    "ss": 0.04862401505422154,
+    "df": 10,
+    "F": 1.2272613840175766,
+    "p": 0.2819350632574013,
+    "partial_eta2": 0.10203996943547121,
+    "share_of_explained": 0.0003353847267234738,
+    "noise_expected_share": 0.0002732789698194158
+   },
+   "appxcryptoxos": {
+    "ss": 0.044072149964414276,
+    "df": 20,
+    "F": 0.5561865644131061,
+    "p": 0.933748530766999,
+    "partial_eta2": 0.09337964121812393,
+    "share_of_explained": 0.0003039881827004276,
+    "noise_expected_share": 0.0005465579396388316
+   },
+   "_resid": {
+    "ss": 0.4278952873645307,
+    "df": 108,
+    "ms": 0.003961993401523432,
+    "r2": 0.9970572723302796
+   }
+  },
+  "conditional_best": {
+   "app": {
+    "ossl@16384|part2": "icx_mask",
+    "ossl@16384|pl00": "icx_mask",
+    "ossl@16384|pl01": "gcc_mixed",
+    "ossl@16384|pl02": "icx_mask",
+    "ossl@16384|pl11": "icx_mask",
+    "ossl@16384|coresched": "icx_mask",
+    "ossl@262144|part2": "gcc_mixed",
+    "ossl@262144|pl00": "gcc_mixed",
+    "ossl@262144|pl01": "icx_mask",
+    "ossl@262144|pl02": "gcc_mixed",
+    "ossl@262144|pl11": "icx_mask",
+    "ossl@262144|coresched": "icx_mask",
+    "ossl_noavx@16384|part2": "icx_mask",
+    "ossl_noavx@16384|pl00": "icx_mask",
+    "ossl_noavx@16384|pl01": "gcc_mixed",
+    "ossl_noavx@16384|pl02": "gcc_mixed",
+    "ossl_noavx@16384|pl11": "gcc_mixed",
+    "ossl_noavx@16384|coresched": "gcc_mixed"
+   },
+   "crypto": {
+    "gcc_lfence|part2": "ossl@16384",
+    "gcc_lfence|pl00": "ossl@262144",
+    "gcc_lfence|pl01": "ossl@16384",
+    "gcc_lfence|pl02": "ossl@262144",
+    "gcc_lfence|pl11": "ossl@16384",
+    "gcc_lfence|coresched": "ossl@262144",
+    "gcc_mixed|part2": "ossl@262144",
+    "gcc_mixed|pl00": "ossl@262144",
+    "gcc_mixed|pl01": "ossl@16384",
+    "gcc_mixed|pl02": "ossl@262144",
+    "gcc_mixed|pl11": "ossl_noavx@16384",
+    "gcc_mixed|coresched": "ossl@262144",
+    "icx_mask|part2": "ossl@16384",
+    "icx_mask|pl00": "ossl_noavx@16384",
+    "icx_mask|pl01": "ossl@16384",
+    "icx_mask|pl02": "ossl@16384",
+    "icx_mask|pl11": "ossl@16384",
+    "icx_mask|coresched": "ossl@262144"
+   },
+   "os": {
+    "gcc_lfence|ossl@16384": "pl11",
+    "gcc_lfence|ossl@262144": "pl11",
+    "gcc_lfence|ossl_noavx@16384": "pl11",
+    "gcc_mixed|ossl@16384": "coresched",
+    "gcc_mixed|ossl@262144": "coresched",
+    "gcc_mixed|ossl_noavx@16384": "coresched",
+    "icx_mask|ossl@16384": "coresched",
+    "icx_mask|ossl@262144": "coresched",
+    "icx_mask|ossl_noavx@16384": "coresched"
+   }
+  },
+  "n_distinct_conditional_best": {
+   "app": 2,
+   "crypto": 3,
+   "os": 2
+  },
+  "rep_cv_median": 0.004232062278934518,
+  "rep_cv_p90": 0.016630129345019416,
+  "landscape": {
+   "gcc_lfence|ossl@16384|pl02": [
+    7.296592787684252,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl01": [
+    4.9869842940631015,
+    3
+   ],
+   "icx_mask|ossl@262144|coresched": [
+    4.678389336292942,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|coresched": [
+    4.72871178559338,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl11": [
+    6.371798684510092,
+    3
+   ],
+   "gcc_mixed|ossl@262144|coresched": [
+    4.717735108919442,
+    3
+   ],
+   "icx_mask|ossl@16384|part2": [
+    4.808411623506497,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl01": [
+    7.397334438438217,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl00": [
+    6.806591956410557,
+    3
+   ],
+   "gcc_lfence|ossl@262144|part2": [
+    7.16828319337219,
+    3
+   ],
+   "gcc_mixed|ossl@262144|part2": [
+    4.864669092309971,
+    3
+   ],
+   "icx_mask|ossl@262144|pl02": [
+    4.9633853691630065,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl02": [
+    7.287380372329305,
+    3
+   ],
+   "icx_mask|ossl@16384|pl00": [
+    5.714168200735003,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl01": [
+    4.978340048342943,
+    3
+   ],
+   "icx_mask|ossl@262144|pl01": [
+    4.985647341081251,
+    3
+   ],
+   "gcc_lfence|ossl@16384|coresched": [
+    6.856408811174333,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl11": [
+    6.38010758239155,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl00": [
+    6.862414372464021,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl11": [
+    5.7026655509447055,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl00": [
+    5.713263727879773,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl02": [
+    4.942126927742113,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl02": [
+    5.058151673836012,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl01": [
+    4.972915234665076,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl00": [
+    5.713543403893709,
+    3
+   ],
+   "gcc_mixed|ossl@16384|coresched": [
+    4.761323152265201,
+    3
+   ],
+   "gcc_lfence|ossl@16384|part2": [
+    7.104788332246244,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|part2": [
+    4.888979685182373,
+    3
+   ],
+   "icx_mask|ossl@16384|pl01": [
+    4.954905997806539,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl11": [
+    6.365223652372758,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl01": [
+    7.3925169928309815,
+    3
+   ],
+   "gcc_lfence|ossl@262144|coresched": [
+    6.83424135344103,
+    3
+   ],
+   "gcc_mixed|ossl@16384|part2": [
+    4.865139375285556,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|coresched": [
+    4.754269922462602,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|part2": [
+    7.252544608277579,
+    3
+   ],
+   "icx_mask|ossl@262144|part2": [
+    4.86483433128645,
+    3
+   ],
+   "icx_mask|ossl@262144|pl11": [
+    5.702755906463911,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl02": [
+    7.295291224184136,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|part2": [
+    4.933931650283436,
+    3
+   ],
+   "icx_mask|ossl@16384|pl11": [
+    5.700884558570881,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl11": [
+    5.703385309316218,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl02": [
+    4.986882075046499,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|coresched": [
+    6.9796667516541975,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl11": [
+    5.722867817617953,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl11": [
+    5.712591800373048,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl00": [
+    6.892560652767618,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl01": [
+    4.950609599240124,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl00": [
+    5.720506212518861,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl02": [
+    4.9468718056256575,
+    3
+   ],
+   "icx_mask|ossl@262144|pl00": [
+    5.733193150876711,
+    3
+   ],
+   "icx_mask|ossl@16384|pl02": [
+    4.9312005696507795,
+    3
+   ],
+   "icx_mask|ossl@16384|coresched": [
+    4.712984115040551,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl00": [
+    5.737605336743097,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl01": [
+    7.398079144923638,
+    3
+   ]
+  }
+ },
+ "CMP": {
+  "n_cfg": 54,
+  "complete": true,
+  "methods": {
+   "baseline": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@16384",
+     "part2"
+    ],
+    "makespan": 7.083361125551164,
+    "sd": 0.04718660380726774,
+    "n": 3,
+    "improvement_vs_baseline": 0.0,
+    "gap_to_joint": 0.5706551413895893,
+    "boot_gap_median": 0.5763823660620542,
+    "boot_gap_ci95": [
+     0.5512617754694823,
+     0.6303064490739718
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.0,
+     0.0
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 7.083361125551164,
+     "C": 2.8044528150931,
+     "E": 4.904170440820356,
+     "M": 4.095525825240959,
+     "I": 2.990482305021336,
+     "G": 3.95786689237381
+    }
+   },
+   "independent": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 5.319046125902484,
+    "sd": 0.011923081992183712,
+    "n": 3,
+    "improvement_vs_baseline": 0.24907878736895495,
+    "gap_to_joint": 0.17943826339745583,
+    "boot_gap_median": 0.18574490061167093,
+    "boot_gap_ci95": [
+     0.16638524247673403,
+     0.2246352395659934
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.2399833513892245,
+     0.2537712263202563
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.2137473712985716,
+     "C": 1.449535994635274,
+     "E": 5.307060296181589,
+     "M": 4.54594799488162,
+     "I": 4.549424918989341,
+     "G": 5.319046125902484
+    }
+   },
+   "seq:app>crypto>os": {
+    "cfg": [
+     "icx_mask",
+     "ossl_noavx@16384",
+     "part2"
+    ],
+    "makespan": 4.664021812534581,
+    "sd": 0.0053975819320066214,
+    "n": 3,
+    "improvement_vs_baseline": 0.34155244524940576,
+    "gap_to_joint": 0.03419403720442382,
+    "boot_gap_median": 0.03354643965034043,
+    "boot_gap_ci95": [
+     0.0008046454560745764,
+     0.07173850313920083
+    ],
+    "boot_P_gap_pos": 0.978,
+    "boot_P_gap_gt1pct": 0.9505,
+    "boot_improvement_ci95": [
+     0.33837083174306504,
+     0.3609958155781736
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.65210375857229,
+     "C": 3.031040057229499,
+     "E": 4.664021812534581,
+     "M": 4.082951495889574,
+     "I": 2.9783263594533005,
+     "G": 3.8824998172931373
+    }
+   },
+   "seq:app>os>crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.509813095753391,
+    "sd": 0.14888551406186215,
+    "n": 3,
+    "improvement_vs_baseline": 0.3633230021994004,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.034430393582825625
+    ],
+    "boot_P_gap_pos": 0.4365,
+    "boot_P_gap_gt1pct": 0.2245,
+    "boot_improvement_ci95": [
+     0.3463009646261862,
+     0.3860283942699434
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.5053927918585637,
+     "C": 2.3825315117525556,
+     "E": 4.0375874834135175,
+     "M": 3.958064714912325,
+     "I": 3.7281435088564954,
+     "G": 4.443574811331928
+    }
+   },
+   "seq:crypto>app>os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 4.648875418429573,
+    "sd": 0.029798562416011608,
+    "n": 3,
+    "improvement_vs_baseline": 0.34369075132141613,
+    "gap_to_joint": 0.030835495778556377,
+    "boot_gap_median": 0.03110047323994225,
+    "boot_gap_ci95": [
+     0.0,
+     0.06904371197417229
+    ],
+    "boot_P_gap_pos": 0.8935,
+    "boot_P_gap_gt1pct": 0.8505,
+    "boot_improvement_ci95": [
+     0.34029198087350404,
+     0.3717544034363062
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.7105075150417783,
+     "C": 1.798862501513213,
+     "E": 4.326700001799812,
+     "M": 3.6518432198402784,
+     "I": 3.5670867587129274,
+     "G": 4.548536958172917
+    }
+   },
+   "seq:crypto>os>app": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 5.319046125902484,
+    "sd": 0.011923081992183712,
+    "n": 3,
+    "improvement_vs_baseline": 0.24907878736895495,
+    "gap_to_joint": 0.17943826339745583,
+    "boot_gap_median": 0.18316929186517028,
+    "boot_gap_ci95": [
+     0.16572829714769946,
+     0.22305527751262266
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.24169217205049937,
+     0.25414997474307655
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.2137473712985716,
+     "C": 1.449535994635274,
+     "E": 5.307060296181589,
+     "M": 4.54594799488162,
+     "I": 4.549424918989341,
+     "G": 5.319046125902484
+    }
+   },
+   "seq:os>app>crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 5.319046125902484,
+    "sd": 0.011923081992183712,
+    "n": 3,
+    "improvement_vs_baseline": 0.24907878736895495,
+    "gap_to_joint": 0.17943826339745583,
+    "boot_gap_median": 0.18096743835659668,
+    "boot_gap_ci95": [
+     0.16478315777587715,
+     0.2220510178060109
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.24498241588458236,
+     0.2547339727017546
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.2137473712985716,
+     "C": 1.449535994635274,
+     "E": 5.307060296181589,
+     "M": 4.54594799488162,
+     "I": 4.549424918989341,
+     "G": 5.319046125902484
+    }
+   },
+   "seq:os>crypto>app": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 5.319046125902484,
+    "sd": 0.011923081992183712,
+    "n": 3,
+    "improvement_vs_baseline": 0.24907878736895495,
+    "gap_to_joint": 0.17943826339745583,
+    "boot_gap_median": 0.1850249757836795,
+    "boot_gap_ci95": [
+     0.16572294103980778,
+     0.22349202677945357
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.24224229090240168,
+     0.2533698168430657
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.2137473712985716,
+     "C": 1.449535994635274,
+     "E": 5.307060296181589,
+     "M": 4.54594799488162,
+     "I": 4.549424918989341,
+     "G": 5.319046125902484
+    }
+   },
+   "pair:app+crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl_noavx@16384",
+     "part2"
+    ],
+    "makespan": 4.664021812534581,
+    "sd": 0.0053975819320066214,
+    "n": 3,
+    "improvement_vs_baseline": 0.34155244524940576,
+    "gap_to_joint": 0.03419403720442382,
+    "boot_gap_median": 0.03487027500943185,
+    "boot_gap_ci95": [
+     0.019380218722421905,
+     0.07176820254028837
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.3383525210176964,
+     0.3486946990278879
+    ],
+    "critical_job": "E",
+    "jobs": {
+     "P": 2.65210375857229,
+     "C": 3.031040057229499,
+     "E": 4.664021812534581,
+     "M": 4.082951495889574,
+     "I": 2.9783263594533005,
+     "G": 3.8824998172931373
+    }
+   },
+   "pair:app+os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.509813095753391,
+    "sd": 0.14888551406186215,
+    "n": 3,
+    "improvement_vs_baseline": 0.3633230021994004,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.02239644442290064
+    ],
+    "boot_P_gap_pos": 0.1965,
+    "boot_P_gap_gt1pct": 0.08,
+    "boot_improvement_ci95": [
+     0.35489670344525603,
+     0.3860283942699434
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.5053927918585637,
+     "C": 2.3825315117525556,
+     "E": 4.0375874834135175,
+     "M": 3.958064714912325,
+     "I": 3.7281435088564954,
+     "G": 4.443574811331928
+    }
+   },
+   "pair:crypto+os": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 6.285066249625136,
+    "sd": 0.009351678639871245,
+    "n": 3,
+    "improvement_vs_baseline": 0.11270001088133308,
+    "gap_to_joint": 0.3936422898641607,
+    "boot_gap_median": 0.39477486469958967,
+    "boot_gap_ci95": [
+     0.37643985679879355,
+     0.4442128962419236
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.10834344654618244,
+     0.11938416319838188
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 6.285066249625136,
+     "C": 1.4497245317324996,
+     "E": 5.351290512053917,
+     "M": 4.582326451316476,
+     "I": 4.585976729324709,
+     "G": 5.36160382318
+    }
+   },
+   "joint": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 4.509813095753391,
+    "sd": 0.14888551406186215,
+    "n": 3,
+    "improvement_vs_baseline": 0.3633230021994004,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.0
+    ],
+    "boot_P_gap_pos": 0.0,
+    "boot_P_gap_gt1pct": 0.0,
+    "boot_improvement_ci95": [
+     0.35536347481620956,
+     0.3866183866425795
+    ],
+    "critical_job": "G",
+    "jobs": {
+     "P": 2.5053927918585637,
+     "C": 2.3825315117525556,
+     "E": 4.0375874834135175,
+     "M": 3.958064714912325,
+     "I": 3.7281435088564954,
+     "G": 4.443574811331928
+    }
+   }
+  },
+  "anova": {
+   "app": {
+    "ss": 114.97081765066035,
+    "df": 2,
+    "F": 5354.966467569737,
+    "p": 9.143056851157205e-109,
+    "partial_eta2": 0.9900165770441054,
+    "share_of_explained": 0.8761864866034964,
+    "noise_expected_share": 0.00016362128351499075
+   },
+   "crypto": {
+    "ss": 0.04319907077818286,
+    "df": 2,
+    "F": 2.012072108160851,
+    "p": 0.13869299021722153,
+    "partial_eta2": 0.03592211522322338,
+    "share_of_explained": 0.00032921782086199164,
+    "noise_expected_share": 0.00016362128351499075
+   },
+   "os": {
+    "ss": 8.194202269252028,
+    "df": 5,
+    "F": 152.66370815473252,
+    "p": 2.7583305391143137e-47,
+    "partial_eta2": 0.8760499232529765,
+    "share_of_explained": 0.06244757968608823,
+    "noise_expected_share": 0.0004090532087874768
+   },
+   "appxcrypto": {
+    "ss": 0.010368616733305913,
+    "df": 4,
+    "F": 0.24146820930962007,
+    "p": 0.9142453139035831,
+    "partial_eta2": 0.008863993946813031,
+    "share_of_explained": 7.901867667061294e-05,
+    "noise_expected_share": 0.0003272425670299815
+   },
+   "appxos": {
+    "ss": 7.77491551345093,
+    "df": 10,
+    "F": 72.42605160767653,
+    "p": 3.175319303797178e-43,
+    "partial_eta2": 0.8702329403909408,
+    "share_of_explained": 0.05925221761985497,
+    "noise_expected_share": 0.0008181064175749536
+   },
+   "cryptoxos": {
+    "ss": 0.15136379875509332,
+    "df": 10,
+    "F": 1.4100066143747099,
+    "p": 0.1854700399875159,
+    "partial_eta2": 0.11547959463959045,
+    "share_of_explained": 0.001153535460043083,
+    "noise_expected_share": 0.0008181064175749536
+   },
+   "appxcryptoxos": {
+    "ss": 0.07242461420823143,
+    "df": 20,
+    "F": 0.33733027948899386,
+    "p": 0.9964202456918542,
+    "partial_eta2": 0.05879568772516942,
+    "share_of_explained": 0.0005519441329845974,
+    "noise_expected_share": 0.0016362128351499073
+   },
+   "_resid": {
+    "ss": 1.1593768496468755,
+    "df": 108,
+    "ms": 0.010734970830063662,
+    "r2": 0.9912418338986426
+   }
+  },
+  "conditional_best": {
+   "app": {
+    "ossl@16384|part2": "icx_mask",
+    "ossl@16384|pl00": "icx_mask",
+    "ossl@16384|pl01": "icx_mask",
+    "ossl@16384|pl02": "icx_mask",
+    "ossl@16384|pl11": "icx_mask",
+    "ossl@16384|coresched": "icx_mask",
+    "ossl@262144|part2": "icx_mask",
+    "ossl@262144|pl00": "icx_mask",
+    "ossl@262144|pl01": "gcc_mixed",
+    "ossl@262144|pl02": "gcc_mixed",
+    "ossl@262144|pl11": "icx_mask",
+    "ossl@262144|coresched": "gcc_mixed",
+    "ossl_noavx@16384|part2": "icx_mask",
+    "ossl_noavx@16384|pl00": "icx_mask",
+    "ossl_noavx@16384|pl01": "gcc_mixed",
+    "ossl_noavx@16384|pl02": "icx_mask",
+    "ossl_noavx@16384|pl11": "gcc_mixed",
+    "ossl_noavx@16384|coresched": "icx_mask"
+   },
+   "crypto": {
+    "gcc_lfence|part2": "ossl@262144",
+    "gcc_lfence|pl00": "ossl@262144",
+    "gcc_lfence|pl01": "ossl_noavx@16384",
+    "gcc_lfence|pl02": "ossl@16384",
+    "gcc_lfence|pl11": "ossl@262144",
+    "gcc_lfence|coresched": "ossl@16384",
+    "gcc_mixed|part2": "ossl@16384",
+    "gcc_mixed|pl00": "ossl_noavx@16384",
+    "gcc_mixed|pl01": "ossl@262144",
+    "gcc_mixed|pl02": "ossl@262144",
+    "gcc_mixed|pl11": "ossl@262144",
+    "gcc_mixed|coresched": "ossl@16384",
+    "icx_mask|part2": "ossl_noavx@16384",
+    "icx_mask|pl00": "ossl@16384",
+    "icx_mask|pl01": "ossl@262144",
+    "icx_mask|pl02": "ossl@262144",
+    "icx_mask|pl11": "ossl@262144",
+    "icx_mask|coresched": "ossl@16384"
+   },
+   "os": {
+    "gcc_lfence|ossl@16384": "pl11",
+    "gcc_lfence|ossl@262144": "pl11",
+    "gcc_lfence|ossl_noavx@16384": "pl11",
+    "gcc_mixed|ossl@16384": "coresched",
+    "gcc_mixed|ossl@262144": "coresched",
+    "gcc_mixed|ossl_noavx@16384": "coresched",
+    "icx_mask|ossl@16384": "coresched",
+    "icx_mask|ossl@262144": "coresched",
+    "icx_mask|ossl_noavx@16384": "part2"
+   }
+  },
+  "n_distinct_conditional_best": {
+   "app": 2,
+   "crypto": 3,
+   "os": 3
+  },
+  "rep_cv_median": 0.0023275167420907005,
+  "rep_cv_p90": 0.02143566166528442,
+  "landscape": {
+   "gcc_lfence|ossl@16384|pl02": [
+    7.140098067931831,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl01": [
+    5.300153204395126,
+    3
+   ],
+   "icx_mask|ossl@262144|coresched": [
+    4.648875418429573,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|coresched": [
+    4.811423256993294,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl11": [
+    6.2969515807926655,
+    3
+   ],
+   "gcc_mixed|ossl@262144|coresched": [
+    4.606426014720152,
+    3
+   ],
+   "icx_mask|ossl@16384|part2": [
+    4.720910487230867,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl01": [
+    7.398431212641299,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl00": [
+    6.742601519450545,
+    3
+   ],
+   "gcc_lfence|ossl@262144|part2": [
+    7.061766660461823,
+    3
+   ],
+   "gcc_mixed|ossl@262144|part2": [
+    4.8415965486007435,
+    3
+   ],
+   "icx_mask|ossl@262144|pl02": [
+    5.3075995909360545,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl02": [
+    7.145934084895998,
+    3
+   ],
+   "icx_mask|ossl@16384|pl00": [
+    5.312836735354115,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl01": [
+    5.322331962641329,
+    3
+   ],
+   "icx_mask|ossl@262144|pl01": [
+    5.304631488242497,
+    3
+   ],
+   "gcc_lfence|ossl@16384|coresched": [
+    6.750988282884161,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl11": [
+    6.285066249625136,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl00": [
+    6.7674502412167685,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl11": [
+    5.3353576938000815,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl00": [
+    5.313751720668127,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl02": [
+    5.307543045530717,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl02": [
+    5.311684261697034,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl01": [
+    5.310249518913527,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl00": [
+    5.319924121412138,
+    3
+   ],
+   "gcc_mixed|ossl@16384|coresched": [
+    4.544574616787334,
+    3
+   ],
+   "gcc_lfence|ossl@16384|part2": [
+    7.083361125551164,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|part2": [
+    4.664021812534581,
+    3
+   ],
+   "icx_mask|ossl@16384|pl01": [
+    5.305985311046243,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl11": [
+    6.2853640811517835,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl01": [
+    7.323155283772697,
+    3
+   ],
+   "gcc_lfence|ossl@262144|coresched": [
+    6.763954248279333,
+    3
+   ],
+   "gcc_mixed|ossl@16384|part2": [
+    4.770312796657284,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|coresched": [
+    4.726151096479346,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|part2": [
+    7.0759773558626575,
+    3
+   ],
+   "icx_mask|ossl@262144|part2": [
+    4.677482169121504,
+    3
+   ],
+   "icx_mask|ossl@262144|pl11": [
+    5.319046125902484,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl02": [
+    7.150984306819737,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|part2": [
+    4.817236323685695,
+    3
+   ],
+   "icx_mask|ossl@16384|pl11": [
+    5.34035064605996,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl11": [
+    5.338158845591049,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl02": [
+    5.4509207343993085,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|coresched": [
+    6.856028965053459,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl11": [
+    5.349060419946909,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl11": [
+    5.323153216081361,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl00": [
+    6.803048719807218,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl01": [
+    5.328143657961239,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl00": [
+    5.342431492327402,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl02": [
+    5.358025313355029,
+    3
+   ],
+   "icx_mask|ossl@262144|pl00": [
+    5.31431499728933,
+    3
+   ],
+   "icx_mask|ossl@16384|pl02": [
+    5.308172281521062,
+    3
+   ],
+   "icx_mask|ossl@16384|coresched": [
+    4.509813095753391,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl00": [
+    5.3147651779775815,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl01": [
+    7.319405884171526,
+    3
+   ]
+  }
+ },
+ "MEM": {
+  "n_cfg": 54,
+  "complete": true,
+  "methods": {
+   "baseline": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@16384",
+     "part2"
+    ],
+    "makespan": 7.139261244330555,
+    "sd": 0.17519329913351686,
+    "n": 3,
+    "improvement_vs_baseline": 0.0,
+    "gap_to_joint": 0.23432821767320888,
+    "boot_gap_median": 0.24264086695139087,
+    "boot_gap_ci95": [
+     0.20529072214650923,
+     0.2834217067336189
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.0,
+     0.0
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 7.139261244330555,
+     "C": 2.8759037666022778,
+     "E": 5.402396241668612,
+     "M": 6.3839861879435675,
+     "I": 3.6877420406478145,
+     "G": 4.280147951251517
+    }
+   },
+   "independent": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 6.95751553432395,
+    "sd": 0.002855616583325671,
+    "n": 3,
+    "improvement_vs_baseline": 0.025457215219702567,
+    "gap_to_joint": 0.20290565858415,
+    "boot_gap_median": 0.19959932051091134,
+    "boot_gap_ci95": [
+     0.0,
+     0.24309859450950894
+    ],
+    "boot_P_gap_pos": 0.938,
+    "boot_P_gap_gt1pct": 0.884,
+    "boot_improvement_ci95": [
+     0.008972886698294658,
+     0.20648494126569067
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.342200774078568,
+     "C": 1.6550290486775339,
+     "E": 5.819337308096389,
+     "M": 6.95751553432395,
+     "I": 4.129488586913794,
+     "G": 5.091714123729616
+    }
+   },
+   "seq:app>crypto>os": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 5.783924520326157,
+    "sd": 0.20605650564246927,
+    "n": 3,
+    "improvement_vs_baseline": 0.18984271307913003,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.013205373354188366,
+    "boot_gap_ci95": [
+     0.0,
+     0.04935782431817679
+    ],
+    "boot_P_gap_pos": 0.7205,
+    "boot_P_gap_gt1pct": 0.5515,
+    "boot_improvement_ci95": [
+     0.1584558385909891,
+     0.21633336901929456
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 3.159744387337317,
+     "C": 2.037194576114416,
+     "E": 4.945425641722977,
+     "M": 5.783924520326157,
+     "I": 4.030140195662777,
+     "G": 4.824438579070072
+    }
+   },
+   "seq:app>os>crypto": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 5.783924520326157,
+    "sd": 0.20605650564246927,
+    "n": 3,
+    "improvement_vs_baseline": 0.18984271307913003,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.006734553386336772,
+    "boot_gap_ci95": [
+     0.0,
+     0.04966571666258278
+    ],
+    "boot_P_gap_pos": 0.593,
+    "boot_P_gap_gt1pct": 0.447,
+    "boot_improvement_ci95": [
+     0.15736992167651354,
+     0.21641885670936434
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 3.159744387337317,
+     "C": 2.037194576114416,
+     "E": 4.945425641722977,
+     "M": 5.783924520326157,
+     "I": 4.030140195662777,
+     "G": 4.824438579070072
+    }
+   },
+   "seq:crypto>app>os": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 5.923217497921239,
+    "sd": 0.10438085930708783,
+    "n": 3,
+    "improvement_vs_baseline": 0.1703318739561469,
+    "gap_to_joint": 0.024082779279980482,
+    "boot_gap_median": 0.023676713929545845,
+    "boot_gap_ci95": [
+     0.0,
+     0.05535117036671261
+    ],
+    "boot_P_gap_pos": 0.8685,
+    "boot_P_gap_gt1pct": 0.742,
+    "boot_improvement_ci95": [
+     0.15141622971184748,
+     0.21387073301117965
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 3.2629161997077367,
+     "C": 2.0922093875706196,
+     "E": 4.817071439543118,
+     "M": 5.923217497921239,
+     "I": 3.9560418048252664,
+     "G": 4.836534010556837
+    }
+   },
+   "seq:crypto>os>app": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 6.95751553432395,
+    "sd": 0.002855616583325671,
+    "n": 3,
+    "improvement_vs_baseline": 0.025457215219702567,
+    "gap_to_joint": 0.20290565858415,
+    "boot_gap_median": 0.0338302823591663,
+    "boot_gap_ci95": [
+     0.0,
+     0.23321004211160942
+    ],
+    "boot_P_gap_pos": 0.788,
+    "boot_P_gap_gt1pct": 0.6885,
+    "boot_improvement_ci95": [
+     0.011169111041752555,
+     0.21642487360322393
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.342200774078568,
+     "C": 1.6550290486775339,
+     "E": 5.819337308096389,
+     "M": 6.95751553432395,
+     "I": 4.129488586913794,
+     "G": 5.091714123729616
+    }
+   },
+   "seq:os>app>crypto": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@262144",
+     "pl11"
+    ],
+    "makespan": 6.952748400935282,
+    "sd": 0.008603596299974675,
+    "n": 3,
+    "improvement_vs_baseline": 0.026124950049052686,
+    "gap_to_joint": 0.20208145464236016,
+    "boot_gap_median": 0.19663195317248405,
+    "boot_gap_ci95": [
+     0.0,
+     0.2323719336517409
+    ],
+    "boot_P_gap_pos": 0.789,
+    "boot_P_gap_gt1pct": 0.709,
+    "boot_improvement_ci95": [
+     0.01172973322833648,
+     0.2098421079473071
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.3627450076552727,
+     "C": 1.4646085396719475,
+     "E": 5.820478061990191,
+     "M": 6.952748400935282,
+     "I": 4.124952778064956,
+     "G": 5.051862722417961
+    }
+   },
+   "seq:os>crypto>app": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@16384",
+     "pl11"
+    ],
+    "makespan": 6.95751553432395,
+    "sd": 0.002855616583325671,
+    "n": 3,
+    "improvement_vs_baseline": 0.025457215219702567,
+    "gap_to_joint": 0.20290565858415,
+    "boot_gap_median": 0.19705921702827378,
+    "boot_gap_ci95": [
+     0.0,
+     0.23320962902783404
+    ],
+    "boot_P_gap_pos": 0.84,
+    "boot_P_gap_gt1pct": 0.7645,
+    "boot_improvement_ci95": [
+     0.011155865083624428,
+     0.20966565642017002
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.342200774078568,
+     "C": 1.6550290486775339,
+     "E": 5.819337308096389,
+     "M": 6.95751553432395,
+     "I": 4.129488586913794,
+     "G": 5.091714123729616
+    }
+   },
+   "pair:app+crypto": {
+    "cfg": [
+     "icx_mask",
+     "ossl@262144",
+     "part2"
+    ],
+    "makespan": 5.9178663324564695,
+    "sd": 0.0660911984851829,
+    "n": 3,
+    "improvement_vs_baseline": 0.1710814144592373,
+    "gap_to_joint": 0.023157600286727087,
+    "boot_gap_median": 0.028191071044543214,
+    "boot_gap_ci95": [
+     0.004077129222979153,
+     0.05148826208627333
+    ],
+    "boot_P_gap_pos": 0.9845,
+    "boot_P_gap_gt1pct": 0.9215,
+    "boot_improvement_ci95": [
+     0.1570834703425108,
+     0.19392166697323765
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.8573422183593116,
+     "C": 2.6620607076523206,
+     "E": 5.052722079524149,
+     "M": 5.9178663324564695,
+     "I": 3.6921972492709756,
+     "G": 4.333364618631701
+    }
+   },
+   "pair:app+os": {
+    "cfg": [
+     "icx_mask",
+     "ossl@16384",
+     "coresched"
+    ],
+    "makespan": 5.897578365324686,
+    "sd": 0.22855389169837192,
+    "n": 3,
+    "improvement_vs_baseline": 0.17392316046592593,
+    "gap_to_joint": 0.01964995300321104,
+    "boot_gap_median": 0.021146250173778025,
+    "boot_gap_ci95": [
+     0.0,
+     0.05213269151388798
+    ],
+    "boot_P_gap_pos": 0.8685,
+    "boot_P_gap_gt1pct": 0.7035,
+    "boot_improvement_ci95": [
+     0.15437960908278592,
+     0.20654740638450897
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 2.5241231407659748,
+     "C": 2.321640521287918,
+     "E": 5.040544603330393,
+     "M": 5.897578365324686,
+     "I": 4.072948055186619,
+     "G": 4.867937436016898
+    }
+   },
+   "pair:crypto+os": {
+    "cfg": [
+     "gcc_lfence",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 6.87377220702668,
+    "sd": 0.22148519495264096,
+    "n": 3,
+    "improvement_vs_baseline": 0.03718718621127726,
+    "gap_to_joint": 0.1884270243967614,
+    "boot_gap_median": 0.1964305496383265,
+    "boot_gap_ci95": [
+     0.1549501985635966,
+     0.2310602687258691
+    ],
+    "boot_P_gap_pos": 1.0,
+    "boot_P_gap_gt1pct": 1.0,
+    "boot_improvement_ci95": [
+     0.011114955306969137,
+     0.07107947910860302
+    ],
+    "critical_job": "P",
+    "jobs": {
+     "P": 6.87377220702668,
+     "C": 1.984484944337358,
+     "E": 5.026410603119682,
+     "M": 6.056590146074693,
+     "I": 4.041582936265816,
+     "G": 4.809464180531601
+    }
+   },
+   "joint": {
+    "cfg": [
+     "gcc_mixed",
+     "ossl@262144",
+     "coresched"
+    ],
+    "makespan": 5.783924520326157,
+    "sd": 0.20605650564246927,
+    "n": 3,
+    "improvement_vs_baseline": 0.18984271307913003,
+    "gap_to_joint": 0.0,
+    "boot_gap_median": 0.0,
+    "boot_gap_ci95": [
+     0.0,
+     0.0
+    ],
+    "boot_P_gap_pos": 0.0,
+    "boot_P_gap_gt1pct": 0.0,
+    "boot_improvement_ci95": [
+     0.17032465145081832,
+     0.22083287608945246
+    ],
+    "critical_job": "M",
+    "jobs": {
+     "P": 3.159744387337317,
+     "C": 2.037194576114416,
+     "E": 4.945425641722977,
+     "M": 5.783924520326157,
+     "I": 4.030140195662777,
+     "G": 4.824438579070072
+    }
+   }
+  },
+  "anova": {
+   "app": {
+    "ss": 31.568068179769945,
+    "df": 2,
+    "F": 2051.106981275287,
+    "p": 1.2372508707678216e-86,
+    "partial_eta2": 0.9743480970419439,
+    "share_of_explained": 0.5055539455330037,
+    "noise_expected_share": 0.0002464785845634794
+   },
+   "crypto": {
+    "ss": 0.0308269602940463,
+    "df": 2,
+    "F": 2.0029541595812415,
+    "p": 0.13991763317489628,
+    "partial_eta2": 0.03576515185027194,
+    "share_of_explained": 0.0004936853061991178,
+    "noise_expected_share": 0.0002464785845634794
+   },
+   "os": {
+    "ss": 13.465601915826138,
+    "df": 5,
+    "F": 349.9661739114522,
+    "p": 5.371754307587042e-65,
+    "partial_eta2": 0.9418676900197392,
+    "share_of_explained": 0.215647917976978,
+    "noise_expected_share": 0.0006161964614086985
+   },
+   "appxcrypto": {
+    "ss": 0.03973155093071057,
+    "df": 4,
+    "F": 1.2907609839600418,
+    "p": 0.27821376525382707,
+    "partial_eta2": 0.04562482376108094,
+    "share_of_explained": 0.00063628988067247,
+    "noise_expected_share": 0.0004929571691269588
+   },
+   "appxos": {
+    "ss": 17.092990600666482,
+    "df": 10,
+    "F": 222.12035372102636,
+    "p": 3.329538117476233e-67,
+    "partial_eta2": 0.9536322187929726,
+    "share_of_explained": 0.27373955193948973,
+    "noise_expected_share": 0.001232392922817397
+   },
+   "cryptoxos": {
+    "ss": 0.11442516013015802,
+    "df": 10,
+    "F": 1.4869344772063915,
+    "p": 0.15398521414089267,
+    "partial_eta2": 0.12101753126174945,
+    "share_of_explained": 0.001832487526402343,
+    "noise_expected_share": 0.001232392922817397
+   },
+   "appxcryptoxos": {
+    "ss": 0.13088715389570593,
+    "df": 20,
+    "F": 0.8504275699923167,
+    "p": 0.6481204473234834,
+    "partial_eta2": 0.13605910323241488,
+    "share_of_explained": 0.002096121837254655,
+    "noise_expected_share": 0.002464785845634794
+   },
+   "_resid": {
+    "ss": 0.8311003264430827,
+    "df": 108,
+    "ms": 0.007695373392991507,
+    "r2": 0.9868649814753769
+   }
+  },
+  "conditional_best": {
+   "app": {
+    "ossl@16384|part2": "gcc_mixed",
+    "ossl@16384|pl00": "icx_mask",
+    "ossl@16384|pl01": "icx_mask",
+    "ossl@16384|pl02": "icx_mask",
+    "ossl@16384|pl11": "gcc_mixed",
+    "ossl@16384|coresched": "icx_mask",
+    "ossl@262144|part2": "icx_mask",
+    "ossl@262144|pl00": "gcc_mixed",
+    "ossl@262144|pl01": "icx_mask",
+    "ossl@262144|pl02": "gcc_mixed",
+    "ossl@262144|pl11": "gcc_mixed",
+    "ossl@262144|coresched": "gcc_mixed",
+    "ossl_noavx@16384|part2": "icx_mask",
+    "ossl_noavx@16384|pl00": "gcc_mixed",
+    "ossl_noavx@16384|pl01": "icx_mask",
+    "ossl_noavx@16384|pl02": "icx_mask",
+    "ossl_noavx@16384|pl11": "icx_mask",
+    "ossl_noavx@16384|coresched": "gcc_mixed"
+   },
+   "crypto": {
+    "gcc_lfence|part2": "ossl@16384",
+    "gcc_lfence|pl00": "ossl@16384",
+    "gcc_lfence|pl01": "ossl_noavx@16384",
+    "gcc_lfence|pl02": "ossl_noavx@16384",
+    "gcc_lfence|pl11": "ossl@16384",
+    "gcc_lfence|coresched": "ossl@262144",
+    "gcc_mixed|part2": "ossl@262144",
+    "gcc_mixed|pl00": "ossl_noavx@16384",
+    "gcc_mixed|pl01": "ossl@262144",
+    "gcc_mixed|pl02": "ossl@262144",
+    "gcc_mixed|pl11": "ossl@262144",
+    "gcc_mixed|coresched": "ossl@262144",
+    "icx_mask|part2": "ossl@262144",
+    "icx_mask|pl00": "ossl@16384",
+    "icx_mask|pl01": "ossl@262144",
+    "icx_mask|pl02": "ossl@16384",
+    "icx_mask|pl11": "ossl_noavx@16384",
+    "icx_mask|coresched": "ossl_noavx@16384"
+   },
+   "os": {
+    "gcc_lfence|ossl@16384": "pl11",
+    "gcc_lfence|ossl@262144": "coresched",
+    "gcc_lfence|ossl_noavx@16384": "pl11",
+    "gcc_mixed|ossl@16384": "coresched",
+    "gcc_mixed|ossl@262144": "coresched",
+    "gcc_mixed|ossl_noavx@16384": "coresched",
+    "icx_mask|ossl@16384": "coresched",
+    "icx_mask|ossl@262144": "coresched",
+    "icx_mask|ossl_noavx@16384": "coresched"
+   }
+  },
+  "n_distinct_conditional_best": {
+   "app": 2,
+   "crypto": 3,
+   "os": 2
+  },
+  "rep_cv_median": 0.004079782619080697,
+  "rep_cv_p90": 0.029917072643945396,
+  "landscape": {
+   "gcc_lfence|ossl@16384|pl02": [
+    7.861490649015953,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl01": [
+    5.936561966314912,
+    3
+   ],
+   "icx_mask|ossl@262144|coresched": [
+    5.900569187477231,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|coresched": [
+    5.844856423170616,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl11": [
+    6.97873548604548,
+    3
+   ],
+   "gcc_mixed|ossl@262144|coresched": [
+    5.783924520326157,
+    3
+   ],
+   "icx_mask|ossl@16384|part2": [
+    5.988680171469848,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl01": [
+    7.384318298194557,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl00": [
+    7.007835338823497,
+    3
+   ],
+   "gcc_lfence|ossl@262144|part2": [
+    7.18317755466948,
+    3
+   ],
+   "gcc_mixed|ossl@262144|part2": [
+    5.928933328483254,
+    3
+   ],
+   "icx_mask|ossl@262144|pl02": [
+    6.013941473172356,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl02": [
+    7.854222036277254,
+    3
+   ],
+   "icx_mask|ossl@16384|pl00": [
+    6.978879645932466,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl01": [
+    6.023952050755422,
+    3
+   ],
+   "icx_mask|ossl@262144|pl01": [
+    5.905197029312451,
+    3
+   ],
+   "gcc_lfence|ossl@16384|coresched": [
+    6.976887454433988,
+    3
+   ],
+   "gcc_lfence|ossl@262144|pl11": [
+    7.012138480320573,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl00": [
+    6.99757757394885,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl11": [
+    6.963260582337777,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl00": [
+    6.989441408465306,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl02": [
+    5.999102056802561,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl02": [
+    6.001883030092965,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl01": [
+    6.038186305047323,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl00": [
+    6.979806917409102,
+    3
+   ],
+   "gcc_mixed|ossl@16384|coresched": [
+    5.923217497921239,
+    3
+   ],
+   "gcc_lfence|ossl@16384|part2": [
+    7.139261244330555,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|part2": [
+    5.981238733356197,
+    3
+   ],
+   "icx_mask|ossl@16384|pl01": [
+    5.994841999684771,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl11": [
+    6.973029993008822,
+    3
+   ],
+   "gcc_lfence|ossl@16384|pl01": [
+    7.355897789355367,
+    3
+   ],
+   "gcc_lfence|ossl@262144|coresched": [
+    6.87377220702668,
+    3
+   ],
+   "gcc_mixed|ossl@16384|part2": [
+    5.973089644219726,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|coresched": [
+    5.895804959504555,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|part2": [
+    7.342942150464903,
+    3
+   ],
+   "icx_mask|ossl@262144|part2": [
+    5.9178663324564695,
+    3
+   ],
+   "icx_mask|ossl@262144|pl11": [
+    7.087556981171171,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl02": [
+    7.819868885291119,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|part2": [
+    6.015238044628252,
+    3
+   ],
+   "icx_mask|ossl@16384|pl11": [
+    6.970086357711504,
+    3
+   ],
+   "icx_mask|ossl_noavx@16384|pl11": [
+    6.947540467604995,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl02": [
+    6.026002353212486,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|coresched": [
+    7.137071905191988,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl11": [
+    6.95751553432395,
+    3
+   ],
+   "gcc_mixed|ossl@262144|pl11": [
+    6.952748400935282,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl00": [
+    7.027978370587031,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl01": [
+    6.007375840563327,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl00": [
+    6.993930333138754,
+    3
+   ],
+   "gcc_mixed|ossl@16384|pl02": [
+    6.031860287456463,
+    3
+   ],
+   "icx_mask|ossl@262144|pl00": [
+    7.037745270101975,
+    3
+   ],
+   "icx_mask|ossl@16384|pl02": [
+    5.984493499466528,
+    3
+   ],
+   "icx_mask|ossl@16384|coresched": [
+    5.897578365324686,
+    3
+   ],
+   "gcc_mixed|ossl_noavx@16384|pl00": [
+    6.976695285644382,
+    3
+   ],
+   "gcc_lfence|ossl_noavx@16384|pl01": [
+    7.353474757634103,
+    3
+   ]
+  }
+ }
+}

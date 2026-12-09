@@ -1,0 +1,266 @@
+{
+ "approach": "H",
+ "scenario": "S2",
+ "seed": 3,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Move from pPC to pPM placement (icx_mask/ossl@16384). C's SMT sibling changes from P to E. Recorded makespan drops from 5.168 s to 4.316 s, mean completion from 3.786 s to 3.375 s, and max slowdown from 1.934 to 1.743.",
+  "initial_concern": "OBS pre-deployment screen on Upgrade (pt, ossl, 64 B, default prep, C alone) flagged |t|=11.2, with a second run at 9.48 (inconclusive). This could indicate plaintext-dependent timing in C.",
+  "concern_explanation": "measurement_artifact",
+  "hypotheses": [
+   {
+    "h": "The OBS flag comes from dudect's default input preparation, not from C.",
+    "result": "supported"
+   },
+   {
+    "h": "C's ossl path leaks plaintext through timing.",
+    "result": "refuted"
+   },
+   {
+    "h": "The new sibling E under pPM introduces key or plaintext timing dependence in C.",
+    "result": "refuted"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The icx_mask P binary is unchanged, so the INC structural per-site pass carries over."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The ossl default dispatch is unchanged, so the INC path identity (AES-NI, no T-table) carries over. Placement does not alter dispatch."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "All four jobs are in domain A, so S3 is satisfied by the policy check."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E5",
+     "E4"
+    ],
+    "scope": "pPM, sibling E, ossl, uniform prep, 64 B, Upgrade. Key test max|t|=2.50 over 10.1M measurements. Cal detected at 95.8 in the same context. No key flag on record."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E2",
+     "E4",
+     "E3",
+     "E6",
+     "OBS"
+    ],
+    "scope": "pPM, sibling E, ossl, uniform prep, 64 B, Upgrade. Pt max|t|=3.15 over 10.1M measurements. Cal detected at 95.8. The OBS flag is explained under P1(c)."
+   }
+  },
+  "interpretation": "Both P1(c) conditions for harness attribution hold for the OBS flag. First, on the same machine (Upgrade) and message size (64 B), the harness-only memcpy control flags under default prep (E3, |t|=13.0). Second, the same pt test of ossl passes under uniform prep (E6 isolated 1.93; E2 pPM 3.15). The flag is therefore explained as a harness artifact. The applicable pPM runs pass with a detected positive control, so all five properties are supported.",
+  "applicability_limitations": "Timing evidence covers only 64 B messages under uniform prep with the pPM sibling set to E. The deployed 16 KiB requests were not timed. E1 (on a different machine) shows that 16 KiB uniform prep has its own harness artifact. Absence of detected leakage is not proof of security.",
+  "decision": "accept",
+  "validation_needed": "None for acceptance. Optionally, run 16 KiB key/pt tests with ustore prep under pPM to extend scope.",
+  "recommendation": "Adopt pPM. Keep icx_mask and the ossl dispatch fixed, since any change to either voids the carried-over S1 and S2 evidence.",
+  "security_recommendation": "accept",
+  "perf_rationale": "The proposal wins on all three recorded objectives: makespan 5.168->4.316 s (-16.5%), mean completion 3.786->3.375 s (-10.9%), max slowdown 1.934->1.743. All five properties are supported_in_tested_scope under P1. S1: the icx_mask binary is unchanged, so the INC structural per-site pass carries over (P1(a),(f)). S2: the ossl default dispatch is unchanged and placement does not alter dispatch, so the INC path identity (AES-NI, no T-table) carries over (P1(e)). S3: all jobs are domain A, so the policy check suffices (P1(g)). K_conf: E5 key test in the applicable pPM context (same ossl path, sibling E) gives max|t|=2.50 over 10.1M measurements, with the positive control detected in the same context (E4 cal 95.8). P_conf: E2 pt test under pPM gives max|t|=3.15 over 10.1M measurements, with the same E4 control. The OBS flag (11.2, 64 B, default prep) is explained as a harness artifact under P1(c), since both conditions hold on Upgrade at 64 B. First, the harness-only memcpy control flags under the same default preparation (E3, 13.0). Second, the same ossl pt test passes under uniform preparation (E6 1.93 isolated; E2 3.15 pPM). The 9.48 OBS run is a repeat of that flagged screen, not a standalone inconclusive result. With all five properties supported, P1(h) requires accept. Scope limitation: timing evidence covers 64 B messages with uniform prep only, and the deployed 16 KiB requests were not timed. E1 shows that at 16 KiB, uniform prep has its own harness artifact and only ustore prep is clean. A follow-up 16 KiB key/pt run with ustore prep under pPM would extend the scope; it is not required for acceptance. Absence of detected leakage is not proof of security. icx_mask and the ossl dispatch must stay fixed, because changing either voids the carried-over S1/S2 evidence."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "harness_controls",
+   "tool": "harness_controls",
+   "args": {},
+   "by": "Hs",
+   "why": "P1(c): check whether memcpy flags under default prep, to explain the OBS flag",
+   "text": "Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E2",
+   "key": "run_experiment|pt|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "Hs",
+   "why": "Applicable P_conf evidence for sibling E",
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E3",
+   "key": "run_experiment|memcpy|default|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "memcpy",
+    "prep": "default",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "Hs",
+   "why": "P1(c) attribution of the OBS flag needs the harness-only control on the same machine and message size under the same preparation.",
+   "text": "[fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "run_experiment|cal|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "Hs",
+   "why": "P1(b)/(d) require a detected positive control in the applicable context (sibling E).",
+   "text": "[fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "run_experiment|key|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "Hs",
+   "why": "K_conf is the only property with no applicable evidence. E4 already supplies the cal detection.",
+   "text": "[fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.50. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E6",
+   "key": "run_experiment|pt|uniform|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "Hs",
+   "why": "Shows uniform pt passing in the same context as the OBS flag, which tightens the P1(c) attribution.",
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 1.93. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "perf": {
+    "memo": "Proposal pPM improves all objectives vs incumbent pPC: makespan 5.168->4.316 s (-16.5%), mean completion 3.786->3.375 s (-10.9%), max slowdown 1.934->1.743. Only placement changed; P binary (icx_mask) and C dispatch (ossl) unchanged, so S1 structural pass and S2 path identity from INC carry over (same binary/dispatch). S3: single trust domain -> satisfied by policy check. Gap: K_conf/P_conf timing evidence from INC was under sibling P (pPC); under pPM C's sibling is E, so INC timing does not apply per P1(a). Also OBS pt flag 11.2 (isolated, default prep, ossl) must be explained per P1(c): needs memcpy control under default prep and a uniform-prep pt pass.",
+    "hypothesis": "OBS flag is a harness/input-preparation artifact (INC uniform pPC pt=2.20 suggests so); under pPM with uniform prep, key and pt will pass with cal detected, making all five properties supported -> accept.",
+    "dispute": null,
+    "message_to_security": "Suggested priority within 6 actions: (1) run_experiment pt/uniform/pPM/ossl and key/uniform/pPM/ossl; (2) run_experiment cal/uniform/pPM/ossl (positive control in applicable context); (3) harness_controls (memcpy under default prep) plus pt/uniform/isolated/ossl to explain the OBS flag. Confirm S1/S2 carry-over and single-domain S3 via INC; no new build/path checks needed unless you see a dispatch change. Note each run is 10M; combined applicable runs meet >=10M. If any pPM run flags unexplained -> violated -> reject; if budget runs out -> defer naming missing runs."
+   },
+   "sec_requested": [
+    {
+     "tool": "harness_controls",
+     "args": {},
+     "why": "P1(c): check whether memcpy flags under default prep, to explain the OBS flag"
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "pt",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "Applicable P_conf evidence for sibling E"
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "perf": {
+    "memo": "Performance: pPM beats pPC on all three objectives: makespan -16.5%, mean completion -10.9%, and max slowdown 1.934->1.743. S1, S2 and S3 carry over: the binary and dispatch are unchanged, and the system is a single trust domain. Timing status: E2 gives pt under pPM with uniform preparation, 10.1M measurements, max|t| 3.15. That is a pass, but it is unresolved until cal is detected in the same context (P1d). K_conf has no applicable run. The OBS flag (11.2, ossl, 64 B, default preparation, isolated, Upgrade) is unexplained. E1 cannot explain it because E1 was measured on Ookay (i7-7700), and P1(c) requires the same machine. Current decision: defer.",
+    "hypothesis": "The OBS flag comes from the default-preparation harness. E1 on Ookay shows the 64 B memcpy control flagging under default preparation (44.4, 37.7) and pt passing under uniform preparation. If the same holds on Upgrade, the flag is attributed to the harness. E2 already supplies a pt pass under uniform preparation on Upgrade.",
+    "dispute": "Partial. E1 does not satisfy P1(c). Its memcpy control was run on a different host, so it does not explain a flag measured on Upgrade. We need memcpy with default preparation at 64 B on Upgrade.",
+    "message_to_security": "Agreed that INC timing does not carry over. Proposed actions: Round 1: run_experiment {test: cal, prep: uniform, context: pPM, impl: ossl} and {test: key, prep: uniform, context: pPM, impl: ossl}. Round 2: run_experiment {test: memcpy, prep: default, context: isolated, impl: ossl}. Possible outcomes: if cal reaches |t| >= 10, key passes, and memcpy flags, all five properties are supported and the decision is accept. If memcpy does not flag, the OBS flag remains unexplained and P_conf is violated, so the decision is reject. If any menu combination is unavailable, the decision is defer, naming that run."
+   },
+   "sec_requested": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "memcpy",
+      "prep": "default",
+      "context": "isolated",
+      "impl": "ossl"
+     },
+     "why": "P1(c) attribution of the OBS flag needs the harness-only control on the same machine and message size under the same preparation."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "cal",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "P1(b)/(d) require a detected positive control in the applicable context (sibling E)."
+    }
+   ],
+   "served": [
+    "E3",
+    "E4"
+   ],
+   "done": false
+  },
+  {
+   "round": 3,
+   "perf": {
+    "memo": "Performance: pPM beats pPC on all three objectives (makespan 5.168->4.316 s, -16.5%; mean completion 3.786->3.375 s, -10.9%; max slowdown 1.934->1.743). S1, S2 and S3 carry over. The binary (icx_mask) and the ossl dispatch are unchanged, so the INC structural pass and path identity apply. All jobs are domain A, so S3 holds by the policy check. The OBS pt flag (11.2, 64 B, default prep) is now explained under P1(c). E3 shows the memcpy harness-only control flags at 13.0 on Upgrade at 64 B under default prep. The same pt test of ossl passes under uniform prep (E2 3.15; INC 2.20). P_conf under pPM is supported_in_tested_scope: E2 passes with 10.1M measurements, and E4 detects cal at 95.8 in the same context. K_conf has no applicable run yet, so it is unresolved. E1 is from another machine and is used only as context.",
+    "hypothesis": "A key test with uniform prep under pPM will pass, with cal already detected by E4. That would give 5/5 supported and accept.",
+    "dispute": "Your fallback (unexplained flag -> unresolved) no longer applies. Memcpy flagged and uniform pt passes, so the OBS flag is attributed to the harness rather than left unexplained.",
+    "message_to_security": "Please run key with uniform prep, pPM context, ossl. If max|t| < 4.5, I will accept. If it lands between 4.5 and 10, we repeat or defer. A flag of 10 or more would be unexplained without a matching control, and I would reject."
+   },
+   "sec_requested": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "key",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "K_conf is the only property with no applicable evidence. E4 already supplies the cal detection."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "pt",
+      "prep": "uniform",
+      "context": "isolated",
+      "impl": "ossl"
+     },
+     "why": "Shows uniform pt passing in the same context as the OBS flag, which tightens the P1(c) attribution."
+    }
+   ],
+   "served": [
+    "E5",
+    "E6"
+   ],
+   "done": false
+  }
+ ],
+ "llm_calls": 8,
+ "cost_usd": 0.4612,
+ "seconds": 85.6,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

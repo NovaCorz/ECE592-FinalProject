@@ -1,0 +1,62 @@
+job=2387227 host=n0399 cpu=0 model= AMD EPYC 9654 96-Core Processor start=2026-12-07T16:28:37-05:00
+RES rep=1 kind=spectre name=gcc13_L1_cfg00 wall=7.945547597 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7142011588,"ns_per_op":12.696909490,"checksum":1073426365533}
+RES rep=1 kind=spectre name=gcc13_L1_cfg07 wall=1.846662055 out={"config_id":7,"iterations":300000000,"operations":562500000,"elapsed_ns":1664812709,"ns_per_op":2.959667038,"checksum":1073426365533}
+RES rep=1 kind=spectre name=gcc13_L1_cfg15 wall=1.995942647 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1804478405,"ns_per_op":3.207961609,"checksum":1073426365533}
+RES rep=1 kind=spectre name=icx_lfence wall=7.958922813 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7225337808,"ns_per_op":12.845044992,"checksum":1073426365533}
+RES rep=1 kind=spectre name=icx_mask wall=1.911830562 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1728482781,"ns_per_op":3.072858277,"checksum":1073426365533}
+RES rep=1 kind=spectre name=icx_slh wall=5.194316699 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":4701256761,"ns_per_op":8.357789797,"checksum":1073426365533}
+RES rep=1 kind=spectre name=icx_slhlf wall=30.031908010 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":27292211379,"ns_per_op":48.519486896,"checksum":1073426365533}
+RES rep=1 kind=aead name=ossl out=impl=ossl openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=8192 req=16384 threads=1 msgs=524288 seconds=1.411163 gbps=45.3527 digest=0e11713fc7b8819e 
+RES rep=1 kind=aead name=ossl_noavx out=impl=ossl_noavx openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=~0x1000000000000000 ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=8192 req=16384 threads=1 msgs=524288 seconds=3.970348 gbps=16.1195 digest=0e11713fc7b8819e 
+RES rep=1 kind=aead name=ipp out=impl=ipp openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ipp mib=8192 req=16384 threads=1 msgs=524288 seconds=1.339167 gbps=47.7909 digest=0e11713fc7b8819e 
+RES rep=1 kind=aead name=bssl_ni out=impl=bssl_ni openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ni mib=8192 req=16384 threads=1 msgs=524288 seconds=4.117196 gbps=15.5446 digest=0e11713fc7b8819e 
+RES rep=1 kind=aead name=bssl_ct64 out=impl=bssl_ct64 openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ct64 mib=1024 req=16384 threads=1 msgs=65536 seconds=36.890946 gbps=0.2169 digest=6284642057cb0c3c 
+RES rep=2 kind=spectre name=gcc13_L1_cfg00 wall=7.946707259 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7198377213,"ns_per_op":12.797115045,"checksum":1073426365533}
+RES rep=2 kind=spectre name=gcc13_L1_cfg07 wall=1.895624343 out={"config_id":7,"iterations":300000000,"operations":562500000,"elapsed_ns":1713343161,"ns_per_op":3.045943397,"checksum":1073426365533}
+RES rep=2 kind=spectre name=gcc13_L1_cfg15 wall=1.995977420 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1804862561,"ns_per_op":3.208644553,"checksum":1073426365533}
+RES rep=2 kind=spectre name=icx_lfence wall=7.986990633 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7234626308,"ns_per_op":12.861557881,"checksum":1073426365533}
+RES rep=2 kind=spectre name=icx_mask wall=1.907649424 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1727726008,"ns_per_op":3.071512903,"checksum":1073426365533}
+RES rep=2 kind=spectre name=icx_slh wall=5.196201702 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":4706198347,"ns_per_op":8.366574839,"checksum":1073426365533}
+RES rep=2 kind=spectre name=icx_slhlf wall=30.156088497 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":27377155994,"ns_per_op":48.670499545,"checksum":1073426365533}
+RES rep=2 kind=aead name=ossl out=impl=ossl openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=8192 req=16384 threads=1 msgs=524288 seconds=1.412414 gbps=45.3125 digest=0e11713fc7b8819e 
+RES rep=2 kind=aead name=ossl_noavx out=impl=ossl_noavx openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=~0x1000000000000000 ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=8192 req=16384 threads=1 msgs=524288 seconds=3.974490 gbps=16.1027 digest=0e11713fc7b8819e 
+RES rep=2 kind=aead name=ipp out=impl=ipp openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ipp mib=8192 req=16384 threads=1 msgs=524288 seconds=1.339478 gbps=47.7798 digest=0e11713fc7b8819e 
+RES rep=2 kind=aead name=bssl_ni out=impl=bssl_ni openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ni mib=8192 req=16384 threads=1 msgs=524288 seconds=4.125117 gbps=15.5147 digest=0e11713fc7b8819e 
+RES rep=2 kind=aead name=bssl_ct64 out=impl=bssl_ct64 openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ct64 mib=1024 req=16384 threads=1 msgs=65536 seconds=36.884137 gbps=0.2169 digest=6284642057cb0c3c 
+RES rep=3 kind=spectre name=gcc13_L1_cfg00 wall=7.882104406 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7143877484,"ns_per_op":12.700226638,"checksum":1073426365533}
+RES rep=3 kind=spectre name=gcc13_L1_cfg07 wall=1.885404883 out={"config_id":7,"iterations":300000000,"operations":562500000,"elapsed_ns":1707318011,"ns_per_op":3.035232020,"checksum":1073426365533}
+RES rep=3 kind=spectre name=gcc13_L1_cfg15 wall=1.969547141 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1781894479,"ns_per_op":3.167812407,"checksum":1073426365533}
+RES rep=3 kind=spectre name=icx_lfence wall=7.962682205 out={"config_id":0,"iterations":300000000,"operations":562500000,"elapsed_ns":7228792004,"ns_per_op":12.851185785,"checksum":1073426365533}
+RES rep=3 kind=spectre name=icx_mask wall=1.906119248 out={"config_id":15,"iterations":300000000,"operations":562500000,"elapsed_ns":1725913040,"ns_per_op":3.068289849,"checksum":1073426365533}
+RES rep=3 kind=spectre name=icx_slh wall=5.180791222 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":4703914383,"ns_per_op":8.362514459,"checksum":1073426365533}
+RES rep=3 kind=spectre name=icx_slhlf wall=30.024164986 out={"config_id":-1,"iterations":300000000,"operations":562500000,"elapsed_ns":27287165867,"ns_per_op":48.510517097,"checksum":1073426365533}
+RES rep=3 kind=aead name=ossl out=impl=ossl openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=8192 req=16384 threads=1 msgs=524288 seconds=1.414812 gbps=45.2357 digest=0e11713fc7b8819e 
+RES rep=3 kind=aead name=ossl_noavx out=impl=ossl_noavx openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=~0x1000000000000000 ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=8192 req=16384 threads=1 msgs=524288 seconds=3.965526 gbps=16.1391 digest=0e11713fc7b8819e 
+RES rep=3 kind=aead name=ipp out=impl=ipp openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=ipp mib=8192 req=16384 threads=1 msgs=524288 seconds=1.338140 gbps=47.8276 digest=0e11713fc7b8819e 
+RES rep=3 kind=aead name=bssl_ni out=impl=bssl_ni openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ni mib=8192 req=16384 threads=1 msgs=524288 seconds=4.116325 gbps=15.5479 digest=0e11713fc7b8819e 
+RES rep=3 kind=aead name=bssl_ct64 out=impl=bssl_ct64 openssl="OpenSSL 3.5.1 1 Jul 2025" ia32cap=(unset) ipp=ippCP AVX-512F/CD/BW/DQ/VL/SHA/VBMI/VBMI2/IFMA/GFNI/VAES/VCLMUL (k1)/k1 bearssl_x86ni=1 pclmul=1 kat=pass impl=bssl_ct64 mib=1024 req=16384 threads=1 msgs=65536 seconds=36.866339 gbps=0.2170 digest=6284642057cb0c3c 
+end=2026-12-07T16:33:51-05:00
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2387227
+    Job name          : xl_hwgen
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-12-07T16:24:54
+    Started           : 2026-12-07T16:28:37
+    Wait time         : 223 sec
+    Elapsed (wall)    : 00:05:15
+    Nodes             : 1 (n0399)
+    CPUs allocated    : 4
+    Tasks             : 1
+    CPU time (total)  : 311.25 sec  (user 310.74, sys 0.53)
+    CPU efficiency    : 24.7%
+    Memory in use     : 7.34 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 4G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/expansion_campaign
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2387227
+------------------------------------------------------------

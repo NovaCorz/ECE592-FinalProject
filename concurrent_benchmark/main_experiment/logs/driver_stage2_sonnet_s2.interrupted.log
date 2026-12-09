@@ -1,0 +1,13 @@
+18:01:55 start W1 F seed 2 claude:claude-sonnet-5-5
+F_sonnet-5-5_s2 W1 final {'p_cfg': 11, 'place': 11} 4.728 best 4.728 evals 8 rejected 0 requests 4 calls 9 cost 0.46
+18:03:56 start W1 G seed 2 claude:claude-sonnet-5-5
+G_sonnet-5-5_s2 W1 final {'p_cfg': 11, 'place': 11} 4.728 best 4.728 evals 8 rejected 0 requests 0 calls 9 cost 0.383
+18:05:25 start W1 H seed 2 claude:claude-sonnet-5-5
+H_sonnet-5-5_s2 W1 final {'p_cfg': 7, 'place': 11} 4.736 best 4.736 evals 8 rejected 0 requests 4 calls 18 cost 0.908
+18:08:31 start W2 F seed 2 claude:claude-sonnet-5-5
+F_sonnet-5-5_s2 W2 final {'p_cfg': 15, 'place': 11} 5.781 best 5.757 evals 8 rejected 0 requests 4 calls 9 cost 0.451
+18:10:37 start W2 G seed 2 claude:claude-sonnet-5-5
+G_sonnet-5-5_s2 W2 final {'p_cfg': 7, 'place': 11} 5.757 best 5.757 evals 8 rejected 0 requests 0 calls 9 cost 0.389
+18:12:18 start W2 H seed 2 claude:claude-sonnet-5-5
+LLM infrastructure failure at it8_perf; rerun resumes (failure not cached)
+18:14:40 STOP: W2 H exit 1

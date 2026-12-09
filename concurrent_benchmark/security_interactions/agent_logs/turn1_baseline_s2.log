@@ -1,0 +1,17 @@
+```json
+{"provisional_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+ "security_status": {
+  "S1": "Compliant by requirement. Every site is protected: sites 0-2 use masking and site 3 uses LFENCE, and S1 allows any p_cfg from 0 to 15. The unmodified Haunted tool leaves p07 'unresolved, not violated' only because it cannot decode LFENCE. With the one-line decoder patch, p07 is verified within the model. No p_cfg, p15 included, is verified on the actual x86-64 binaries, because the tool decodes x86-32 only.",
+  "S2": "Compliant. AES-NI is approved, and ptrace confirms it executes with no T-table calls. dudect in the p07/pl11 placement found nothing in either test: key 0/3 (max |t| 3.07), pt 0/3 (1.91). vpaes is excluded: as configured it calls T-table AES, which S2 forbids, and dudect shows it leaking the key 3/3.",
+  "S3": "Compliant. Placement 11 (I | G | P+M | C+E) never shares a core between domains A and B. The audit found 0 planned-policy violations, 0 read-back failures and 0 runtime affinity or cross-domain violations.",
+  "other": "Open finding: run alone, the AES-NI GCM call has a tiny plaintext-dependent timing difference. The pre-registered test detected it in 3/3 runs, |t| reached 30-42 at 30M measurements, and the class means differ by less than 1 tick. Every AES-NI configuration has it, so it does not change the choice between configurations. Co-running hides it from the test but does not remove it. Limits: the isolation guarantee covers only our own processes, the 20 ms monitor can miss brief migrations, and nothing here protects shared L3 or memory bandwidth. 'No leakage detected' does not prove the code is constant-time."},
+ "requested_checks": [
+  {"check": "P4", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 11, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 6}, "test": "-", "runs": 1},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "pt", "runs": 3},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "key", "runs": 3},
+  {"check": "P3", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1}],
+ "rationale": "S1 explicitly allows any p_cfg from 0 to 15, so p07 meets S1. The unmodified tool's 'unresolved' result comes from its missing LFENCE decoder, not from a violation, and even p15 has no proof on the real x86-64 binaries. S2 allows only non-table AES, so aesni is the only valid choice: vpaes as configured calls T-tables and dudect shows it leaking the key. p07/aesni/pl11 had the lowest measured makespan (4.749 s). p11/pl11 (4.755 s) is within noise, and p15/pl6 (4.849 s) is about 2.1% slower, which is just above the 1-2% noise. The P4 runs check that ranking on four candidates. One of them, p15/pl11, is th
+{'input_tokens': 12325, 'output_tokens': 2971, 'cost_usd': 0.158012, 'model': 'claude-opus-5-5'}

@@ -1,0 +1,67 @@
+job=2126867 constraint=turin host=n0405 date=2026-11-27T21:21:36-05:00
+model name	: AMD EPYC 9655 96-Core Processor
+5.14.0-611.5.1.el9_7.x86_64
+smt/active=0 smt/control=notsupported
+ ht 
+CPU(s):                                  192
+On-line CPU(s) list:                     0-191
+Model name:                              AMD EPYC 9655 96-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      96
+Socket(s):                               2
+CPU(s) scaling MHz:                      46%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-95
+NUMA node1 CPU(s):                       96-191
+allowed: Cpus_allowed_list:	5,8,100-101
+cpu0 siblings=0
+cpu1 siblings=1
+cpu2 siblings=2
+cpu3 siblings=3
+paranoid=2
+207160,,cycles:u,266149,100.00,,
+228984,,instructions:u,266149,100.00,1.11,insn per cycle
+3037,,cache-misses:u,266149,100.00,,
+2615,,branch-misses:u,266149,100.00,,
+--- vulnerabilities
+ Automatic IBRS; IBPB: conditional; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Not affected
+indirect_target_selection:Not affected
+itlb_multihit:Not affected
+mmio_stale_data:Not affected
+mds:Not affected
+reg_file_data_sampling:Not affected
+tsa:Not affected
+l1tf:Not affected
+spec_store_bypass:Mitigation: Speculative Store Bypass disabled via prctl
+tsx_async_abort:Not affected
+swapgs barriers and __user pointer sanitization
+gather_data_sampling:Not affected
+retbleed:Not affected
+spec_rstack_overflow:Mitigation: Reduced Speculation
+srbds:Not affected
+meltdown:Not affected
+gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2126867
+    Job name          : xl_probe
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T21:21:26
+    Started           : 2026-11-27T21:21:35
+    Wait time         : 9 sec
+    Elapsed (wall)    : 00:00:05
+    Nodes             : 1 (n0405)
+    CPUs allocated    : 4
+    Tasks             : 1
+    CPU time (total)  : 0.12 sec  (user 0.03, sys 0.09)
+    CPU efficiency    : 0.6%
+    Memory in use     : 8.64 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 1G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2126867
+------------------------------------------------------------

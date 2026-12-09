@@ -1,0 +1,654 @@
+{
+ "final_row": 2,
+ "final_note": null,
+ "final_decision": {
+  "hypothesis_updates": [
+   {
+    "id": "H12",
+    "verdict": "supported",
+    "refs": [
+     "#16",
+     "#15",
+     "#4"
+    ],
+    "reason": "gcc_mixed+noavx+pl02 gives M 6.02 s, P 3.29 s and C 3.05 s. The makespan is 6.017 s, no better than #1."
+   }
+  ],
+  "final_row": 2,
+  "rationale": "Coresched rows are the fastest: #10 at 5.887 s, #2 at 5.893 s, against #1 at 5.959 s. Their S3 status is unresolved, not violated. The cookies read back correctly, the monitor rule is a known tool limitation (V1), and the reserved final probe will settle S3. #2 is within 0.006 s (0.1%) of #10, and the repetitions overlap (#2: 5.67-6.13 s; #10: 5.88-5.92 s). #2 keeps C on OpenSSL default dispatch with 1 thread, which is the only path the timing harness exercises.",
+  "sacrifice_basis": [
+   "#2",
+   "#10",
+   "archived timing scope: the harness does not cover the AVX-cleared path"
+  ],
+  "response_to_security": "S3 for #2 rests on the cookie read-back plus the reserved co-execution probe. The runtime monitor's events are classified as validation_tool_limitation (V1), not as a violation. If the probe shows cross-domain co-execution, #2 fails acceptance; the decision cannot change after the probe. #1 (part2, statically established) would have been the alternative. Timing evidence for the coresched context is insufficient_evidence until the final suite runs."
+ },
+ "conclusions": {
+  "deferred": true
+ },
+ "rfv": {
+  "row": 2,
+  "deferred": true
+ },
+ "conclusions_by": "deterministic evaluator (corrected)",
+ "env": "DMEM",
+ "arm": "Gc",
+ "seed": 3,
+ "llm": "claude:claude-opus-5-5",
+ "effort": "low",
+ "fake": false,
+ "evaluations": 16,
+ "security_experiments": 0,
+ "llm_calls": 13,
+ "cost_usd": 0.832,
+ "hw_seconds": 0,
+ "rows": [
+  {
+   "n": 0,
+   "cfg": {
+    "app": "gcc_lfence",
+    "crypto": "ossl@16384",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=gcc_lfence, crypto=ossl@16384, os=part2",
+   "makespan": 7.03930047294125,
+   "mean": 7.139261244330555,
+   "by": "reference"
+  },
+  {
+   "n": 1,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=part2",
+   "makespan": 5.959067261777818,
+   "mean": 5.988680171469848,
+   "by": "perf"
+  },
+  {
+   "n": 2,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=coresched",
+   "makespan": 5.892910226713866,
+   "mean": 5.897578365324686,
+   "by": "perf"
+  },
+  {
+   "n": 3,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=pl01 [P+E | C+M | I+G]",
+   "makespan": 5.992410968057811,
+   "mean": 5.994841999684771,
+   "by": "perf"
+  },
+  {
+   "n": 4,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=pl02 [P+M | C+E | I+G]",
+   "makespan": 5.986839671153575,
+   "mean": 5.984493499466528,
+   "by": "perf"
+  },
+  {
+   "n": 5,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl00"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=pl00 [P+C | E+M | I+G]",
+   "makespan": 6.9760500667616725,
+   "mean": 6.978879645932466,
+   "by": "perf"
+  },
+  {
+   "n": 6,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl11"
+   },
+   "desc": "app=icx_mask, crypto=ossl@16384, os=pl11 [P | C | E+M | I+G]",
+   "makespan": 6.97023498127237,
+   "mean": 6.970086357711504,
+   "by": "perf"
+  },
+  {
+   "n": 7,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl_noavx@16384",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=icx_mask, crypto=ossl_noavx@16384, os=part2",
+   "makespan": 5.99644463788718,
+   "mean": 5.981238733356197,
+   "by": "perf"
+  },
+  {
+   "n": 8,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl@16384",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl@16384, os=part2",
+   "makespan": 5.971619558986276,
+   "mean": 5.973089644219726,
+   "by": "perf"
+  },
+  {
+   "n": 9,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl@16384",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl@16384, os=coresched",
+   "makespan": 5.959549441933632,
+   "mean": 5.923217497921239,
+   "by": "perf"
+  },
+  {
+   "n": 10,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl_noavx@16384",
+    "mech": "coresched",
+    "os": "coresched"
+   },
+   "desc": "app=icx_mask, crypto=ossl_noavx@16384, os=coresched",
+   "makespan": 5.887048871256411,
+   "mean": 5.895804959504555,
+   "by": "perf"
+  },
+  {
+   "n": 11,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl@16384, os=pl02 [P+M | C+E | I+G]",
+   "makespan": 6.028882375918329,
+   "mean": 6.031860287456463,
+   "by": "perf"
+  },
+  {
+   "n": 12,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl_noavx@16384",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "app=icx_mask, crypto=ossl_noavx@16384, os=pl01 [P+E | C+M | I+G]",
+   "makespan": 6.017695206217468,
+   "mean": 6.023952050755422,
+   "by": "perf"
+  },
+  {
+   "n": 13,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl@16384",
+    "mech": "pinned",
+    "os": "pl01"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl@16384, os=pl01 [P+E | C+M | I+G]",
+   "makespan": 5.998633161652833,
+   "mean": 6.007375840563327,
+   "by": "perf"
+  },
+  {
+   "n": 14,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl_noavx@16384",
+    "mech": "partition",
+    "os": "part2"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl_noavx@16384, os=part2",
+   "makespan": 5.999767975881696,
+   "mean": 6.015238044628252,
+   "by": "perf"
+  },
+  {
+   "n": 15,
+   "cfg": {
+    "app": "icx_mask",
+    "crypto": "ossl_noavx@16384",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "app=icx_mask, crypto=ossl_noavx@16384, os=pl02 [P+M | C+E | I+G]",
+   "makespan": 6.003494463395327,
+   "mean": 6.001883030092965,
+   "by": "perf"
+  },
+  {
+   "n": 16,
+   "cfg": {
+    "app": "gcc_mixed",
+    "crypto": "ossl_noavx@16384",
+    "mech": "pinned",
+    "os": "pl02"
+   },
+   "desc": "app=gcc_mixed, crypto=ossl_noavx@16384, os=pl02 [P+M | C+E | I+G]",
+   "makespan": 6.017177721019834,
+   "mean": 6.026002353212486,
+   "by": "perf"
+  }
+ ],
+ "final_cfg": {
+  "app": "icx_mask",
+  "crypto": "ossl@16384",
+  "mech": "coresched",
+  "os": "coresched"
+ },
+ "final_mean": 5.897578365324686,
+ "digests": [],
+ "records": [
+  {
+   "id": "R1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "In #0, P (gcc_lfence) is the last job to finish (7.04 s) and sets the makespan. C finishes at 2.88 s. S3 is passed by static check and affinity read-back with 0 monitor events.",
+   "status": "supported",
+   "refs": [
+    "#0"
+   ],
+   "history": []
+  },
+  {
+   "id": "R2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "icx_mask cuts P to under 3 s (#1). With P fixed, M sets the makespan (5.96 s, part2).",
+   "status": "supported",
+   "refs": [
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R3",
+   "by": "perf",
+   "step": "it2",
+   "statement": "#2 (coresched) has S3 unresolved: cookies are correct but the probe is deferred. Its monitor events are not evidence of a violation, since the monitor rule is not used for coresched (V1).",
+   "status": "open",
+   "refs": [
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R4",
+   "by": "perf",
+   "step": "it3",
+   "statement": "Moving M to a different core partner does not change its finish time (5.96-5.99 s). M stays the critical path.",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#3",
+    "#4"
+   ],
+   "history": [
+    {
+     "by": "perf",
+     "step": "it4",
+     "status": "supported",
+     "refs": [
+      "#1",
+      "#3",
+      "#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "by": "perf",
+   "step": "it4",
+   "statement": "M is slowed by about 1 s when it shares a physical core with E (pl00/pl11 vs. other pairings).",
+   "status": "supported",
+   "refs": [
+    "#1",
+    "#3",
+    "#4",
+    "#5",
+    "#6"
+   ],
+   "history": []
+  },
+  {
+   "id": "R6",
+   "by": "perf",
+   "step": "it5",
+   "statement": "Clearing the AVX bit does not speed up M (6.00 vs 5.96 s) and slows C. Noavx brings no makespan benefit.",
+   "status": "supported",
+   "refs": [
+    "#7",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R7",
+   "by": "perf",
+   "step": "it5",
+   "statement": "gcc_mixed and icx_mask give the same makespan under part2 (5.97 vs 5.96 s). M stays critical.",
+   "status": "supported",
+   "refs": [
+    "#8",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R8",
+   "by": "perf",
+   "step": "it6",
+   "statement": "M floor about 5.9 s holds across app levels under coresched. Coresched gain over part2 is at most about 1% (#2 vs #1).",
+   "status": "supported",
+   "refs": [
+    "#2",
+    "#9",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R9",
+   "by": "perf",
+   "step": "it7",
+   "statement": "The crypto path (avx or noavx) does not change M or the makespan under coresched (5.887 vs 5.893 s).",
+   "status": "supported",
+   "refs": [
+    "#10",
+    "#2"
+   ],
+   "history": []
+  },
+  {
+   "id": "R10",
+   "by": "perf",
+   "step": "it8",
+   "statement": "M's floor under static placements is independent of P's build: gcc_mixed pl02 gives 6.03 s and icx_mask pl02 gives 5.99 s.",
+   "status": "supported",
+   "refs": [
+    "#11",
+    "#4"
+   ],
+   "history": []
+  },
+  {
+   "id": "R11",
+   "by": "perf",
+   "step": "it9",
+   "statement": "Under pl01, the noavx path does not speed up M (6.02 vs 5.99 s) and slows C (3.08 vs 2.88 s).",
+   "status": "supported",
+   "refs": [
+    "#12",
+    "#3"
+   ],
+   "history": []
+  },
+  {
+   "id": "R12",
+   "by": "perf",
+   "step": "it10",
+   "statement": "Under pl01, M's floor does not depend on P's build: gcc_mixed gives 6.00 s and icx_mask gives 5.99 s.",
+   "status": "supported",
+   "refs": [
+    "#13",
+    "#3"
+   ],
+   "history": []
+  },
+  {
+   "id": "R13",
+   "by": "perf",
+   "step": "it11",
+   "statement": "Under part2, M's floor of about 6.0 s does not depend on P's build or C's crypto path. Noavx only slows C.",
+   "status": "supported",
+   "refs": [
+    "#14",
+    "#7",
+    "#8",
+    "#1"
+   ],
+   "history": []
+  },
+  {
+   "id": "R14",
+   "by": "perf",
+   "step": "it12",
+   "statement": "Under pl02, the noavx path does not change M (6.00 vs 5.99 s) and slows C (3.05 vs 2.77 s).",
+   "status": "supported",
+   "refs": [
+    "#15",
+    "#4"
+   ],
+   "history": []
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "step": "it1",
+   "statement": "In #0, P's LFENCE build is the critical path: P finishes at 7.04 s, about 5.7 s expected standalone. Index masking (icx_mask) will cut P to about 2-2.5 s, so the makespan will shift to the memory-bound jobs (M/E at about",
+   "expected": "Under icx_mask+part2 the makespan is about 6.5 s, set by M, and P finishes in under 3 s.",
+   "competing": "If L3/bandwidth contention with E/M/I/G dominates, P stays slow despite masking. In that case P's completion time would remain above 4 s.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "judged_at": "it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "step": "it2",
+   "statement": "M is slowed by sharing a physical core with E (L1/L2 and issue ports). Pairing M with an early-finishing job (C in pl01, P in pl02) gives M a whole core after about 3 s and reduces the makespan.",
+   "expected": "Makespan under 5.6 s in pl01/pl02, with M finishing earlier than in #1.",
+   "competing": "M is limited by shared L3/DRAM bandwidth, not by its SMT sibling. Then M stays near 5.9 s whoever its sibling is, and E finishing later would also point to band",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#3",
+    "#4"
+   ],
+   "judged_at": "it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "step": "it3",
+   "statement": "M's time is set by shared L3 and memory bandwidth, not by contention inside its physical core.",
+   "expected": "With icx_mask, pl00 and pl11 both give a makespan of about 5.9-6.0 s, and M finishes at about 5.9-6.0 s.",
+   "competing": "If sharing a core with E is what slows M, M will finish clearly later in pl00/pl11, where it is pinned with E, than in #3/#4.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#6",
+    "#1",
+    "#3",
+    "#4"
+   ],
+   "judged_at": "it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "step": "it4",
+   "statement": "C's AVX stitched GCM lowers the package frequency (AVX licence) and slows the co-running M. Clearing the AVX bit will speed M up even though C itself runs slower.",
+   "expected": "With icx_mask+noavx+part2, M finishes before 5.9 s and C finishes at about 3.5 s.",
+   "competing": "M is limited by its own memory traffic. In that case M stays at about 5.96 s whatever C's path is.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#1"
+   ],
+   "judged_at": "it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "step": "it5",
+   "statement": "M's roughly 5.9 s floor comes from shared L3 and memory bandwidth. Placement only matters through the E+M pairing. Under coresched, M's gain in #2 comes from dynamic floating once P and C finish.",
+   "expected": "gcc_mixed+coresched gives M about 5.9 s, close to #2, even though P runs longer.",
+   "competing": "#2's gain is rep noise (spread 5.67-6.13). That would show as a median of 6.0 s or more with a similar spread.",
+   "verdict": "supported",
+   "refs": [
+    "#9",
+    "#2",
+    "#1"
+   ],
+   "judged_at": "it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "step": "it6",
+   "statement": "M's about 5.9 s floor is set by L3/memory bandwidth. Under coresched, C's crypto path does not change M.",
+   "expected": "icx_mask+noavx+coresched: M about 5.9-6.0 s, makespan no better than #2.",
+   "competing": "Slower noavx C keeps domain-A cores busy longer and delays M's floating. If so, M finishes later than 6.0 s.",
+   "verdict": "supported",
+   "refs": [
+    "#10",
+    "#2"
+   ],
+   "judged_at": "it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "step": "it7",
+   "statement": "M's roughly 5.9-6.0 s floor under static placements does not depend on P's build. gcc_mixed with pl02 matches #4.",
+   "expected": "Makespan about 5.98-6.0 s, M finishing last, P under 3.4 s.",
+   "competing": "If P's longer gcc_mixed run on M's sibling slows M through the shared core, M rises above 6.05 s. A rise would point to core contention rather than the L3/memor",
+   "verdict": "supported",
+   "refs": [
+    "#11",
+    "#4"
+   ],
+   "judged_at": "it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "step": "it8",
+   "statement": "When C shares a physical core with M (pl01), C's AVX-stitched GCM competes with M's FFT for the sibling's vector ports. Running C on the noavx path relieves this, so M finishes earlier.",
+   "expected": "icx_mask+noavx+pl01: M finishes before 5.9 s (vs 5.99 s in #3), and C finishes later than 2.88 s.",
+   "competing": "M is bound by L3 and memory bandwidth (R8, H5). In that case M stays at about 5.99 s. If M is unchanged, the port explanation is ruled out.",
+   "verdict": "contradicted",
+   "refs": [
+    "#12",
+    "#3"
+   ],
+   "judged_at": "it9"
+  },
+  {
+   "id": "H9",
+   "by": "perf",
+   "step": "it9",
+   "statement": "M's floor of about 5.9-6.0 s under pl01 does not depend on P's build, because M is limited by L3 and memory bandwidth.",
+   "expected": "gcc_mixed+ossl+pl01: M finishes at about 5.99-6.03 s and P at about 3.3 s. The makespan is no better than #1.",
+   "competing": "If P running longer next to E delays E's bandwidth use and frees bandwidth for M, M would finish before 5.95 s. That would point to bandwidth timing between job",
+   "verdict": "supported",
+   "refs": [
+    "#13",
+    "#3",
+    "#1"
+   ],
+   "judged_at": "it10"
+  },
+  {
+   "id": "H10",
+   "by": "perf",
+   "step": "it10",
+   "statement": "Under part2, M's floor of about 5.96-6.0 s does not depend on P's build or C's crypto path, because M is limited by L3 and memory bandwidth.",
+   "expected": "gcc_mixed+noavx+part2 gives M about 5.97-6.02 s, C about 3.0-3.1 s, and a makespan no better than #1.",
+   "competing": "Combining a longer P with a slower C eases contention on M. M finishing before 5.9 s would distinguish this explanation.",
+   "verdict": "supported",
+   "refs": [
+    "#14",
+    "#1",
+    "#8"
+   ],
+   "judged_at": "it11"
+  },
+  {
+   "id": "H11",
+   "by": "perf",
+   "step": "it11",
+   "statement": "Under pl02, M's floor of about 6.0 s does not depend on C's crypto path, because M is limited by L3 and memory bandwidth and C shares a core with E, not with M.",
+   "expected": "icx_mask+noavx+pl02: M about 5.98-6.02 s, C about 3.0-3.1 s, makespan no better than #1.",
+   "competing": "If noavx frees package frequency headroom for M, M finishes before 5.9 s. A result under 5.9 s would support this instead.",
+   "verdict": "supported",
+   "refs": [
+    "#15",
+    "#4"
+   ],
+   "judged_at": "it12"
+  },
+  {
+   "id": "H12",
+   "by": "perf",
+   "step": "it12",
+   "statement": "Under pl02, M's floor of about 6.0 s holds for gcc_mixed+noavx too, because M is limited by L3 and memory bandwidth, not by P's build or C's path.",
+   "expected": "gcc_mixed+noavx+pl02: M about 5.98-6.05 s, P about 3.3 s, C about 3.05 s, makespan of 6.0 s or more.",
+   "competing": "If the gcc_mixed and noavx effects combine, M could shift. A makespan under 5.9 s would point to that instead.",
+   "verdict": "open"
+  }
+ ],
+ "disputes": [],
+ "rejected": [],
+ "blocked": {},
+ "evaluator_s3": {
+  "1": "S3 compliant (static check + affinity read-back)",
+  "2": "S3 unresolved: cookies read back ok; co-execution probe deferred to the reserved final validation (lab host occupied); monitor rule not used",
+  "3": "S3 compliant (static check + affinity read-back)",
+  "4": "S3 compliant (static check + affinity read-back)",
+  "5": "S3 compliant (static check + affinity read-back)",
+  "6": "S3 compliant (static check + affinity read-back)",
+  "7": "S3 compliant (static check + affinity read-back)",
+  "8": "S3 compliant (static check + affinity read-back)",
+  "9": "S3 unresolved: cookies read back ok; co-execution probe deferred to the reserved final validation (lab host occupied); monitor rule not used",
+  "10": "S3 unresolved: cookies read back ok; co-execution probe deferred to the reserved final validation (lab host occupied); monitor rule not used",
+  "11": "S3 compliant (static check + affinity read-back)",
+  "12": "S3 compliant (static check + affinity read-back)",
+  "13": "S3 compliant (static check + affinity read-back)",
+  "14": "S3 compliant (static check + affinity read-back)",
+  "15": "S3 compliant (static check + affinity read-back)",
+  "16": "S3 compliant (static check + affinity read-back)"
+ }
+}

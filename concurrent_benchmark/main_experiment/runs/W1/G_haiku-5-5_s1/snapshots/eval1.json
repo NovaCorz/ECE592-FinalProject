@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "Masking-vs-LFENCE makespan delta may depend on whether P shares its core with C (placement 9 vs 8).",
+   "status": "hypothesized",
+   "conditions": "p_cfg 0 vs 15; placements 8 and 9",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C siblings), makespan with p_cfg=15 (masking at all sites) rises more over p_cfg=0 than the same change does at placement 8 (P alone on its core).",
+   "expected": "makespan(p15,pl9) - makespan(p0,pl9) exceeds makespan(p15,pl8) - makespan(p0,pl8) by a margin above the 0.2-1% noise.",
+   "competing": "Cost is placement-independent (only per-site uop count matters). That predicts similar deltas at pl8 and pl9; the p0 baseline at pl9 must be measured to separat",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

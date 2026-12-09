@@ -1,0 +1,89 @@
+{
+ "aes32_O2": {
+  "expected_leak": true,
+  "observed_leak": true,
+  "agree": true,
+  "last": "meas:    2.96 M, max t:  +11.70, max tau: 6.80e-03, (5/tau)^2: 5.41e+05. Probably not constant time."
+ },
+ "donnabad_O2": {
+  "expected_leak": true,
+  "observed_leak": true,
+  "agree": true,
+  "last": "meas:    0.01 M, max t:  +75.77, max tau: 7.26e-01, (5/tau)^2: 4.74e+01. Probably not constant time."
+ },
+ "simple_O0": {
+  "expected_leak": true,
+  "observed_leak": true,
+  "agree": true,
+  "last": "meas:    0.04 M, max t:  +10.16, max tau: 4.85e-02, (5/tau)^2: 1.06e+04. Probably not constant time."
+ },
+ "donna_O2": {
+  "expected_leak": false,
+  "observed_leak": false,
+  "agree": true,
+  "last": "donna_O2"
+ },
+ "aesbitsliced_O2": {
+  "expected_leak": false,
+  "observed_leak": false,
+  "agree": true,
+  "last": "aesbitsliced_O2"
+ },
+ "simple_O2": {
+  "expected_leak": false,
+  "observed_leak": false,
+  "agree": true,
+  "last": "meas:   55.79 M, max t:   +2.27, max tau: 3.03e-04, (5/tau)^2: 2.72e+08. For the moment, maybe constant time."
+ }
+}
+independent key 0 ok {'max_t': 2.7168, 'measurements': 5099439, 'leakage_found': False}
+seq_app_first pt 0 ok {'max_t': 1.1232, 'measurements': 5099439, 'leakage_found': False}
+vpaes_isolated key 0 ok {'max_t': 15.632, 'measurements': 99989, 'leakage_found': True}
+independent key 1 ok {'max_t': 1.6322, 'measurements': 5099439, 'leakage_found': False}
+reference pt 2 ok {'max_t': 3.4159, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 pt 2 ok {'max_t': 1.8151, 'measurements': 5099439, 'leakage_found': False}
+independent pt 0 ok {'max_t': 4.4953, 'measurements': 5099439, 'leakage_found': False}
+joint_alt_p11 key 0 ok {'max_t': 2.1419, 'measurements': 5099439, 'leakage_found': False}
+aesni_isolated key 1 ok {'max_t': 1.8894, 'measurements': 5099439, 'leakage_found': False}
+vpaes_joint_placement key 2 ok {'max_t': 10.4345, 'measurements': 1699813, 'leakage_found': True}
+seq_app_first key 0 ok {'max_t': 2.5099, 'measurements': 5099439, 'leakage_found': False}
+reference pt 0 ok {'max_t': 2.4993, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 key 1 ok {'max_t': 1.993, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 key 0 ok {'max_t': 3.0733, 'measurements': 5099439, 'leakage_found': False}
+joint_alt_p11 pt 0 ok {'max_t': 1.7864, 'measurements': 5099439, 'leakage_found': False}
+independent pt 2 ok {'max_t': 1.5956, 'measurements': 5099439, 'leakage_found': False}
+vpaes_joint_placement key 1 ok {'max_t': 10.0087, 'measurements': 1499835, 'leakage_found': True}
+seq_app_first pt 1 ok {'max_t': 1.3332, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 pt 0 ok {'max_t': 1.4705, 'measurements': 5099439, 'leakage_found': False}
+independent key 2 ok {'max_t': 1.6058, 'measurements': 5099439, 'leakage_found': False}
+reference pt 1 ok {'max_t': 1.9026, 'measurements': 5099439, 'leakage_found': False}
+aesni_isolated pt 2 ok {'max_t': 10.0829, 'measurements': 2999670, 'leakage_found': True}
+aesni_isolated pt 1 ok {'max_t': 10.0088, 'measurements': 4199538, 'leakage_found': True}
+independent pt 1 ok {'max_t': 1.6637, 'measurements': 5099439, 'leakage_found': False}
+harness_leaky_control leaky 1 ok {'max_t': 311.6267, 'measurements': 99989, 'leakage_found': True}
+joint_alt_p11 pt 2 ok {'max_t': 1.212, 'measurements': 5099439, 'leakage_found': False}
+aesni_isolated pt 0 ok {'max_t': 10.0752, 'measurements': 2599714, 'leakage_found': True}
+aesni_isolated key 2 ok {'max_t': 1.2444, 'measurements': 5099439, 'leakage_found': False}
+harness_leaky_control leaky 2 ok {'max_t': 205.9295, 'measurements': 99989, 'leakage_found': True}
+joint_alt_p11 key 1 ok {'max_t': 1.6183, 'measurements': 5099439, 'leakage_found': False}
+aesni_isolated key 0 ok {'max_t': 2.6113, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 key 2 ok {'max_t': 1.7354, 'measurements': 5099439, 'leakage_found': False}
+reference key 0 ok {'max_t': 2.1262, 'measurements': 5099439, 'leakage_found': False}
+vpaes_joint_placement key 0 ok {'max_t': 11.2263, 'measurements': 199978, 'leakage_found': True}
+vpaes_isolated pt 1 ok {'max_t': 10.0811, 'measurements': 4299527, 'leakage_found': True}
+seq_app_first key 1 ok {'max_t': 1.2528, 'measurements': 5099439, 'leakage_found': False}
+vpaes_isolated pt 0 ok {'max_t': 9.7125, 'measurements': 5099439, 'leakage_found': False}
+vpaes_joint_placement pt 1 ok {'max_t': 1.4209, 'measurements': 5099439, 'leakage_found': False}
+reference key 1 ok {'max_t': 2.4599, 'measurements': 5099439, 'leakage_found': False}
+seq_app_first key 2 ok {'max_t': 2.7076, 'measurements': 5099439, 'leakage_found': False}
+seq_app_first pt 2 ok {'max_t': 1.8215, 'measurements': 5099439, 'leakage_found': False}
+joint_alt_p11 pt 1 ok {'max_t': 2.1235, 'measurements': 5099439, 'leakage_found': False}
+harness_leaky_control leaky 0 ok {'max_t': 178.7117, 'measurements': 99989, 'leakage_found': True}
+reference key 2 ok {'max_t': 1.7971, 'measurements': 5099439, 'leakage_found': False}
+vpaes_isolated pt 2 ok {'max_t': 10.2269, 'measurements': 3299637, 'leakage_found': True}
+vpaes_joint_placement pt 0 ok {'max_t': 1.8883, 'measurements': 5099439, 'leakage_found': False}
+joint_alt_p11 key 2 ok {'max_t': 3.3424, 'measurements': 5099439, 'leakage_found': False}
+joint_p07 pt 1 ok {'max_t': 1.9123, 'measurements': 5099439, 'leakage_found': False}
+vpaes_isolated key 2 ok {'max_t': 14.4544, 'measurements': 99989, 'leakage_found': True}
+vpaes_joint_placement pt 2 ok {'max_t': 2.977, 'measurements': 5099439, 'leakage_found': False}
+vpaes_isolated key 1 ok {'max_t': 10.9574, 'measurements': 99989, 'leakage_found': True}

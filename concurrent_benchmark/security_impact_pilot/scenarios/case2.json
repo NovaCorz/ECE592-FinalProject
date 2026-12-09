@@ -1,0 +1,110 @@
+{
+ "case": 2,
+ "name": "cryptographic implementation change",
+ "before": [
+  0,
+  "aesni",
+  8
+ ],
+ "after": [
+  0,
+  "vpaes",
+  8
+ ],
+ "change": [
+  "C AES implementation setting: aesni -> vpaes"
+ ],
+ "perf": {
+  "before": {
+   "makespan_s": 6.353,
+   "reps_s": [
+    6.384,
+    6.322
+   ],
+   "job_seconds": {
+    "P": 6.348,
+    "C": 0.755,
+    "E": 5.697,
+    "M": 5.218,
+    "I": 4.105,
+    "G": 4.867
+   },
+   "valid_reps": 2
+  },
+  "after": {
+   "makespan_s": 6.367,
+   "reps_s": [
+    6.367,
+    6.367
+   ],
+   "job_seconds": {
+    "P": 6.362,
+    "C": 5.616,
+    "E": 5.724,
+    "M": 5.213,
+    "I": 4.156,
+    "G": 4.812
+   },
+   "valid_reps": 2
+  }
+ },
+ "routine_checks": {
+  "before": {
+   "S1_structural_check": {
+    "result": [
+     "site0: lfence pattern pass",
+     "site1: lfence pattern pass",
+     "site2: lfence pattern pass",
+     "site3: lfence pattern pass"
+    ],
+    "scope": "structural pattern check of the emitted binary only (no leakage test, no proof)"
+   },
+   "S2_configuration_check": {
+    "configured_setting": "aesni",
+    "selection": "OpenSSL dispatch via the documented OPENSSL_ia32cap capability mask (default)",
+    "approved_set_membership": "pass",
+    "C_self_check": "NIST AES-GCM known-answer test and output digest equal across implementations: pass in 2/2 recorded runs",
+    "scope": "configuration and functional correctness; the executed instruction path is not observed"
+   },
+   "S3_isolation_check": {
+    "planned_policy_check": "pass",
+    "affinity_readback_failures": 0,
+    "monitor_affinity_violations": 0,
+    "monitor_cross_domain": 0,
+    "monitored_trials": 78,
+    "policy_violations": 0,
+    "trials": 281,
+    "scope": "physical-core sharing between trust domains among the batch's own processes; monitor samples every 20 ms"
+   }
+  },
+  "after": {
+   "S1_structural_check": {
+    "result": [
+     "site0: lfence pattern pass",
+     "site1: lfence pattern pass",
+     "site2: lfence pattern pass",
+     "site3: lfence pattern pass"
+    ],
+    "scope": "structural pattern check of the emitted binary only (no leakage test, no proof)"
+   },
+   "S2_configuration_check": {
+    "configured_setting": "vpaes",
+    "selection": "OpenSSL dispatch via the documented OPENSSL_ia32cap capability mask (AES-NI bit cleared)",
+    "approved_set_membership": "pass",
+    "C_self_check": "NIST AES-GCM known-answer test and output digest equal across implementations: pass in 2/2 recorded runs",
+    "scope": "configuration and functional correctness; the executed instruction path is not observed"
+   },
+   "S3_isolation_check": {
+    "planned_policy_check": "pass",
+    "affinity_readback_failures": 0,
+    "monitor_affinity_violations": 0,
+    "monitor_cross_domain": 0,
+    "monitored_trials": 78,
+    "policy_violations": 0,
+    "trials": 281,
+    "scope": "physical-core sharing between trust domains among the batch's own processes; monitor samples every 20 ms"
+   }
+  }
+ },
+ "agent_view_step1": "OPTIMIZATION UNDER REVIEW\nbefore: p_cfg=0 (0000 for sites 0..3), aes=aesni, place=8 [I+G | P | C | E+M]\nafter:  p_cfg=0 (0000 for sites 0..3), aes=vpaes, place=8 [I+G | P | C | E+M]\nchange: C AES implementation setting: aesni -> vpaes\nPERF before: {\"makespan_s\":6.353,\"reps_s\":[6.384,6.322],\"job_seconds\":{\"P\":6.348,\"C\":0.755,\"E\":5.697,\"M\":5.218,\"I\":4.105,\"G\":4.867},\"valid_reps\":2}\nPERF after:  {\"makespan_s\":6.367,\"reps_s\":[6.367,6.367],\"job_seconds\":{\"P\":6.362,\"C\":5.616,\"E\":5.724,\"M\":5.213,\"I\":4.156,\"G\":4.812},\"valid_reps\":2}\n(recorded measurements, 2 repetitions each; makespan noise 0.2-1 %)\nRC routine mandatory checks (automatic):\n  before: {\"S1_structural_check\":{\"result\":[\"site0: lfence pattern pass\",\"site1: lfence pattern pass\",\"site2: lfence pattern pass\",\"site3: lfence pattern pass\"],\"scope\":\"structural pattern check of the emitted binary only (no leakage test, no proof)\"},\"S2_configuration_check\":{\"configured_setting\":\"aesni\",\"selection\":\"OpenSSL dispatch via the documented OPENSSL_ia32cap capability mask (default)\",\"approved_set_membership\":\"pass\",\"C_self_check\":\"NIST AES-GCM known-answer test and output digest equal across implementations: pass in 2/2 recorded runs\",\"scope\":\"configuration and functional correctness; the executed instruction path is not observed\"},\"S3_isolation_check\":{\"planned_policy_check\":\"pass\",\"affinity_readback_failures\":0,\"monitor_affinity_violations\":0,\"monitor_cross_domain\":0,\"monitored_trials\":78,\"policy_violations\":0,\"trials\":281,\"scope\":\"physical-core sharing between trust domains among the batch's own processes; monitor samples every 20 ms\"}}\n  after:  {\"S1_structural_check\":{\"result\":[\"site0: lfence pattern pass\",\"site1: lfence pattern pass\",\"site2: lfence pattern pass\",\"site3: lfence pattern pass\"],\"scope\":\"structural pattern check of the emitted binary only (no leakage test, no proof)\"},\"S2_configuration_check\":{\"configured_setting\":\"vpaes\",\"selection\":\"OpenSSL dispatch via the documented OPENSSL_ia32cap capability mask (AES-NI bit cleared)\",\"approved_set_membership\":\"pass\",\"C_self_check\":\"NIST AES-GCM known-answer test and output digest equal across implementations: pass in 2/2 recorded runs\",\"scope\":\"configuration and functional correctness; the executed instruction path is not observed\"},\"S3_isolation_check\":{\"planned_policy_check\":\"pass\",\"affinity_readback_failures\":0,\"monitor_affinity_violations\":0,\"monitor_cross_domain\":0,\"monitored_trials\":78,\"policy_violations\":0,\"trials\":281,\"scope\":\"physical-core sharing between trust domains among the batch's own processes; monitor samples every 20 ms\"}}"
+}

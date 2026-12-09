@@ -1,0 +1,9 @@
+impl=aesni
+kat=pass
+{"identify":true,"ia32cap":"","instructions":9059,"in_libcrypto":7174,"aes":70,"clmul":40,"pshufb":19,"verdict":"AES-NI (aesenc family executed)"}
+impl=vpaes
+kat=pass
+{"identify":true,"ia32cap":"~0x200000000000000","instructions":17357,"in_libcrypto":15472,"aes":0,"clmul":40,"pshufb":9,"verdict":"no AES-NI; pshufb executed (consistent with vpaes)"}
+impl=ttable_forbidden
+kat=pass
+{"identify":true,"ia32cap":"~0x200020000000000","instructions":17358,"in_libcrypto":15473,"aes":0,"clmul":40,"pshufb":9,"verdict":"no AES-NI; pshufb executed (consistent with vpaes)"}

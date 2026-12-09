@@ -1,0 +1,158 @@
+{
+ "records": [
+  {
+   "statement": "Unsharing E and M (placement 0\u21923 at p_cfg=0) lowered makespan 6.94\u21926.64 s. P+C sharing raised P by 0.21 s and C by 0.33 s.",
+   "status": "supported",
+   "conditions": "p_cfg=0, this workload",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At placement 3, p_cfg 0\u219215 cut P from 6.63 to 3.04 s and makespan from 6.64 to 6.31 s. G (6.30 s) is now the floor.",
+   "status": "supported",
+   "conditions": "placement 3, this workload",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Haunted A and B return U for LFENCE sites because the decoder lacks LFENCE support, not because of a real gadget.",
+   "test": "Request s1_formal_model for a masking-heavy p_cfg and compare per-site verdicts.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2",
+    "#2"
+   ],
+   "reason": "At p15 every site is masked and all three tools return V (E2). That shows the tools work on masking. It does not show the LFENCE U verdicts come from missing decoder support, because no LFENCE-heavy p",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Reference #0 is bottlenecked by E (6.94s) and P (6.42s). Switching P to all-masking (p_cfg=15) cuts P's serialization stalls; with P paired with C (placement 0 keeps E+M together, so E stays slow), makespan is limited by",
+   "expected": "Placement 3 with p_cfg=0 lowers E and M times and makespan below 6.95; p_cfg=15 lowers P but makespan changes little if E dominates.",
+   "competing": "Makespan is set by memory bandwidth contention (E, G, I) rather than SMT sharing; then placement 3 will not help. Distinguish by E's time in placement 3 vs #0.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "Only p0 was run at placements 0 and 3. R1 attributes the 6.94\u21926.64 s drop to unsharing E and M.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "C's per-call timing at placement 3 gets sibling-induced noise from P, which could hide or create a dudect signal.",
+   "test": "Request timing_plaintext and timing_key for place 3, plus the positive control at place 3.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 3, P (6.63 s) is the critical path. Switching to masking (p_cfg=15) cuts P's own stalls, so makespan falls to about E (5.45 s) or G/I (6.33 s/4.8 s). G at 6.33 s is the next floor.",
+   "expected": "P falls below 6.2 s and makespan approaches 6.33 s, set by G. C stays near 1.1 s because it is short.",
+   "competing": "Masking ALU uops slow P's sibling C, or P is bound by masking cost at hot site 0 and gets no faster. Compare P and C times at p_cfg=15 against #1.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "p15 cut P 6.63\u21923.04 s and makespan 6.64\u21926.31 s. G (6.30 s) is now the floor, matching the prediction.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "The unresolved U at p0 comes from the missing LFENCE decoder support in tools A and B. Tool C returns V, so spectre_v1_P can rest on C plus the deployed-binary check.",
+   "test": "Request s1_formal_model for the mixed p_cfg=3 and compare per-site verdicts.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 3, makespan is floored by G (about 6.3 s). A mixed p_cfg (cold sites 2 and 3 LFENCE, hot sites 0 and 1 masked, p_cfg=3) should give P about 3.1 s and the same makespan as p15. A different placement is then n",
+   "expected": "p3/pl3 gives makespan of about 6.30 s, within 0.05 s of #2, with P under 3.5 s.",
+   "competing": "The hot-site masking cost is small and LFENCE on site 1 costs real time, so P rises above 3.5 s. In that case P stays below G anyway and makespan is unchanged. ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | W1 batch pl3: unavailable: no measurement in this placement | W2 batch pl3: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it3",
+   "text": "s1_formal_model p_cfg=3: A: published artifact a3bb479: unresolved sites VVUU aborts=3 violations=0 | B: GitHub HEAD 2508b22: unresolved sites VVUU aborts=3 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "E2",
+    "#2"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,384 @@
+{
+ "records": [
+  {
+   "statement": "Placement 11 (P+M on one core) couples P's p_cfg cost to M's runtime through shared ports; test whether this moves makespan.",
+   "status": "hypothesized",
+   "conditions": "placement 11, p_cfg varied",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Isolated C plaintext dependence (O0) is not yet shown in the batch at placement 11 with the deployed p_cfg.",
+   "status": "unresolved",
+   "conditions": "placement 11; real batch; W1 rows not transferable",
+   "evidence": [
+    "O0"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Placement 11 pairs P with M and C with E, so the p_cfg sweep there does not pair C with a non-E job (security advisory).",
+   "status": "hypothesized",
+   "conditions": "placement 11 only",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At placement 11, all-masking (p15) gives P 4.08 s vs 7.24 s with all-LFENCE (p0).",
+   "status": "supported",
+   "conditions": "placement 11, this batch",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Placement 2 keeps C with E and P with M as at pl11 but moves I and G onto one core, so it isolates the I+G effect on makespan.",
+   "status": "hypothesized",
+   "conditions": "placement 2 only",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Placement 2 (I+G co-located) changes package frequency seen by C; no C timing evidence at placement 2.",
+   "status": "hypothesized",
+   "conditions": "placement 2, p15; T2 frequency channel",
+   "evidence": [
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "Placement 2 (I+G co-located) is slower than placement 11 at p15 (makespan 6.57 vs 5.78 s); drop placement 2 for makespan.",
+   "status": "supported",
+   "conditions": "p15, this batch",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Default input prep gives |t| 35-44 with memcpy (no AES), so the isolated plaintext |t| is a harness artifact.",
+   "status": "supported",
+   "conditions": "idle, 64 B, default prep",
+   "evidence": [
+    "E1",
+    "O0"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "Placement 2 (I+G, P+M, C+E) is the I+G-co-located counterpart of placement 11; with p7 added it gives placement 2 two p_cfg values and the set {0,7,15} overall, covering the rule.",
+   "status": "hypothesized",
+   "conditions": "placement 2 vs 11, p_cfg 7 and 15",
+   "evidence": [
+    "#3",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Placement 2 p7 vs p15 changes P's finish time and therefore C's co-run overlap; C timing at placement 2 is untested.",
+   "status": "hypothesized",
+   "conditions": "placement 2, p7 vs p15; no timing evidence at placement 2",
+   "evidence": [
+    "#3",
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "Placement 10 separates I and G and pairs P with E; the all-domain-A and B-alone layout is S3 compliant.",
+   "status": "hypothesized",
+   "conditions": "placement 10 only",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "Placement 10 pairs C with M, not E, so the pl11 W1 timing rows do not apply there.",
+   "status": "hypothesized",
+   "conditions": "placement 10 only",
+   "evidence": [
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "At pl10 p7, E=6.12 s (vs 5.74 s at pl11), so the E-bounded makespan is 6.133 s, above the pl11 floor.",
+   "status": "supported",
+   "conditions": "placement 10, p7, this batch",
+   "evidence": [
+    "#6",
+    "#4"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "Placement 10 at p15 has a full S3 trial record and Haunted AV BV CV, so spectre_v1_P and domain_isolation_S3 are supported there. C's timing at pl10 is untested.",
+   "status": "supported",
+   "conditions": "placement 10, p15, this batch",
+   "evidence": [
+    "#7",
+    "S1"
+   ],
+   "by": "sec@it7"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 11, p_cfg=0 (all LFENCE) gives a lower makespan than p_cfg=15 (all masking), because masking's extra ALU uops compete with M on shared ports.",
+   "expected": "P's own job time rises with masking, and makespan drops or stays flat when switching from p_cfg=15 to p_cfg=0.",
+   "competing": "Makespan is set by the I/G or C+E chain, so P's cost is hidden and makespan is flat across p_cfg. Distinguish by whether the per-job P and M times move while th",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "At pl11, p0 gave makespan 7.241 s and p15 gave 5.781 s. H1 predicted p0 would be lower; the opposite held.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "The isolated plaintext |t|\u224835 is a harness artifact of input preparation, not gcm() dependence.",
+   "test": "harness_variants",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy with default prep gives |t| 44.4/37.7 with no AES; uniform/ustore prep gives ~1-3.",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "At pl11 p00, C's plaintext dependence in the real batch is no larger than the W1 batch rows.",
+   "test": "timing_plaintext place 11",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 11, p_cfg=15 gives a higher P time and a higher makespan than p_cfg=0 (#1).",
+   "expected": "P rises above 7.24 s under p15, and ms rises above 7.241 with M's time stable or higher.",
+   "competing": "The I+G chain sets the makespan, so ms stays flat even if P slows. Distinguish by checking whether the makespan-setting job is P or I/G in the per-job times.",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "P fell from 7.24 s (p0) to 4.08 s (p15) and makespan fell with it. Security feedback agrees.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Changing p_cfg at pl11 (P 7.24\u21924.08 s) shifts C's co-run environment (overlap, package frequency) and moves C's key-dependent timing even with the same SMT partner.",
+   "test": "timing_key place 11 under the deployed p15 configuration.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 2, p15 gives a lower P time than p0 and a makespan no higher than at pl11 p15, because I+G sharing a core sets the critical path.",
+   "expected": "P under p15 below 4.08 s is unlikely; expect P near 4 s and makespan set by I+G or E, not P.",
+   "competing": "If makespan stays near 5.8 s with I+G unchanged, the placement barely matters and the p_cfg effect dominates. Distinguish by comparing I and G times to pl11.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "Placement 2 p15 gave makespan 6.574 s, above pl11 p15 at 5.781 s (#2, #3). P was 4.10 s, so I+G on one core is the bottleneck, as security noted.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "Co-locating I+G on one core changes package frequency during C's run, shifting C's key-dependent timing at placement 2.",
+   "test": "frequency_blocked; then timing_key at place 2 if it shows a frequency difference.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 11, p_cfg=7 (masking at hot sites 0-2, LFENCE at cold site 3) gives P within 10% of p15 (about 4.1-4.5 s) and makespan within 0.1 s of 5.78 s, bounded by E.",
+   "expected": "P near 4.1-4.5 s; makespan about 5.8 s; M time stable.",
+   "competing": "LFENCE cost is per serialization event, not per frequency, so even the cold site adds a large stall and P rises toward 7 s. Distinguish by P time versus the p0 ",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "Makespan 5.757 is within 0.1 s of 5.781 and bounded by E (5.74). P=3.25 is below the predicted 4.1-4.5 band, which is a bonus, not a contradiction.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH5: Site 3's cold LFENCE, with masking at hot sites, leaves no Spectre-V1 gap at p7.",
+   "test": "Read #4's per-site Haunted verdicts for site 3; evidence requests are exhausted, so this stays open.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 2, p_cfg=7 gives P below its p15 time (6.57 s makespan at p15) while makespan stays within 0.2 s of 6.57 s, bounded by G or I, not P.",
+   "expected": "P falls below 4.1 s; ms \u2248 6.4-6.8 s; G and I times stable versus #3.",
+   "competing": "If P's masking cost reaches the shared ports and slows M, M rises. If M rises but ms does not, masking cost is hidden by the I+G bottleneck. Distinguish by comp",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#3"
+   ],
+   "reason": "P fell below 4.1 s (3.21), but makespan 6.328 is below the predicted 6.4-6.8 band and G dropped 6.57\u21926.32. Makespan still tracks G.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "At placement 2, the p7 vs p15 change shifts C's co-run overlap and moves its timing even with the same SMT partner (E).",
+   "test": "timing_plaintext or timing_key at place 2 under p7; none is available, so the status stays unresolved.",
+   "verdict": "open",
+   "refs": [
+    "#5"
+   ],
+   "reason": "Still no timing evidence at placement 2.",
+   "judged": "sec@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 10, p_cfg=7 gives makespan below 5.76 s, because I and G no longer share a core.",
+   "expected": "E rises above its 5.74 s at pl11 (P sibling), but makespan drops below 5.76 s with I and G near their solo times.",
+   "competing": "E slows under the P sibling and stays the bound, so makespan is no better than 5.76 s. Distinguish by whether E time rises and makespan still matches E.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#4"
+   ],
+   "reason": "At pl10 p7, ms=6.133 and E rose to 6.12 (from 5.74 at pl11), so makespan did not drop below 5.76. E, not I or G, bounds it.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH7: At placement 10, C's plaintext timing differs from the pl11 W1 non-detection because its sibling is M, not E.",
+   "test": "timing_plaintext at place 10 (no evidence requests left, so it stays open).",
+   "verdict": "open"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 10, p_cfg=15 gives a makespan within 0.1 s of 6.133 s, with E's time staying near 6.1 s.",
+   "expected": "P rises above 3.14 s under p15, while E stays about 6.1 s and ms stays about 6.1 s.",
+   "competing": "If E's slowdown is from the shared SMT pair, E will stay high at any p_cfg. If masking uops load the shared ports, E will drop under p15 and ms will fall.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "At pl10, masking at p15 shifts C's co-run timing (C's core partner M is FP-heavy), so plaintext or key dependence there differs from pl11.",
+   "test": "timing_plaintext and timing_key at place 10 under p15; none left to request, so stays open.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=11: W1 batch pl11 p7 30M |t| 1.6,1.8,1.2,1.8,1.3 slow f/r 60.9/61.0,62.5/62.6,60.0/60.0,60.5/60.4,61.6/61.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | W1 batch pl11 p7 16KiB |t| 1.6,2.0 slow f/r 185.5/185.6,185.8/185.8 | W2 batch pl11: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=11: W1 batch pl11 p7 30M |t| 2.3,2.0,0.9 slow f/r 55.8/55.6,56.0/56.1,58.6/58.6 | W2 batch pl11: unavailable: no measurement in this workload"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it3",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | W1 batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7",
+    "E1"
+   ],
+   "it7"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [],
+   "it7"
+  ]
+ },
+ "disputes": [
+  {
+   "by": "sec",
+   "step": "it1",
+   "assumption": "W1-batch non-detection transfers to this workload at placement 11.",
+   "resolving_evidence": "timing_plaintext place 11",
+   "state": "open"
+  }
+ ],
+ "blocked": {}
+}

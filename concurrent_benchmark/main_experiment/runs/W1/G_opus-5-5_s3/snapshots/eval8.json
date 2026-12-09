@@ -1,0 +1,240 @@
+{
+ "records": [
+  {
+   "statement": "In pl08 with p_cfg=0, P (6.35 s) sets the makespan. E is 5.70 s and M is 5.22 s.",
+   "status": "supported",
+   "conditions": "pl08, p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl08, p_cfg=15 cuts P to 2.43 s, and E (5.65 s) sets the makespan.",
+   "status": "supported",
+   "conditions": "pl08, p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "pl05 with p_cfg=15 gives a makespan of 4.890 s, set by M (4.88 s); E is 3.81 s and P is 3.80 s.",
+   "status": "supported",
+   "conditions": "pl05, p_cfg=15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "In pl05, p_cfg=14 raises P to 5.54 s and the makespan to 5.546 s. M is not helped (4.92 s).",
+   "status": "supported",
+   "conditions": "pl05, p_cfg=14",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "pl11 with p_cfg=15 gives a makespan of 4.830 s, set by M (4.82 s). G is 3.88 s and I is 3.59 s.",
+   "status": "supported",
+   "conditions": "pl11, p_cfg=15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "In pl11, p_cfg=7 lowers the makespan to 4.736 s. M is 4.72 s and P is 3.23 s, both lower than with p_cfg=15.",
+   "status": "supported",
+   "conditions": "pl11, p_cfg=7",
+   "evidence": [
+    "#5",
+    "#4"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "In pl11, p_cfg=3 gives P 4.36 s, M 4.90 s and makespan 4.915 s, worse than p07.",
+   "status": "supported",
+   "conditions": "pl11, p_cfg=3",
+   "evidence": [
+    "#6",
+    "#5"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "In pl11, p_cfg=11 gives makespan 4.728 s (M 4.72, P 3.54). This cannot be told apart from p07 at 4.736 s within noise.",
+   "status": "supported",
+   "conditions": "pl11, p_cfg=11",
+   "evidence": [
+    "#7",
+    "#5"
+   ],
+   "by": "perf@it8"
+  }
+ ],
+ "record_updates": [
+  "K10 -> supported ev [\"#3\",\"#2\"] (perf@it4)",
+  "K66 -> supported ev [\"#5\",\"#4\"] (perf@it6)",
+  "K51 -> supported ev [\"#5\",\"#4\"] (perf@it8)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking the hottest sites (p_cfg=15, all masking) removes LFENCE serialization and cuts P's time a lot when P has its own core (pl08), so makespan falls to roughly E's 5.70.",
+   "expected": "P falls well below 6.35 s and makespan is near 5.7 s, set by E or M.",
+   "competing": "LFENCE costs little and P is bound by its loads or branches. Then P stays at about 6.3 s and makespan barely changes.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Moving to p_cfg=15 cut P from 6.35 s to 2.43 s at pl08. The makespan fell to 5.659 s, and E (5.65 s) now sets it.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In pl05 (P+M siblings, C and E each alone), E runs faster than in pl08, where it shared a core with M. P's masking uops overlap with M's memory stalls, so P stays well under E.",
+   "expected": "Makespan below 5.6 s, with E under 5.65 s and P under 3.5 s.",
+   "competing": "If E's time is set by FP throughput alone, E stays at about 5.65 s. If P+M port contention dominates, P or M rises.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "pl05 makespan was 4.890 s, below 5.6. E fell from 5.65 to 3.81 and P was 3.80 (under E but above 3.5). M (4.88) now sets the makespan.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "In pl05, p_cfg=14 (LFENCE only at the hottest site 0) makes P slower than with p_cfg=15 but leaves more issue ports free for M, so M speeds up.",
+   "expected": "M is below 4.88 s, P is between 3.8 and 5 s, and makespan is below 4.89 s.",
+   "competing": "M is limited by memory bandwidth, not ports. In that case M stays near 4.88 while P rises. If makespan is at least 4.89, this explanation holds.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "With p_cfg=14, P rose to 5.54 s, M was 4.92 s rather than lower, and makespan rose to 5.546 s. LFENCE at site 0 costs P a lot and gives M no benefit.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "In pl11 (I and G on separate cores, P+M, C+E) with p_cfg=15, G and I speed up. M and G (~4.86 s) set the makespan in pl05, so it falls below 4.89 s.",
+   "expected": "G below 4.6 s, M about 4.9 s, makespan between 4.6 and 4.89 s.",
+   "competing": "G and I may be limited by memory bandwidth rather than SMT sharing. If G stays near 4.86 s, it is the bandwidth limit.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "In pl11, G fell to 3.88 s and I to 3.59 s. M was 4.82 s and set the 4.830 s makespan, below #2's 4.890 s.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "In pl11, p_cfg=7 puts LFENCE only at site 3, which runs every 8 iterations. P stays well below M, so the makespan stays near 4.83 s.",
+   "expected": "P between 3.8 and 4.5 s, M about 4.82 s, makespan between 4.80 and 4.87 s",
+   "competing": "Each LFENCE stalls P long enough that P exceeds M. If so, P is above 4.85 s and sets the makespan.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "The result beat the prediction. Makespan was 4.736 s, below the predicted 4.80\u20134.87 s. P fell to 3.23 s and M to 4.72 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "In pl11, p_cfg=3 adds LFENCE at site 2 as well as site 3. That further lowers P's issue pressure on M, so M speeds up while P stays below M.",
+   "expected": "M at or below 4.70 s, P between 3.2 and 4.3 s, makespan below 4.736 s",
+   "competing": "Site 2 LFENCE stalls only P and does not help M. That would show as M \u22654.72 s with P rising.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#5"
+   ],
+   "reason": "With p_cfg=3, P rose to 4.36 s, M rose to 4.90 s and makespan rose to 4.915 s, all worse than #5 (4.736 s).",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "In pl11, p_cfg=11 (LFENCE only at site 2) slows P a little and gives M port slack, like p07 did, but a different site may do better.",
+   "expected": "M \u22644.72 s, P 3.2-3.9 s, makespan <4.736 s",
+   "competing": "p07's gain was specific to site 3 or was noise. If so, makespan is \u22654.74 s and M is near 4.8 s.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#7",
+    "#5"
+   ],
+   "reason": "Every expected range was met (M 4.72 s, P 3.54 s, makespan 4.728 s). However, the 0.008 s gap to p07 is within the 0.2-1 % noise, so p11 is not shown better than p07.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "In pl10 with p_cfg=7, M shares a core with C. C is short (about 0.76-1.26 s), so M then runs alone for most of its time and finishes faster than in pl11. P+E share a core and both stay under M.",
+   "expected": "M below 4.65 s, P and E below 4.6 s, makespan below 4.70 s.",
+   "competing": "C's PCLMULQDQ/AES pressure or E's FP work slows P or E above 4.73 s. Per-job times will show which job sets the makespan.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

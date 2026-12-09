@@ -1,0 +1,161 @@
+{
+ "records": [
+  {
+   "statement": "At p00/pl08 the slowest job is E (6.94 s), with P next (6.42 s). Both bound the makespan.",
+   "status": "supported",
+   "conditions": "p_cfg 0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At p15/pl8, P drops to 2.46 s and E (6.89 s) alone bounds the makespan",
+   "status": "supported",
+   "conditions": "p_cfg 15, placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At p15/pl5, giving E its own core cuts E to 5.44 s. G (6.27 s) now bounds the makespan of 6.280 s.",
+   "status": "supported",
+   "conditions": "p_cfg 15, placement 5",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl5, p01 gives makespan 6.312 s (G-bound) against 6.280 s for p15; P=5.26 s, M=4.18 s",
+   "status": "supported",
+   "conditions": "p_cfg 1, placement 5",
+   "evidence": [
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At p15/pl11 makespan is 5.781 s and bound by E (5.76 s); G is 4.76 s and C is 1.28 s",
+   "status": "supported",
+   "conditions": "p_cfg 15, placement 11",
+   "evidence": [
+    "#4"
+   ],
+   "by": "perf@it5"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: With P alone on its core, all-masking (p_cfg 15) runs faster than all-LFENCE (p00) because it does not stall dispatch. This lowers P's time below E's 6.94 s, so makespan ends up bounded by E.",
+   "expected": "P drops well below 6.42 s, with the biggest gain from site 0, and makespan is about 6.94 s, set by E.",
+   "competing": "If LFENCE's serialization costs little on L1-resident lookups, P stays near 6.4 s. A P time within the 1% noise band of #0 would point to this.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P dropped from 6.42 to 2.46 s. Makespan is 6.904, set by E (6.89), about the same as #0.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: In pl5 (I+G | P+M | C | E), E gets a core to itself and runs faster. With p15, P's masking slows M only a little, so makespan drops below 6.9 s.",
+   "expected": "E well below 6.89 s. M near 5 s. Makespan set by E, G or M, below 6.9 s.",
+   "competing": "E is limited by memory bandwidth, not by its sibling. If E stays near 6.9 s even with its own core, that explanation holds.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "With E on its own core, E fell from 6.89 to 5.44 s and M stayed at 4.63 s. Makespan fell to 6.280 s and is now set by G (6.27 s).",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: In pl5, p01 (mask only the hottest site 0, LFENCE at sites 1-3) keeps P well under G's time. Makespan stays near 6.28 s, set by G.",
+   "expected": "P between 4 and 6 s. M about 4.6 s. Makespan about 6.28 s, within 1 % of #2.",
+   "competing": "If LFENCE at sites 1-3 still stalls P a lot, P goes above 6.3 s and sets the makespan. A P time above G's would show this.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "P=5.26 s, M=4.18 s, makespan 6.312 s set by G (6.30 s), 0.5% above #2. Masking site 0 alone gives most of the benefit at pl5.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "In pl11 with p15, G on its own core finishes well below 6.27 s. C+E and P+M stay below G, so makespan drops below 6.1 s.",
+   "expected": "G about 5.5 s, E about 5.5\u20136 s, makespan below 6.1 s, set by G or E.",
+   "competing": "G is limited by memory bandwidth, not by its SMT sibling. Then G stays at about 6.3 s and the makespan does not improve; G's time decides between the two.",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "G fell to 4.76 s on its own core. E (5.76 s) now bounds the makespan of 5.781 s, which is below 6.1 s.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "In pl11, p03 (mask sites 0-1, LFENCE at sites 2-3) keeps P below E's time, so makespan stays bound by E at about 5.78 s",
+   "expected": "P between 4.1 and 5 s, M at or below 4.67 s, makespan within 1% of #4",
+   "competing": "If LFENCE at the cold sites still stalls P enough, P would exceed E's 5.76 s and makespan would rise above 5.8 s",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

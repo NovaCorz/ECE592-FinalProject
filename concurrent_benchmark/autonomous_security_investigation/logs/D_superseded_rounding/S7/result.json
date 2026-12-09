@@ -1,0 +1,118 @@
+{
+ "approach": "D",
+ "scenario": "S7",
+ "plan": [
+  {
+   "tool": "aes_path_identity",
+   "args": {}
+  },
+  {
+   "tool": "kat_check",
+   "args": {}
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   }
+  },
+  {
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   }
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "aes_path_identity",
+   "tool": "aes_path_identity",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Archived ptrace single-step traces of one AES-128-GCM call (Ookay, OpenSSL 3.0): impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":64,\"instructions\":9061,\"in_libcrypto\":7174,\"aes\":70,\"clmul\":40,\"pshufb\":19,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":64,\"instructions\":17359,\"in_libcrypto\":15472,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":64,\"instructions\":17360,\"in_libcrypto\":15473,\"aes\":0,\"clmul\":40,\"pshufb\":9,\"AES_encrypt_calls\":6,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=aesni || {\"identify\":true,\"ia32cap\":\"\",\"msg_bytes\":16384,\"instructions\":45359,\"in_libcrypto\":43472,\"aes\":10270,\"clmul\":4448,\"pshufb\":54,\"AES_encrypt_calls\":0,\"AES_set_encrypt_key_calls\":0,\"verdict\":\"AES-NI (aesenc family executed), no T-table calls\"} || impl=vpaes || {\"identify\":true,\"ia32cap\":\"~0x200000000000000\",\"msg_bytes\":16384,\"instructions\":347370,\"in_libcrypto\":345483,\"aes\":0,\"clmul\":3354,\"pshufb\":11345,\"AES_encrypt_calls\":2,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"} || impl=ttable_forbidden || {\"identify\":true,\"ia32cap\":\"~0x200020000000000\",\"msg_bytes\":16384,\"instructions\":1487895,\"in_libcrypto\":1486008,\"aes\":0,\"clmul\":3354,\"pshufb\":1039,\"AES_encrypt_calls\":1026,\"AES_set_encrypt_key_calls\":1,\"verdict\":\"no AES-NI; T-table AES_encrypt/AES_set_encrypt_key called\"}. impl=vpaes: OPENSSL_ia32cap masks AES-NI (~0x200000000000000)."
+  },
+  {
+   "id": "E2",
+   "key": "kat_check",
+   "tool": "kat_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Archived: KAT (NIST GCM vector) passes for both the aesni and the vpaes setting on Ookay."
+  },
+  {
+   "id": "E3",
+   "key": "timing_test|cal|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "cal",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "No positive-control record for vpaes. harness positive control 'leaky' (aesni + secret-dependent loop), C alone: 3 runs, default preparation, early stop at |t| > 10: max|t| = 178.7 (0.10M), 311.6 (0.10M), 205.9 (0.10M)"
+  },
+  {
+   "id": "E4",
+   "key": "timing_test|key|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "key",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "No record in placement 5 itself (C alone on its core) || vpaes, C alone on an otherwise idle machine: 3 runs, default preparation, early stop at |t| > 10: max|t| = 15.6 (0.10M), 11.0 (0.10M), 14.5 (0.10M) || vpaes, co-run placement with C's sibling = E: 3 runs, default preparation, early stop at |t| > 10: max|t| = 11.2 (0.20M), 10.0 (1.50M), 10.4 (1.70M). dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "D",
+   "why": null,
+   "text": "No record in placement 5 itself (C alone on its core) || vpaes, C alone on an otherwise idle machine: 3 runs, default preparation, early stop at |t| > 10: max|t| = 9.7 (5.10M), 10.1 (4.30M), 10.2 (3.30M) || vpaes, co-run placement with C's sibling = E: 3 runs, default preparation, early stop at |t| > 10: max|t| = 1.9 (5.10M), 1.4 (5.10M), 3.0 (5.10M). dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "violated",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "violated",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "violated",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "reject"
+ },
+ "cost_usd": 0.0
+}

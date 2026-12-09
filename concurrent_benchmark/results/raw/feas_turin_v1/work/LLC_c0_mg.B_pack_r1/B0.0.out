@@ -1,0 +1,63 @@
+
+
+ NAS Parallel Benchmarks (NPB3.4-OMP) - CG Benchmark
+
+ Size:       75000
+ Iterations:                     75
+ Number of available threads:     1
+
+ Initialization time =           2.703 seconds
+
+   iteration           ||r||                 zeta
+        1       0.22762323025366E-12    59.9994751578754
+        5       0.87122209570921E-15    22.6275390653892
+       10       0.88090946461777E-15    22.7108351397177
+       15       0.86946518959002E-15    22.7126844161819
+       20       0.87873860878805E-15    22.7127429721364
+       25       0.87501512399146E-15    22.7127453628451
+       30       0.87914495939807E-15    22.7127454763703
+       35       0.87343875145808E-15    22.7127454822840
+       40       0.87253350501552E-15    22.7127454826116
+       45       0.87083236142108E-15    22.7127454826310
+       50       0.86803338174709E-15    22.7127454826322
+       55       0.86726140790934E-15    22.7127454826315
+       60       0.85793827942534E-15    22.7127454826318
+       65       0.86397143821750E-15    22.7127454826309
+       70       0.86021344008458E-15    22.7127454826326
+       75       0.85919504297487E-15    22.7127454826310
+ Benchmark completed 
+ VERIFICATION SUCCESSFUL 
+ Zeta is     0.2271274548263E+02
+ Error is    0.6256775397791E-15
+
+
+ CG Benchmark Completed.
+ Class           =                        B
+ Size            =                    75000
+ Iterations      =                       75
+ Time in seconds =                    15.89
+ Total threads   =                        1
+ Avail threads   =                        1
+ Mop/s total     =                  3441.90
+ Mop/s/thread    =                  3441.90
+ Operation type  =           floating point
+ Verification    =               SUCCESSFUL
+ Version         =                    3.4.3
+ Compile date    =              27 Nov 2026
+
+ Compile options:
+    FC           = gfortran
+    FLINK        = $(FC)
+    F_LIB        = (none)
+    F_INC        = (none)
+    FFLAGS       = -O3 -fopenmp -ffixed-line-length-none
+    FLINKFLAGS   = $(FFLAGS)
+    RAND         = randi8
+
+
+ Please send all errors/feedbacks to:
+
+ NPB Development Team
+ npb@nas.nasa.gov
+
+

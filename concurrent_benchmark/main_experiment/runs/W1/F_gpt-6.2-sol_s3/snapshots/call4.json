@@ -1,0 +1,217 @@
+{
+ "records": [
+  {
+   "statement": "P limits reference makespan. E finishes about 0.65 s earlier.",
+   "status": "supported",
+   "conditions": "p_cfg 0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Site-0 masking shifts the bottleneck from P to E.",
+   "status": "supported",
+   "conditions": "Placement 8, p_cfg 0 versus 1",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Pairing P with E freed M and moved the bottleneck to nearly tied P and E.",
+   "status": "supported",
+   "conditions": "p_cfg 1, placement 8 versus 4",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "Site-1 masking coincided with faster P and E.",
+   "status": "supported",
+   "conditions": "Placement 4, p_cfg 1 versus 3",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Default input preparation contributes to the idle plaintext timing signal.",
+   "test": "Check whether memcpy reproduces the signal and alternative preparation reduces it.",
+   "verdict": "supported",
+   "refs": [
+    "O0",
+    "E1"
+   ],
+   "reason": "Idle 64 B memcpy reproduced the class signal. Uniform preparation reduced the idle GCM signal.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking site 0 cuts P\u2019s runtime, but the makespan gain depends on sibling contention and when E finishes.",
+   "expected": "At placement 8, p_cfg 1 lowers P\u2019s time from 6.35 s and shifts the bottleneck to E if P falls below 5.70 s.",
+   "competing": "The speedup may be independent of placement. Compare paired P and E times for p_cfg 0 and 1 at both placements. Similar P gains with different makespan gains in",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 to 4.47 s and E became last. Sibling dependence awaits another placement.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "The deployed site-0 load depends on the masked index.",
+   "test": "Inspect the dependency and remaining fences in deployed disassembly.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#2",
+    "E2"
+   ],
+   "reason": "Build checks passed. Deployed disassembly was unavailable.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Site-0 masking gives P enough headroom that pairing it with E improves makespan by freeing M.",
+   "expected": "At placement 4, M improves versus #1 and every job finishes below 5.706 s beyond replay noise.",
+   "competing": "P+E contention consumes the gain. P or E finishes near or above #1 makespan despite faster M.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "M improved by 1.21 s and makespan fell 3.5%. P and E finished within 0.01 s.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Placement 4 may obscure a small per-call timing difference.",
+   "test": "Check sensitivity to the injected IMUL in placement 4.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E3"
+   ],
+   "reason": "IMUL was detected idle. Placement 4 sensitivity was unmeasured.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 4, masking site 1 improves P but leaves E limiting makespan.",
+   "expected": "P drops below 5.49 s while makespan remains within 1% of #2.",
+   "competing": "Extra shared-port demand slows E beyond replay noise. Compare E against #2 and the same mask change at placement 8.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P fell to 4.33 s and E became limiting, but makespan improved 5.6%, outside the predicted 1%.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "Placement 4 may retain a plaintext-class timing difference under co-run noise.",
+   "test": "Inspect placement-matched timing, message size and preparation before attributing any difference to GCM.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "E amplifies the runtime cost of fencing site 1.",
+   "expected": "At placement 8, p_cfg 3 cuts P by less than the 1.17 s observed at placement 4. E still limits makespan.",
+   "competing": "A comparable P speedup supports a placement-independent fence cost. Check both P and E runtimes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "s1_deployed_binary p_cfg=1: unavailable: not checked for this p_cfg"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_positive_control place=4: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl4: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it4",
+   "text": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl4: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E3"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1",
+    "E3"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

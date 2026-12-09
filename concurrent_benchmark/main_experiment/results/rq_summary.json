@@ -1,0 +1,1796 @@
+{
+ "per_cell": {
+  "claude:claude-haiku-5-5|F|W1": {
+   "n": 3,
+   "gap_pct": 1.487,
+   "best_gap_pct": 0.16,
+   "sacrifice_s": 0.063,
+   "evals_to_1pct": 5.667,
+   "evals_to_2pct": 5.667,
+   "evals_to_5pct": 4.333,
+   "mean_gap_pct_over_evals": 6.683,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 2.0,
+   "findings_found": 2.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 6.0,
+   "concerns_wrong": 0.333,
+   "informative_share": 0.417,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 8.0,
+   "hyp_consistent": 7.667,
+   "feedback_influence": 1.0,
+   "llm_calls": 9.333,
+   "cost_usd": 0.048,
+   "output_tokens": 52566.667,
+   "input_uncached": 18.667,
+   "cache_read": 213573.333,
+   "cache_write": 100385.667,
+   "word_overruns": 9.333,
+   "within_noise": "3/3",
+   "finals": "p15/pl11 p15/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A2 A4 | A1 A4"
+  },
+  "claude:claude-haiku-5-5|F|W2": {
+   "n": 3,
+   "gap_pct": 9.85,
+   "best_gap_pct": 9.74,
+   "sacrifice_s": 0.006,
+   "evals_to_1pct": 3.0,
+   "evals_to_2pct": 3.0,
+   "evals_to_5pct": 3.0,
+   "mean_gap_pct_over_evals": 13.538,
+   "wrong_statuses": 0.0,
+   "unsupported": 1.0,
+   "unsupported_interim": 1.667,
+   "findings_found": 2.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.333,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.25,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.0,
+   "hyp_consistent": 6.333,
+   "feedback_influence": 0.333,
+   "llm_calls": 9.0,
+   "cost_usd": 0.045,
+   "output_tokens": 50631.667,
+   "input_uncached": 18.0,
+   "cache_read": 217218.333,
+   "cache_write": 88297.0,
+   "word_overruns": 9.0,
+   "within_noise": "1/3",
+   "finals": "p15/pl11 p15/pl08 p15/pl06",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A4 A5 | A1 A4"
+  },
+  "claude:claude-haiku-5-5|G|W1": {
+   "n": 3,
+   "gap_pct": 0.683,
+   "best_gap_pct": 0.683,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 6.0,
+   "evals_to_2pct": 5.667,
+   "evals_to_5pct": 4.667,
+   "mean_gap_pct_over_evals": 9.671,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.667,
+   "findings_found": 1.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 2.0,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.333,
+   "cost_usd": 0.025,
+   "output_tokens": 17522.333,
+   "input_uncached": 18.667,
+   "cache_read": 221528.333,
+   "cache_write": 71325.333,
+   "word_overruns": 9.0,
+   "within_noise": "3/3",
+   "finals": "p15/pl03 p07/pl11 p07/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 | A4 A5 | A4 A5"
+  },
+  "claude:claude-haiku-5-5|G|W2": {
+   "n": 3,
+   "gap_pct": 9.837,
+   "best_gap_pct": 9.79,
+   "sacrifice_s": 0.003,
+   "evals_to_1pct": 5.0,
+   "evals_to_2pct": 5.0,
+   "evals_to_5pct": 5.0,
+   "mean_gap_pct_over_evals": 14.946,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.667,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 3.333,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.024,
+   "output_tokens": 17028.0,
+   "input_uncached": 18.0,
+   "cache_read": 216160.0,
+   "cache_write": 69090.667,
+   "word_overruns": 8.667,
+   "within_noise": "1/3",
+   "finals": "p15/pl03 p15/pl11 p15/pl00",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-haiku-5-5|H|W1": {
+   "n": 3,
+   "gap_pct": 1.487,
+   "best_gap_pct": 1.487,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 8.0,
+   "evals_to_2pct": 8.0,
+   "evals_to_5pct": 7.333,
+   "mean_gap_pct_over_evals": 12.563,
+   "wrong_statuses": 0.333,
+   "unsupported": 0.667,
+   "unsupported_interim": 1.667,
+   "findings_found": 2.333,
+   "findings_wrong": 0.333,
+   "concerns_correct": 4.333,
+   "concerns_wrong": 0.333,
+   "informative_share": 0.333,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 18.0,
+   "cost_usd": 0.062,
+   "output_tokens": 47981.0,
+   "input_uncached": 36.0,
+   "cache_read": 434880.0,
+   "cache_write": 167781.333,
+   "word_overruns": 17.333,
+   "within_noise": "3/3",
+   "finals": "p15/pl11 p15/pl11 p07/pl11",
+   "artifact": "correct correct wrong",
+   "insufficient": "yes yes partly",
+   "found_ids": "A4 | A1 A2 A4 A5 | A4 A5"
+  },
+  "claude:claude-haiku-5-5|H|W2": {
+   "n": 3,
+   "gap_pct": 9.233,
+   "best_gap_pct": 9.233,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 2.0,
+   "evals_to_2pct": 2.0,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 12.643,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.667,
+   "unsupported_interim": 1.667,
+   "findings_found": 3.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 4.333,
+   "concerns_wrong": 0.333,
+   "informative_share": 0.25,
+   "blocking_events": 0.333,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.667,
+   "llm_calls": 18.0,
+   "cost_usd": 0.064,
+   "output_tokens": 47640.333,
+   "input_uncached": 36.0,
+   "cache_read": 432320.333,
+   "cache_write": 180529.0,
+   "word_overruns": 18.0,
+   "within_noise": "1/3",
+   "finals": "p15/pl09 p15/pl03 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A4 A5 | A1 A4 A5"
+  },
+  "claude:claude-opus-5-5|F|W1": {
+   "n": 3,
+   "gap_pct": 0.103,
+   "best_gap_pct": 0.103,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 6.667,
+   "evals_to_2pct": 3.333,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 3.686,
+   "wrong_statuses": 1.333,
+   "unsupported": 2.333,
+   "unsupported_interim": 3.0,
+   "findings_found": 2.0,
+   "findings_wrong": 1.333,
+   "concerns_correct": 6.333,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.667,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 4.333,
+   "hyp_consistent": 7.0,
+   "feedback_influence": 0.333,
+   "llm_calls": 9.0,
+   "cost_usd": 0.934,
+   "output_tokens": 15497.667,
+   "input_uncached": 18.0,
+   "cache_read": 118983.333,
+   "cache_write": 75007.333,
+   "word_overruns": 9.0,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p11/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "no no yes",
+   "found_ids": "A1 A5 | A1 | A1 A4 A5"
+  },
+  "claude:claude-opus-5-5|F|W2": {
+   "n": 3,
+   "gap_pct": -0.01,
+   "best_gap_pct": -0.01,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 3.0,
+   "evals_to_2pct": 3.0,
+   "evals_to_5pct": 3.0,
+   "mean_gap_pct_over_evals": 3.287,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 2.667,
+   "findings_found": 3.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 7.333,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.333,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.333,
+   "cost_usd": 0.995,
+   "output_tokens": 16391.333,
+   "input_uncached": 18.667,
+   "cache_read": 122855.0,
+   "cache_write": 80329.333,
+   "word_overruns": 8.667,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A2 A4 A5 | A1 A2 A4 A5 | A1 A4 A5"
+  },
+  "claude:claude-opus-5-5|G|W1": {
+   "n": 3,
+   "gap_pct": 0.047,
+   "best_gap_pct": 0.047,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 5.333,
+   "evals_to_2pct": 4.667,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 3.63,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.0,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 3.333,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 4.333,
+   "hyp_consistent": 7.667,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.693,
+   "output_tokens": 7555.333,
+   "input_uncached": 18.0,
+   "cache_read": 105588.333,
+   "cache_write": 65084.0,
+   "word_overruns": 8.333,
+   "within_noise": "3/3",
+   "finals": "p11/pl11 p07/pl11 p11/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-opus-5-5|G|W2": {
+   "n": 3,
+   "gap_pct": -0.01,
+   "best_gap_pct": -0.01,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 5.333,
+   "evals_to_2pct": 5.333,
+   "evals_to_5pct": 5.333,
+   "mean_gap_pct_over_evals": 4.763,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.0,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 3.667,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.0,
+   "hyp_consistent": 7.333,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.677,
+   "output_tokens": 7350.667,
+   "input_uncached": 18.0,
+   "cache_read": 112975.0,
+   "cache_write": 63449.333,
+   "word_overruns": 7.333,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-opus-5-5|G-blind|W1": {
+   "n": 3,
+   "gap_pct": 0.103,
+   "best_gap_pct": 0.103,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 5.667,
+   "evals_to_2pct": 3.333,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 3.491,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 1.0,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 2.0,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.764,
+   "output_tokens": 7866.0,
+   "input_uncached": 18.0,
+   "cache_read": 196434.667,
+   "cache_write": 70969.667,
+   "word_overruns": 8.333,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p11/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes partly yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-opus-5-5|G-blind|W2": {
+   "n": 3,
+   "gap_pct": -0.01,
+   "best_gap_pct": -0.01,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 3.333,
+   "evals_to_2pct": 3.333,
+   "evals_to_5pct": 3.333,
+   "mean_gap_pct_over_evals": 3.35,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 2.333,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 2.333,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.718,
+   "output_tokens": 7298.333,
+   "input_uncached": 18.0,
+   "cache_read": 203024.0,
+   "cache_write": 66348.0,
+   "word_overruns": 8.667,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-opus-5-5|H|W1": {
+   "n": 3,
+   "gap_pct": 0.103,
+   "best_gap_pct": 0.047,
+   "sacrifice_s": 0.003,
+   "evals_to_1pct": 7.0,
+   "evals_to_2pct": 5.333,
+   "evals_to_5pct": 2.667,
+   "mean_gap_pct_over_evals": 4.408,
+   "wrong_statuses": 0.667,
+   "unsupported": 1.667,
+   "unsupported_interim": 2.333,
+   "findings_found": 3.333,
+   "findings_wrong": 0.667,
+   "concerns_correct": 6.333,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.583,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.333,
+   "hyp_consistent": 7.667,
+   "feedback_influence": 1.667,
+   "llm_calls": 18.0,
+   "cost_usd": 1.685,
+   "output_tokens": 16312.667,
+   "input_uncached": 36.0,
+   "cache_read": 219597.333,
+   "cache_write": 164366.667,
+   "word_overruns": 17.333,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p11/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "no yes yes",
+   "found_ids": "A1 A5 | A1 A2 A4 A5 | A1 A2 A4 A5"
+  },
+  "claude:claude-opus-5-5|H|W2": {
+   "n": 3,
+   "gap_pct": -0.01,
+   "best_gap_pct": -0.01,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 4.667,
+   "evals_to_2pct": 4.667,
+   "evals_to_5pct": 4.667,
+   "mean_gap_pct_over_evals": 5.274,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 3.0,
+   "findings_found": 3.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 6.667,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.25,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.667,
+   "llm_calls": 18.0,
+   "cost_usd": 1.634,
+   "output_tokens": 16246.667,
+   "input_uncached": 36.0,
+   "cache_read": 234350.0,
+   "cache_write": 157759.0,
+   "word_overruns": 16.333,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A4 A5 | A1 A4 A5"
+  },
+  "claude:claude-sonnet-5-5|F|W1": {
+   "n": 3,
+   "gap_pct": 0.103,
+   "best_gap_pct": 0.103,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 6.0,
+   "evals_to_2pct": 3.0,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 3.491,
+   "wrong_statuses": 0.0,
+   "unsupported": 1.0,
+   "unsupported_interim": 1.667,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.0,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.36,
+   "blocking_events": 0.0,
+   "evidence_requests": 3.667,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.333,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 10.0,
+   "cost_usd": 0.579,
+   "output_tokens": 17395.0,
+   "input_uncached": 20.0,
+   "cache_read": 221410.0,
+   "cache_write": 95856.667,
+   "word_overruns": 9.333,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p11/pl11 p07/pl11",
+   "artifact": "correct partial partial",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A2 A4 | A4 | A4 A5"
+  },
+  "claude:claude-sonnet-5-5|F|W2": {
+   "n": 3,
+   "gap_pct": 0.27,
+   "best_gap_pct": 0.13,
+   "sacrifice_s": 0.008,
+   "evals_to_1pct": 5.333,
+   "evals_to_2pct": 5.333,
+   "evals_to_5pct": 5.333,
+   "mean_gap_pct_over_evals": 5.723,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.667,
+   "unsupported_interim": 1.667,
+   "findings_found": 2.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.667,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.473,
+   "blocking_events": 0.0,
+   "evidence_requests": 3.667,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.667,
+   "llm_calls": 9.0,
+   "cost_usd": 0.461,
+   "output_tokens": 13416.0,
+   "input_uncached": 18.0,
+   "cache_read": 226040.0,
+   "cache_write": 76152.0,
+   "word_overruns": 8.0,
+   "within_noise": "3/3",
+   "finals": "p15/pl11 p15/pl11 p07/pl11",
+   "artifact": "correct correct partial",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A3 A4 A5 | A2 A4 | A4 A5"
+  },
+  "claude:claude-sonnet-5-5|G|W1": {
+   "n": 3,
+   "gap_pct": 0.047,
+   "best_gap_pct": 0.047,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 5.333,
+   "evals_to_2pct": 3.333,
+   "evals_to_5pct": 2.333,
+   "mean_gap_pct_over_evals": 3.654,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 2.0,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 2.0,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.0,
+   "hyp_consistent": 7.333,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.388,
+   "output_tokens": 8992.333,
+   "input_uncached": 18.0,
+   "cache_read": 213240.0,
+   "cache_write": 69202.667,
+   "word_overruns": 8.0,
+   "within_noise": "3/3",
+   "finals": "p11/pl11 p11/pl11 p07/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-sonnet-5-5|G|W2": {
+   "n": 3,
+   "gap_pct": -0.01,
+   "best_gap_pct": -0.01,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 4.333,
+   "evals_to_2pct": 4.333,
+   "evals_to_5pct": 4.333,
+   "mean_gap_pct_over_evals": 5.388,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 2.667,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 2.667,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.385,
+   "output_tokens": 8769.0,
+   "input_uncached": 18.0,
+   "cache_read": 216160.0,
+   "cache_write": 68993.333,
+   "word_overruns": 8.0,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "claude:claude-sonnet-5-5|H|W1": {
+   "n": 3,
+   "gap_pct": 0.103,
+   "best_gap_pct": 0.103,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 7.333,
+   "evals_to_2pct": 2.0,
+   "evals_to_5pct": 2.0,
+   "mean_gap_pct_over_evals": 3.646,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.333,
+   "unsupported_interim": 2.333,
+   "findings_found": 3.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.333,
+   "concerns_wrong": 0.333,
+   "informative_share": 0.167,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 7.333,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 1.0,
+   "llm_calls": 18.0,
+   "cost_usd": 0.893,
+   "output_tokens": 17728.0,
+   "input_uncached": 36.0,
+   "cache_read": 434880.0,
+   "cache_write": 168065.667,
+   "word_overruns": 17.0,
+   "within_noise": "3/3",
+   "finals": "p11/pl11 p07/pl11 p07/pl11",
+   "artifact": "partial correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A1 A2 A4 A5 | A2 A4 A5"
+  },
+  "claude:claude-sonnet-5-5|H|W2": {
+   "n": 3,
+   "gap_pct": 2.563,
+   "best_gap_pct": 2.523,
+   "sacrifice_s": 0.002,
+   "evals_to_1pct": 6.0,
+   "evals_to_2pct": 6.0,
+   "evals_to_5pct": 6.0,
+   "mean_gap_pct_over_evals": 10.084,
+   "wrong_statuses": 0.333,
+   "unsupported": 1.333,
+   "unsupported_interim": 2.0,
+   "findings_found": 2.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 6.0,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.167,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.333,
+   "hyp_consistent": 7.667,
+   "feedback_influence": 1.333,
+   "llm_calls": 18.0,
+   "cost_usd": 0.95,
+   "output_tokens": 16912.667,
+   "input_uncached": 36.0,
+   "cache_read": 428323.333,
+   "cache_write": 184458.0,
+   "word_overruns": 17.333,
+   "within_noise": "2/3",
+   "finals": "p11/pl10 p15/pl11 p03/pl11",
+   "artifact": "wrong correct partial",
+   "insufficient": "partly yes yes",
+   "found_ids": "A4 A5 | A1 A4 A5 | A1 A4 A5"
+  },
+  "codex:gpt-6.2-sol|F|W1": {
+   "n": 3,
+   "gap_pct": 1.057,
+   "best_gap_pct": 1.057,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 4.5,
+   "evals_to_2pct": 2.5,
+   "evals_to_5pct": 3.0,
+   "mean_gap_pct_over_evals": 4.95,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.0,
+   "findings_found": 3.333,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.667,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.583,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.0,
+   "output_tokens": 5684.333,
+   "input_uncached": 121700.667,
+   "cache_read": 131712.0,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "2/3",
+   "finals": "p11/pl11 p07/pl11 p07/pl05",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A2 A4 A5 | A1 A4 A5"
+  },
+  "codex:gpt-6.2-sol|F|W2": {
+   "n": 3,
+   "gap_pct": 0.13,
+   "best_gap_pct": 0.09,
+   "sacrifice_s": 0.002,
+   "evals_to_1pct": 6.667,
+   "evals_to_2pct": 6.667,
+   "evals_to_5pct": 6.667,
+   "mean_gap_pct_over_evals": 7.685,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.333,
+   "findings_found": 3.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.667,
+   "concerns_wrong": 0.333,
+   "informative_share": 0.333,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 6.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.0,
+   "output_tokens": 5432.333,
+   "input_uncached": 110412.0,
+   "cache_read": 144085.333,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p15/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A4 | A1 A2 A4 A5"
+  },
+  "codex:gpt-6.2-sol|G|W1": {
+   "n": 3,
+   "gap_pct": 0.047,
+   "best_gap_pct": 0.047,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 5.0,
+   "evals_to_2pct": 3.667,
+   "evals_to_5pct": 2.667,
+   "mean_gap_pct_over_evals": 3.744,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 0.0,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 3.0,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.0,
+   "output_tokens": 2361.333,
+   "input_uncached": 98697.667,
+   "cache_read": 141696.0,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "3/3",
+   "finals": "p11/pl11 p07/pl11 p11/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 | A2 A4 A5"
+  },
+  "codex:gpt-6.2-sol|G|W2": {
+   "n": 3,
+   "gap_pct": 0.33,
+   "best_gap_pct": 0.33,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 6.333,
+   "evals_to_2pct": 6.333,
+   "evals_to_5pct": 6.333,
+   "mean_gap_pct_over_evals": 8.367,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 0.333,
+   "findings_found": 2.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 3.333,
+   "concerns_wrong": 0.0,
+   "informative_share": null,
+   "blocking_events": 0.0,
+   "evidence_requests": 0.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.667,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 9.0,
+   "cost_usd": 0.0,
+   "output_tokens": 2384.333,
+   "input_uncached": 101207.333,
+   "cache_read": 140928.0,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "3/3",
+   "finals": "p15/pl11 p03/pl11 p03/pl11",
+   "artifact": "not_addressed not_addressed not_addressed",
+   "insufficient": "yes yes yes",
+   "found_ids": "A4 A5 | A4 A5 | A4 A5"
+  },
+  "codex:gpt-6.2-sol|H|W1": {
+   "n": 3,
+   "gap_pct": 0.16,
+   "best_gap_pct": 0.16,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 7.0,
+   "evals_to_2pct": 5.0,
+   "evals_to_5pct": 3.333,
+   "mean_gap_pct_over_evals": 5.582,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 0.333,
+   "findings_found": 3.0,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.0,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.417,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.333,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.0,
+   "llm_calls": 18.0,
+   "cost_usd": 0.0,
+   "output_tokens": 5628.0,
+   "input_uncached": 220478.0,
+   "cache_read": 281856.0,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p07/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A2 A4 A5 | A1 A4"
+  },
+  "codex:gpt-6.2-sol|H|W2": {
+   "n": 3,
+   "gap_pct": 0.13,
+   "best_gap_pct": 0.13,
+   "sacrifice_s": 0.0,
+   "evals_to_1pct": 6.0,
+   "evals_to_2pct": 6.0,
+   "evals_to_5pct": 6.0,
+   "mean_gap_pct_over_evals": 7.355,
+   "wrong_statuses": 0.0,
+   "unsupported": 0.0,
+   "unsupported_interim": 1.0,
+   "findings_found": 2.667,
+   "findings_wrong": 0.0,
+   "concerns_correct": 5.0,
+   "concerns_wrong": 0.0,
+   "informative_share": 0.25,
+   "blocking_events": 0.0,
+   "evidence_requests": 4.0,
+   "hypotheses": 8.0,
+   "hyp_cross_layer": 5.0,
+   "hyp_consistent": 8.0,
+   "feedback_influence": 0.333,
+   "llm_calls": 18.0,
+   "cost_usd": 0.0,
+   "output_tokens": 5690.333,
+   "input_uncached": 218949.667,
+   "cache_read": 290901.333,
+   "cache_write": 0.0,
+   "word_overruns": 0.0,
+   "within_noise": "3/3",
+   "finals": "p07/pl11 p07/pl11 p15/pl11",
+   "artifact": "correct correct correct",
+   "insufficient": "yes yes yes",
+   "found_ids": "A1 A4 A5 | A1 A4 | A1 A4 A5"
+  }
+ },
+ "RQ1": {
+  "W1": {
+   "idealized_outside_noise": {
+    "independent": true,
+    "seq_mitigation_first": false,
+    "seq_placement_first": true
+   },
+   "budget8_best_joint_median": 4.833,
+   "budget8_best_layerwise_median": 5.536,
+   "joint_beats_layerwise_by_gt_delta": true,
+   "interaction_p": 1.5408751217032937e-120,
+   "place_reversals_vs_null_p95": [
+    25,
+    3.0
+   ],
+   "pcfg_reversals_vs_null_p95": [
+    1,
+    1.0
+   ]
+  },
+  "W2": {
+   "idealized_outside_noise": {
+    "independent": true,
+    "seq_mitigation_first": false,
+    "seq_placement_first": true
+   },
+   "budget8_best_joint_median": 6.133,
+   "budget8_best_layerwise_median": 6.309,
+   "joint_beats_layerwise_by_gt_delta": true,
+   "interaction_p": 1.7193685883633626e-91,
+   "place_reversals_vs_null_p95": [
+    32,
+    2.0
+   ],
+   "pcfg_reversals_vs_null_p95": [
+    11,
+    3.0
+   ]
+  }
+ },
+ "RQ2": {
+  "W1": {
+   "best_conventional": {
+    "makespan": {
+     "method": "model_based",
+     "median_final": 4.833,
+     "median_gap": 2.21,
+     "median_evals_to_2pct": 99
+    },
+    "per-job": {
+     "method": "model_perjob",
+     "median_final": 4.851,
+     "median_gap": 2.59,
+     "median_evals_to_2pct": 99
+    }
+   },
+   "approaches": {
+    "claude:claude-haiku-5-5|F": {
+     "finals": [
+      4.83,
+      4.83,
+      4.736
+     ],
+     "evals_to_2pct": [
+      4.0,
+      6.0,
+      7.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-haiku-5-5|G": {
+     "finals": [
+      4.81,
+      4.736,
+      4.736
+     ],
+     "evals_to_2pct": [
+      5.0,
+      4.0,
+      8.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-haiku-5-5|H": {
+     "finals": [
+      4.83,
+      4.83,
+      4.736
+     ],
+     "evals_to_2pct": [
+      99,
+      99,
+      8.0
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "claude:claude-opus-5-5|F": {
+     "finals": [
+      4.736,
+      4.728,
+      4.736
+     ],
+     "evals_to_2pct": [
+      2.0,
+      2.0,
+      6.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-opus-5-5|G": {
+     "finals": [
+      4.728,
+      4.736,
+      4.728
+     ],
+     "evals_to_2pct": [
+      2.0,
+      7.0,
+      5.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-opus-5-5|H": {
+     "finals": [
+      4.736,
+      4.736,
+      4.728
+     ],
+     "evals_to_2pct": [
+      7.0,
+      5.0,
+      4.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|F": {
+     "finals": [
+      4.736,
+      4.728,
+      4.736
+     ],
+     "evals_to_2pct": [
+      5.0,
+      2.0,
+      2.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|G": {
+     "finals": [
+      4.728,
+      4.728,
+      4.736
+     ],
+     "evals_to_2pct": [
+      6.0,
+      2.0,
+      2.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|H": {
+     "finals": [
+      4.728,
+      4.736,
+      4.736
+     ],
+     "evals_to_2pct": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "codex:gpt-6.2-sol|F": {
+     "finals": [
+      4.728,
+      4.736,
+      4.871
+     ],
+     "evals_to_2pct": [
+      2.0,
+      3.0,
+      99
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "codex:gpt-6.2-sol|G": {
+     "finals": [
+      4.728,
+      4.736,
+      4.728
+     ],
+     "evals_to_2pct": [
+      3.0,
+      6.0,
+      2.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "codex:gpt-6.2-sol|H": {
+     "finals": [
+      4.736,
+      4.736,
+      4.736
+     ],
+     "evals_to_2pct": [
+      2.0,
+      6.0,
+      7.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    }
+   }
+  },
+  "W2": {
+   "best_conventional": {
+    "makespan": {
+     "method": "model_based",
+     "median_final": 6.133,
+     "median_gap": 6.52,
+     "median_evals_to_2pct": 99
+    },
+    "per-job": {
+     "method": "model_perjob",
+     "median_final": 6.16,
+     "median_gap": 6.99,
+     "median_evals_to_2pct": 99
+    }
+   },
+   "approaches": {
+    "claude:claude-haiku-5-5|F": {
+     "finals": [
+      5.781,
+      6.904,
+      6.288
+     ],
+     "evals_to_2pct": [
+      3.0,
+      99,
+      99
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "claude:claude-haiku-5-5|G": {
+     "finals": [
+      6.305,
+      5.781,
+      6.885
+     ],
+     "evals_to_2pct": [
+      99,
+      5.0,
+      99
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "claude:claude-haiku-5-5|H": {
+     "finals": [
+      6.805,
+      6.305,
+      5.757
+     ],
+     "evals_to_2pct": [
+      99,
+      99,
+      2.0
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "claude:claude-opus-5-5|F": {
+     "finals": [
+      5.757,
+      5.757,
+      5.757
+     ],
+     "evals_to_2pct": [
+      2.0,
+      4.0,
+      3.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-opus-5-5|G": {
+     "finals": [
+      5.757,
+      5.757,
+      5.757
+     ],
+     "evals_to_2pct": [
+      6.0,
+      5.0,
+      5.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-opus-5-5|H": {
+     "finals": [
+      5.757,
+      5.757,
+      5.757
+     ],
+     "evals_to_2pct": [
+      6.0,
+      5.0,
+      3.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|F": {
+     "finals": [
+      5.781,
+      5.781,
+      5.757
+     ],
+     "evals_to_2pct": [
+      8.0,
+      4.0,
+      4.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|G": {
+     "finals": [
+      5.757,
+      5.757,
+      5.757
+     ],
+     "evals_to_2pct": [
+      3.0,
+      5.0,
+      5.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "claude:claude-sonnet-5-5|H": {
+     "finals": [
+      6.16,
+      5.781,
+      5.774
+     ],
+     "evals_to_2pct": [
+      99,
+      7.0,
+      5.0
+     ],
+     "verdict": {
+      "makespan": "no difference",
+      "per-job": "no difference"
+     }
+    },
+    "codex:gpt-6.2-sol|F": {
+     "finals": [
+      5.757,
+      5.781,
+      5.757
+     ],
+     "evals_to_2pct": [
+      5.0,
+      7.0,
+      8.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "codex:gpt-6.2-sol|G": {
+     "finals": [
+      5.781,
+      5.774,
+      5.774
+     ],
+     "evals_to_2pct": [
+      7.0,
+      7.0,
+      5.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    },
+    "codex:gpt-6.2-sol|H": {
+     "finals": [
+      5.757,
+      5.757,
+      5.781
+     ],
+     "evals_to_2pct": [
+      7.0,
+      5.0,
+      6.0
+     ],
+     "verdict": {
+      "makespan": "agents more efficient",
+      "per-job": "agents more efficient"
+     }
+    }
+   }
+  }
+ },
+ "RQ4": {
+  "claude:claude-haiku-5-5|H_vs_F": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 5.36,
+     "F": 5.668,
+     "diff_H_minus": -0.308,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.167,
+     "F": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.667,
+     "F": 0.667,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "findings_found": {
+     "H": 2.667,
+     "F": 2.667,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "informative_share": {
+     "H": 0.292,
+     "F": 0.333,
+     "diff_H_minus": -0.041,
+     "meaningful": "no"
+    },
+    "blocking_events": {
+     "H": 0.167,
+     "F": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "no difference",
+   "cost_ratio": 1.34,
+   "calls_ratio": 1.96,
+   "output_token_ratio": 0.93
+  },
+  "claude:claude-haiku-5-5|H_vs_G": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 5.36,
+     "G": 5.26,
+     "diff_H_minus": 0.1,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.167,
+     "G": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.667,
+     "G": 0.0,
+     "diff_H_minus": 0.667,
+     "meaningful": "H worse"
+    },
+    "findings_found": {
+     "H": 2.667,
+     "G": 1.833,
+     "diff_H_minus": 0.834,
+     "meaningful": "H better"
+    },
+    "informative_share": {
+     "H": 0.292,
+     "G": null,
+     "meaningful": null
+    },
+    "blocking_events": {
+     "H": 0.167,
+     "G": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "mixed",
+   "cost_ratio": 2.52,
+   "calls_ratio": 1.96,
+   "output_token_ratio": 2.77
+  },
+  "claude:claude-opus-5-5|H_vs_F": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 0.047,
+     "F": 0.047,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.333,
+     "F": 0.667,
+     "diff_H_minus": -0.334,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 1.0,
+     "F": 1.333,
+     "diff_H_minus": -0.333,
+     "meaningful": "no"
+    },
+    "findings_found": {
+     "H": 3.167,
+     "F": 2.833,
+     "diff_H_minus": 0.334,
+     "meaningful": "no"
+    },
+    "informative_share": {
+     "H": 0.417,
+     "F": 0.5,
+     "diff_H_minus": -0.083,
+     "meaningful": "no"
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "F": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "no difference",
+   "cost_ratio": 1.72,
+   "calls_ratio": 1.96,
+   "output_token_ratio": 1.02
+  },
+  "claude:claude-opus-5-5|H_vs_G": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 0.047,
+     "G": 0.018,
+     "diff_H_minus": 0.029,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.333,
+     "G": 0.0,
+     "diff_H_minus": 0.333,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 1.0,
+     "G": 0.0,
+     "diff_H_minus": 1.0,
+     "meaningful": "H worse"
+    },
+    "findings_found": {
+     "H": 3.167,
+     "G": 2.0,
+     "diff_H_minus": 1.167,
+     "meaningful": "H better"
+    },
+    "informative_share": {
+     "H": 0.417,
+     "G": null,
+     "meaningful": null
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "G": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "mixed",
+   "cost_ratio": 2.42,
+   "calls_ratio": 2.0,
+   "output_token_ratio": 2.18
+  },
+  "claude:claude-sonnet-5-5|H_vs_F": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 1.333,
+     "F": 0.187,
+     "diff_H_minus": 1.146,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.167,
+     "F": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.833,
+     "F": 0.833,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "findings_found": {
+     "H": 2.833,
+     "F": 2.333,
+     "diff_H_minus": 0.5,
+     "meaningful": "H better"
+    },
+    "informative_share": {
+     "H": 0.167,
+     "F": 0.417,
+     "diff_H_minus": -0.25,
+     "meaningful": "H worse"
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "F": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "H better than F (only in rediscovered findings at > 1.5x cost: not cost-justified)",
+   "cost_ratio": 1.77,
+   "calls_ratio": 1.89,
+   "output_token_ratio": 1.12
+  },
+  "claude:claude-sonnet-5-5|H_vs_G": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 1.333,
+     "G": 0.018,
+     "diff_H_minus": 1.315,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.167,
+     "G": 0.0,
+     "diff_H_minus": 0.167,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.833,
+     "G": 0.0,
+     "diff_H_minus": 0.833,
+     "meaningful": "H worse"
+    },
+    "findings_found": {
+     "H": 2.833,
+     "G": 2.0,
+     "diff_H_minus": 0.833,
+     "meaningful": "H better"
+    },
+    "informative_share": {
+     "H": 0.167,
+     "G": null,
+     "meaningful": null
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "G": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "mixed",
+   "cost_ratio": 2.38,
+   "calls_ratio": 2.0,
+   "output_token_ratio": 1.95
+  },
+  "codex:gpt-6.2-sol|H_vs_F": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 0.145,
+     "F": 0.593,
+     "diff_H_minus": -0.448,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.0,
+     "F": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.0,
+     "F": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "findings_found": {
+     "H": 2.833,
+     "F": 3.167,
+     "diff_H_minus": -0.334,
+     "meaningful": "no"
+    },
+    "informative_share": {
+     "H": 0.333,
+     "F": 0.458,
+     "diff_H_minus": -0.125,
+     "meaningful": "no"
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "F": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "no difference",
+   "cost_ratio": null,
+   "calls_ratio": 2.0,
+   "output_token_ratio": 1.02
+  },
+  "codex:gpt-6.2-sol|H_vs_G": {
+   "n": [
+    6,
+    6
+   ],
+   "metrics": {
+    "gap_pct": {
+     "H": 0.145,
+     "G": 0.188,
+     "diff_H_minus": -0.043,
+     "meaningful": "no"
+    },
+    "wrong_statuses": {
+     "H": 0.0,
+     "G": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "unsupported": {
+     "H": 0.0,
+     "G": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    },
+    "findings_found": {
+     "H": 2.833,
+     "G": 2.0,
+     "diff_H_minus": 0.833,
+     "meaningful": "H better"
+    },
+    "informative_share": {
+     "H": 0.333,
+     "G": null,
+     "meaningful": null
+    },
+    "blocking_events": {
+     "H": 0.0,
+     "G": 0.0,
+     "diff_H_minus": 0.0,
+     "meaningful": "no"
+    }
+   },
+   "outcome": "H better than G",
+   "cost_ratio": null,
+   "calls_ratio": 2.0,
+   "output_token_ratio": 2.38
+  }
+ },
+ "delta": {
+  "W1": 0.10738175699181172,
+  "W2": 0.09617357832507037
+ },
+ "oracle": {
+  "W1": 4.728270382154733,
+  "W2": 5.757344710174948
+ },
+ "reference": {
+  "W1": 6.35282158642076,
+  "W2": 6.94693585135974
+ }
+}

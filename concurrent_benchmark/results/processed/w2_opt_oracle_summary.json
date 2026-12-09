@@ -1,0 +1,73 @@
+{
+ "n": 384,
+ "invalid": 0,
+ "best": {
+  "key": "p07_aesni_pl11",
+  "p_cfg": 7,
+  "aes": "aesni",
+  "place": 11,
+  "makespan": 5.757344710174948
+ },
+ "reference_makespan": 6.94693585135974,
+ "best_improvement_vs_ref": 0.17123968993494454,
+ "median_rep_spread_pct": 0.2775472977896962,
+ "best_pcfg_per_place": {
+  "0": 15,
+  "1": 7,
+  "2": 11,
+  "3": 7,
+  "4": 11,
+  "5": 15,
+  "6": 15,
+  "7": 13,
+  "8": 7,
+  "9": 15,
+  "10": 7,
+  "11": 7
+ },
+ "best_place_per_pcfg": {
+  "0": 7,
+  "1": 11,
+  "2": 11,
+  "3": 11,
+  "4": 6,
+  "5": 11,
+  "6": 11,
+  "7": 11,
+  "8": 7,
+  "9": 11,
+  "10": 11,
+  "11": 11,
+  "12": 6,
+  "13": 11,
+  "14": 11,
+  "15": 11
+ },
+ "oracle_independent": {
+  "p_cfg": 7,
+  "place": 7,
+  "aes": "aesni",
+  "makespan": 6.329574080649763,
+  "gap_to_joint_pct": 9.939119494851777
+ },
+ "oracle_seq_app_first": {
+  "cfg": {
+   "p_cfg": 7,
+   "aes": "aesni",
+   "place": 11
+  },
+  "makespan": 5.757344710174948,
+  "gap_to_joint_pct": 0.0
+ },
+ "oracle_seq_sched_first": {
+  "cfg": {
+   "p_cfg": 13,
+   "aes": "aesni",
+   "place": 7
+  },
+  "makespan": 6.2980700843036175,
+  "gap_to_joint_pct": 9.391922862861524
+ },
+ "n_within_1pct": 9,
+ "n_within_5pct": 10
+}

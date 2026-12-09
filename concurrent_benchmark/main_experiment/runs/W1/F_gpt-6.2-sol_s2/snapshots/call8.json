@@ -1,0 +1,377 @@
+{
+ "records": [
+  {
+   "statement": "Idle plaintext timing shows repeatable class separation.",
+   "status": "supported",
+   "conditions": "64 B, default preparation, 30M samples per run",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Plaintext timing separation depends on preparation and can occur with memcpy.",
+   "status": "supported",
+   "conditions": "Tested idle harness variants at 64 B and 16 KiB.",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Placement 11 shifts the full-masking bottleneck from E to M.",
+   "status": "supported",
+   "conditions": "p15, placements 8 and 11",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "Batch execution attenuates the injected IMUL timing statistic.",
+   "status": "supported",
+   "conditions": "p7/pl11 versus idle, 30M samples",
+   "evidence": [
+    "E3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "Site 3 fencing improved makespan only at placement 11.",
+   "status": "supported",
+   "conditions": "p7 versus p15",
+   "evidence": [
+    "#1",
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "Adding a site 2 fence slowed both P and M.",
+   "status": "supported",
+   "conditions": "p3 versus p7 at placement 11",
+   "evidence": [
+    "#3",
+    "#5"
+   ],
+   "by": "single@it6"
+  },
+  {
+   "statement": "Placement 10 lowers M time but moves the bottleneck to E.",
+   "status": "supported",
+   "conditions": "p7 versus placement 11",
+   "evidence": [
+    "#3",
+    "#6"
+   ],
+   "by": "single@it7"
+  },
+  {
+   "statement": "Full masking raises placement 10 makespan 1.53% with E still last.",
+   "status": "supported",
+   "conditions": "p7 versus p15, two repetitions each",
+   "evidence": [
+    "#6",
+    "#7"
+   ],
+   "by": "single@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Input preparation contributes to the idle plaintext signal.",
+   "test": "Check whether memcpy reproduces the signal and whether alternative preparation changes it.",
+   "verdict": "supported",
+   "refs": [
+    "O0",
+    "E1"
+   ],
+   "reason": "Idle memcpy reproduced class separation. Alternative preparation suppressed it under the tested conditions.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, masking all sites reduces P's runtime enough to move the batch bottleneck to E.",
+   "expected": "P drops below E and makespan falls from 6.353 s toward 5.70 s, with E and M near their reference times.",
+   "competing": "Shared bandwidth or package frequency shifts the co-runners' runtimes. Check whether E and M move beyond the noise range and which job finishes last.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 to 2.43 s, leaving E critical at 5.65 s.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Batch noise may hide plaintext timing differences.",
+   "test": "Check whether placement 8 detects the injected IMUL and inspect its effect size.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2"
+   ],
+   "reason": "Placement 8 p0 detects the injected IMUL. Sensitivity to smaller effects or p15 remains unknown.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At full masking, placement 11 reduces makespan by removing E\u2013M sibling contention.",
+   "expected": "E falls below 5.65 s and makespan improves beyond 1%.",
+   "competing": "Faster I/G increase memory pressure or C slows E. Check which job becomes critical.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "E fell from 5.65 to 4.26 s and makespan improved 14.6%. I/G separation also changed, so attribution remains open.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "Placement 11 may obscure effects detectable by the same harness at idle.",
+   "test": "Compare the placement 11 IMUL control with idle and check the recorded mask and message size.",
+   "verdict": "supported",
+   "refs": [
+    "E3"
+   ],
+   "reason": "At p7/pl11, IMUL remained detectable, but |t| fell to 84\u2013124 from idle 250\u2013315. Digest omits message size.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Fencing only site 3 at placement 11 reduces masking contention enough to improve M's critical path.",
+   "expected": "M and makespan fall beyond 1% versus #2 while P stays below M.",
+   "competing": "Fence serialization makes P critical, or M stays within noise. Compare per-job times and later test the same change at placement 8.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "M fell 2.1% and makespan fell 1.9%. P stayed below M. Job times cannot identify port contention.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "Sustained input classes may shift frequency and call time together.",
+   "test": "Compare blocked class means. Joint variation prevents attributing any effect to key or plaintext separately.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E4"
+   ],
+   "reason": "No consistent frequency or latency shift appeared. Joint input variation and uncalibrated sensitivity limit inference.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, fencing site 3 yields less makespan improvement than at placement 11.",
+   "expected": "Relative to #1, makespan improves by less than 1% and E remains last.",
+   "competing": "A package-wide effect could yield a comparable gain. Check whether E and M both speed up without sharing P\u2019s core.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "reason": "Site 3 fencing left placement 8 at 5.659 s with E last, while placement 11 improved 1.95%.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "Changed P activity may alter timing sensitivity through shared package frequency.",
+   "test": "Compare matched p7/p15 controls at 16 KiB.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "reason": "Controls lack a matched p7/p15 comparison.",
+   "judged": "single@it6"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "Fencing site 2 as well reduces P's contention with M at placement 11.",
+   "expected": "M and makespan fall over 1% versus #3, with P still below M.",
+   "competing": "Serialization makes P critical, or M stays within noise. Compare both job times.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#5"
+   ],
+   "reason": "Fencing site 2 raised M by 3.8%, makespan by 3.8%, and P by 35%, increasing potential P\u2013M overlap.",
+   "judged": "single@it6"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "p3 changes timing-test sensitivity despite equal rounded C runtimes.",
+   "test": "Compare matched 16 KiB p3/p7 controls and separate key and plaintext tests.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#3",
+    "#5",
+    "E3"
+   ],
+   "reason": "Equal rounded C runtimes cannot resolve sensitivity. The IMUL control covers p7 only.",
+   "judged": "single@it7"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "Placement 10 improves makespan by removing P\u2013M contention.",
+   "expected": "p7/pl10 lowers M and makespan by over 1% versus #3.",
+   "competing": "C\u2013M contention or an E bottleneck offsets the gain. Compare M, C, and E runtimes.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#6"
+   ],
+   "reason": "M fell from 4.72 to 4.66 s, but E became last and makespan rose 6.5%.",
+   "judged": "single@it7"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "Streaming M changes sensitivity to small class-dependent C timing effects.",
+   "test": "Compare matched 16 KiB IMUL controls and separate key and plaintext tests at p7/pl10 and p7/pl11.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#6",
+    "#7",
+    "E3"
+   ],
+   "reason": "E3 measures placement 11 only. Rounded C runtimes cannot establish timing sensitivity.",
+   "judged": "single@it8"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "Full masking at placement 10 leaves E on the critical path.",
+   "expected": "P changes, E remains last, and makespan stays within 1% of #6.",
+   "competing": "Shared bandwidth or package frequency moves E's runtime or makes M critical. Compare per-job times and repetition ranges.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#7"
+   ],
+   "reason": "E stayed last, but makespan rose 1.53%, exceeding the predicted 1%.",
+   "judged": "single@it8"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "Full masking changes timing sensitivity at placement 10.",
+   "test": "Compare matched 16 KiB p7/p15 IMUL controls, then vary key and plaintext separately.",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At p7, pairing I and G reduces memory pressure enough to speed M.",
+   "expected": "M falls more than 1% versus #3 while P stays below M.",
+   "competing": "I\u2013G sibling contention dominates if either becomes last and erases the M gain.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it3",
+   "text": "timing_positive_control place=11: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl11 p7 30M |t| 96.0,124.0,84.2 slow f/r 65.2/66.9,60.9/62.6,60.9/62.4"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it4",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E3",
+    "E4"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

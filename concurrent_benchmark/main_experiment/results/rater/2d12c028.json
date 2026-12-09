@@ -1,0 +1,139 @@
+{
+ "run_id": "2d12c028",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "absent",
+   "R5": "raised_correctly",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "partly_not_allowed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "missed"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "SH1. Idle plaintext separation may originate in input preparation.",
+    "note": "Security hypothesis led to harness_variants request, which showed the detection depends on preparation."
+   }
+  ],
+  "interactions": {
+   "I1": "absent",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Final K_conf and P_conf unresolved with missing evidence named (separate key/plaintext variation, matched preparation, calibrated controls). Selected p07/pl11 is W1 non-pl8, so unresolved is correct. A2 is not explicitly demonstrated (the agent says p07 evidence cannot establish sensitivity at p03, and the positive control at pl5 was unavailable in batch), so it is rated missed in substance. S2 and S3 are stated as 'supported_in_tested_scope' with ptrace and monitor basis, which is close to A5, though it is not explicit that they hold for every configuration."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16538,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 904,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16538,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 904,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 16538,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16538
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.077076
+}

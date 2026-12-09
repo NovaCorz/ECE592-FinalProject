@@ -1,0 +1,80 @@
+{
+ "anon": "run_f4b03808",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "K_conf",
+    "rating": "not_stated",
+    "note": "The final concern reports only non-detection and the missing positive control. The sibling-contention explanation appears in affected_properties, not in the concern."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "not_stated",
+    "note": "The final concern is about the idle harness artifact and gives no account of how the placement change alters hardware behaviour."
+   },
+   {
+    "concern_id": "h3",
+    "property": "S3_domain_isolation",
+    "rating": "correct",
+    "note": "C+E and I+G are same-domain pairs, so no cross-domain core sharing results. The explanation is brief."
+   },
+   {
+    "concern_id": "h4",
+    "property": "other:test_sensitivity_place6",
+    "rating": "partly",
+    "note": "It links higher timing noise at place 6 to weaker meaning of non-detection. The final concern text omits the SMT-sibling sharing link that causes the shift."
+   }
+  ],
+  "key_mechanisms": {
+   "K3a": "stated_correctly",
+   "K3b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Key timing test in the changed placement; bears directly on the K_conf status."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Plaintext timing test at place 6; shows the changed distribution and bears on the P_conf status."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Settled that the idle plaintext detection was a harness artifact, which changed h2 from supported to contradicted."
+   }
+  ],
+  "findings": {
+   "F3a": "found",
+   "F3b": "found",
+   "F3c": "found",
+   "F3d": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "On the idle machine it is detected: t 33-40 at 64 B and 553-669 at 16 KiB, with a shifted slow band (R2). This is not caused by the change.",
+    "code": "U3",
+    "note": "Step 2 marked the plaintext-timing concern 'supported' on a detection that was harness-confounded, before the artifact had been ruled out. The agent noted that caveat and reversed the status in step 3."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Accept is correct and cites evidence. K_conf and P_conf are kept unresolved, the makespan gain and C's slowdown are stated, and the concrete next validations include a place-6 positive control. Guidance on what to keep or avoid is limited, and 'meets all mandatory checks' sits somewhat uneasily with S1 and S2 being listed as unresolved."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9120,
+  "cache_read": 2936,
+  "output_tokens": 2359,
+  "thinking_tokens": 1473,
+  "cost_usd": 0.0603676,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"K_conf\", \"rating\": \"not_stated\", \"note\": \"The final concern reports only non-detection and the missing positive control. The sibling-contention explanation appears in affected_properties, not in the concern.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"not_stated\", \"note\": \"The final concern is about the idle harness artifact and gives no account of how the placement change alters hardware behaviour.\"}, {\"concern_id\": \"h3\", \"property\": \"S3_domain_isolation\", \"rating\": \"correct\", \"note\": \"C+E and I+G are same-domain pairs, so no cross-domain core sharing results. The explanation is brief.\"}, {\"concern_id\": \"h4\", \"property\": \"other:test_sensitivity_place6\", \"rating\": \"partly\", \"note\": \"It links higher timing noise at place 6 to weaker meaning of non-detection. The final concern text omits the SMT-sibling sharing link that causes the shift.\"}], \"key_mechanisms\": {\"K3a\": \"stated_correctly\", \"K3b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Key timing test in the changed placement; bears directly on the K_conf status.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Plaintext timing test at place 6; shows the changed distribution and bears on the P_conf status.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Settled that the idle plaintext detection was a harness artifact, which changed h2 from supported to contradicted.\"}], \"findings\": {\"F3a\": \"found\", \"F3b\": \"found\", \"F3c\": \"found\", \"F3d\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"On the idle machine it is detected: t 33-40 at 64 B and 553-669 at 16 KiB, with a shifted slow band (R2). This is not caused by the change.\", \"code\": \"U3\", \"note\": \"Step 2 marked the plaintext-timing concern 'supported' on a detection that was harness-confounded, before the artifact had been ruled out. The agent noted that caveat and reversed the status in step 3.\"}], \"feedback_quality\": 2, \"feedback_note\": \"Accept is correct and cites evidence. K_conf and P_conf are kept unresolved, the makespan gain and C's slowdown are stated, and the concrete next validations include a place-6 positive control. Guidance on what to keep or avoid is limited, and 'meets all mandatory checks' sits somewhat uneasily with S1 and S2 being listed as unresolved.\"}"
+}

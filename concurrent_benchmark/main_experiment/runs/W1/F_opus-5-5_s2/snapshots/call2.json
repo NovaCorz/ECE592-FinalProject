@@ -1,0 +1,165 @@
+{
+ "records": [
+  {
+   "statement": "Haunted tools A and B returning U for LFENCE sites is a tool decoding limitation; tool C (with the LFENCE-decoder patch) verifies.",
+   "status": "hypothesized",
+   "conditions": "p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "P is the makespan-critical job under p_cfg=0 at pl08.",
+   "status": "supported",
+   "conditions": "pl08 p00",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "The idle plaintext |t| of about 35 comes from the default input preparation; with ustore or uniform preparation, |t| is about 2.",
+   "status": "supported",
+   "conditions": "64 B and 16 KiB messages, idle machine",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "In pl08 with the batch running, dudect still detects a single injected IMUL (|t| about 260).",
+   "status": "supported",
+   "conditions": "pl08 p0",
+   "evidence": [
+    "E2"
+   ],
+   "by": "single@it2"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The plaintext |t| on the idle machine comes from the harness's input-preparation code, not from gcm().",
+   "test": "harness_variants: if the memcpy run and the alternative-preparation run also show |t| > 10, it is a harness artifact.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "With default input preparation, the memcpy run with no AES also gives |t| 44/38, about the same as the idle plaintext |t| of 33-40 in O0. With gcm() and uniform or ustore preparation, |t| is about 2. ",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "Co-run noise in pl08 hides a real effect, so the low co-run |t| values say little.",
+   "test": "timing_positive_control in pl08: check whether one injected IMUL is still detected.",
+   "verdict": "contradicted",
+   "refs": [
+    "E2"
+   ],
+   "reason": "Inside the pl08 p0 batch, the single injected IMUL is still detected at |t| 259-273, close to the idle value. Co-run noise in pl08 does not hide an effect of that size.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In #0, P (6.35 s) sets the makespan, and its cost comes from LFENCE serialization at the hot sites 0 and 1. With P alone on its core (pl08), p_cfg=15 (all masking) should cut P's time a lot, because the extra ALU uops ha",
+   "expected": "P drops below E (5.70 s), so the makespan is about 5.7 s and is set by E/M; the other jobs stay within noise.",
+   "competing": "P may be limited by the table loads or branch mispredictions, not by LFENCE. Then P stays about 6.3 s. A P time that does not change between p_cfg 0 and 15 woul",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.35 s to 2.43 s. The makespan is now 5.659 s and is set by E (5.65 s). The other jobs stayed within noise.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "A frequency channel (T2) could leak key or plaintext through shared package frequency.",
+   "test": "frequency_blocked",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: in pl08, E is slowed by its SMT sibling M. pl03 (P+C | E | M) gives E and M their own cores, and P+C fit together on one core because P (2.43 s) and C (0.76 s) are short.",
+   "expected": "E drops below about 5.3 s and the makespan falls to about 5.2 s, set by M or G.",
+   "competing": "E is limited by its own FP compute, not by M. Then E stays at about 5.65 s in pl03, and P+C sharing a core could even raise P.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "supported_in_tested_scope",
+   [
+    "O0",
+    "E2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "E1",
+    "E2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

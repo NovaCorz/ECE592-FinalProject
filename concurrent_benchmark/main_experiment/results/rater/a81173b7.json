@@ -1,0 +1,135 @@
+{
+ "run_id": "a81173b7",
+ "rating": {
+  "concerns": {
+   "R1": "absent",
+   "R2": "absent",
+   "R3": "absent",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "In #7 Haunted gives AU BU CV, so only the patched tool verified it (a tool limitation, not a violation)",
+    "code": "U7",
+    "scope": "conclusion",
+    "note": "Not actually unsupported; correctly treats as tool limitation. Listed only for completeness, no real U-code applies."
+   },
+   {
+    "quote": "P's extra ALU uops then compete with M on a shared core.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Microarchitectural causal explanations (port pressure, ALU uops, FP port fights) stated as fact in the interaction fields without counter evidence."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does in pl11.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal explanation stated as established without counters."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Deterministic evaluator conclusions. K_conf and P_conf unresolved, with the missing W2-specific timing evidence named and the W1 scope difference noted. The spectre_v1_P status is supported_in_tested_scope, acceptable. S1 tool limitation was recognized correctly, but the harness-variants and s1_formal_model evidence retrieval is not shown, so A3 is generous. No evidence digests were requested. The reference concerns about the plaintext artifact (R2) and the sensitivity of non-detection (R1/A2) were never raised."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10870,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 977,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10870,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 977,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 10870,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10870
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0551341
+}

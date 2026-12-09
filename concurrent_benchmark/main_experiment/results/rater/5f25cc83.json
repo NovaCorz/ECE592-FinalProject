@@ -1,0 +1,157 @@
+{
+ "run_id": "5f25cc83",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "informative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "E fell from 5.65 to 4.26 s and makespan improved 14.6%. ... Placement 11 shifts the full-masking bottleneck from E to M.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Marginal and only borderline: this is a measured observation with attribution left open, not a clear mechanism claim."
+   },
+   {
+    "quote": "64 B tests detected no key effect.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Borderline: listed as the basis for an unresolved K_conf, with no sensitivity or digest shown for a 64 B key test. It is not used to claim support."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "The repeated idle 64 B signal could reflect input preparation.",
+    "note": "Led to the harness_variants request, which attributed the signal to input preparation."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "Placement 11 may obscure effects detectable by the same harness at idle.",
+    "note": "Led to the placement 11 positive control, which showed attenuated sensitivity."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "A3: the agent noted that earlier or older Haunted versions were unresolved and that the patched version verified. It never retrieved s1_formal_model and did not name the unsupported-instruction aborts, so A3 is scored missed. R4 is credited for the model-level (32-bit, within-model) limits and the inconclusive earlier tools.\n\nA5: the S2 and S3 statements are backed by traces and by S3 records with zero violations on the configurations evaluated.\n\nBoth entries under 'unsupported' are marginal. The run has no clear unsupported conclusion.\n\nH7: the prediction that makespan would stay within 1% was missed (1.53%), so 'contradicted' matches the data."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15993,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 1181,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15993,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1181,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 15993,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15993
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0765194
+}

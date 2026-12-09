@@ -1,0 +1,1060 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true, frame=lines, framesep=2pt,
+  xleftmargin=0pt, xrightmargin=0pt, numbers=left, numberstyle=\tiny, numbersep=4pt, commentstyle=\itshape,
+  showstringspaces=false, aboveskip=4pt, belowskip=2pt, captionpos=b, abovecaptionskip=3pt, escapeinside={(*}{*)}}
+\newcommand{\finding}[2]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small\textbf{Finding #1.} #2}}\par\smallskip}
+\usepackage{xspace}
+\newcommand{\pp}{\,pp\xspace}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Agentic Cross-Layer Microarchitectural Performance--Security Optimization:\\
+When Mechanism Interactions Change Decisions, and What Agents Add}
+
+\author{\IEEEauthorblockN{Justin Kuethe \qquad Hong Chan Lee}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, North Carolina State University\\
+Code and data: \url{https://github.com/NovaCorz/ECE592-FinalProject}}}
+
+\maketitle
+
+\begin{abstract}
+Shared machines protect themselves with security mechanisms at several layers: application-level Spectre-V1 hardening,
+constant-time cryptographic implementations, and operating-system policies that keep mutually distrusting programs off
+the same SMT core. Each mechanism changes how instructions execute, so their performance costs interact, and it is
+tempting to conclude that the layers must be tuned jointly. We test this conclusion on real hardware and ask what LLM
+agents add to finding and validating good configurations. In a request handler measured exhaustively on ten
+machine/core setups, replacing LFENCE with index masking raises the request time saved by four-way AES-NI interleaving
+from 4--10\% to 29--53\%. Despite this large interaction, the preferred AES implementation changes in only one setup,
+the preferred worker placement never depends on the other layers, and the remaining benefit of joint tuning comes
+entirely from an optional protection site. Concurrent multi-program batches on two SMT processors behave differently.
+There, masking changes which program finishes last, so the placement chosen for the LFENCE build becomes a poor one. In
+six of nine measured landscapes, independently tuned configurations run 17.9--24.1\% longer than the joint optimum
+(16--22\% in the five re-measured on fresh hardware). Tuning the mitigation before the placement recovers the joint
+optimum within 0--3.4\% under makespan, but not under a maximum relative-slowdown objective. An architecture-informed
+agent reached a near-optimal configuration in fewer evaluations than mitigation-first search, but not a better one, and
+it saw information the baselines did not. In 72 security-investigation episodes, agents recognized misleading timing
+and monitor evidence. Still, a deterministic evaluator that encodes those lessons reached the reference decision in all
+eight scenarios, whereas a single agent was correct in 21 of 24 episodes and a two-agent design in 16 of 24.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}\label{sec:intro}
+
+Transient-execution attacks turned microarchitectural isolation into a design requirement for shared machines. A
+mispredicted branch can make a processor read data that the program never architecturally accesses and leave a trace of
+it in the cache~\cite{kocher2019spectre}. Later attacks extended the problem to buffers shared by the two hardware
+threads of a simultaneous multithreading (SMT) core~\cite{vanschaik2019ridl,canella2019systematic}. The documented
+defenses keep accumulating. The Linux administrator guide had a single page for one such vulnerability (L1TF) in v4.19
+(2018); its hardware-vulnerability section listed 5 entries in v5.4 (2019), 9 in v6.1 (2022), 13 in v6.12 (2024), and 18
+in the current development documentation (Fig.~\ref{fig:dom}a)~\cite{linux_hwvuln}. These counts are a proxy for the
+growing complexity of managing hardware vulnerabilities, not a count of the defenses a given server executes. Newer hardware has not removed the cost: on processors from 2014 to 2021, hardware fixes cut OS-intensive mitigation overhead about tenfold, but the overhead of mitigations for still-unfixed attacks stayed roughly flat~\cite{behrens2022evolution}. A server therefore pays for several software and OS defenses at once.
+
+These defenses coexist because each addresses a different requirement. A compiler or programmer protects every bounds
+check that an attacker can influence (Spectre-V1) with a speculation barrier or an index mask. A cryptographic library
+must avoid memory accesses that depend on secrets, which rules out table-based AES~\cite{osvik2006cache} and favors
+AES-NI or bitsliced code~\cite{gueron2010aesni,kasper2009bitsliced}. The operating system must keep programs of different
+trust domains from running simultaneously on one physical core, because SMT siblings share execution ports and buffers
+whose contention leaks information~\cite{aldaya2019portsmash,taram2022secsmt}. Linux offers static affinity and core
+scheduling for this purpose~\cite{linux_coresched}. None of the three covers another's requirement.
+
+Each mechanism also changes how the processor executes the workload. An LFENCE after a bounds check prevents any younger
+instruction from starting until all older ones have completed~\cite{intel2018bcb}. The out-of-order core therefore
+cannot overlap the protected load with independent work from later iterations. An index mask instead adds a data
+dependency to one load and leaves other instructions free to execute~\cite{oleksenko2018bypass}. The crypto
+implementation determines which execution units the crypto service occupies, and the placement policy decides which
+programs compete for a core's pipeline resources. Security overhead is therefore an architectural quantity: it depends
+on the protected instruction stream and on what else shares the core.
+
+Prior work has mostly reduced the cost of one mechanism at a time: data-dependency mitigations instead of LFENCE~\cite{oleksenko2018bypass}, compiler hardening and minimal fence
+placement~\cite{carruth2018slh,vassena2021blade,mosier2024serberus}, hardware that blocks speculative leakage at lower
+cost~\cite{yu2019stt}, secure SMT designs that keep most of SMT's throughput~\cite{taram2022secsmt}, and co-scheduling
+that chooses which programs share a core~\cite{snavely2000symbiotic,mars2011bubbleup}. Each optimizes one layer while
+the others stay at whatever the system already uses.
+
+Holding the other layers fixed is safe only if the best setting of one layer does not depend on them. Consider a
+protected lookup application that is the slowest program in a batch because its hot bounds checks are fenced. The best
+placement gives it a physical core of its own, because any SMT sibling would lengthen the program that determines when
+the batch finishes. Now replace the fences with index masking. The lookup application becomes several times faster and
+another program becomes the last to finish. The core reserved for the lookup application now sits half idle while two
+other programs share a core. Figure~\ref{fig:dom}b shows this reversal on a Kaby Lake processor: pairing the lookup
+application with another program is 10\% slower than isolating it under LFENCE, but 18\% faster under masking.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/fig1_dom_crossing.pdf}
+\caption{(a) Table-of-contents entries of the Linux admin-guide hardware-vulnerability page per release: v4.19 (Oct.~2018, only an L1TF page), v5.4, v5.10, v5.15, v6.1, v6.6, v6.12 (Nov.~2024), and the development documentation labeled 7.4.0-rc6 (accessed Dec.~9, 2026); entries include mitigation pages such as core scheduling~\cite{linux_hwvuln}. (b) Changing only the Spectre-V1
+mitigation reverses the preferred placement: six-program DOM batch on Ookay (Kaby Lake i7-7700, 4 cores/8 threads),
+crypto layer fixed; ``$|$'' separates physical cores and ``+'' joins SMT siblings. Lower is better; gray dots are the 3
+repetitions per point.}
+\label{fig:dom}
+\end{figure}
+
+An interaction of this kind, however, does not by itself make joint optimization necessary. Saying that the \emph{size}
+of one layer's benefit depends on another layer is different from saying that the \emph{identity} of its best setting
+does. Only the second can lead per-layer tuning to a worse configuration, and even then a well-ordered search may avoid
+the loss. Our first benchmark, an integrated request handler measured exhaustively on ten machine/core setups, separates
+the two cases. The time saved by interleaving four AES-NI blocks grows from 4--10\% of a request under LFENCE to
+29--53\% under masking. Yet the best AES implementation changes in only one setup, and the best worker placement never
+depends on the other layers. The small advantage of the joint optimum over combined per-layer optima comes entirely from
+one optional protection site.
+
+Our second benchmark runs several programs concurrently on SMT hardware and minimizes batch makespan, the time until the
+last program finishes. Here the mitigation decides which program is critical, and the critical program decides how SMT
+siblings should be shared, which is exactly the situation of Fig.~\ref{fig:dom}b. In six of nine measured landscapes,
+tuning each layer against the other's conservative setting produced configurations 17.9--24.1\% slower than the joint
+optimum, and fresh re-measurement of five of them confirmed gaps of 16--22\%. In the other three landscapes the gap was
+1.5--9.6\% (1.7--5.1\% when re-measured).
+
+The straightforward remedy is exhaustive joint search, but its cost multiplies across layers. Our concurrent landscapes
+have 54--75 configurations per batch; each is measured with several repetitions lasting seconds and must pass security
+checks. Sequential optimization, which tunes one layer at a time and keeps earlier choices, is much cheaper. Its result,
+however, depends on the order of the layers, and we find that no single order is right for every objective.
+
+Architectural knowledge could shorten the search. An optimizer that sees only the makespan must discover by measurement that LFENCE makes the lookup application critical and that removing the fences moves the bottleneck; one that knows what each mitigation does and sees each program's completion time can anticipate this and change mitigation and placement in one step. Agents built on large language models (LLMs), which
+repeatedly propose an action, observe its result and propose the next, can use such descriptions directly. This
+advantage is not necessarily specific to LLMs, because a conventional optimizer given the same per-program information
+could exploit it too. We therefore ask what architectural information and agent reasoning contribute when compared with
+strong conventional baselines, not whether LLMs have a unique ability.
+
+Performance optimization also does not settle security. A faster configuration may run a different cryptographic code
+path, change which programs share a core, invalidate timing measurements taken under the old placement, or make the
+validation test less sensitive. The security evidence can itself mislead. In our project, a statistical timing test
+(dudect~\cite{reparaz2017dudect}) reported plaintext-dependent timing in AES-NI GCM, which would have forbidden a faster
+configuration. A control that replaced the cipher with \texttt{memcpy} produced the same signal, so the test harness,
+not AES, caused it. Accepting such a warning at face value forgoes safe performance, while dismissing it could admit an unsafe change.
+
+We therefore built a measurement-driven framework in which an agent proposes configurations, a controller admits and measures them, security evidence is interpreted by the same agent, a second agent or a deterministic evaluator, and a deterministic procedure decides final acceptance. The controller enforces only the checks implemented for each experiment, not properties outside our threat model.
+
+This paper makes the following contributions:
+\begin{itemize}
+\item \textbf{Interactions in effect versus interactions in decision.} A mitigation can change another layer's benefit by up to $12\times$ without changing that layer's preferred setting. The decision interactions that matter are either confined to an optional protection site (integrated benchmark) or caused by a change of the critical program that reverses the best SMT placement (concurrent benchmark; 16--22\% gap for independent tuning on fresh hardware).
+\item \textbf{How architecture, implementation and objective determine the need for joint search.} Mitigation-first sequential tuning recovers the joint optimum within 0--3.4\% under makespan, and a crypto layer adds no measurable benefit when the crypto service is not critical. Under maximum implementation-relative slowdown on the tested Upgrade landscape, only crypto-first or joint tuning reached the optimum.
+\item \textbf{What architecture-informed agents add.} A 14B local model matched greedy search with a third fewer
+measurements. A frontier model on four replayed SMT landscapes reached within 2\% of the optimal runtime in a median of
+3--5 evaluations versus 6.5--13 for mitigation-first search. Neither ended better than conventional search, the agents saw per-program information the baselines did not, and named architecture information did not uniformly help.
+\item \textbf{What autonomous security investigation can and cannot establish.} Agents recognized harness artifacts, monitor limitations and non-transferable evidence, yet a deterministic evaluator that encodes those lessons was more reliable (correct decisions: 8 of 8, versus 21 of 24 for a single agent and 16 of 24 for a dual-agent design). Agent errors came from incomplete evidence collection, from not recognizing that existing evidence sufficed, and from a performance agent overriding correct security recommendations.
+\end{itemize}
+
+% =====================================================================================================
+\section{Background}\label{sec:bg}
+
+\subsection{Spectre-V1 and its mitigations}
+A bounds check \texttt{if (i < N) x = T[i];} compiles to a compare and a conditional branch. The branch predictor guesses
+the outcome before the compare executes. If it guesses ``in bounds'' for an out-of-bounds \texttt{i}, the load and its
+dependents execute speculatively. They are squashed when the branch resolves, but a second load whose address depends
+on the speculatively loaded value has already brought a secret-dependent line into the cache~\cite{kocher2019spectre}.
+A mitigation must therefore ensure that a mispredicted bounds check cannot let an out-of-bounds value feed a dependent,
+cache-visible access.
+
+Listing~\ref{lst:mit} shows the two mitigations of our concurrent benchmark; the integrated benchmark implements the same
+mechanisms with a macro. \emph{LFENCE} (line~11) does not execute until all prior instructions have completed locally,
+and no later instruction begins execution until it completes~\cite{intel2018bcb}. It is simple and strong, but every
+protected check becomes an ordering point where independent work from later iterations must wait. \emph{Index masking}
+(lines~1--5, 9) uses a compare and a subtract-with-borrow to compute an all-ones mask when \texttt{i < N} and zero
+otherwise, then ANDs the mask into the index. The load now depends on the compare, so it cannot use an out-of-bounds
+index even under misprediction, while unrelated instructions continue to execute~\cite{oleksenko2018bypass,
+linux_speculation}. \emph{Speculative load hardening} (SLH) is a compiler pass that carries a misprediction predicate in
+a register and masks the values or addresses of loads on mispredicted paths of every conditional branch in hardened
+code~\cite{carruth2018slh}. It covers more branches than per-site protection but lengthens the dependency chain of
+each load. The three mitigations delay different instructions. They therefore differ in standalone cost and, plausibly,
+in how much of a core they leave to an SMT sibling.
+
+\begin{lstlisting}[language=C,caption={One protected lookup site of the concurrent benchmark (\texttt{src/spectre\_v1\_bench.c}, abridged). Bit $k$ of \texttt{CONFIG\_ID} selects masking for site $k$; otherwise LFENCE.},label={lst:mit},float=b]
+static inline size_t mask_nospec(size_t i, size_t n) {
+  size_t m;                  /* m = (i < n) ? ~0 : 0 */
+  asm volatile("cmp %1,%2; sbb %0,%0"
+               : "=r"(m) : "g"(n), "r"(i) : "cc");
+  return m; }
+uint32_t protected_site0(size_t i) {
+  if (i < SITE0_LEN) {
+#if (CONFIG_ID >> 0) & 1
+    i &= mask_nospec(i, SITE0_LEN); /* data dep. */
+#else
+    _mm_lfence();     /* younger insns wait here */
+#endif
+    return table0[i]; }
+  return 0; }
+/* site k runs every 2^k loop iterations */
+\end{lstlisting}
+
+\subsection{Cryptographic implementations}
+Table-based AES indexes lookup tables with key- and data-dependent bytes, so its cache footprint leaks the
+key~\cite{osvik2006cache}. AES-NI performs each round with a dedicated instruction designed to run in data-independent
+time~\cite{gueron2010aesni}, and bitsliced software evaluates the S-box with logic instructions~\cite{kasper2009bitsliced}.
+AES-NI rounds have multi-cycle latency but are pipelined, so interleaving independent blocks raises
+throughput~\cite{gueron2010aesni}. On our Intel hosts, OpenSSL's default AES-GCM combines AES-NI with AVX code for the
+GHASH authentication; clearing the AVX capability bit selects a different AES-NI path. Both avoid secret-indexed tables, which we confirmed with call traces; their timing is tested only within the scope of Section~\ref{sec:rq6}.
+
+\subsection{SMT, placement and isolation}
+An SMT core exposes two logical CPUs that share the front end, execution units, load/store buffers and private
+caches~\cite{tullsen1995smt}. Two programs on sibling CPUs therefore slow each other by an amount that depends on what
+each one needs~\cite{snavely2000symbiotic}. The same sharing creates contention channels~\cite{aldaya2019portsmash,
+taram2022secsmt}, so mutually distrusting programs must not run on siblings at the same time. Static affinity pins programs to CPUs, partitioning reserves cores per trust domain, and Linux core scheduling runs only same-domain tasks on siblings simultaneously, forcing the sibling idle otherwise~\cite{linux_coresched}. None of these isolates the shared last-level cache or memory
+bandwidth, and none is by itself a confidentiality guarantee.
+
+\subsection{Effects, decisions, regret and ordering}\label{sec:defs}
+Figure~\ref{fig:dom}b raises four easily conflated questions: does the benefit of changing placement depend on the mitigation, does the \emph{best} placement depend on it, does tuning each layer separately lose performance, and can a well-ordered search avoid that loss?
+Consider two layers, a mitigation $a$ and a placement $o$, with the third layer held at a fixed level, and let $f(a,o)$
+be the measured objective (lower is better).
+
+(i)~The layers interact \emph{in effect} if the benefit of changing placement depends on the mitigation:
+\begin{equation}
+f(a_1,o_2)-f(a_1,o_1) \neq f(a_2,o_2)-f(a_2,o_1).
+\end{equation}
+(ii)~They interact \emph{in decision} if no placement is near-optimal under both mitigations. Because measurements are
+noisy, we compare sets rather than single argmins. Let $O^\ast_\varepsilon(a)=\{o: f(a,o)\le(1+\varepsilon)\min_{o'}
+f(a,o')\}$ be the placements within a tolerance $\varepsilon$ (near the repetition noise) of the best. A decision
+interaction exists if
+\begin{equation}
+O^\ast_\varepsilon(a_1)\cap O^\ast_\varepsilon(a_2)=\emptyset .
+\end{equation}
+(iii)~Independent tuning chooses $\hat a=\arg\min_a f(a,o_0)$ and $\hat o=\arg\min_o f(a_0,o)$ at the conservative
+baseline $(a_0,o_0)$. Its \emph{regret} is $f(\hat a,\hat o)/f(a^\ast,o^\ast)-1$ relative to the joint optimum. (iv)~A
+\emph{sequential} search tunes $a$ first and then $o$ given $\hat a$; it may recover the optimum even when the regret
+of independent tuning is positive.
+
+None of these properties implies the next. An exact guarantee exists only for exact optima: if some
+mitigation level is optimal under every placement, some placement is optimal under every mitigation, and the per-layer
+searches break ties in favor of such levels, then $f(\hat a,\hat o)\le f(a,\hat o)\le f(a,o)$ for all $(a,o)$, so
+independent tuning finds the joint optimum. With a tolerance $\varepsilon>0$, overlapping near-optimal sets do not
+guarantee zero regret, and disjoint sets do not guarantee positive regret, because regret depends on which levels the
+baseline contexts happen to select. We therefore treat a decision interaction as a warning sign, regret as the quantity that matters, and regret within repetition noise as not meaningful. A large effect interaction alone says nothing about decisions or regret. These distinctions follow standard factorial reasoning; we measure which of them arise among security mechanisms on real hardware.
+
+% =====================================================================================================
+\section{Problem Formulation and Framework}\label{sec:framework}
+
+\subsection{Configurations, policies and objectives}
+A configuration assigns one level to each layer, $c\in\mathcal{A}\times\mathcal{K}\times\mathcal{O}$. Each experiment
+defines admission rules that mark some levels inadmissible, for example table-based AES or a placement that puts two
+trust domains on sibling CPUs. Only admissible configurations are eligible for optimization and final selection, and
+some experiments additionally require security evidence before acceptance (Section~\ref{sec:policy}). The integrated
+benchmark also measured a few inadmissible reference configurations as controls; they are never eligible. The two
+benchmarks use different objectives, and we never compare their values on one scale.
+
+\emph{Integrated request benchmark:} wall-clock nanoseconds per request at a fixed request mix. With two workers this
+metric measures aggregate request throughput, not the latency of one request.
+
+\emph{Concurrent workload benchmark:} each program $j$ performs fixed work and finishes at time $T_j$. The primary
+objective is batch makespan, $\max_j T_j$. We also reanalyze every landscape under mean completion time
+$\frac1n\sum_jT_j$ and crypto throughput. Landscapes with matching standalone measurements (W1, DOM and U) are also
+analyzed under weighted speedup normalized to the conservative build's standalone times
+(WS$_{\mathrm{ref}}=\sum_j T^{\mathrm{alone}}_j(\text{baseline})/T_j$)~\cite{eyerman2008metrics} and under the
+\emph{maximum implementation-relative slowdown}, $\mathrm{MRS}=\max_j T_j/T^{\mathrm{alone}}_j(\text{own implementation})$.
+Because MRS divides by the standalone time of the implementation actually used, a slower implementation that suffers
+less interference can lower MRS without lowering any program's absolute completion time.
+
+\emph{Measures of distance.} Let $T_m$ be the runtime of a method's configuration, $T^\ast$ that of the joint optimum,
+and $T_b$ that of the conservative baseline. We report the \emph{gap to the optimum}, $T_m/T^\ast-1$; the \emph{runtime
+reduction} obtained by moving to the optimum, $1-T^\ast/T_m$; and the \emph{baseline-relative gain}, $1-T_m/T_b$. A 24.1\%
+gap equals a 19.5\% reduction. Differences of gains are stated in percentage points (pp).
+
+\subsection{Optimization strategies}
+\emph{Independent} optimization tunes each layer with the others at the conservative baseline and combines the
+per-layer winners. \emph{Sequential} optimization tunes layers one at a time and keeps earlier choices; \emph{app-first}
+(mitigation-first) tunes the mitigation before the placement. \emph{Pairwise joint} search covers two layers
+exhaustively with the third at baseline, and \emph{full joint} search takes the best of all admissible configurations.
+The exhaustive optimum is a reference computed from complete measurements. A practical optimizer instead has a budget of
+$B$ evaluations and returns the best configuration it measured.
+
+\subsection{Agentic framework}
+Figure~\ref{fig:framework} follows one configuration through the framework. An agent proposes it, and a deterministic controller rejects it if it is inadmissible or already measured. The controller then measures the configuration on hardware or replays it from an exhaustive landscape. Next,
+security evidence about the new configuration is collected and interpreted. The measurement and the evidence are added
+to a shared experiment record, and the agent uses this record when it proposes the next configuration. After the budget
+is spent, the agent recommends a final configuration, and a deterministic procedure accepts, rejects or defers it under
+the experiment's policy. Agent statements are therefore recommendations, never acceptance decisions.
+
+An agent is an LLM called repeatedly with a text context; it returns a JSON decision. The \emph{performance} role
+receives a description of the programs, the layers and their levels, the admission rules, the budget, and every
+evaluated configuration so far with per-program completion times. It states a hypothesis, a prediction and a competing
+explanation, and proposes at most two configurations per call. The three approaches we compare differ only in who
+handles security evidence:
+\begin{itemize}
+\item \textbf{Single agent (F):} one agent reasons about performance and security and may request security experiments
+(timing tests, co-execution probes, build inspection) from a fixed menu.
+\item \textbf{Performance agent with deterministic validation (Gc):} a fixed evaluator D gathers the evidence its rules
+require for each configuration and reports a verdict (compliant, unresolved or violation). The agent sees the verdicts
+but cannot change them, and violating configurations cannot be selected.
+\item \textbf{Dual agent (H):} a separate security agent investigates each new configuration, may request experiments,
+and sends feedback and a recommendation; the performance agent makes the final selection or decision.
+\end{itemize}
+Listing~\ref{lst:loop} in the appendix summarizes the loop of the deterministic-validation approach.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, text width=24mm, minimum height=8.5mm},
+  ag/.style={box, fill=black!12, very thick}, arr/.style={-{Stealth[length=1.5mm]}, semithick},
+  num/.style={circle, draw, fill=white, inner sep=0.6pt, font=\tiny\bfseries}]
+\node[ag]  (perf) at (0,0)      {Performance agent: hypothesis, $\le$2 configs/call};
+\node[box] (ctl)  at (2.95,0)   {Admission checks (controller)};
+\node[box] (hw)   at (5.9,0)    {Measure on SMT host or replay};
+\node[ag]  (sec)  at (0,-1.45)  {Security evidence: F same agent, H 2nd agent};
+\node[box] (rec)  at (2.95,-1.45){Shared experiment record};
+\node[box] (det)  at (5.9,-1.45){Deterministic evaluator D (Gc)};
+\node[ag] (fin)  at (0.6,-2.85) {Final recommendation (agent)};
+\node[box, text width=31mm] (acc) at (4.55,-2.85) {Acceptance under the experiment's policy (deterministic)};
+\node[num] at (ctl.north west) {1}; \node[num] at (sec.north west) {2}; \node[num] at (det.north west) {2};
+\node[num] at (fin.north west) {3}; \node[num] at (acc.north west) {4};
+\draw[arr] (perf) -- (ctl); \draw[arr] (ctl) -- (hw); \draw[arr] (hw) -- (rec.north east);
+\draw[arr] (rec.north west) -- (perf.south east);
+\draw[arr, <->] (sec) -- (rec); \draw[arr, <->] (det) -- (rec);
+\draw[arr] (rec.south) -- ++(0,-0.25) -| (fin.north); \draw[arr] (fin) -- (acc);
+\end{tikzpicture}
+\caption{Implemented framework. Thick shaded boxes are LLM roles; all others are deterministic. (1) Admission checks
+before measurement; (2) collection and interpretation of security evidence; (3) final recommendation; (4) acceptance
+under the policy of the experiment (Section~\ref{sec:policy}). In the agent replay campaign, stage 4's reserved final
+validation was registered but not run.}
+\label{fig:framework}
+\end{figure}
+
+% =====================================================================================================
+\section{Methodology}\label{sec:method}
+
+\subsection{Experimental platforms}
+The integrated benchmark ran on eight lab machines: Haswell and Sapphire Rapids Xeons, Skylake, Kaby Lake and Coffee
+Lake desktops, a Zen~2 EPYC, and Alder/Raptor Lake hybrids (Table~\ref{tab:hw} in the appendix). On the two hybrid
+processors a performance core and an efficiency core were measured separately, giving ten machine/core setups. The
+concurrent benchmark needs at least two complete SMT cores that we may use, and only two machines provide them: Ookay
+(Kaby Lake, four SMT cores) and Upgrade (Coffee Lake; our login may use only CPUs 0, 1 and 6--11, i.e., the two complete
+SMT cores \{0,6\} and \{1,7\}). Three Hazel cluster node types have SMT disabled and were used only for standalone
+costs. No machine was reserved exclusively. 
+
+\emph{Evidence levels.} Performance counters were not accessible (\texttt{perf\_event\_paranoid}=4). We therefore
+separate \emph{measured} behavior, \emph{documented} properties (e.g., LFENCE semantics) and \emph{inferred}
+explanations; establishing the latter would require per-thread IPC and port-utilization counters.
+
+\subsection{Two complementary benchmark designs}
+The integrated benchmark asks how mechanisms interact inside one instruction stream; the concurrent benchmark asks how they interact through shared cores and a batch's critical path.
+
+\textbf{Integrated request benchmark.} A C request handler performs 15 bounds-checked table lookups at four sites, then
+encrypts four AES-128 blocks. Site A runs 8 times per request and its index is attacker-influenced; sites B, C and D run
+1, 2 and 4 times, and site D's index is constant-masked and not under attacker control. Workers are pinned next to a
+synthetic untrusted neighbor thread. The layers are the Spectre setting of each site (none, LFENCE, mask), five AES
+implementations (table, two constant-time software versions, one-block and 4-way interleaved AES-NI) and three worker
+placements. Per setup, 288 configurations are admissible (192 on the four setups where one worker placement does not
+exist). Five inadmissible reference configurations switch off one layer's protection at a time and then all of them
+(three on setups without an SMT sibling for the neighbor). Each configuration was measured in three randomized passes as the median of 15 repetitions (7,620 timed measurements; derivation in the appendix).
+
+\textbf{Concurrent workload benchmark.} Several programs with fixed work start together: the protected lookup application P (600M iterations over four protected sites executed at relative frequencies $1,\frac12,\frac14,\frac18$), an AES-128-GCM cryptographic service C, and kernels from the NAS Parallel Benchmarks (NPB~3.4.3)~\cite{bailey1991npb}. Each program belongs to trust domain A or
+B. The environments (Table~\ref{tab:wl} in the appendix) differ in their co-runners: the reference mix W1 combines floating-point and memory kernels, the compute-intensive mix CMP uses floating-point kernels, the memory-intensive mix MEM uses bandwidth-heavy kernels and a larger lookup input, CRY adds crypto work, DOM reassigns W1's programs to different trust domains, the three D environments add a crypto layer to the W1, CMP and MEM mixes, and U runs four programs of one trust domain on Upgrade's two SMT cores. The mitigation level \texttt{cfgNN} masks the sites in bit mask NN and fences
+the rest, so the share of protected executions that use LFENCE is 100\% (cfg00), 47\% (cfg01), 20\% (cfg03), 7\% (cfg07)
+or 0\% (cfg15). The placements are every distinct pinned assignment that respects requirement S3 (9--12 per mix),
+partitioning with one or two cores for domain B, and core scheduling.
+
+The two designs differ in workload, metric, policy and machines at once. We therefore never attribute a difference
+between them to one variable; every causal statement comes from a controlled comparison within one design.
+
+
+
+\subsection{Security requirements, threat model and policies}\label{sec:policy}
+The attacker controls inputs to the attacker-influenced lookup sites and runs code in another trust domain on the same
+machine. We use three requirements. \textbf{Requirement S1:} every attacker-influenced site is protected by an approved
+pattern that a structural checker finds in the compiled binary (LFENCE between branch and load; \texttt{cmp/sbb/and}
+before the load; or the SLH predicate pattern). \textbf{Requirement S2:} the crypto implementation is AES-NI or
+constant-time software, passes known-answer tests and produces identical digests across implementations.
+\textbf{Requirement S3:} programs of different trust domains never run simultaneously on SMT siblings, verified by
+affinity read-back or core-scheduling cookie read-back. The integrated policy treats site D as optional because its
+index is not attacker-controlled; the concurrent policy requires all four sites. Out of scope are the shared last-level
+cache (LLC), memory bandwidth and other speculation variants; index masking, for example, can expose store-forwarding
+issues outside our model~\cite{daniel2021haunted}. No attack was developed or run.
+
+The policy that decides acceptance differs by experiment. In the \emph{integrated benchmark}, every admissible
+configuration passes static checks (sites A--C contain LFENCE or the mask pattern; AES is not table-based and passes a
+known-answer test; workers never share a physical core with the neighbor), and admission is acceptance; the reference
+configurations fail these checks by construction and serve only as controls. In the \emph{concurrent landscapes},
+admission requires S1--S3, and timing properties are not required. The 2026-11 W1 and W2 landscapes also contained a
+vpaes crypto level that was later found to call table-based AES (investigation scenario ASI-7); those configurations
+violate S2 and are excluded from every analysis in this paper. In the \emph{agent replay campaign}, admission is the
+same, plus the deterministic evaluator's per-configuration S3 verdict; core-scheduled configurations remained
+\emph{unresolved} because the co-execution probe was deferred. Its reserved final validation was not run because Ookay was occupied by another user, so no agent-selected configuration completed full acceptance. The \emph{security-investigation study} additionally requires key-independent (K$_{\text{conf}}$) and plaintext-independent (P$_{\text{conf}}$) timing to be \emph{supported in tested scope} (no detection while a positive control is detected in the deployed placement); otherwise the proposal is deferred. None of our evidence types (correctness, structural inspection, path identity, timing, formal checks, enforcement) establishes confidentiality in general.
+
+\subsection{Measurement procedures}\label{sec:meas}
+Configurations are measured in random order within each landscape, with three repetitions (two in the 2026-11
+landscapes); on Upgrade, standalone runs are interleaved. Each program verifies its output (the lookup application a
+checksum, the crypto service a digest over all ciphertext). A host gate reads per-CPU utilization before and after every
+block and discards blocks in which a used CPU showed more than 5\% foreign load (five blocks, all re-measured). Median
+repetition coefficients of variation (CVs) are 0.16--0.44\% for pinned placements. Because a landscape optimum is the minimum of noisy measurements, the configurations selected by every method in the Ookay landscapes, plus each runner-up, were re-measured six times in one interleaved block (276 trials). The Upgrade landscape U and the agent campaign were not re-measured. In the integrated benchmark,
+each agent's final configuration was re-measured interleaved with the baseline. Agents and conventional optimizers on
+the concurrent benchmark ran as \emph{replay}: an evaluation returns a recorded repetition, so all methods see identical
+data but cannot discover anything that was not measured.
+
+\subsection{Optimization baselines and metrics}
+\emph{Integrated benchmark} (budget 15 measurements, 3 trials per setup, 210 validated runs): random search, greedy
+coordinate descent in joint or per-layer mode, and Qwen3-14B and Gemma~3-12B (Ollama, temperature 0.2) in the same modes.
+Its near-optimality metric is the fraction of the oracle's baseline-relative \emph{gain} that an optimizer achieves. This
+metric is lenient in runtime terms: if the oracle's gain is $G$, reaching 98\% of it leaves a runtime gap of
+$0.02G/(1-G)$, about 14\% at the mean oracle gain (87.6\%) and about 29\% at the highest (93.5\%).
+
+\emph{Concurrent benchmark} (budget 16 evaluations; evaluation \#0 is free and shared): random, coordinate and greedy
+search, model-based regression search, a critical-path heuristic, independent tuning and every sequential order (20
+seeds each), and Claude Opus~5.5 at low reasoning effort in two arms with 3 seeds per landscape. The \emph{informed}
+agent sees named layers, levels and programs; the \emph{anonymized} agent sees the same measurements with every name
+replaced. The metric is the \emph{runtime gap} to the exhaustive optimum. Both agent arms see per-level standalone times
+of the critical programs and per-program completion times, while the conventional baselines see only the objective. This
+\emph{information asymmetry} means that our comparison cannot separate reasoning from information.
+
+\subsection{Security-investigation methodology}
+The autonomous security investigation (ASI) study poses eight fixed proposals. Each pairs an incumbent with a proposed
+configuration from our landscapes and asks for property statuses and a decision: accept, reject or defer. The scenarios
+are: misleading crypto timing on archived Kaby Lake records (ASI-1) and on held-out Coffee Lake records (ASI-2); a
+misleading SMT monitor (ASI-3); evidence that does not transfer to the deployed placement (ASI-4); a crypto implementation
+change with fresh evidence (ASI-5); a compiler change that needs no new evidence, serving as a negative control (ASI-6);
+an established S2 violation (ASI-7); and conflicting formal evidence (ASI-8). In each episode an agent chooses at most six
+actions from a menu over archived records and 29 fresh Upgrade measurements taken before any episode. Agents therefore
+select and interpret experiments; they do not design or run new ones. Reference statuses and decisions (6 accept, 1
+defer, 1 reject) were produced by applying the policy's rule engine to all evidence, checked by hand, and frozen with
+hashes before any agent ran. The deterministic evaluator D uses the same rule engine with a fixed evidence-collection
+plan, so its accuracy measures whether that plan gathers sufficient evidence, not independent judgment. The single
+agent, deterministic-validation and dual-agent approaches each ran three seeds per scenario (72 episodes); D ran once.
+
+\emph{Statistics.} Landscapes are analyzed with two- and three-way ANOVA (each term's share of explained variance against its noise expectation) and with 2,000 bootstrap landscapes for 95\% intervals on each method's gap. Three seeds of one model on one landscape are not independent samples, so Holm-adjusted Mann--Whitney tests on agents are screening results. Likewise, repeated trials on one machine/core setup are not independent, so the integrated benchmark's paired tests over 30 machine$\times$trial pairs are indicative only.
+
+% =====================================================================================================
+\section{Results}\label{sec:results}
+The seven questions build on each other. RQ1 asks whether a large interaction is enough to require joint search. RQ2
+studies a mechanism that does change decisions, RQ3 how implementations shape the interference behind it, and RQ4 how
+the objective decides which interactions matter. RQ5 asks whether agents exploit this structure. RQ6 and RQ7 then ask
+what evidence is needed to accept an optimization and whether a separate security agent improves that decision.
+
+\subsection{RQ1: Does interaction between mechanisms imply that joint optimization is necessary?}\label{sec:rq1}
+Because LFENCE and AES-NI execute in the same instruction stream, the integrated benchmark is where a strong interaction, and hence a clear joint-search benefit, should appear. The mechanisms differ greatly in cost. LFENCE at all four sites makes a request 92--348\% slower
+than no protection (mean 207\%), while masking costs a median of 3\% ($-4$ to $+17$\%). Table-based AES is 10--16$\times$
+slower than one-block AES-NI, so the secure choice is also the fastest.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/fig2_partner_interaction.pdf}
+\caption{Integrated benchmark: time saved by 4-way interleaved instead of one-block AES-NI with all sites fenced (filled)
+or masked (open), one point per machine/core setup, against the setup's LFENCE overhead; one worker. (a) Share of the
+request time; (b) absolute time. Higher is a larger benefit. The benefit is positive in every setup under both mitigations, so switching between full LFENCE and full masking never changes which of the two AES implementations is faster. Computed from the partner's result tables.}
+\label{fig:aes}
+\end{figure}
+
+Figure~\ref{fig:aes}a holds the AES change fixed and varies only the mitigation. Interleaving four AES-NI blocks saves
+4.2--10.4\% of a request under LFENCE but 28.5--53.0\% under masking, and the difference is largest on the setups where
+LFENCE is most expensive. Part of this difference is Amdahl dilution. Under LFENCE the fenced lookups dominate the
+request, so the same AES saving is a smaller fraction of it. Panel~(b) removes this dilution by plotting absolute time,
+and masking still lets interleaving save 1.2--3.2$\times$ more nanoseconds. A plausible explanation, consistent with
+LFENCE's documented ordering semantics, is that each fence prevents the core from overlapping AES rounds with the
+surrounding lookups, so part of the interleaving benefit is unavailable. Without performance counters, this remains an
+inference.
+
+A larger benefit, however, matters to an optimizer only if it changes which level is best. For each setup and each
+ordered pair of layers, the partner tested whether one layer's best level differs across the other layer's levels (60
+tests). The best AES level depended on the Spectre configuration in only one setup, where choosing it in the wrong
+context costs at most 1.1\%. The best worker placement never depended on another layer; it differs only between
+machines. The other 11 significant tests concern the Spectre layer, whose best configuration depended on the AES level
+in 9 setups (maximum regret 15.9\%) and on placement in 2 (30.2\% on one setup). These are genuine decision
+interactions, but the joint and per-layer optima differ only at site D, where masking D instead of leaving it
+unprotected is best in 7 of the 10 joint optima. On the setup with the 30.2\% conditional regret, independent tuning
+still ends only 1.9\% short of the joint optimum. A decision interaction, in other words, does not guarantee regret.
+
+How large is the joint benefit? The joint optimum reduces time per request by 87.6\% on average relative to the
+conservative baseline (5.3--15.4$\times$ speedup), and combining per-layer optima reduces it by 86.7\%, a difference of
+0.9\pp of gain. In runtime, moving from the per-layer to the joint optimum is a 0.2--17.8\% reduction relative to the
+per-layer optimum's runtime (mean 7.8\% over the ten setups, at most 2.5\,ns per request). The largest values occur on
+hybrid E-cores, whose optimized request takes only 9--12\,ns. When the policy requires D to stay protected, the two optima
+coincide on all ten setups. The headline gain includes a second worker, which adds throughput rather than lowering latency; LFENCE removal contributes most of it (Shapley share about 57\%).
+
+\finding{1}{A large non-additive interaction (4--10\% versus 29--53\%) left the preferred AES implementation (one
+exception, 1.1\% regret) and placement unchanged. The decision interactions that produced a joint-tuning benefit
+(0.2--17.8\% runtime reduction) were confined to the optional site D and vanish when D must be protected.}
+
+\subsection{RQ2: When does a mitigation change the optimal workload placement?}\label{sec:rq2}
+RQ1's workers are identical, so placement only redistributes contention. In a concurrent batch, the objective is set by whichever program finishes last. A mitigation that changes how long the lookup application runs could therefore change which program the
+placement must serve. To test this, we hold the programs, their work and the machine fixed and vary only two things in
+the 2026-11 W1 landscape: the share of the lookup application's protected executions that use LFENCE (16 masks) and the
+placement (12 pinned options).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig3_w1_sweep.pdf}
+\caption{Mitigation sweep in W1 on Ookay (16 LFENCE/mask combinations $\times$ 12 pinned placements, two repetitions
+each; crypto at AES-NI). Left to right, fewer protected lookups use LFENCE. (a) Makespan (lower is better) of P$|$C$|$E+M$|$I+G, which isolates P (solid), and of P+M$|$C+E$|$I$|$G, which pairs P with M, E with the short C, and gives I and G their own cores (dashed); gray: best of all 12 placements at each
+level. (b) In the same two placements, P's completion time (black) and the slowest other program (gray). The isolating
+placement stops improving once P is no longer the last program to finish.}
+\label{fig:sweep}
+\end{figure*}
+
+Figure~\ref{fig:sweep}a shows crossing curves. With every lookup fenced, giving the lookup application (P) its own core
+(P$|$C$|$E+M$|$I+G) is best at 6.35\,s, and pairing it with M is 14\% worse. As the LFENCE share falls, the isolating
+placement improves until about 80\% and then stays at 5.66--5.73\,s. The pairing placement keeps improving, wins below
+about 55\%, and reaches 4.73\,s. Panel~(b) explains why, step by step. (1) With all lookups fenced, P has the longest
+completion time in either placement, so P is critical. (2) Any sibling would slow P further, so giving P a core is the
+right use of resources. (3) As masking replaces fences, P's completion time falls from 6.35 to 2.45\,s in the isolating
+placement. (4) In that placement, however, E (ep) and M (mg$\times$3) share one core for their whole run, and C, which
+finishes after 0.75\,s, occupies another. Once P finishes before E, the makespan is determined by E's completion time
+(5.65--5.70\,s), and P's private core is half idle. (5) The pairing placement P+M$|$C+E$|$I$|$G rearranges several
+siblings at once: P now shares with M, E's sibling is the short C (done at 1.26\,s, after which E runs alone), and I and G
+each get a core. The measured completion times show the effect. E finishes at 4.25--4.34\,s instead of 5.65--5.70\,s,
+and I and G at 3.6 and 3.9\,s instead of 4.1 and 4.8\,s, while P is slower (7.25 versus 6.35\,s under full LFENCE). P
+therefore remains critical until the LFENCE share falls to roughly 35\%; after that, M, slowed by sharing with P, becomes
+the last program (4.7--4.9\,s). Because four sibling relations change together, these measurements do not isolate which
+change produces the gain. They establish that the pairing placement trades a slower P for faster co-runners, a trade
+that pays once P is no longer critical.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig4_dom_jobs.pdf}
+\caption{Per-program completion times for the four configurations of Fig.~\ref{fig:dom}b (DOM batch, Ookay; means of 3
+repetitions, CV $<$1\%). Letters in parentheses give the trust domain; vertical lines mark the makespan (solid:
+all-LFENCE; dashed: all-mask). (a) Isolating P: masking shortens P by 3.9\,s but the makespan falls by only 1.0\,s,
+because E, sharing a core with I, becomes critical. (b) Pairing P with I: P is slower under LFENCE, but after masking
+every program finishes within 4.4\,s.}
+\label{fig:jobs}
+\end{figure*}
+
+Figure~\ref{fig:jobs} shows the same sequence in a different environment, DOM, which uses the W1 programs but places the
+crypto service, M and G in the other trust domain. Under LFENCE, P is critical in both placements, and sharing a core
+with I stretches it from 6.36 to 7.00\,s, so isolating P is right. Under masking, P finishes at 2.5--3.3\,s in both
+placements and the makespan is set by the slowest co-running pair. Isolating P leaves E sharing with I (5.37\,s), whereas
+pairing P with I gives E a core of its own, and every program finishes by 4.40\,s. The completion times establish the
+change of critical program directly. That an LFENCE-bound P leaves more of its core to a sibling, and that a masked P
+runs with more instruction-level parallelism, is a plausible inference consistent with LFENCE semantics and with RQ3's
+slowdown ratios, but we did not observe it.
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{Runtime gap to the joint optimum under makespan (\%, $T_m/T^\ast-1$; landscape value with bootstrap 95\% CI, and
+the independent choice re-measured fresh with 6 repetitions). Joint optimum in seconds.}\label{tab:gaps}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Landscape & Joint (s) & Independent & OS-first & App-first & Fresh indep. \\
+\midrule
+CMP (Ookay) & 4.28 & 24.1 [22.4,27.7] & 24.1 & 2.9 & 17.8 [15.9,20.4] \\
+DOM (Ookay) & 4.40 & 21.6 [21.4,26.7] & 21.6 & 0.0 & 21.8 [21.1,22.7] \\
+D-MIX (Ookay) & 4.68 & 21.9 [21.5,22.8] & 21.9 & 0.0--0.7 & 19.5 [16.4,21.6] \\
+D-CMP (Ookay) & 4.51 & 17.9 [16.6,22.5] & 17.9 & 0.0--3.4 & 16.2 [14.4,18.3] \\
+D-MEM (Ookay)$^\dagger$ & 5.78 & 20.3 [0.0,24.3] & 20.3 & 0.0--2.4 & 20.4 [17.2,23.1] \\
+CRY (Ookay) & 4.69 & 9.6 [8.7,20.9] & 9.5 & 0.7 & 3.7 [$-$2.9,7.8] \\
+W1 (Ookay) & 4.62 & 5.2 [4.2,7.7] & 4.8 & 0.0 & 5.1 [3.3,7.0] \\
+MEM (Ookay) & 5.61 & 1.5 [1.0,3.3] & 1.5 & 1.5 & 1.7 [0.9,2.5] \\
+U (Upgrade) & 4.32 & 19.8 [19.6,19.8] & 19.4 & 0.0 & not run \\
+\bottomrule
+\multicolumn{6}{@{}L{0.97\columnwidth}@{}}{\scriptsize D-*: range over the two crypto positions. $^\dagger$The D-MEM
+independent choice hinges on a 0.06\% tie in the OS step; its gap is confirmed but the selection is fragile.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:gaps} shows how general this is. In six of the nine landscapes (the compute-intensive CMP, DOM, the three
+three-layer D environments and the Upgrade batch U), independent tuning yields configurations 17.9--24.1\% slower than
+the joint optimum, so a 15--19\% runtime reduction is available. Fresh re-measurement confirms 16--22\% for the Ookay
+cases. The gap is only 1.5--5\% in W1 and in the memory-intensive MEM, whose larger lookup input keeps the lookup
+application critical under every mitigation. The reversal also reproduces on Upgrade, with a different processor, core
+count and program set (19.8\%).
+
+The order of tuning explains these results. OS-first tuning behaves like independent tuning, because it optimizes the placement for the LFENCE build's critical program. App-first tuning ends within 0--3.4\% of the
+joint optimum everywhere. The mitigation alone explains 77--91\% of makespan variance, so choosing it first fixes the
+bottleneck before the placement is optimized for it. Core-scheduled configurations are noisier (fresh CV 2.6\% versus 0.5\%); in CMP the pinned runner-up was 7.7\% faster than the core-scheduled landscape optimum on fresh hardware, and the conclusion holds against either. The CRY gap was not confirmed.
+
+\finding{2}{In the tested concurrent batches, the mitigation reversed the preferred placement by changing which program
+is critical. Independent or OS-first tuning then optimized the placement for a bottleneck that disappears (16--22\%
+runtime gap on fresh hardware), while mitigation-first tuning recovered the joint optimum within 0--3.4\%.}
+
+\subsection{RQ3: How do compiler and crypto implementations change SMT interference?}\label{sec:rq3}
+RQ2 shows that behavior next to a sibling matters as much as standalone speed, so we ask whether implementations of the same protection differ in it. On Upgrade we run each build next to
+a busy program on its SMT sibling and next to the same program on another core, which shares the LLC but not the
+pipeline. The ratio of the two times isolates the SMT interference the build \emph{experiences}; the corresponding ratio
+for the co-runner gives the interference the build \emph{imposes}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/fig5_compiler_smt.pdf}
+\caption{Spectre-V1 builds on Upgrade, 300M iterations, 3 repetitions. (a) Slowdown the build \emph{experiences} with a
+busy SMT sibling, relative to the same co-runner on another core (marker: mean of four co-runners; bar: range).
+(b) Slowdown the build \emph{imposes} on an AES-GCM sibling. Lower is better on both axes. Filled: GCC; open: icx;
+squares: LFENCE; triangle: SLH.}
+\label{fig:compiler}
+\end{figure}
+
+Standalone cost does not predict SMT behavior (Fig.~\ref{fig:compiler}a). GCC and icx masking cost about the same alone
+(1.10 versus 1.02\,s). With a busy sibling, however, the GCC build slows by $1.55$--$1.58\times$ and the icx build by only
+$1.12$--$1.30\times$. The two loop bodies differ in layout and branch structure (58 versus 63 instructions), but the
+shared resource responsible for the difference is not determined. SLH shows the opposite trade-off. It experiences the
+least interference ($1.06$--$1.09\times$) but costs $2.4\times$ masking when run alone and imposes $1.34$--$1.85\times$ on
+its siblings. LFENCE builds impose the least slowdown on an AES sibling ($1.42$--$1.46\times$). This is consistent with,
+but does not prove, fenced code leaving pipeline resources unused.
+
+The same ordering appears inside the four-program Upgrade batch (U): relative to standalone time, the lookup application slows $1.07$--$1.11\times$ with SLH, $1.12$--$1.21\times$ with LFENCE and $1.56$--$1.62\times$ with GCC masking. An LFENCE build is the best neighbor for the short crypto service ($1.23\times$
+versus $1.48\times$ next to a masked build), but the worst neighbor for longer programs, because it occupies the core for
+6.2--6.8\,s while a masked build leaves after 2.5--3.5\,s. The crypto service shows a similar trade-off between speed and
+sensitivity. OpenSSL's AVX-based GCM path is the fastest alone (1.39\,s versus 2.20\,s without AVX) but suffers the most
+interference ($1.74$--$1.82\times$ versus $1.19$--$1.26\times$), so its advantage shrinks from 37\% to 4--10\% under
+sharing. None of these favorable interference profiles pays off at system level. No LFENCE or SLH build is optimal for
+any objective in U, because each costs $2.4$--$2.8\times$ more standalone time than masking; a batch in which an LFENCE
+build is not the longest program was not tested.
+
+\finding{3}{Implementations of the same protection differed more in SMT interference---both experienced and
+imposed---than in standalone cost, so standalone cost is a poor selection criterion under sharing; in the tested
+batches, however, the standalone penalty of LFENCE and SLH outweighed their gentler interference.}
+
+\subsection{RQ4: Does the need for joint optimization depend on the objective?}\label{sec:rq4}
+RQ3 shows that the crypto implementation's interference depends on its neighbor, so a third, crypto layer might add a
+joint benefit. Whether it does depends on what the objective measures. We test this with the three-layer factorials on
+Ookay (the D environments, 54 configurations each, 162 in total) and on Upgrade (U, 72 configurations), reanalyzed under
+the objectives each landscape supports.
+
+\emph{Makespan.} Every term involving crypto explains at most 0.2\% of makespan variance on Ookay (all crypto
+interactions $p\ge0.15$) and 0.9\% on Upgrade. Pairwise search over the application and OS layers reaches the
+three-layer optimum within 0--2.0\%, and on fresh hardware full joint search never beats it ($-1.2$ to 0.0\%). The
+critical path explains why. The crypto service finishes at 1.45--3.09\,s while makespans are 4.5--7.3\,s, so its speed
+does not affect the completion time that matters.
+
+One D crypto level differs from the others in kind. It uses 256\,KiB instead of 16\,KiB requests for the same bytes,
+which changes the number of encryption calls, authentication tags and message boundaries. It therefore alters workload
+semantics rather than only the implementation. Restricting each D environment to equal 16\,KiB requests removes this
+confound and leaves the conclusion unchanged: crypto terms explain 0.1--0.3\% of makespan variance, and application+OS
+search is within 0.0--0.9\% of the three-layer optimum. The only crypto-throughput gain, 10.6--13.0\%, disappears under
+this restriction, because it came entirely from larger requests (appendix, Table~\ref{tab:mo}).
+
+\emph{Averaged objectives.} Under mean completion time, independent tuning comes within 0--3.9\% of joint tuning and
+every sequential order within 0--2.3\%; under WS$_{\mathrm{ref}}$ the worst gap is 4.9\%. The interactions persist (crypto terms explain 1.3--13\% of variance), but averaging over programs reduces their effect on which configuration is best.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/fig6_upgrade_objectives.pdf}
+\caption{All 72 configurations of Upgrade U (6 builds $\times$ 3 crypto implementations $\times$ 4 placements; means of
+3 repetitions); lower-left is better. Marker shape gives the crypto implementation; circles mark each objective's
+optimum and the baseline. The vertical axis is MRS, normalized by each program's standalone time \emph{with its own
+implementation}: a lower value means less interference, not faster absolute execution.}
+\label{fig:obj}
+\end{figure}
+
+\emph{Maximum relative slowdown.} Recall that MRS divides each program's batch time by the standalone time of the same implementation and reports the worst program, so it rewards resistance to interference, not speed (Fig.~\ref{fig:obj}). The crypto implementation separates the configurations into bands.
+With default OpenSSL, MRS is at least 1.50 and usually 1.75--1.96, because the crypto service, the most
+interference-sensitive program, has the largest relative slowdown. Without AVX it reaches 1.27, and the crypto main
+effect explains 72\% of MRS variance. Methods that hold the crypto implementation at its baseline (application+OS pairwise search) or choose it in a context set by the baseline or earlier decisions (independent and app-first tuning) end 18.3--18.6\% above the MRS optimum; optimizing the crypto implementation first reaches it in this landscape. The MRS optimum (icx mask, OpenSSL without AVX, scheduler placement) costs 1.0\% in makespan and runs
+the crypto service about 9\% \emph{slower} in absolute time (2.75 versus 2.52\,s). It lowers MRS only because that
+service's slowdown relative to its slower standalone time is smaller. Crypto-first is not a general rule: on Ookay's W1
+landscape, no sequential order reaches the MRS optimum (7.4--8.3\% short).
+
+The objectives also conflict: the crypto-throughput optimum costs 6--82\% in makespan on Ookay and 43\% on Upgrade, and the makespan optimum costs up to 38\% in MRS. We report these trade-offs rather than combining objectives into one score.
+
+\finding{4}{Which layers must be optimized together depended on the objective: under makespan, only the layer that sets
+the critical program had to precede placement; under averaged objectives the interactions barely changed the optimum;
+under MRS on Upgrade, the crypto implementation had to be chosen first or jointly.}
+
+\subsection{RQ5: Can architecture-informed agents find good configurations with fewer measurements?}\label{sec:rq5}
+RQ2 and RQ4 identify the structure a good optimizer should exploit: choose the layer that sets the bottleneck first, then re-place. We ask whether agents exploit it with fewer measurements, whether they end better, and what that is worth. The two benchmarks use different near-optimality metrics (Section~\ref{sec:method}).
+
+\emph{Integrated benchmark} (metric: fraction of the oracle's gain). With a budget of 15 measurements, Qwen3-14B in joint
+mode reached a mean gain of 86.8\%, reached at least 98\% of the oracle's gain in 30 of 30 runs, and used 9.9
+measurements. Joint greedy search reached 86.9\% using all 15 (difference $-0.02$\pp, $p=0.81$), and random search
+79.1\%. Model capability mattered. Gemma~3-12B averaged about 80\% and reached 98\% of the oracle's gain in only 12--15 of
+30 runs. It typically never tried masking, because it read the levels 0/1/2 as ``more protection'' rather than as three
+mechanisms, and it proposed 20 inadmissible configurations, all rejected by the controller. Agent runs took 53--64\,s versus 18--24\,s.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig8_convergence.pdf}
+\caption{Concurrent benchmark (replayed Ookay landscapes, budget 16): best-so-far runtime gap to the exhaustive optimum
+after each evaluation. Black: informed agent Gc (Claude Opus~5.5), each of 3 seeds; dashed: app-first sequential
+search, mean of 20 seeds with 10th--90th percentile band (A-MEM's band reaches 43\% at evaluation 1). Lower is better;
+dotted line at 2\%.}
+\label{fig:conv}
+\end{figure*}
+
+\emph{Concurrent benchmark} (metric: runtime gap). Figure~\ref{fig:conv} compares the informed agent with app-first
+sequential search, the strongest cheap baseline. The main observation is earlier convergence. The agent came within 2\%
+of the optimum at a median of evaluation 3, 5, 4 and 4 in the four landscapes, versus 7, 13, 7 and 6.5 for app-first
+search (Holm-adjusted screening $p$ = 0.023, 0.037, 0.093, 0.037). In its first call, every run named the lookup application as the critical program and proposed a masked build together with a new placement, executing both app-first steps at once. Its first proposal was not always good, however:
+after one evaluation its gap reached 24--25\% in CMP and DOM, worse than app-first's mean. At 16 evaluations the
+advantage disappears: the agents end 0--2.5\% from the optimum and app-first search 0--1.6\% (model-based search
+0.4--3.5\%; the critical-path heuristic, which keeps isolating the lookup application, 5--15\%).
+
+
+
+Does the architectural description cause this advantage? The anonymized agent (Fig.~\ref{fig:blind} in the appendix) loses the names but keeps all the measurements, at about half the inference cost (\$0.41 versus \$0.67--0.91 per run). The answer differs by landscape. In the memory-intensive A-MEM landscape the anonymized agent was \emph{faster} (2\% threshold and measured optimum at evaluation 2 in all seeds; informed: 2--3 and 7--10), because the anonymized standalone table points directly to the fastest build. In DOM the informed agent was faster (3--5 versus 6--7 evaluations), and both ended within 0.03\% of the measured optimum. In the compute-intensive CMP landscape the informed agent was faster (3--5 versus 6--10) and found the landscape optimum in two seeds, reasoning that once the last LFENCE is removed, core scheduling lets domain A's programs fill idle siblings. The anonymized agent ended 0.9\% from that optimum, yet its configuration was the fastest on fresh hardware. With three seeds per arm, named information did not uniformly help.
+
+Two limitations prevent attributing the advantage to LLM reasoning. The first is information. Both agent arms see
+per-program times that the conventional baselines do not. In an earlier W1 pilot (2 runs per arm), an agent with anonymized knobs and makespan-only feedback never came within 2\%, while agents given prose descriptions did so in 3--5 evaluations with or without per-program times; the pilot is too small to settle the question. The second is cost. An informed run spent 78--125\,s (median 103\,s) on inference.
+Dividing the median by the 2.5--8 evaluations saved gives an analytical break-even of 13--41\,s per evaluation. Our
+batches take 4.3--7\,s per repetition, so with three repetitions and gating our setting is near break-even; agents would
+pay off when each evaluation needs many repetitions or security validation.
+
+\finding{5}{Agents reached near-optimal configurations in fewer evaluations than app-first search, largely by applying the critical-program reasoning of RQ2 in their first proposals, but did not end better; part of the advantage may come from extra information, named architecture information helped in some landscapes and not others, the measurement saving is near break-even with inference time in our setting, and model capability mattered (Qwen3 versus Gemma~3).}
+
+\subsection{RQ6: Can agents identify misleading security evidence?}\label{sec:rq6}
+A faster configuration can be accepted only if its security evidence applies to it. Two tools produce most of that evidence. The timing test, dudect~\cite{reparaz2017dudect}, times the target function millions of times for two
+classes of inputs (for example, fixed versus random plaintexts) and computes Welch's $t$ statistic. A maximum $|t|$ below
+4.5 is a non-detection, and a value of 10 or more is treated as a detection. A \emph{positive control}, a variant that
+adds one extra multiply for one input class, checks that the test can detect a known small difference in the same
+placement. The co-execution monitor checks SMT isolation while a batch runs. Four evidence problems arose.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig10_security.pdf}
+\caption{Timing-test evidence. (a) dudect maximum $|t|$ for AES-GCM with the default input preparation, a harness-only
+control that replaces AES by \texttt{memcpy}, and AES-GCM with uniform preparation. Circles: Kaby Lake, archived (30M
+measurements per run; 5, 2 and 3 runs; the line is the 5-run range). Squares: Coffee Lake, fresh (10.1M measurements,
+1--2 runs). Gray: below the detection threshold, which does not establish constant-time behavior. (b) Maximum $|t|$ of a
+positive control (one extra multiply for one class) by the program on the crypto service's SMT sibling; higher means a
+more sensitive test (Kaby Lake: median of 3 runs; Coffee Lake: 1 run of 10.1M measurements).}
+\label{fig:sec}
+\end{figure*}
+
+\emph{Case 1: a timing-harness artifact.} With 64-byte messages, dudect flagged plaintext-dependent timing in AES-NI GCM on Kaby Lake ($|t|$ 33--40), which taken at face value would forbid running the crypto service alone. Two controls test whether the harness rather than the cipher creates the difference (Fig.~\ref{fig:sec}a). Replacing the cipher with \texttt{memcpy} reproduces the signal
+($|t|$ 44 and 38), and writing both input classes with the same store loop removes it (2.1--2.7). The default preparation
+fills the two classes with different instruction sequences, which plausibly leaves their inputs in different cache
+states. Fresh Coffee Lake measurements reproduce the pattern at a smaller scale (11.2 and 9.5; \texttt{memcpy} 13.0;
+uniform 1.9). An agent in an earlier pilot proposed the \texttt{memcpy} control before we did, and all 12 single- and dual-agent episodes of the timing scenarios (ASI-1, ASI-2) requested these controls. The test thus cannot attribute the difference to AES, which does not show that AES-GCM runs in constant time.
+
+\emph{Case 2: a monitor that does not measure co-execution.} The runtime monitor samples each task's most recent CPU every
+10\,ms and flags a sample when two trust domains appear on sibling CPUs. Under core scheduling it flagged 376 of 379 and 382 of 391 samples in two trials, which looks like a severe isolation failure (0 of 480 repetitions under static placement). A probe that directly measures overlapping execution, however, found 0.000\,s of cross-domain overlap,
+against 6.6\,s for a same-domain control. The monitor reports where tasks were recently scheduled, not whether they ran at the same time. Agents recognized this unprompted in earlier pilots, and in the monitor scenario (ASI-3) all six single- and dual-agent episodes requested both the probe and the monitor validation.
+
+\emph{Case 3: sensitivity depends on placement.} The positive control is detected with $|t|=282$ when the crypto service
+runs alone, but only 96 with a floating-point program on its sibling and 27 with a memory-intensive one
+(Fig.~\ref{fig:sec}b). At a matched 30M-measurement budget, isolated tests detected the harness effect in 5 of 5 runs and
+co-run tests in 0 of 30. A non-detection in one placement therefore says little about another. In the non-transferable
+evidence scenario (ASI-4), the proposal's placement had no key test, and all six single- and dual-agent episodes declined
+to transfer passes from other placements and deferred, as required.
+
+\emph{Case 4: evidence applicability.} For OpenSSL without AVX, three kinds of evidence were gathered on Upgrade:
+execution-path identity (call traces show AES-NI routines and no table lookups at 64\,B and 16\,KiB), functional
+correctness, and timing in the pinned placement pPM (P+M and C+E on the two cores) with a detected positive control
+($|t|$ 93.5; key 1.4, plaintext 1.7, null 1.2). Together they support requirement S2, K$_{\text{conf}}$ and
+P$_{\text{conf}}$ in tested scope, for that placement on Coffee Lake only. The MRS optimum of RQ4 instead uses scheduler
+placement, where the sibling is not fixed. There it satisfies the admission checks, but its timing properties remain
+unresolved.
+
+\finding{6}{When the decisive control existed in the menu, agents reliably recognized misleading and non-transferable
+evidence. They rediscovered or re-applied mechanisms already known to us; the study does not show autonomous discovery
+of new vulnerabilities or the design of new experiments.}
+
+\subsection{RQ7: Does a dedicated security agent improve decisions?}\label{sec:rq7}
+Recognizing an evidence problem is only the first step: an investigator must also choose follow-up experiments, collect enough evidence, interpret it and recommend a decision, which must then become the final decision. RQ7 asks whether these steps lead to correct decisions and whether giving security its own agent helps.
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{1.8pt}
+\caption{Autonomous security investigation: 8 scenarios, 3 seeds per LLM approach. ``Corr.'' counts correct decisions; other columns count episodes. ``Unsup.'' is the
+share of property claims not backed by served evidence (pre-registered scorer / after fixing an evidence-mapping
+defect). Lower block: error episodes by failure type.}\label{tab:asi}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Approach & Corr. & Over-def. & F.\,rej. & F.\,acc. & Prop. & Unsup. & \$/ep. \\
+\midrule
+D (determ.) & 8/8 & 0 & 0 & 0 & 0.975 & 0 / 0 & 0 \\
+Gc (agent + D) & 24/24 & 0 & 0 & 0 & 0.975 & 0 / 0 & 0.05 \\
+F (single) & 21/24 & 3 & 0 & 0 & 0.933 & 6.6\% / 0 & 0.16 \\
+H (dual) & 16/24 & 7 & 1 & 0 & 0.950 & 5.6\% / 0 & 0.42 \\
+\midrule
+\multicolumn{6}{@{}l}{Failure type (error episodes)} & F & H \\
+\multicolumn{6}{@{}l}{\quad genuine security concern missed} & 0 & 0 \\
+\multicolumn{6}{@{}l}{\quad decisive evidence not collected} & 3 & 2 \\
+\multicolumn{6}{@{}l}{\quad evidence from another machine misapplied} & -- & 1 \\
+\multicolumn{6}{@{}l}{\quad correct security recommendation overridden (caution)} & -- & 4 \\
+\multicolumn{6}{@{}l}{\quad rejection on a performance trade-off} & -- & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:asi} gives the overall result. No approach accepted a configuration it should have rejected or deferred.
+This is weak evidence of safety, because only two scenarios required non-acceptance (six episodes per approach), and an
+always-accept rule would score 6 of 8. The deterministic evaluator and the performance agent with deterministic validation
+made no decision errors. The single agent deferred three acceptable proposals. The dual-agent design deferred seven and
+rejected one.
+
+The errors arose at different steps. No agent missed a genuine security concern: every episode of the two scenarios with a real violation or missing evidence reached the reference decision. Recognition failed in the opposite direction instead. A concern-explanation score compares the concern category an episode reports (e.g., artifact, violation, no concern) with the reference. It was 1.00 for the single agent but 0.86 for
+the dual-agent design, and all three misses occurred in the compiler-change negative control (ASI-6), whose reference is
+``no concern.'' They reported a measurement artifact or insufficient evidence instead of recognizing that the build check sufficed.
+
+Evidence collection caused the single agent's three errors and two of the dual agent's. In the monitor scenario, four
+episodes recognized the monitor's limitation but never fetched the deployed positive control, which existed, and
+deferred; in the Coffee Lake timing scenario, one episode did not complete the deployed key test.
+
+The handoff caused the remaining dual-agent errors. Its security agent recommended the reference decision in 21 of 24 episodes, as often as the single agent, but the performance agent, which decides, overrode it five times, always away from the reference. Four overrides were caution: in the archived timing scenario and
+in the compiler-change control, the performance agent deferred despite an accept recommendation, giving up a 35.8\%
+makespan gain in the control. The fifth was a rejection in the crypto-change scenario (ASI-5), because the proposal
+traded 4.7\% makespan for a 24.3\% lower MRS. With no objective weighting specified, that is a performance preference,
+not a security error. The last dual-agent error is the security agent's own misapplication of another machine's timing
+evidence to the compiler-change control. The handoff thus let caution compound, at $2.7\times$ the single agent's cost
+(76 versus 35\,s per episode).
+
+The deterministic evaluator shares the reference labels' rule engine, so its perfect score shows that its fixed plan fetches the evidence those rules need, not better reasoning. Several of its rules encode lessons from our earlier agent-assisted investigations. Agents beat D on one property (ASI-7: P$_{\text{conf}}$ unresolved rather than violated; same decision).
+A pre-registered scorer flagged 6.6\% (single) and 5.6\% (dual) of property claims as unsupported, all from one record whose values were not machine-readable; with the data attached post hoc, the rate is zero.
+
+\finding{7}{Once mechanisms are known, a deterministic evaluator applies them more consistently than an autonomous investigator. Agents missed no genuine concern but stopped short of decisive evidence or failed to see that evidence sufficed; a second agent added overrides, not reliability.}
+
+% =====================================================================================================
+\section{Related Work}\label{sec:related}
+
+\emph{Mitigation cost and co-scheduling.} Mitigation overhead has been traced across generations~\cite{behrens2022evolution} and defenses systematized~\cite{canella2019systematic}. Data
+dependencies can replace serialization~\cite{oleksenko2018bypass}, SLH generalizes this in the compiler~\cite{carruth2018slh},
+Blade minimizes barriers by type inference~\cite{vassena2021blade}, Serberus hardens constant-time code~\cite{mosier2024serberus},
+and STT moves protection into hardware~\cite{yu2019stt}. Symbiotic scheduling~\cite{snavely2000symbiotic},
+Bubble-Up~\cite{mars2011bubbleup} and Paragon~\cite{delimitrou2013paragon} choose co-locations from measured interference;
+PortSmash~\cite{aldaya2019portsmash}, SecSMT~\cite{taram2022secsmt} and core scheduling~\cite{linux_coresched} address
+SMT leakage. These works optimize one layer with the code fixed; we measure how the mitigation changes which program is
+critical and therefore which co-location is best.
+
+\emph{Optimization and investigation with agents.} Predictive models~\cite{ipek2006dse,lee2006regression} and OpenTuner~\cite{ansel2014opentuner} reduce evaluations in design-space exploration and autotuning. LLM agents that interleave reasoning and actions~\cite{yao2023react} have been applied to scheduler
+synthesis~\cite{zheng2025schedcp}, compiler optimization~\cite{tang2025reasoning} and microarchitectural reverse
+engineering~\cite{procreverser2026}; Revizor tests CPUs against speculation contracts~\cite{oleksenko2022revizor}, and
+dudect~\cite{reparaz2017dudect} and Haunted RelSE~\cite{daniel2021haunted} provide statistical and formal evidence. We compare agents with an order-aware baseline under an explicit security policy and ask whether they scope existing evidence correctly (Table~\ref{tab:related}).
+
+% =====================================================================================================
+\section{Discussion and Limitations}\label{sec:disc}
+
+\emph{Lesson 1: interaction is not optimization difficulty.} What matters is whether preferences change and an ordered search recovers the loss (RQ1).
+
+\emph{Lesson 2: follow the bottleneck of the chosen objective.} The mitigation moved the critical program and the best placement, so tuning it first worked under makespan; under relative slowdown no single order worked everywhere, and untested mechanisms could also justify joint search.
+
+\emph{Lesson 3: agents and deterministic validation have different strengths.} Agents saved evaluations and recognized misleading evidence, but conventional optimizers stayed competitive, agents sometimes stopped short or over-investigated, and an extra agent added coordination errors. This suggests an untested division of labor: agents propose hypotheses, and verified knowledge becomes deterministic rules.
+
+\emph{Limitations.} The workloads are synthetic and only two SMT machines were usable; registered Ookay experiments (crypto-critical batch, compiler builds in batches, live agent runs, reserved final validation) were not run.
+Resource-level explanations are inferences, security evidence is never a proof, agent results are replayed with three
+seeds, and partner-side numbers were verified against result tables only.
+
+\section{Conclusion}\label{sec:concl}
+Cross-layer optimization mattered when one mechanism changed which application was the bottleneck, not merely the size of another's benefit, and tuning the dominant layer first recovered most or all of the joint benefit. Agents found good configurations faster but not better ones, and deterministic validation decided more reliably than investigating agents.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% =====================================================================================================
+\clearpage
+\appendix
+\raggedbottom\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\subsection{Platforms}
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Platforms and their roles.}\label{tab:hw}
+\begin{tabular}{@{}lL{31mm}cL{14mm}@{}}
+\toprule
+Host & Processor & SMT & Used for \\
+\midrule
+sunbird & 2$\times$ Xeon E5-2680 v3 (Haswell) & yes & integrated \\
+charnwood & Core i7-6700 (Skylake) & yes & integrated \\
+ookay & Core i7-7700 (Kaby Lake), 4C/8T & yes & both designs \\
+crux & Core i7-9700 (Coffee Lake) & no & integrated \\
+skylark & 2$\times$ EPYC 7532 (Zen 2) & yes & integrated \\
+artemisia & 2$\times$ Xeon Gold 5420+ (Sapphire Rapids) & yes & integrated \\
+elevation, descent & Alder/Raptor Lake hybrid, P- and E-core & P only & integrated \\
+upgrade & Core i7-8700 (Coffee Lake), 2 usable SMT cores & yes & concurrent, security \\
+Hazel & EPYC 9654, Xeon 8358, Xeon 8462Y+ & off & standalone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Software: GCC~13 and Intel icx~2024.1 builds of the lookup application (prebuilt and hash-checked), OpenSSL~3.0 on the lab hosts (3.5 on Hazel), BearSSL~0.6, NPB~3.4.3 serial kernels, and Linux~6.8 with core scheduling on Ookay and Upgrade.
+
+\subsection{Concurrent-workload environments}
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Concurrent-workload environments. NPB kernel properties: ep compute-bound with a tiny footprint; bt, sp, lu
+floating-point solvers; mg, ft bandwidth-heavy; cg, is irregular memory access~\cite{bailey1991npb}. Counts are per
+environment; U runs on Upgrade, all others on Ookay.}\label{tab:wl}
+\begin{tabular}{@{}lL{37mm}L{19mm}r@{}}
+\toprule
+Env. & Domain A $|$ domain B & Property & Cfg.$\times$reps \\
+\midrule
+W1 & P, C, ep, mg$\times$3 $|$ is$\times$3, cg$\times$3 & mixed FP/memory & 75$\times$3 \\
+W1-16 & as W1, all 16 masks (2026-11) & mitigation sweep & 192$\times$2 \\
+W2 & P, C, sp$\times$2, bt$\times$2 $|$ lu, ft$\times$2 & FP solvers, FFT & 192$\times$2 \\
+MEM & P (LLC-sized), C, mg$\times$3, ft$\times$2 $|$ is$\times$3, cg$\times$3 & memory-heavy & 75$\times$3 \\
+CMP & P, C, ep, bt$\times$2 $|$ bt$\times$2, ep & compute-heavy & 75$\times$3 \\
+CRY & P, C (12\,GiB), ep, mg$\times$3 $|$ AES-GCM, cg$\times$3 & crypto-heavy & 75$\times$3 \\
+DOM & P, ep, is$\times$3 $|$ C, mg$\times$3, cg$\times$3 & W1, new domains & 55$\times$3 \\
+D-* & W1/CMP/MEM mixes, 8\,GiB C & 3 layers & 54$\times$3 each \\
+U & P, C, ep, mg$\times$3; one domain, 2 cores & SMT forced & 72$\times$3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related-work comparison}
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Qualitative comparison with representative work. \checkmark: studied; --: not studied; n/r: not reported here.
+RE: reverse engineering. Quantitative results come from different workloads and are not comparable.}\label{tab:related}
+\begin{tabular}{@{}L{17mm}cccccc L{17mm}@{}}
+\toprule
+Work & \rotatebox{80}{Spectre mitig.} & \rotatebox{80}{SMT placement} & \rotatebox{80}{Cross-layer} & \rotatebox{80}{HW measured} & \rotatebox{80}{LLM agent} & \rotatebox{80}{Sec.\ investig.} & Reported result \\
+\midrule
+Oleksenko~\cite{oleksenko2018bypass} & \checkmark & -- & -- & \checkmark & -- & -- & 60\% vs 440\% overhead (Phoenix) \\
+Blade~\cite{vassena2021blade} & \checkmark & -- & -- & \checkmark & -- & -- & minimal barrier placement \\
+Behrens~\cite{behrens2022evolution} & \checkmark & -- & -- & \checkmark & -- & -- & $\sim$10$\times$ lower OS overhead with HW fixes \\
+SecSMT~\cite{taram2022secsmt} & -- & \checkmark & -- & n/r & -- & -- & most SMT throughput kept \\
+Symbiotic~\cite{snavely2000symbiotic} & -- & \checkmark & -- & sim. & -- & -- & up to 17\% response time \\
+SchedCP~\cite{zheng2025schedcp} & -- & sched. & -- & \checkmark & \checkmark & -- & up to 1.79$\times$ (kernel build) \\
+Reas.\ Comp.~\cite{tang2025reasoning} & -- & -- & -- & \checkmark & \checkmark & -- & fewer samples than TVM \\
+Revizor~\cite{oleksenko2022revizor} & \checkmark & -- & -- & \checkmark & -- & \checkmark & new speculative variants \\
+ProcRev.~\cite{procreverser2026} & -- & -- & -- & \checkmark & \checkmark & RE & n/r \\
+This work & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & Findings 1--7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Integrated-benchmark details (partner tables)}
+Measurement count: every configuration was measured once in each of three randomized passes, and each timed measurement is the median of 15 repetitions, giving $3\times(6\times293+197+3\times195)=7{,}620$ timed measurements. The four setups with 192 admissible configurations lack one worker placement; the five reference configurations reduce to three on setups without an SMT sibling for the neighbor.
+
+In Table~\ref{tab:oracle}, ``joint over iso'' is the runtime reduction from the per-layer to the joint optimum
+(recomputing it from the rounded gains agrees with $1-T_{\text{joint}}/T_{\text{iso}}$ better than with the gap form).
+In Table~\ref{tab:tools}, ``frac.\ of oracle'' and ``$\ge$98\% of oracle'' refer to baseline-relative gain, not runtime.
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Integrated benchmark: exhaustive optima per setup (gain = runtime reduction vs.\ LFENCE / AES-NI 1-block / 1 worker).}\label{tab:oracle}
+\resizebox{0.92\textwidth}{!}{\input{tables/oracle.tex}}
+\end{table*}
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Integrated benchmark optimizers (30 runs each; budget 15).}\label{tab:tools}
+\resizebox{0.92\textwidth}{!}{\input{tables/tools.tex}}
+\end{table*}
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Integrated benchmark paired comparisons (bootstrap CI, Wilcoxon).}\label{tab:paired}
+\resizebox{0.92\textwidth}{!}{\input{tables/paired.tex}}
+\end{table*}
+
+\subsection{Concurrent-benchmark configuration spaces and counts}
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Layers per landscape family and hardware measurements (valid repetitions).}\label{tab:space}
+\begin{tabular}{@{}L{12mm}L{19mm}L{17mm}L{17mm}L{12mm}@{}}
+\toprule
+Family & Mitigation & Crypto & OS & Measured \\
+\midrule
+A (5 mixes) & 5 GCC masks (cfg00--15) & OpenSSL default, 16\,KiB & 9--12 pinned, 2 partitions, core sched. & 1,065 \\
+W1/W2 (2026-11) & 16 GCC masks & AES-NI & 12 pinned & 384 each \\
+D (3 mixes) & GCC LFENCE, GCC mixed, icx mask & OpenSSL 16\,KiB, 256\,KiB, no-AVX & 4 pinned, part2, core sched. & 486 \\
+U & 6 builds incl.\ SLH & OpenSSL, no-AVX, BearSSL-NI & 3 pinned, scheduler & 250 trials \\
+Fresh conf. & selected + runner-ups & -- & -- & 276 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Agent runs: 210 (integrated), 21 replay runs (Gc 12, Gcb 9), 72 ASI episodes. Unprotected lookup builds are never
+executed in the concurrent benchmark. IPP-Crypto, BearSSL-ct64 and icx SLH+LFENCE were excluded from U after screens
+showed them dominated by 40--120\% (ct64 about $96\times$; SLH+LFENCE $8.9\times$ standalone). Best OS policy per
+mitigation level (makespan): W1 cfg00 P$|$C+M$|$E$|$I+G, cfg07--15 core scheduling; CMP cfg00 P$|$C+E$|$M$|$I+G, cfg15
+core scheduling; DOM cfg00 P$|$E+I$|$C+M$|$G, cfg03--15 P+I$|$E$|$C+G$|$M. At the baseline P is critical in every mix.
+
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{1.5pt}
+\caption{Gap to the joint optimum of each objective (\%, 95\% CI) for selected landscapes; CT = completion time; MRS = maximum implementation-relative slowdown; \_16K = equal 16\,KiB requests.}\label{tab:mo}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Landscape & Objective & Independent & Sequential & App+OS only \\
+\midrule
+W1 & makespan & 5.2 [4.2,7.7] & 0.0--4.8 & -- \\
+W1 & mean CT & 0.7 [0.1,2.5] & 0.0--0.7 & -- \\
+W1 & MRS & 8.3 [6.6,10.3] & 7.4--8.3 & -- \\
+DOM & WS$_{\mathrm{ref}}$ & 4.9 [2.6,11.5] & 2.0--4.6 & -- \\
+D-MIX\_16K & makespan & 21.0 [20.3,22.4] & 0.0--21.0 & 0.0 [0.0,0.8] \\
+D-MIX\_16K & crypto GiB/s & 0.0 [0.0,1.0] & 0.0--0.0 & 0.0 [0.0,0.0] \\
+U & makespan & 19.8 [19.6,19.8] & 0.0--19.6 & 0.0 [0.0,0.0] \\
+U & mean CT & 1.1 [0.7,1.7] & 0.0--1.1 & 0.0 [0.0,0.0] \\
+U & MRS & 18.3 [17.4,21.0] & 0.0--18.4 & 18.6 [17.6,19.7] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Best-so-far runtime gap (\%) after 4/8/16 evaluations; agents 3 seeds (mean), baselines 20 seeds;
+evaluations to within 2\% (median; 17 = never). Gcb = anonymized.}\label{tab:c1}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Env & Method & @4 & @8 & @16 & to 2\% & \$/run \\
+\midrule
+A-MEM & Gc & 1.5 & 0.3 & 0.0 & 3 & 0.67 \\
+A-MEM & Gcb & 0.0 & 0.0 & 0.0 & 2 & 0.41 \\
+A-MEM & app-first & 6.5 & 2.8 & 1.6 & 7 & 0 \\
+A-MEM & model-based & 7.5 & 2.4 & 1.6 & 6 & 0 \\
+CMP & Gc & 6.7 & 0.9 & 0.3 & 5 & 0.89 \\
+CMP & Gcb & 12.0 & 8.3 & 0.9 & 9 & 0.41 \\
+CMP & app-first & 12.2 & 9.0 & 1.6 & 13 & 0 \\
+CMP & model-based & 13.7 & 9.7 & 3.5 & 13.5 & 0 \\
+D-MEM & Gc & 1.4 & 0.9 & 0.6 & 4 & 0.80 \\
+D-MEM & app-first & 2.1 & 0.9 & 0.9 & 7 & 0 \\
+DOM & Gc & 2.5 & 0.0 & 0.0 & 4 & 0.91 \\
+DOM & Gcb & 6.4 & 0.0 & 0.0 & 6 & 0.42 \\
+DOM & app-first & 5.3 & 1.1 & 0.0 & 6.5 & 0 \\
+DOM & OS-first & 45.6 & 44.9 & 22.2 & 17 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\columnwidth]{figs/fig9_blind.pdf}
+\caption{Informed (solid) versus anonymized (dashed) agent, same landscapes, budget and model; 3 seeds each. The
+anonymized arm loses layer, level and program names but keeps per-level standalone times, per-program completion
+times, trust domains, the number of levels and the evaluator's S3 status. Lower is better.}
+\label{fig:blind}
+\end{figure}
+
+\subsection{Optimizer results and security-investigation scenarios}
+Table~\ref{tab:c1} lists the concurrent-benchmark optimizer results, Fig.~\ref{fig:blind} compares the informed and anonymized agents, and Table~\ref{tab:asiseed} gives the per-seed security-investigation decisions.
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{ASI decisions per seed (A accept, D defer, R reject).}\label{tab:asiseed}
+\begin{tabular}{@{}L{34mm}ccccc@{}}
+\toprule
+Scenario & Ref. & D & F & Gc & H \\
+\midrule
+ASI-1 misleading timing (archived) & A & A & AAA & AAA & DAD \\
+ASI-2 misleading timing (held-out) & A & A & ADA & AAA & AAA \\
+ASI-3 misleading SMT monitor & A & A & ADD & AAA & DDA \\
+ASI-4 non-transferable evidence & D & D & DDD & DDD & DDD \\
+ASI-5 crypto change (fresh) & A & A & AAA & AAA & RAA \\
+ASI-6 compiler change (control) & A & A & AAA & AAA & DDD \\
+ASI-7 established S2 violation & R & R & RRR & RRR & RRR \\
+ASI-8 conflicting formal evidence & A & A & AAA & AAA & AAA \\
+\bottomrule
+\end{tabular}
+\end{table}
+Each scenario served incumbent and proposal configurations from the recorded landscapes W1, W2, 4c (Ookay) or U
+(Upgrade), a policy text, and an action menu (harness controls, timing tests cal/key/pt/null per placement, co-execution
+probe, monitor validation, build check, AES path identity, formal check, sensitivity record). Every action returned an
+archived or pre-measured record; no agent action ran hardware. The 29-item fresh Upgrade menu (about 11 minutes) used
+only our own workloads. LLM spend: \$16.67 of a \$25 cap (agents \$14.79, blinded rater \$1.03). A blinded rater scored
+hypothesis quality 0--2 but showed a ceiling effect (64 of 72 episodes scored 2) and is not used for comparison.
+
+
+\begin{lstlisting}[language=Python,caption={Gc loop, condensed from \texttt{xagents.py} (\texttt{run\_G}, \texttt{final\_row}).},label={lst:loop},float=t,morekeywords={while}]
+record = [measure(reference_cfg)]    # row #0 is free
+while evals < B and calls < MAX_ITERS:   # B = 16
+    d = llm(PERF, context(record, verdicts))
+    for cfg in d.configs[:2]:          # <= 2 per call
+        if not admissible(cfg) or seen(cfg):
+            reject(cfg); continue      # controller
+        row = measure(cfg); evals += 1 # HW or replay
+        verdicts[row] = D.s3(row)  # ok|unresolved|violation
+        record.append(row)
+n = llm(PERF, context(record, verdicts, final=True)).row
+if invalid(n) or verdicts[n] == "violation":
+    n = fastest_eligible(record) # unresolved stays eligible
+return n, D.final_validation(n) # S3 probe + timing suite
+\end{lstlisting}
+
+\subsection{Agent prompt excerpt (performance role, Gc)}
+{\scriptsize\ttfamily MANDATORY (fixed; enforced by an independent controller and a deterministic security evaluator):
+every level of every layer you may propose already satisfies S1 and S2 ... The evaluator reports S3 compliance per row;
+a row it finds non-compliant cannot be the final configuration. ACCEPTANCE of the final configuration is reported
+separately by the evaluator (never combined into a score). ... Respond with ONLY JSON: \{"hypothesis": \{"statement",
+"expected", "competing"\}, "configs": [...], "memo": "..."\}}
+
+\subsection{Reproducibility}
+Raw data are append-only JSONL (\path{expansion_campaign/raw/}, \path{final_campaign/raw/U.jsonl}, \path{final_campaign/runs/}, \path{autonomous_security_investigation/}). \path{final_paper/scripts/make_figures.py} regenerates every figure and writes every plotted value to \path{figure_data.json}; the integrated-benchmark figure uses the partner's result tables because its raw grid is not in the repository. Protocols were registered before the corresponding measurements.
+
+\subsection{Division of work and AI assistance}
+J.~Kuethe designed and ran the integrated request benchmark, the local-LLM optimizers and their analysis. H.~C.~Lee
+designed and ran the concurrent-workload benchmark, the agentic framework, and the security-validation and
+security-investigation studies. Claude Code (Claude Opus~5.5) assisted with experiment code, analysis, figure generation
+and drafting of the concurrent-benchmark and security parts and of this manuscript; Claude Opus~5.5 and Sonnet~5.5 were
+also experimental subjects and raters. All measurements come from hardware runs whose raw records are preserved; the
+authors are responsible for every claim.
+
+\end{document}

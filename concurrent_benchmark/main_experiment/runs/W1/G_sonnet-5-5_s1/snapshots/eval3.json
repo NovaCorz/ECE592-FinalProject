@@ -1,0 +1,107 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all sites is cheaper than LFENCE for P when P runs alone on a core",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl1 with p15, makespan is E-bound (5.10s) and P is 3.86s; moving E off M's core helps more than the p_cfg choice.",
+   "status": "supported",
+   "conditions": "pl1, p15",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"#0\",\"#1\"] (perf@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is the makespan-critical job (6.35s in #0, with E close at 5.70s). Switching all sites to masking (p_cfg=15) at the same placement 8 will cut P's time and the makespan, because LFENCE serialization at hot site 0 domina",
+   "expected": "P drops well below 6.35s. Makespan falls to about max(E=5.7, M, other jobs), roughly 5.7-5.8s.",
+   "competing": "E+M sibling contention, not P, sets the makespan. Then P drops but the makespan stays near 5.7s. The per-job times would tell the two apart.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.35s to 2.43s and makespan 6.353 to 5.659, now bounded by E=5.65.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 1 (P+E share a core), p_cfg=15 slows E through port contention, so makespan exceeds the 5.66s seen at placement 8. Hot-site masking adds ALU uops that compete with E.",
+   "expected": "E rises above 5.65s and makespan is above 5.66s. P is slower than 2.43s.",
+   "competing": "Little SMT interference, so makespan stays near 5.7s. Placement 1 also moves C+M together, which could change M. Per-job times (E, M, P) separate the two.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl1 with p15, E fell to 5.10s from 5.65s at pl8, and makespan fell to 5.107s from 5.659s. Only P slowed, 2.43s to 3.86s. The cause is probably that M no longer shares a core with E (E+M at pl8 cont",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl1, p_cfg=7 (masking at hot sites 0-2, LFENCE only at cold site 3) keeps P near 3.9s or lower and E at or below 5.10s, so makespan is within 1% of #2.",
+   "expected": "Makespan 5.05-5.15s. E is at most 5.10s and P is 3.5-4.2s. E is critical, so the makespan stays flat.",
+   "competing": "If hot-site masking at p7 matches p15, p7 is no better. If P rises above 5s, the LFENCE at site 3 hurts in SMT. Compare P and E with #2.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

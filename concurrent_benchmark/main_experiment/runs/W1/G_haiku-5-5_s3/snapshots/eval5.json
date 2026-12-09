@@ -1,0 +1,165 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all P sites (p_cfg=15) may slow C on a shared P+C core (placement 0) via execution-port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Same-placement pair (pl0, p0 vs p15) is needed before attributing makespan change to p_cfg.",
+   "status": "hypothesized",
+   "conditions": "placement 0",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At placement 0, LFENCE at all sites (p0) gives higher P time and lower C time than masking at all sites (p15).",
+   "status": "supported",
+   "conditions": "placement 0, P+C siblings, single-rep medians",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 0, p15 lowers P and raises C relative to p0; the sign of the masking effect may depend on the sibling.",
+   "status": "hypothesized",
+   "conditions": "placement 0, P+C siblings",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Memo's pl8/p15 is already evaluated as #4; it is not a new candidate. Own pl8 coverage is p7 and p15.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#4",
+    "#3"
+   ],
+   "by": "perf@it5"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 0 (P+C share a core), p_cfg=15 (masking at all sites) gives a larger makespan than p_cfg=0 at placement 8 (P alone on its core), relative to their reference runs.",
+   "expected": "Job C's time rises at placement 0 under masking, and P's time rises less than under LFENCE at the same placement.",
+   "competing": "Any makespan difference is driven by job I/G memory bandwidth (K12, K19) rather than the P+C core interaction. Distinguish by comparing C's and P's own times ag",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Different placements (pl0 vs pl8); C rises to 1.33 at pl0/p15, but the baseline is confounded by placement. Needs a same-placement p0 comparison, which #2 supplies.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0, LFENCE (p_cfg=0) gives a smaller C time and a larger P time than masking (p_cfg=15), so the mitigation cost depends on the sibling.",
+   "expected": "C is faster and P slower at p0/pl0 than at p15/pl0, with the same placement and workload.",
+   "competing": "Any difference is run-to-run noise (0.2-1%) or a placement effect unrelated to p_cfg. Same-placement pairs separate these: a gap larger than the noise band supp",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl0, p0 gives P=6.71 and C=1.08; p15 gives P=2.96 and C=1.33. Same-placement pair, unchanged.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=7 (LFENCE at sites 0,1,2; masking at site 3) gives a P time between the p0 and p15 extremes at placement 0, and C's time is unchanged versus other placement-8 runs.",
+   "expected": "P time at pl8/p7 lies between the pl8/p0 and pl8/p15 values once measured, and C stays near its solo time.",
+   "competing": "Frequency or L3 effects from other jobs, not p_cfg, drive the P time. Distinguish by whether P's time moves with p_cfg while C stays flat.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#4",
+    "#0"
+   ],
+   "reason": "P at pl8/p7 is 2.33, below pl8/p15 (2.43) and far below pl8/p0 (6.35), so it does not lie between the p0 and p15 values. C stays at 0.75.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 8, p_cfg=15 gives a P time above pl8/p0 (6.35) and above pl8/p7 (2.33), with C unchanged near 0.76.",
+   "expected": "P rises under full masking at pl8; C stays near its solo time.",
+   "competing": "Masking is cheap at pl8 and P is dominated by a frequency effect. Distinguish by whether P's ratio to pl8/p0 matches the pl0 pattern (where masking lowered P).",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#0"
+   ],
+   "reason": "P at pl8/p15 is 2.43, not above 6.35. C is 0.76, unchanged as predicted.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 0, p_cfg=7 gives P time between pl0/p0 (6.71) and pl0/p15 (2.96), with C near its pl0 values.",
+   "expected": "P between 2.96 and 6.71; C between 1.08 and 1.33.",
+   "competing": "P is dominated by the hottest sites (0-2) under LFENCE, so P stays near 6.7 with masking only at the cold site 3. Distinguish by whether P drops toward 2.96.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

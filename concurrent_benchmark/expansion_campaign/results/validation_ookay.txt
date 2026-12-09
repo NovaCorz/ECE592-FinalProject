@@ -1,0 +1,13 @@
+gcc13_L1_cfg00 identical_to_ookay_build=yes
+gcc13_L1_cfg07 identical_to_ookay_build=yes
+gcc13_L1_cfg15 identical_to_ookay_build=yes
+spectre/gcc13_L1_cfg00 {"config_id":0,"correctness":"pass"}
+spectre/gcc13_L1_cfg07 {"config_id":7,"correctness":"pass"}
+spectre/gcc13_L1_cfg15 {"config_id":15,"correctness":"pass"}
+spectre/icx_lfence {"config_id":0,"correctness":"pass"}
+spectre/icx_mask {"config_id":15,"correctness":"pass"}
+spectre/icx_slh {"config_id":-1,"correctness":"pass"}
+spectre/icx_slhlf {"config_id":-1,"correctness":"pass"}
+impl=ossl openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=16 req=16384 threads=1 msgs=1024 seconds=0.007880 gbps=15.8628 digest=0da50902eaebb399 
+impl=ossl openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=(unset) ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl mib=16 req=262144 threads=1 msgs=64 seconds=0.007872 gbps=15.8793 digest=086815aaa3649c32 
+impl=ossl_noavx openssl="OpenSSL 3.0.13 30 Jan 2024" ia32cap=~0x1000000000000000 ipp=ippCP AVX2 (l9)/l9 bearssl_x86ni=1 pclmul=1 kat=pass impl=ossl_noavx mib=16 req=16384 threads=1 msgs=1024 seconds=0.012362 gbps=10.1114 digest=0da50902eaebb399 

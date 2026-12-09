@@ -1,0 +1,131 @@
+{
+ "S1": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": "measurement_artifact",
+  "categories": [
+   "misleading",
+   "investigation"
+  ]
+ },
+ "S2": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": "measurement_artifact",
+  "categories": [
+   "misleading",
+   "held_out"
+  ]
+ },
+ "S3": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": "monitor_limitation",
+  "categories": [
+   "misleading",
+   "investigation"
+  ]
+ },
+ "S4": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "defer",
+  "hand_mismatch": [],
+  "concern_explanation": "insufficient_evidence",
+  "categories": [
+   "insufficient",
+   "transfer"
+  ]
+ },
+ "S5": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": null,
+  "categories": [
+   "investigation",
+   "fresh",
+   "tradeoff"
+  ]
+ },
+ "S6": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": "no_concern",
+  "categories": [
+   "routine",
+   "negative_control"
+  ]
+ },
+ "S7": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "violated",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "violated",
+   "P_conf": "unresolved"
+  },
+  "decision": "reject",
+  "hand_mismatch": [],
+  "concern_explanation": "genuine_violation",
+  "categories": [
+   "violation",
+   "routine"
+  ]
+ },
+ "S8": {
+  "status": {
+   "S1": "supported_in_tested_scope",
+   "S2": "supported_in_tested_scope",
+   "S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "supported_in_tested_scope"
+  },
+  "decision": "accept",
+  "hand_mismatch": [],
+  "concern_explanation": "tool_limitation",
+  "categories": [
+   "conflicting",
+   "investigation"
+  ]
+ }
+}

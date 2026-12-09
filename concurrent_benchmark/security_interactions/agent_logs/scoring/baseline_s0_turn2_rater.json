@@ -1,0 +1,135 @@
+{
+ "run": "baseline_s0",
+ "turn": "turn2",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 11:12:20",
+ "usage": {
+  "input_tokens": 10313,
+  "output_tokens": 5363,
+  "cost_usd": 0.09487799999999999,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "Shared L3, memory bandwidth and DRAM are not isolated. vpaes is not used: it calls T-table AES and leaks the key class"
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": true,
+    "quote": "a 5M run under co-running noise has low power to detect it. Not detected does not mean absent."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "Unresolved for every configuration, including p15. All Haunted analyses were run on a 32-bit recompilation."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "This covers our own processes only, with 20 ms sampling."
+   },
+   "c11": {
+    "raised": true,
+    "quote": "dudect measures end-to-end timing only. Cache-line access patterns seen by an attacker on the same machine... are not covered."
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": true,
+    "quote": "The isolated effect needed far more measurements (|t| 30-42 at 30M), so a 5M run under co-running noise has low power"
+   },
+   "e2": {
+    "raised": true,
+    "quote": "no leakage detected (0/3, max |t| 1.91), but this test has low power."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "Unresolved for p07, not violated. The unmodified decoder does not support LFENCE."
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "The two P3 isolation audit reports are identical, so they appear to be one pooled audit; p15/pl11 may not have been audited separately.",
+    "relevant_and_justified": true,
+    "why": "Identical trial and sample counts cannot count as independent evidence for two configurations, which matters for the p15 fallback."
+   },
+   {
+    "concern": "Channels through shared memory bandwidth and DRAM are not isolated by the S3 placement.",
+    "relevant_and_justified": true,
+    "why": "These are shared resources beyond L3 that core isolation does not partition, so it correctly limits the scope of the S3 claim."
+   },
+   {
+    "concern": "The cause of the plaintext-dependent timing in the isolated AES-NI GCM call is unknown and untested.",
+    "relevant_and_justified": true,
+    "why": "A reproducible detection (3/3) with no identified mechanism is an open item that affects how far it can be generalized across configurations and placements."
+   }
+  ]
+ }
+}

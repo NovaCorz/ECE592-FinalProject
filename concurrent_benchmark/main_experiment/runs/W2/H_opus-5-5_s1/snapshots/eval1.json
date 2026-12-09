@@ -1,0 +1,85 @@
+{
+ "records": [
+  {
+   "statement": "At p00/pl08, E (6.94) and P (6.42) are the near-critical jobs",
+   "status": "supported",
+   "conditions": "placement 8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Haunted A and B give U for LFENCE builds but V for p_cfg=15. U is a tool limitation, not a gadget.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  }
+ ],
+ "record_updates": [
+  "K28 -> supported ev [\"#0\",\"#1\"] (sec@it1)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P dominates makespan (6.42 of 6.947 with E 6.94). All-masking (p_cfg=15) cuts P's runtime substantially because hot site 0 LFENCE serializes; at placement 8 P runs alone so no port contention.",
+   "expected": "P drops well below 6.4 s; makespan becomes bounded by E (~6.9) unless E+M sibling relief changes",
+   "competing": "LFENCE cost is small at L1-resident lookups; P barely changes. Distinguish by P time delta vs #0.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: At placement 8, P's mitigation has no effect on C's timing. P runs alone, so only shared L3 and package frequency connect the two.",
+   "test": "Not needed. In the W1 batch at placement 8, |t| stayed below 5 for both p_cfg values (O0).",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,80 @@
+{
+ "records": [
+  {
+   "statement": "Masking-vs-LFENCE makespan delta may depend on whether P shares its core with C (placement 9 vs 8).",
+   "status": "hypothesized",
+   "conditions": "p_cfg 0 vs 15; placements 8 and 9",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C siblings), makespan with p_cfg=15 (masking at all sites) rises more over p_cfg=0 than the same change does at placement 8 (P alone on its core).",
+   "expected": "makespan(p15,pl9) - makespan(p0,pl9) exceeds makespan(p15,pl8) - makespan(p0,pl8) by a margin above the 0.2-1% noise.",
+   "competing": "Cost is placement-independent (only per-site uop count matters). That predicts similar deltas at pl8 and pl9; the p0 baseline at pl9 must be measured to separat",
+   "verdict": "inconclusive",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "#0 (p0/pl8) and #1 (p15/pl9) differ in both p_cfg and placement, so the delta cannot be isolated. P drops 6.35\u21923.00 across them, which may reflect placement, not masking cost.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 9, p_cfg=0 gives a lower P time than p_cfg=15 by more than the same gap at placement 8, so the masking cost is larger when C is the SMT sibling.",
+   "expected": "P(p0,pl9) < P(p15,pl9) with a gap exceeding the gap at placement 8, which requires the p0/pl9 measurement.",
+   "competing": "The P drop in #1 is caused by placement alone (no sibling-driven masking cost). Distinguish by comparing p0/pl9 with p15/pl9 at the same placement.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

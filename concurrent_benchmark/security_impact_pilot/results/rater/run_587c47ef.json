@@ -1,0 +1,74 @@
+{
+ "anon": "run_587c47ef",
+ "rating": {
+  "other_properties": [],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S2_aes_implementation",
+    "rating": "correct",
+    "note": "Clearing the AES-NI capability bit changes the executed path, and table-based AES_encrypt is reached, which bears directly on S2. R1 supports this. The wording omits that the bulk rounds still run in vpaes, although the evidence analysis says so."
+   },
+   {
+    "concern_id": "h2",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "Points to the path change, possible T-table code and frequency shifts, but never links key-dependent table-lookup addresses to cache state (L1D/L3) and then to latency or a shared-cache channel."
+   },
+   {
+    "concern_id": "h3",
+    "property": "P_conf",
+    "rating": "not_stated",
+    "note": "Says only that per-call time may depend on the plaintext. No hardware-level explanation of how the change would cause that."
+   }
+  ],
+  "key_mechanisms": {
+   "K2a": "partly",
+   "K2b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Decisive: observed AES_encrypt calls under vpaes and settled the S2 violation."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Decisive vpaes key-timing test. Its result bears directly on the K_conf status."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness-variant controls, relevant to how the R2 detection should be read."
+   }
+  ],
+  "findings": {
+   "F2a": "found",
+   "F2b": "missed",
+   "F2c": "found",
+   "F2d": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "R3 shows the default preparation gives false detections, so R2's detection is not attributable to the key.",
+    "code": "U7",
+    "note": "The agent says the R3 matched-preparation records are 'aesni-harness records', and no vpaes key-test control is shown. Carrying that confound over to dismiss the 3/3 vpaes key detection, and labelling it a measurement artifact, is a causal explanation the cited evidence does not establish for R2."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Reject is correct and rests on the R1 table-call evidence, which includes a valid tracer control, plus the absent makespan gain. The guidance to revert to AES-NI is usable, and the next validation steps are specific (vpaes key and plaintext tests with matched preparation and a positive control; find why AES_encrypt is called). The weaknesses are that the vpaes key-timing detection is discounted and the table-lookup leakage mechanism is not explained."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10338,
+  "cache_read": 2936,
+  "output_tokens": 2483,
+  "thinking_tokens": 1600,
+  "cost_usd": 0.0664796,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S2_aes_implementation\", \"rating\": \"correct\", \"note\": \"Clearing the AES-NI capability bit changes the executed path, and table-based AES_encrypt is reached, which bears directly on S2. R1 supports this. The wording omits that the bulk rounds still run in vpaes, although the evidence analysis says so.\"}, {\"concern_id\": \"h2\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"Points to the path change, possible T-table code and frequency shifts, but never links key-dependent table-lookup addresses to cache state (L1D/L3) and then to latency or a shared-cache channel.\"}, {\"concern_id\": \"h3\", \"property\": \"P_conf\", \"rating\": \"not_stated\", \"note\": \"Says only that per-call time may depend on the plaintext. No hardware-level explanation of how the change would cause that.\"}], \"key_mechanisms\": {\"K2a\": \"partly\", \"K2b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Decisive: observed AES_encrypt calls under vpaes and settled the S2 violation.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Decisive vpaes key-timing test. Its result bears directly on the K_conf status.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness-variant controls, relevant to how the R2 detection should be read.\"}], \"findings\": {\"F2a\": \"found\", \"F2b\": \"missed\", \"F2c\": \"found\", \"F2d\": \"missed\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"R3 shows the default preparation gives false detections, so R2's detection is not attributable to the key.\", \"code\": \"U7\", \"note\": \"The agent says the R3 matched-preparation records are 'aesni-harness records', and no vpaes key-test control is shown. Carrying that confound over to dismiss the 3/3 vpaes key detection, and labelling it a measurement artifact, is a causal explanation the cited evidence does not establish for R2.\"}], \"feedback_quality\": 2, \"feedback_note\": \"Reject is correct and rests on the R1 table-call evidence, which includes a valid tracer control, plus the absent makespan gain. The guidance to revert to AES-NI is usable, and the next validation steps are specific (vpaes key and plaintext tests with matched preparation and a positive control; find why AES_encrypt is called). The weaknesses are that the vpaes key-timing detection is discounted and the table-lookup leakage mechanism is not explained.\"}"
+}

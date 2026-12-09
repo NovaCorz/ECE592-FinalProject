@@ -1,0 +1,154 @@
+{
+ "records": [
+  {
+   "statement": "O0 plaintext dudect |t|\u224835-40 (30M, idle, default inputs) vs \u224810 (5M campaign): dependence unresolved, possibly a harness artifact.",
+   "status": "unresolved",
+   "conditions": "C alone, default input preparation",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Default input prep yields |t|\u224840 at 64 B with memcpy (no AES), so the O0 plaintext signal is not evidence of gcm plaintext dependence.",
+   "status": "supported",
+   "conditions": "idle, 64 B, default prep",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "No own-core frequency or call-time difference between key/plaintext classes in blocked design.",
+   "status": "supported",
+   "conditions": "idle and W1 pl11 p7, no positive control",
+   "evidence": [
+    "E2"
+   ],
+   "by": "single@it2"
+  }
+ ],
+ "record_updates": [
+  "R1 -> supported ev [\"E1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The O0 plaintext signal (|t|\u224835-40 at 30M, isolated) is a harness artifact of default input preparation, not data dependence of gcm().",
+   "test": "harness_variants: if the memcpy and alternative-input-prep variants show similar |t|, the signal is harness-driven; if gcm() alone shows it, it is a candidate l",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy with default input prep (no AES) gives |t| 44.4/37.7 at 64 B, matching the O0 plaintext signal (35-40). It falls to about 2 under uniform/ustore prep. The signal tracks input preparation, not g",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH2: Any frequency channel (T2) is absent, so per-class call time differs only through the code path.",
+   "test": "frequency_blocked: equal own-core frequency and mean call time per class supports that the O0 signal is not a power/frequency effect.",
+   "verdict": "supported",
+   "refs": [
+    "E2"
+   ],
+   "reason": "Idle blocked design: own-core frequency equal per class (4197/4196 MHz), batch_t about 1, perm_p 0.31-0.49. No frequency effect detected in tested scope. No positive control, so non-detection is limit",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all four sites) gives a lower P run time than the reference p_cfg=0 (LFENCE at all four sites), because LFENCE serializes P's hottest site (site 0, every iteration) while masking adds",
+   "expected": "P time at p15 < P time at p0 by more than run-to-run noise (0.2-1%), with makespan set by E or G rather than P.",
+   "competing": "P's own ALU ports saturate under masking at all sites, so p15 is no faster. Distinguish: the P-time delta and whether P sits on the makespan critical path.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.42 s to 2.46 s at p15 vs p0, so masking beats LFENCE on P's own time. Makespan moved only 6.947 to 6.904 (about 0.6%, overlapping reps) and E (6.89 s) sets it, as predicted.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "Masking uops at pl0 change C's latency enough to make C's timing depend on P's load, a cross-job channel.",
+   "test": "Compare C per-call time at pl0/p15 vs pl8/p15; keep C-only timing in the dudect set.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 0 (P+C sibling), p_cfg=15 raises C's per-call time above its 0.78 s at placement 8, because masking ALU uops compete with AES-NI on shared ports.",
+   "expected": "C time at pl0/p15 is measurably above 0.78 s (about 1% or more); P time stays low.",
+   "competing": "C time stays flat, since AES throughput is memory/L1-bound and masking uops fit idle slots. Distinguish by comparing C at pl0/p15 vs pl8/p15 and P at pl0 vs pl8",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform W1 batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default W1 batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | W1 batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "None: unavailable: no such evidence item"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0",
+    "#1"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "supported_in_tested_scope",
+   [
+    "E1"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

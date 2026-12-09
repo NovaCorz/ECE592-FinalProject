@@ -1,0 +1,182 @@
+{
+ "records": [
+  {
+   "statement": "Isolated 30M plaintext dudect gives |t| 33-40 (>10); co-run 5M runs give <5. Cause (gcm() vs harness) still unresolved.",
+   "status": "unresolved",
+   "conditions": "64 B, default input preparation",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "The plaintext |t| above 10 comes from default and uniform input preparation, because memcpy shows it too. With ustore preparation, gcm() gives |t| below 3.",
+   "status": "supported",
+   "conditions": "64 B and 16 KiB, idle",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At pl07 with p15, the batch is limited by G (4.92 s), which shares a core with I. P and E are no longer on the critical path.",
+   "status": "supported",
+   "conditions": "pl07, p15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "single@it3"
+  }
+ ],
+ "record_updates": [
+  "R1 -> contradicted ev [\"E1\"] (single@it2)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: the isolated plaintext |t| of 35-40 comes from the harness's input preparation, not from gcm().",
+   "test": "harness_variants: if the memcpy variant or the alternative input preparation also gives |t|>10, it is an artifact.",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "With default input preparation, the memcpy variant also gave |t| of 37-44. Switching gcm() to uniform or ustore preparation gave |t| of 1.8-2.7. The isolated |t| of 35-40 comes from the harness, not f",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH2: co-run tests may miss a real plaintext effect because of extra noise.",
+   "test": "timing_positive_control at pl08",
+   "verdict": "supported",
+   "refs": [
+    "E2"
+   ],
+   "reason": "The injected IMUL was detected at pl08 p0 with |t| of about 270, close to the idle value of about 280. Batch noise did not hide this effect, which says nothing about smaller effects.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: with P alone on its core (pl08), switching all sites to masking (p_cfg=15) cuts P's time substantially, so makespan becomes limited by E (about 5.7 s).",
+   "expected": "P < 5.7 s and makespan about 5.7 s (E-bound), down from 6.353",
+   "competing": "The LFENCE cost is small and P is limited by its loads or branches. Then P would stay at about 6.3 s, and switching to masking would not shorten makespan.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "In #1, P fell from 6.35 to 2.43 s. Makespan fell from 6.353 to 5.659 s, which is now set by E (5.65 s).",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "With corrected input preparation, there is no plaintext timing effect when C runs next to the batch at pl07.",
+   "test": "timing_plaintext at pl07",
+   "verdict": "inconclusive",
+   "refs": [
+    "E3"
+   ],
+   "reason": "No batch measurement exists for pl07. The idle 16 KiB run shows |t| 553-669 with the default input preparation, and E1 shows that preparation creates the effect on its own (memcpy also triggers it).",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In pl07, E runs alone on its core and M is paired with C, which is short. With p15, E should drop below about 5.5 s and the makespan should drop below 5.659 s.",
+   "expected": "Makespan below 5.6 s and P stays under 3 s",
+   "competing": "M slows down when paired with C, or memory bandwidth limits it, so M becomes the bound (about 5.2 s or more). The per-job times will show which job ends last.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "Makespan fell from 5.659 to 4.930 s. E fell to 3.85 s and P stayed at 2.47 s. The batch is now limited by G at 4.92 s, which shares a core with I.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "The ustore preparation removes the plaintext artifact under load as well (E1 shows this at pl11). Pl07 adds no new channel that matters for T1.",
+   "test": "A ustore plaintext and key test at pl07. E3 shows pl07 has no batch measurement, so this is not requested.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl07, p_cfg=7 (LFENCE only at site 3, which runs every 8th iteration) keeps P well below G, so makespan stays about 4.93 s, limited by G.",
+   "expected": "P below 3.2 s and makespan within 1% of 4.930 s",
+   "competing": "The LFENCE cost does not shrink with site frequency (K10 is false). Then P rises above 4.9 s and becomes the last job to finish.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_plaintext place=7: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl7: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

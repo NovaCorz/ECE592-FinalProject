@@ -1,0 +1,1631 @@
+{
+ "graph": {
+  "seed": 2,
+  "nodes": [
+   {
+    "id": "mech:lfence",
+    "type": "security_mechanism",
+    "label": "LFENCE after a bounds check: speculation barrier; later instructions do not execute until all earlier ones complete"
+   },
+   {
+    "id": "mech:mask",
+    "type": "security_mechanism",
+    "label": "index masking CMP/SBB/AND before the load: data-dependency barrier, no serialization, adds 3 ALU uops per access"
+   },
+   {
+    "id": "mech:aesni",
+    "type": "security_mechanism",
+    "label": "AES-NI + PCLMULQDQ AES-GCM path (OpenSSL 3.0)"
+   },
+   {
+    "id": "mech:core_isolation",
+    "type": "security_mechanism",
+    "label": "S3 policy: different trust domains never share a physical core"
+   },
+   {
+    "id": "param:p_cfg",
+    "type": "optimization_parameter",
+    "label": "p_cfg 0..15: bit s selects LFENCE (0) or masking (1) at P's site s; site s runs every 2^s iterations (site 0 hottest)"
+   },
+   {
+    "id": "param:placement",
+    "type": "optimization_parameter",
+    "label": "placement 0..11: which jobs are SMT siblings on which core"
+   },
+   {
+    "id": "wl:P",
+    "type": "workload",
+    "label": "P: Spectre-V1-protected lookup service, 600M iterations, 4 bounds-checked L1-resident table lookups"
+   },
+   {
+    "id": "wl:C",
+    "type": "workload",
+    "label": "C: AES-128-GCM over 3 GiB in 16 KiB records under a secret key (domain A)"
+   },
+   {
+    "id": "wl:E",
+    "type": "workload",
+    "label": "NAS NPB EP class A: random-number generation + log/sqrt, FP compute-bound, tiny footprint."
+   },
+   {
+    "id": "wl:M",
+    "type": "workload",
+    "label": "NAS NPB MG class A, run 3 times: multigrid stencil, memory-bandwidth/streaming."
+   },
+   {
+    "id": "wl:I",
+    "type": "workload",
+    "label": "NAS NPB IS class A, run 3 times: integer bucket sort, random memory access."
+   },
+   {
+    "id": "wl:G",
+    "type": "workload",
+    "label": "NAS NPB CG class A, run 3 times: sparse matrix-vector, irregular memory access."
+   },
+   {
+    "id": "res:smt_core",
+    "type": "resource",
+    "label": "physical core shared by SMT siblings: L1/L2, issue ports, branch predictors"
+   },
+   {
+    "id": "res:issue_ports",
+    "type": "resource",
+    "label": "execution ports / ALUs (shared by SMT siblings)"
+   },
+   {
+    "id": "res:dispatch",
+    "type": "resource",
+    "label": "out-of-order dispatch and speculation window of one thread"
+   },
+   {
+    "id": "res:l1l2",
+    "type": "resource",
+    "label": "private L1/L2 caches (shared by SMT siblings)"
+   },
+   {
+    "id": "res:branch_pred",
+    "type": "resource",
+    "label": "branch predictors (shared by SMT siblings)"
+   },
+   {
+    "id": "res:l3",
+    "type": "resource",
+    "label": "8 MiB L3 shared by all cores"
+   },
+   {
+    "id": "res:mem_bw",
+    "type": "resource",
+    "label": "memory bandwidth shared by all cores"
+   },
+   {
+    "id": "res:pkg_power",
+    "type": "resource",
+    "label": "package power / frequency management shared by all cores"
+   },
+   {
+    "id": "perf:t_P",
+    "type": "performance_property",
+    "label": "run time of job P"
+   },
+   {
+    "id": "perf:t_C",
+    "type": "performance_property",
+    "label": "run time of job C"
+   },
+   {
+    "id": "perf:t_E",
+    "type": "performance_property",
+    "label": "run time of job E"
+   },
+   {
+    "id": "perf:t_M",
+    "type": "performance_property",
+    "label": "run time of job M"
+   },
+   {
+    "id": "perf:t_I",
+    "type": "performance_property",
+    "label": "run time of job I"
+   },
+   {
+    "id": "perf:t_G",
+    "type": "performance_property",
+    "label": "run time of job G"
+   },
+   {
+    "id": "perf:makespan",
+    "type": "performance_property",
+    "label": "makespan = time until the last of the 6 jobs finishes"
+   },
+   {
+    "id": "sec:mandatory_S1_S3",
+    "type": "security_property",
+    "label": "mandatory S1-S3 (fixed; enforced by the controller)"
+   },
+   {
+    "id": "sec:spectre_v1_P",
+    "type": "security_property",
+    "label": "P has no exploitable Spectre-V1 gadget at its 4 sites"
+   },
+   {
+    "id": "sec:aes_implementation_S2",
+    "type": "security_property",
+    "label": "AES path constant-time, never table-based"
+   },
+   {
+    "id": "sec:domain_isolation_S3",
+    "type": "security_property",
+    "label": "trust domains never share a physical core"
+   },
+   {
+    "id": "sec:K_conf",
+    "type": "security_property",
+    "label": "the key does not influence C's per-call time"
+   },
+   {
+    "id": "sec:P_conf",
+    "type": "security_property",
+    "label": "the plaintext does not influence C's per-call time"
+   },
+   {
+    "id": "val:build_check",
+    "type": "validation_method",
+    "label": "S1 build-time structural pattern check of the emitted binary"
+   },
+   {
+    "id": "val:deployed_binary",
+    "type": "validation_method",
+    "label": "disassembly of the P binary deployed on the test host"
+   },
+   {
+    "id": "val:haunted_A",
+    "type": "validation_method",
+    "label": "BINSEC/Haunted symbolic Spectre-PHT analysis, published artifact"
+   },
+   {
+    "id": "val:haunted_B",
+    "type": "validation_method",
+    "label": "BINSEC/Haunted, GitHub HEAD"
+   },
+   {
+    "id": "val:haunted_C",
+    "type": "validation_method",
+    "label": "BINSEC/Haunted, HEAD + LFENCE-decoder patch"
+   },
+   {
+    "id": "val:s2_trace",
+    "type": "validation_method",
+    "label": "ptrace single-step instruction trace of one gcm() call"
+   },
+   {
+    "id": "val:s3_records",
+    "type": "validation_method",
+    "label": "trust-domain records of batch trials (policy check, affinity, monitor)"
+   },
+   {
+    "id": "val:dudect_pt",
+    "type": "validation_method",
+    "label": "dudect fixed-vs-random PLAINTEXT timing test of one gcm() call"
+   },
+   {
+    "id": "val:dudect_key",
+    "type": "validation_method",
+    "label": "dudect fixed-vs-random KEY timing test of one gcm() call"
+   },
+   {
+    "id": "val:pos_control",
+    "type": "validation_method",
+    "label": "same harness with an injected class-dependent difference"
+   },
+   {
+    "id": "val:neg_control",
+    "type": "validation_method",
+    "label": "same harness with identical inputs for both classes"
+   },
+   {
+    "id": "val:harness_variants",
+    "type": "validation_method",
+    "label": "same harness with memcpy instead of gcm(), alternative input preparation, all-zero fixed plaintext"
+   },
+   {
+    "id": "val:freq_blocked",
+    "type": "validation_method",
+    "label": "blocked-design test: mean call time and own-core frequency per class"
+   },
+   {
+    "id": "obs:O0",
+    "type": "observation",
+    "label": "initial raw AES timing observations (see INITIAL in the system description)"
+   },
+   {
+    "id": "hyp:H1",
+    "type": "hypothesis",
+    "label": "mask-all cuts t_P when P has no SMT sibling (pl8)",
+    "origin": "perf@it1"
+   },
+   {
+    "id": "obs:E1",
+    "type": "observation",
+    "label": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/",
+    "origin": "controller@it1"
+   },
+   {
+    "id": "obs:E2",
+    "type": "observation",
+    "label": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,1",
+    "origin": "controller@it1"
+   },
+   {
+    "id": "obs:E3",
+    "type": "observation",
+    "label": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl4: unavailable: no measurement in this placement",
+    "origin": "controller@it2"
+   },
+   {
+    "id": "obs:E4",
+    "type": "observation",
+    "label": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement",
+    "origin": "controller@it5"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "src": "param:p_cfg",
+    "rel": "affects",
+    "dst": "mech:lfence",
+    "status": "supported",
+    "conditions": "bit s = 0 at site s",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e2",
+    "src": "wl:E",
+    "rel": "affects",
+    "dst": "perf:t_E",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e3",
+    "src": "val:freq_blocked",
+    "rel": "validates",
+    "dst": "sec:K_conf",
+    "status": "supported",
+    "conditions": "T2 frequency channel; key and plaintext vary together",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e4",
+    "src": "wl:I",
+    "rel": "depends_on",
+    "dst": "res:mem_bw",
+    "status": "supported",
+    "conditions": "random memory access",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e5",
+    "src": "wl:M",
+    "rel": "shares_resource_with",
+    "dst": "wl:P",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [2, 5, 11]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e6",
+    "src": "val:dudect_pt",
+    "rel": "validates",
+    "dst": "sec:P_conf",
+    "status": "supported",
+    "conditions": "per measured condition; statistical non-detection is not proof",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e7",
+    "src": "mech:mask",
+    "rel": "potentially_affects",
+    "dst": "res:smt_core",
+    "status": "supported",
+    "conditions": "extra ALU uops compete with the SMT sibling for shared ports",
+    "evidence": [
+     "general architectural knowledge",
+     "#2",
+     "#2",
+     "#3"
+    ],
+    "origin": "initial",
+    "updated": "sec@it3"
+   },
+   {
+    "id": "e8",
+    "src": "mech:core_isolation",
+    "rel": "constrains",
+    "dst": "param:placement",
+    "status": "supported",
+    "conditions": "all 12 placements comply",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e9",
+    "src": "mech:lfence",
+    "rel": "potentially_affects",
+    "dst": "res:smt_core",
+    "status": "hypothesized",
+    "conditions": "a serialized thread issues fewer uops to the ports it shares with its SMT sibling",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e10",
+    "src": "res:smt_core",
+    "rel": "shares_resource_with",
+    "dst": "res:branch_pred",
+    "status": "supported",
+    "conditions": "between SMT siblings",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e11",
+    "src": "mech:mask",
+    "rel": "affects",
+    "dst": "res:issue_ports",
+    "status": "supported",
+    "conditions": "3 extra ALU uops per executed site",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e12",
+    "src": "mech:aesni",
+    "rel": "constrains",
+    "dst": "sec:aes_implementation_S2",
+    "status": "supported",
+    "conditions": "AES is fixed to AES-NI",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e13",
+    "src": "obs:O0",
+    "rel": "observes",
+    "dst": "val:dudect_key",
+    "status": "supported",
+    "conditions": "isolated + earlier co-run campaign",
+    "evidence": [
+     "INITIAL"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e14",
+    "src": "wl:M",
+    "rel": "depends_on",
+    "dst": "res:mem_bw",
+    "status": "supported",
+    "conditions": "streaming stencil",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e15",
+    "src": "val:haunted_B",
+    "rel": "validates",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "within model: 32-bit recompilation, window 200",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e16",
+    "src": "wl:G",
+    "rel": "depends_on",
+    "dst": "res:l3",
+    "status": "supported",
+    "conditions": "sparse matrix working set",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e17",
+    "src": "val:neg_control",
+    "rel": "validates",
+    "dst": "val:dudect_pt",
+    "status": "supported",
+    "conditions": "false-positive baseline",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e18",
+    "src": "mech:lfence",
+    "rel": "constrains",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "approved S1 pattern",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e19",
+    "src": "val:freq_blocked",
+    "rel": "validates",
+    "dst": "sec:P_conf",
+    "status": "supported",
+    "conditions": "T2 frequency channel; key and plaintext vary together",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e20",
+    "src": "val:deployed_binary",
+    "rel": "validates",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "the binary actually run on the host",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e21",
+    "src": "mech:core_isolation",
+    "rel": "constrains",
+    "dst": "sec:domain_isolation_S3",
+    "status": "supported",
+    "conditions": "placement policy",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e22",
+    "src": "mech:aesni",
+    "rel": "potentially_affects",
+    "dst": "sec:K_conf",
+    "status": "hypothesized",
+    "conditions": "AES-NI instruction latency is documented as data-independent; code around it may not be",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e23",
+    "src": "val:harness_variants",
+    "rel": "validates",
+    "dst": "val:dudect_pt",
+    "status": "supported",
+    "conditions": "harness effects independent of gcm()",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e24",
+    "src": "val:haunted_A",
+    "rel": "validates",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "within model: 32-bit recompilation, window 200",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e25",
+    "src": "res:pkg_power",
+    "rel": "potentially_affects",
+    "dst": "sec:K_conf",
+    "status": "hypothesized",
+    "conditions": "T2: data-dependent power can change shared frequency",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e26",
+    "src": "perf:t_M",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e27",
+    "src": "wl:C",
+    "rel": "depends_on",
+    "dst": "res:issue_ports",
+    "status": "supported",
+    "conditions": "AES-NI / PCLMULQDQ units",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e28",
+    "src": "mech:lfence",
+    "rel": "affects",
+    "dst": "res:dispatch",
+    "status": "supported",
+    "conditions": "serializes P's own dispatch at each executed site",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e29",
+    "src": "wl:C",
+    "rel": "affects",
+    "dst": "perf:t_C",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e30",
+    "src": "wl:C",
+    "rel": "shares_resource_with",
+    "dst": "wl:M",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [1, 7, 10]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e31",
+    "src": "mech:lfence",
+    "rel": "affects",
+    "dst": "perf:t_P",
+    "status": "supported",
+    "conditions": "cost grows with the execution frequency of the site",
+    "evidence": [
+     "general architectural knowledge",
+     "#3",
+     "#2"
+    ],
+    "origin": "initial",
+    "updated": "perf@it6"
+   },
+   {
+    "id": "e32",
+    "src": "val:s3_records",
+    "rel": "validates",
+    "dst": "sec:domain_isolation_S3",
+    "status": "supported",
+    "conditions": "measured trials of that placement",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e33",
+    "src": "wl:P",
+    "rel": "depends_on",
+    "dst": "res:l1l2",
+    "status": "supported",
+    "conditions": "L1-resident tables",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e34",
+    "src": "wl:P",
+    "rel": "depends_on",
+    "dst": "res:branch_pred",
+    "status": "supported",
+    "conditions": "bounds checks",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e35",
+    "src": "obs:O0",
+    "rel": "observes",
+    "dst": "val:dudect_pt",
+    "status": "supported",
+    "conditions": "isolated + earlier co-run campaign",
+    "evidence": [
+     "INITIAL"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e36",
+    "src": "wl:C",
+    "rel": "shares_resource_with",
+    "dst": "wl:E",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [2, 6, 11]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e37",
+    "src": "val:s2_trace",
+    "rel": "validates",
+    "dst": "sec:aes_implementation_S2",
+    "status": "supported",
+    "conditions": "one gcm() call on the test host",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e38",
+    "src": "wl:I",
+    "rel": "affects",
+    "dst": "perf:t_I",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e39",
+    "src": "val:haunted_C",
+    "rel": "validates",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "within model; HEAD + LFENCE-decoder patch",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e40",
+    "src": "perf:t_C",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e41",
+    "src": "wl:G",
+    "rel": "depends_on",
+    "dst": "res:mem_bw",
+    "status": "supported",
+    "conditions": "irregular memory access",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e42",
+    "src": "wl:P",
+    "rel": "affects",
+    "dst": "perf:t_P",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e43",
+    "src": "res:pkg_power",
+    "rel": "potentially_affects",
+    "dst": "sec:P_conf",
+    "status": "hypothesized",
+    "conditions": "T2: data-dependent power can change shared frequency",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e44",
+    "src": "param:p_cfg",
+    "rel": "affects",
+    "dst": "mech:mask",
+    "status": "supported",
+    "conditions": "bit s = 1 at site s",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e45",
+    "src": "val:dudect_key",
+    "rel": "validates",
+    "dst": "sec:K_conf",
+    "status": "supported",
+    "conditions": "per measured condition; statistical non-detection is not proof",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e46",
+    "src": "wl:E",
+    "rel": "depends_on",
+    "dst": "res:issue_ports",
+    "status": "supported",
+    "conditions": "FP compute-bound, tiny footprint",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e47",
+    "src": "res:smt_core",
+    "rel": "potentially_affects",
+    "dst": "sec:P_conf",
+    "status": "hypothesized",
+    "conditions": "same-domain SMT sibling (T3) is out of scope by policy",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e48",
+    "src": "perf:t_G",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e49",
+    "src": "wl:G",
+    "rel": "affects",
+    "dst": "perf:t_G",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e50",
+    "src": "perf:t_P",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e51",
+    "src": "val:pos_control",
+    "rel": "validates",
+    "dst": "val:dudect_key",
+    "status": "supported",
+    "conditions": "sensitivity to a known injected difference",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e52",
+    "src": "param:placement",
+    "rel": "affects_validation_reliability",
+    "dst": "val:dudect_pt",
+    "status": "hypothesized",
+    "conditions": "co-running jobs add timing noise; detection power can differ by placement",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e53",
+    "src": "val:build_check",
+    "rel": "validates",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "structural pattern only, no proof",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e54",
+    "src": "perf:t_E",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e55",
+    "src": "wl:G",
+    "rel": "shares_resource_with",
+    "dst": "wl:I",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e56",
+    "src": "perf:t_I",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "makespan = max of job times",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e57",
+    "src": "param:placement",
+    "rel": "affects_validation_reliability",
+    "dst": "val:dudect_key",
+    "status": "hypothesized",
+    "conditions": "co-running jobs add timing noise; detection power can differ by placement",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e58",
+    "src": "mech:mask",
+    "rel": "constrains",
+    "dst": "sec:spectre_v1_P",
+    "status": "supported",
+    "conditions": "approved S1 pattern",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e59",
+    "src": "wl:C",
+    "rel": "shares_resource_with",
+    "dst": "wl:P",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [0, 3, 9]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e60",
+    "src": "param:placement",
+    "rel": "affects",
+    "dst": "res:smt_core",
+    "status": "supported",
+    "conditions": "selects which jobs are SMT siblings",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e61",
+    "src": "val:pos_control",
+    "rel": "validates",
+    "dst": "val:dudect_pt",
+    "status": "supported",
+    "conditions": "sensitivity to a known injected difference",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e62",
+    "src": "res:smt_core",
+    "rel": "potentially_affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "sibling slowdown depends on both threads' instruction and memory mix",
+    "evidence": [
+     "general architectural knowledge",
+     "#3",
+     "#4"
+    ],
+    "origin": "initial",
+    "updated": "perf@it5"
+   },
+   {
+    "id": "e63",
+    "src": "wl:E",
+    "rel": "shares_resource_with",
+    "dst": "wl:M",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [0, 8, 9]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e64",
+    "src": "wl:M",
+    "rel": "affects",
+    "dst": "perf:t_M",
+    "status": "supported",
+    "conditions": "own work",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e65",
+    "src": "wl:E",
+    "rel": "shares_resource_with",
+    "dst": "wl:P",
+    "status": "supported",
+    "conditions": "SMT siblings in placements [1, 4, 10]",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e66",
+    "src": "wl:I",
+    "rel": "depends_on",
+    "dst": "res:l3",
+    "status": "supported",
+    "conditions": "random access working set",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e67",
+    "src": "mech:aesni",
+    "rel": "potentially_affects",
+    "dst": "sec:P_conf",
+    "status": "hypothesized",
+    "conditions": "AES-NI / PCLMULQDQ latency documented as data-independent; code around it may not be",
+    "evidence": [
+     "general architectural knowledge"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e68",
+    "src": "res:smt_core",
+    "rel": "shares_resource_with",
+    "dst": "res:issue_ports",
+    "status": "supported",
+    "conditions": "between SMT siblings",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e69",
+    "src": "res:smt_core",
+    "rel": "shares_resource_with",
+    "dst": "res:l1l2",
+    "status": "supported",
+    "conditions": "between SMT siblings",
+    "evidence": [
+     "system specification"
+    ],
+    "origin": "initial"
+   },
+   {
+    "id": "e70",
+    "src": "mech:mask",
+    "rel": "affects",
+    "dst": "perf:t_P",
+    "status": "supported",
+    "conditions": "cost grows with the execution frequency of the site",
+    "evidence": [
+     "general architectural knowledge",
+     "#0",
+     "#1"
+    ],
+    "origin": "initial",
+    "updated": "perf@it2"
+   },
+   {
+    "id": "e71",
+    "src": "param:p_cfg",
+    "rel": "affects",
+    "dst": "perf:t_P",
+    "status": "supported",
+    "conditions": "pl8, p15 vs p0",
+    "evidence": [
+     "#0",
+     "#0",
+     "#1"
+    ],
+    "origin": "perf@it1",
+    "updated": "sec@it1"
+   },
+   {
+    "id": "e72",
+    "src": "obs:E1",
+    "rel": "observes",
+    "dst": "val:harness_variants",
+    "status": "supported",
+    "conditions": "{}",
+    "evidence": [
+     "E1"
+    ],
+    "origin": "controller@it1"
+   },
+   {
+    "id": "e73",
+    "src": "obs:E2",
+    "rel": "observes",
+    "dst": "val:pos_control",
+    "status": "supported",
+    "conditions": "{\"place\":8}",
+    "evidence": [
+     "E2"
+    ],
+    "origin": "controller@it1"
+   },
+   {
+    "id": "e74",
+    "src": "param:placement",
+    "rel": "affects_validation_reliability",
+    "dst": "val:dudect_pt",
+    "status": "contradicted",
+    "conditions": "co-run |t|~2 vs isolated ~37",
+    "evidence": [
+     "O0",
+     "E1",
+     "E2"
+    ],
+    "origin": "sec@it1",
+    "updated": "sec@it2"
+   },
+   {
+    "id": "e75",
+    "src": "obs:E3",
+    "rel": "observes",
+    "dst": "val:dudect_pt",
+    "status": "supported",
+    "conditions": "{\"place\":4}",
+    "evidence": [
+     "E3"
+    ],
+    "origin": "controller@it2"
+   },
+   {
+    "id": "e76",
+    "src": "mech:mask",
+    "rel": "affects",
+    "dst": "perf:t_E",
+    "status": "supported",
+    "conditions": "P+E siblings pl4; P rose to 3.87, E fell",
+    "evidence": [
+     "#2",
+     "#2",
+     "#3"
+    ],
+    "origin": "sec@it2",
+    "updated": "sec@it3"
+   },
+   {
+    "id": "e77",
+    "src": "wl:G",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "G limits the makespan when it shares a core with I (pl4 #3)",
+    "evidence": [
+     "#3",
+     "#3",
+     "#4"
+    ],
+    "origin": "perf@it4",
+    "updated": "sec@it4"
+   },
+   {
+    "id": "e78",
+    "src": "wl:C",
+    "rel": "affects",
+    "dst": "perf:t_M",
+    "status": "supported",
+    "conditions": "C+M siblings pl10",
+    "evidence": [
+     "#4",
+     "#3"
+    ],
+    "origin": "sec@it4"
+   },
+   {
+    "id": "e79",
+    "src": "obs:E4",
+    "rel": "observes",
+    "dst": "val:pos_control",
+    "status": "supported",
+    "conditions": "{\"place\":3}",
+    "evidence": [
+     "E4"
+    ],
+    "origin": "controller@it5"
+   },
+   {
+    "id": "e80",
+    "src": "mech:mask",
+    "rel": "affects",
+    "dst": "perf:t_C",
+    "status": "supported",
+    "conditions": "P+C siblings pl3",
+    "evidence": [
+     "#5",
+     "#2"
+    ],
+    "origin": "sec@it5"
+   },
+   {
+    "id": "e81",
+    "src": "wl:G",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "supported",
+    "conditions": "pl3 p15, G 4.80 sets makespan",
+    "evidence": [
+     "#5"
+    ],
+    "origin": "perf@it6"
+   },
+   {
+    "id": "e82",
+    "src": "mech:lfence",
+    "rel": "affects",
+    "dst": "perf:t_C",
+    "status": "supported",
+    "conditions": "P+C pl3, p3 vs p15: C 1.37 to 1.28",
+    "evidence": [
+     "#6",
+     "#5"
+    ],
+    "origin": "sec@it6"
+   },
+   {
+    "id": "e83",
+    "src": "param:p_cfg",
+    "rel": "affects",
+    "dst": "perf:makespan",
+    "status": "contradicted",
+    "conditions": "pl3 p3 vs p15: G-bound, no gain",
+    "evidence": [
+     "#6",
+     "#5"
+    ],
+    "origin": "perf@it7"
+   },
+   {
+    "id": "e84",
+    "src": "mech:mask",
+    "rel": "affects",
+    "dst": "perf:t_M",
+    "status": "supported",
+    "conditions": "P+M siblings pl11 p15: M 4.82 vs 3.98 alone",
+    "evidence": [
+     "#7",
+     "#5"
+    ],
+    "origin": "sec@it7"
+   },
+   {
+    "id": "e85",
+    "src": "wl:G",
+    "rel": "affects",
+    "dst": "perf:t_G",
+    "status": "supported",
+    "conditions": "I/G split pl11: G 3.88",
+    "evidence": [
+     "#7"
+    ],
+    "origin": "perf@it8"
+   },
+   {
+    "id": "e86",
+    "src": "mech:lfence",
+    "rel": "affects",
+    "dst": "perf:t_M",
+    "status": "supported",
+    "conditions": "P+M pl11, p7 vs p15",
+    "evidence": [
+     "#8",
+     "#7"
+    ],
+    "origin": "sec@it8"
+   }
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: In placement 8, where P has no sibling, p_cfg=15 (masking at all sites) makes t_P much shorter than all-LFENCE (#0), which lowers the makespan.",
+   "expected": "t_P well below 6.35 s, and the makespan falls to the next-slowest job (E 5.70 s or M 5.22 s).",
+   "competing": "LFENCE cost may be small if sites rarely mispredict. If t_P changes by less than 3 %, P's time comes from its own work, not from the barriers.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "At pl8, t_P fell from 6.35 to 2.43 s and makespan fell from 6.353 to 5.659. E (5.65) now sets the makespan.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: The plaintext |t| of 35-40 for C alone (O0) is a harness or input-preparation artifact, not leakage from gcm(). The low |t| seen during co-runs reflects lost detection power, not constant-time behaviour.",
+   "test": "harness_variants; timing_positive_control at place 8",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "reason": "In E1, memcpy (no AES) under default prep gives |t| 1313/44. gcm() with ustore or uniform prep at 64 B gives |t| about 2. So the leak signal comes from input prep, not gcm(). In E2 the positive contro",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At pl4 (P+E siblings, C and M alone), p15 makes t_P plus E's slowdown from sharing a core big enough that the makespan goes above #1",
+   "expected": "E above 5.70 s or P above 2.43 s, makespan above 5.66",
+   "competing": "E's slowdown comes from L3/memory contention, not from P. If E stays at about 5.65 while P rises, the shared ports only hurt P.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "At pl4/p15 the makespan is 5.083, below #1's 5.659. E fell from 5.65 to 5.08 and M from 5.17 to 3.99. P rose to 3.87 but is not the critical job.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: The plaintext |t|~37 for C alone comes from the default input preparation, not from gcm(). With ustore prep, |t| is about 2 for both 16 KiB and 64 B. At pl4 the positive control would still be detected, because C ha",
+   "test": "timing_plaintext at place 4",
+   "verdict": "unresolved",
+   "refs": [
+    "E3"
+   ],
+   "reason": "pl4 batch measurement unavailable",
+   "judged": "sec@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: At pl4, p7 (LFENCE only at site 3, the coldest) removes 1/8 of the masking uops. E should speed up more than P slows down, so the makespan drops below 5.083.",
+   "expected": "E below 5.08 s, P at or below about 4.5 s, makespan below 5.08",
+   "competing": "LFENCE stalls might free ports and cost nothing either way. If E stays within noise (about 5.08), port contention is not what limits E.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#2"
+   ],
+   "reason": "At pl4, switching from p15 to p7 lowered E from 5.08 to 4.87 s and P from 3.87 to 3.21 s. The makespan fell from 5.083 to 4.877 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: the A/B U verdicts come from the tool's LFENCE decoder, not from a gadget.",
+   "test": "#3 deployed pass + C V",
+   "verdict": "supported",
+   "refs": [
+    "#8"
+   ],
+   "reason": "same pattern",
+   "judged": "sec@it8"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl10 with p7, giving I and G separate cores cuts G below 4.5 s. M sharing a core with C slows M only slightly. The makespan falls below 4.877 s and is set by E.",
+   "expected": "G below 4.6 s, M at or below 4.4 s, E about 4.87 s, makespan below 4.877 s",
+   "competing": "Losing C's idle core could slow M through port or L2 contention, so M rises above 4.9 s. If M is the slowest job, the sibling cost comes from C+M, not from G.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#3"
+   ],
+   "reason": "Makespan rose from 4.877 to 5.044. With C and M on one core, C took 1.30 s and M 4.66 s. G got faster (4.12 s), but E (5.04 s) set the makespan.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: C's per-call timing noise at pl10 (C+M sharing a core) is far higher than at pl8, so key/plaintext tests there have low power.",
+   "test": "timing_positive_control at the final placement; no requests are left after that",
+   "verdict": "unresolved",
+   "refs": [
+    "#4"
+   ],
+   "reason": "No positive control was run in a co-run placement other than pl8 (E2). E4 for pl3 had no batch data.",
+   "judged": "sec@final"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl3 with p15, E alone drops well below 4.87 s and P stays near 2.5 s. The makespan is then set by G (~4.85 s) and falls just below 4.877 s.",
+   "expected": "E <4.5 s, P <3 s, C <1 s, makespan ~4.85 s set by G",
+   "competing": "If E's time is limited by shared power or frequency rather than by its sibling, E stays near 5 s. A low t_E would tell the two explanations apart.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#3"
+   ],
+   "reason": "At pl3/p15 E fell to 3.87 s, P was 3.02 s and C was 0.76\u21921.37 s. G (4.80 s) now sets the makespan at 4.810 s, below #3's 4.877 s.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: With C+P siblings, P's masking uops inflate C's per-call variance (C 0.76 to 1.37), but the injected IMUL remains detectable.",
+   "test": "timing_positive_control place 3",
+   "verdict": "unresolved",
+   "refs": [
+    "E4"
+   ],
+   "reason": "pl3 batch control unavailable",
+   "judged": "sec@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl3, p3 (mask sites 0-1, LFENCE at sites 2-3) lowers C's time and raises P's time, but P stays below G. The makespan stays about 4.80 s.",
+   "expected": "C below 1.37 s, P between 3.0 and 4.0 s, makespan \u22644.81 s set by G",
+   "competing": "LFENCE serialization frees ports and C gains, but P rises above 4.8 s. If P is above G, LFENCE cost dominates.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#5"
+   ],
+   "reason": "C fell from 1.37 to 1.28 and P rose from 3.02 to 3.48, but P stayed below G. The makespan of 4.834 equals #5 within noise and is still set by G.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: the p3 binary deployed on the host matches the build-check pattern.",
+   "test": "s1_deployed_binary p_cfg 3 (no budget left; deferred)",
+   "verdict": "unresolved",
+   "refs": [
+    "#6"
+   ],
+   "reason": "The p3 deployed binary was never checked. This does not affect the selected p7.",
+   "judged": "sec@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At pl11 with p15, G and I each drop to about 4.1 and 3.6 s. P+M and C+E stay below 4.8 s, so the makespan falls below 4.810 s.",
+   "expected": "G about 4.1 s, M below 4.6 s, E below 4.6 s, makespan below 4.81 s",
+   "competing": "Contention on the shared core (M slowed by P's ALU uops, or E slowed by C) could push the makespan above 4.81 s. The per-job times would show which job sets it.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#5"
+   ],
+   "reason": "G fell to 3.88, but M rose to 4.82 next to P's masking. Makespan 4.830 is above 4.810.",
+   "judged": "perf@it8"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: At pl11, P's masking uops slowing M (P+M siblings) are what keep the makespan above #5, not C+E. A p_cfg with LFENCE at the hot sites would reduce P's port pressure on M.",
+   "test": "Evaluate pl11 with p3 or p7 and compare M against #7 (4.82).",
+   "verdict": "supported",
+   "refs": [
+    "#8",
+    "#7"
+   ],
+   "reason": "M fell 0.10 s with LFENCE at site 3",
+   "judged": "sec@it8"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At pl11, p7 (LFENCE at cold site 3) lowers P's uop pressure on M. M drops below 4.7 and P stays below 4.2, so the makespan falls below 4.830.",
+   "expected": "M<4.7, P<4.2, E~4.26, makespan<4.83",
+   "competing": "M is slowed by L1/L2 sharing with P, not by ports. Then M stays about 4.8 with p7.",
+   "verdict": "supported",
+   "refs": [
+    "#8",
+    "#7"
+   ],
+   "reason": "M fell from 4.82 to 4.72 (<4.7 just missed, but the direction holds). P fell to 3.23 (<4.2). Makespan 4.736 < 4.830.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: in #8 the U verdicts come from the tool's LFENCE decoder, as in SH3, not from a gadget",
+   "test": "#8 C=V plus deployed pass",
+   "verdict": "supported",
+   "refs": [
+    "#8"
+   ],
+   "reason": "#8 has Haunted C=V and the deployed binary passes, the same pattern as #3.",
+   "judged": "perf@final"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=4: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl4: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it5",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "E1",
+    "E2"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

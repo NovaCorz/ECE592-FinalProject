@@ -1,0 +1,237 @@
+{
+ "records": [
+  {
+   "statement": "Placement 8 leaves P without an SMT sibling, so its mitigation cost is set by its own dispatch rather than by sibling port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 8 only",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At placement 8, masking at all sites (p15) gives P 2.43 s vs 6.35 s with LFENCE at all sites (p0); the makespan is set by E+M.",
+   "status": "supported",
+   "conditions": "placement 8 only; p0 and p15 tested",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 11 puts P with M on one core, so P's masking cost may rise with M's sibling pressure. Not yet tested.",
+   "status": "hypothesized",
+   "conditions": "placement 11 only; p15 vs p15/pl08",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 11 (P with M), P's run time rises versus placement 8 for p15 (3.81 s vs 2.43 s).",
+   "status": "supported",
+   "conditions": "placement 11 vs 8; p15 only",
+   "evidence": [
+    "#3",
+    "#1"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "Placement 11 with M as sibling raises P's masking cost (p15: 3.81 s vs 2.43 s at placement 8); LFENCE cost at pl11 untested.",
+   "status": "supported",
+   "conditions": "placement 11 vs 8; p15 and p07",
+   "evidence": [
+    "#4",
+    "#3",
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "P's masking cost rises when its sibling is M (pl11), while placement 6 has no P sibling. Untested.",
+   "status": "hypothesized",
+   "conditions": "placement 6 vs 11; p15",
+   "evidence": [
+    "#3",
+    "#1"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "Placement 6 with masking (p15) gives P 2.50 s, lower than placement 11 (3.81 s), consistent with a sibling-driven masking cost.",
+   "status": "supported",
+   "conditions": "placement 6 vs 11; p15 only",
+   "evidence": [
+    "#6",
+    "#3"
+   ],
+   "by": "perf@it7"
+  }
+ ],
+ "record_updates": [
+  "R3 -> supported ev [\"#3\",\"#1\"] (perf@it5)",
+  "R1 -> supported ev [\"#6\",\"#7\"] (perf@it8)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all sites) gives a lower P run time than the reference p_cfg=0 (LFENCE at all sites), because LFENCE serializes P's dispatch at the hot sites while masking adds only 3 ALU uops that n",
+   "expected": "P time for p_cfg=15 at placement 8 is below 6.35 s (the #0 reference), and the makespan does not rise.",
+   "competing": "Masking uops still cost P frequency-proportional time, so P is unchanged or slower. Distinguish by comparing P's time at p_cfg=15 against p_cfg=0 in the same pl",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "p15/pl08 P=2.43 s vs 6.35 s for p0/pl08; makespan 5.66 s, not above the reference.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 8, p_cfg=7 (masking at sites 0-2, LFENCE at site 3) gives P a run time between 2.43 s and 6.35 s, and makespan stays at or below 5.66 s.",
+   "expected": "P time between 2.43 and 6.35 s, since the hot sites 0-2 are masked, and makespan near 5.66 s, set by E+M.",
+   "competing": "If makespan is set by E+M (about 5.65 s) regardless of P, P's cost is hidden. Distinguish by reading P's own time, not makespan.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2"
+   ],
+   "reason": "p07/pl08 P=2.33 s falls below the predicted 2.43-6.35 s range. Its makespan (5.659 s) is within the predicted bound.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 11 (P shares its core with M), p_cfg=15 gives P a run time above the 2.43 s measured at placement 8.",
+   "expected": "P time for p15/pl11 is above 2.43 s, while the makespan is still set by the other jobs.",
+   "competing": "Masking cost is placement-independent, so P stays near 2.43 s. Comparing p15/pl11 with p15/pl08 separates the two.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "P at p15/pl11 is 3.81 s, above 2.43 s at pl08. Makespan is 4.83 s, set by M.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 11, p_cfg=7 gives P a run time above the 2.33 s measured at placement 8 with p_cfg=7 (#2), and the makespan is set by the other jobs.",
+   "expected": "P(p07/pl11) > 2.33 s; makespan close to 4.83 s, the p15/pl11 value (#3).",
+   "competing": "Run-to-run noise or C/M scheduling effects at pl11 could explain the gap. A P-time increase that persists across both p_cfg values (7 and 15) at pl11 points to ",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "P at p07/pl11 is 3.23 s, above 2.33 s at pl08. Makespan 4.736 s is close to 4.83 s.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 11, p_cfg=0 (LFENCE at all sites) gives P a run time above 6.0 s, similar to the 6.35 s reference at placement 8.",
+   "expected": "P(p00/pl11) > 6.0 s, and makespan rises to about P's time.",
+   "competing": "M's sibling pressure could make the LFENCE cost smaller at placement 11. If P(p00/pl11) is below 6.0 s, that is the case.",
+   "verdict": "supported",
+   "refs": [
+    "#5",
+    "#0"
+   ],
+   "reason": "P at p00/pl11 is 7.25 s, above 6.0 s, and makespan rises to 7.26 s, equal to P.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 6 (P alone on its core, C+E share another core), p15 gives P a run time below the 3.81 s measured at placement 11 (#3).",
+   "expected": "P(p15/pl06) < 3.81 s, with makespan not above 4.83 s.",
+   "competing": "Frequency or package-power effects could shift P's time regardless of sibling. Distinguish by comparing the p0/p15 ratio at pl06 with the ratio at pl08 (6.35/2.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#3"
+   ],
+   "reason": "P at p15/pl06 is 2.50 s, below 3.81 s at pl11. Makespan 4.798 s is not above 4.83 s.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At placement 6 (P has no SMT sibling), p_cfg=0 gives P a run time below 6.0 s, well under the 7.25 s at placement 11 (#5).",
+   "expected": "P(p00/pl06) < 6.0 s, with makespan at or below about 4.8 s set by the other jobs.",
+   "competing": "LFENCE cost is intrinsic to P's own dispatch, so P stays near 6.3 s at placement 6 as at placement 8 (#0). A value near 6.3 s would support this.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7"
+   ],
+   "reason": "P at p00/pl06 is 6.38 s, not below 6.0 s. LFENCE cost stays high without a sibling.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "At placement 6, p_cfg=7 (masking at sites 0-2, LFENCE at site 3) gives P between 2.50 s and 6.38 s, and makespan is set by P.",
+   "expected": "P(p07/pl06) in (2.50, 6.38) s; makespan about max(P, E, M).",
+   "competing": "Hot-site LFENCE cost is small at pl06, so P is near 2.50 s. Distinguish by P below 2.6 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8"
+   ],
+   "reason": "P at p07/pl06 is 2.38 s, below the 2.50 s lower bound. Makespan 4.888 s is not max(P,E,M)=4.27 s.",
+   "judged": "perf@final"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#8"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

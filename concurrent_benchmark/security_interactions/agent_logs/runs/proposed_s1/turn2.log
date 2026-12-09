@@ -1,0 +1,24 @@
+```json
+{
+  "final_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+  "hypothesis_status": [
+    {
+      "id": "h1",
+      "status": "rejected",
+      "evidence": "This holds within the conditions tested. In isolation the batch-mean differences were +0.79 and -0.32 ticks (t = 1.07 and -0.95, permutation p = 0.31 and 0.37). Under p07/pl11 they were -3.23, -0.94 and -2.04 ticks (t = -0.70, -0.34, -0.79; p >= 0.44). The sign was not consistent across runs and no run came near 4.5. The standard error of the class difference was about 2.7–4.6 ticks under pl11, so a data-dependent slowdown of more than about 0.15% (about 9 of 5,900 ticks) would have been detected. Hertzbleed-type frequency shifts are percent-level. The frequency stayed at 4197 MHz in isolation and 4000 MHz under pl11 for both classes. Limitation: 4000 MHz looks like the all-core turbo ratio limit rather than throttling at a power or thermal limit. The regime where power-limit DVFS depends on data was probably not reached, and no observer in domain B was measured directly."
+    },
+    {
+      "id": "h2",
+      "status": "rejected",
+      "evidence": "The test had power. The cal positive control under pl11 reached |t| = 95.7 with an effect of 5.55 ticks (SE 0.07), and the null control stayed at |t| = 1.9 with 0.03 ticks (SE 0.06). Even so, the two 30M pt runs under pl11 gave max |t| of 1.6 and 1.8, mean differences of -0.00 and -0.01 ticks (SE 0.06), and tail-rate z of 0.8 and -0.7. That puts the effect below about 0.12 ticks at 2 SE, which is below the isolated 0.2–0.8 ticks. This matches my pre-registered 'false' outcome: the 64 B effect is not detectable under pl11 co-running, and the earlier nulls cannot be blamed only on low power. This applies to end-to-end timing of the 64 B call. It does not show the code is constant-time."
+    },
+    {
+      "id": "h3",
+      "status": "rejected",
+      "evidence": "At 16 KiB, isolated, both pt runs detected a difference: max |t| = 668 and 552, with plaintext-class mean differences of +21.7 ticks (SE 0.16) and +15.1 ticks (SE 0.14) on a median of about 14,000 ticks. That meets my pre-registered 'false' criterion (|t| > 4.5 and an effect of at least 1 tick), so the plaintext effect is not confined to the short-message path. What causes it is unresolved. Three things point toward the memory layout or class preparation of the 16 KiB buffers rather than the plaintext values. First, the size differs between runs by about 6.5 ticks, which is about 30 SE. Second, the tail-rate signs disagree (z = +3.9 vs -0.7). Third, the pt test runs about 1,170 ticks slower overall than the key test, and 48% of its calls exceed median+150 ticks against 7.6% in the key test. None of these proves an artifact, and no 16 KiB null control exists. The key class at 16 KiB was not detected: |t| = 1.9, -0.14 ticks (SE 0.30), one run only."
+    },
+    {
+      "id": "h4",
+      "status": "supported",
+      "evidence": "Supported by a static check only. I checked the deployed
+{'input_tokens': 22184, 'output_tokens': 9873, 'cost_usd': 0.37492400000000004, 'model': 'claude-opus-5-5'}

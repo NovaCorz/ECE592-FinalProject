@@ -1,0 +1,679 @@
+{
+ "approach": "B",
+ "case": 3,
+ "seed": 1,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "timing_key",
+    "place": 6,
+    "aes": "aesni",
+    "purpose": "Key-dependence of C's call time with E as sibling",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "Significant leak in place 6 that is absent when C runs alone",
+    "if_contradicted": "No leak; confirm sensitivity with a positive control"
+   },
+   "canonical": {
+    "item": "timing_key",
+    "place": 6,
+    "aes": "aesni"
+   },
+   "result": {
+    "item": "timing_key",
+    "place": 6,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.981,
+        "frac_above_p99_random": 9.997,
+        "frac_slow_band_fixed": 1.279,
+        "frac_slow_band_random": 1.311,
+        "max_abs_t": 1.522,
+        "measurements": 30096689,
+        "median_ticks": 3280.0
+       },
+       {
+        "frac_above_p99_fixed": 9.601,
+        "frac_above_p99_random": 9.601,
+        "frac_slow_band_fixed": 1.165,
+        "frac_slow_band_random": 1.188,
+        "max_abs_t": 2.839,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 9.88,
+        "frac_above_p99_random": 9.929,
+        "frac_slow_band_fixed": 2.582,
+        "frac_slow_band_random": 2.629,
+        "max_abs_t": 2.472,
+        "measurements": 30096689,
+        "median_ticks": 3296.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 2.611,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.889,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.244,
+        "measurements": 5099439
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 2.51,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.253,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 2.708,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 6 with p_cfg=15"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "aes": "aesni"
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_plaintext",
+    "place": 6,
+    "aes": "aesni",
+    "purpose": "Plaintext-dependence in place 6",
+    "tests": [
+     "h2"
+    ],
+    "if_supported": "Significant fixed-vs-random difference",
+    "if_contradicted": "No leak; confirm sensitivity with a positive control"
+   },
+   "canonical": {
+    "item": "timing_plaintext",
+    "place": 6,
+    "aes": "aesni"
+   },
+   "result": {
+    "item": "timing_plaintext",
+    "place": 6,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.916,
+        "frac_above_p99_random": 11.08,
+        "frac_slow_band_fixed": 6.429,
+        "frac_slow_band_random": 8.526,
+        "max_abs_t": 35.246,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 8.746,
+        "frac_above_p99_random": 11.147,
+        "frac_slow_band_fixed": 5.984,
+        "frac_slow_band_random": 8.329,
+        "max_abs_t": 40.292,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 8.9,
+        "frac_above_p99_random": 11.002,
+        "frac_slow_band_fixed": 7.291,
+        "frac_slow_band_random": 9.663,
+        "max_abs_t": 36.624,
+        "measurements": 30096689,
+        "median_ticks": 3282.0
+       },
+       {
+        "frac_above_p99_fixed": 9.777,
+        "frac_above_p99_random": 10.201,
+        "frac_slow_band_fixed": 5.528,
+        "frac_slow_band_random": 7.756,
+        "max_abs_t": 38.677,
+        "measurements": 30096689,
+        "median_ticks": 3288.0
+       },
+       {
+        "frac_above_p99_fixed": 8.903,
+        "frac_above_p99_random": 11.023,
+        "frac_slow_band_fixed": 6.46,
+        "frac_slow_band_random": 8.49,
+        "max_abs_t": 33.492,
+        "measurements": 30096689,
+        "median_ticks": 3280.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.988,
+        "frac_above_p99_random": 10.004,
+        "frac_slow_band_fixed": 90.357,
+        "frac_slow_band_random": 90.401,
+        "max_abs_t": 1.708,
+        "measurements": 30096689,
+        "median_ticks": 5850.0
+       },
+       {
+        "frac_above_p99_fixed": 10.006,
+        "frac_above_p99_random": 9.968,
+        "frac_slow_band_fixed": 94.522,
+        "frac_slow_band_random": 94.628,
+        "max_abs_t": 2.459,
+        "measurements": 30096689,
+        "median_ticks": 5896.0
+       },
+       {
+        "frac_above_p99_fixed": 9.992,
+        "frac_above_p99_random": 10.005,
+        "frac_slow_band_fixed": 95.405,
+        "frac_slow_band_random": 95.331,
+        "max_abs_t": 1.712,
+        "measurements": 30096689,
+        "median_ticks": 5846.0
+       },
+       {
+        "frac_above_p99_fixed": 9.957,
+        "frac_above_p99_random": 9.996,
+        "frac_slow_band_fixed": 88.44,
+        "frac_slow_band_random": 88.379,
+        "max_abs_t": 2.383,
+        "measurements": 30096689,
+        "median_ticks": 5854.0
+       },
+       {
+        "frac_above_p99_fixed": 9.985,
+        "frac_above_p99_random": 9.955,
+        "frac_slow_band_fixed": 90.189,
+        "frac_slow_band_random": 90.299,
+        "max_abs_t": 1.327,
+        "measurements": 30096689,
+        "median_ticks": 5854.0
+       }
+      ],
+      "where": "batch placement 6 with p_cfg=15"
+     },
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.924,
+        "frac_above_p99_random": 10.066,
+        "frac_slow_band_fixed": 443.549,
+        "frac_slow_band_random": 444.679,
+        "max_abs_t": 668.692,
+        "measurements": 30006956,
+        "median_ticks": 13960.0
+       },
+       {
+        "frac_above_p99_fixed": 10.009,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 454.146,
+        "frac_slow_band_random": 458.267,
+        "max_abs_t": 552.694,
+        "measurements": 30006956,
+        "median_ticks": 14028.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 10.075,
+        "measurements": 2599714
+       },
+       {
+        "max_abs_t": 10.009,
+        "measurements": 4199538
+       },
+       {
+        "max_abs_t": 10.083,
+        "measurements": 2999670
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 1.123,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.333,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.821,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 6 with p_cfg=15"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "aes": "aesni"
+   }
+  },
+  {
+   "id": "R3",
+   "step": 2,
+   "request": {
+    "item": "harness_variants",
+    "purpose": "Find out whether the plaintext signal seen with C alone comes from the harness (memcpy version, alternative input preparation, zero plaintext) or from gcm() itself.",
+    "tests": [
+     "h2"
+    ],
+    "if_supported": "memcpy and alternative input preparation show no signal, so the leak is in gcm() itself: P_conf violation, present in both placements.",
+    "if_contradicted": "memcpy or alternative input preparation also shows the signal, so it is a harness artifact and P_conf stays unresolved."
+   },
+   "canonical": {
+    "item": "harness_variants"
+   },
+   "result": {
+    "item": "harness_variants",
+    "result": [
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1312.878,
+        "median_ticks": 5364.0,
+        "frac_slow_band_fixed": 194.778,
+        "frac_slow_band_random": 200.108
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1121.204,
+        "median_ticks": 5420.0,
+        "frac_slow_band_fixed": 183.734,
+        "frac_slow_band_random": 189.734
+       },
+       {
+        "max_abs_t": 862.934,
+        "median_ticks": 5356.0,
+        "frac_slow_band_fixed": 186.189,
+        "frac_slow_band_random": 192.843
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.8,
+        "median_ticks": 5306.0,
+        "frac_slow_band_fixed": 165.638,
+        "frac_slow_band_random": 165.555
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 679.935,
+        "median_ticks": 13962.0,
+        "frac_slow_band_fixed": 451.007,
+        "frac_slow_band_random": 450.936
+       },
+       {
+        "max_abs_t": 482.659,
+        "median_ticks": 14020.0,
+        "frac_slow_band_fixed": 451.612,
+        "frac_slow_band_random": 454.214
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1.753,
+        "median_ticks": 13998.0,
+        "frac_slow_band_fixed": 462.616,
+        "frac_slow_band_random": 462.68
+       },
+       {
+        "max_abs_t": 2.481,
+        "median_ticks": 13992.0,
+        "frac_slow_band_fixed": 459.562,
+        "frac_slow_band_random": 459.593
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 44.352,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 0.755,
+        "frac_slow_band_random": 0.829
+       },
+       {
+        "max_abs_t": 37.689,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 2.077,
+        "frac_slow_band_random": 2.157
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.087,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.034,
+        "frac_slow_band_random": 9.001
+       },
+       {
+        "max_abs_t": 2.188,
+        "median_ticks": 3276.0,
+        "frac_slow_band_fixed": 8.757,
+        "frac_slow_band_random": 8.73
+       },
+       {
+        "max_abs_t": 2.658,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.086,
+        "frac_slow_band_random": 9.055
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.005,
+        "median_ticks": 5830.0,
+        "frac_slow_band_fixed": 60.692,
+        "frac_slow_band_random": 60.881
+       },
+       {
+        "max_abs_t": 2.679,
+        "median_ticks": 5844.0,
+        "frac_slow_band_fixed": 62.216,
+        "frac_slow_band_random": 62.072
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 37.479,
+        "median_ticks": 3280.0,
+        "frac_slow_band_fixed": 6.19,
+        "frac_slow_band_random": 8.559
+       },
+       {
+        "max_abs_t": 42.845,
+        "median_ticks": 3274.0,
+        "frac_slow_band_fixed": 5.745,
+        "frac_slow_band_random": 8.269
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.267,
+        "median_ticks": 5838.0,
+        "frac_slow_band_fixed": 61.125,
+        "frac_slow_band_random": 61.018
+       },
+       {
+        "max_abs_t": 1.706,
+        "median_ticks": 5850.0,
+        "frac_slow_band_fixed": 61.163,
+        "frac_slow_band_random": 61.196
+       }
+      ]
+     }
+    ],
+    "legend": "test: memcpy = gcm() replaced by memcpy of the input (no AES); pt = plaintext; ptz = all-zero fixed plaintext. prep: default = dudect's input preparation (random class filled by one bulk read of /dev/urandom, fixed class by memcpy of a stored value); uniform = both classes prepared in one interleaved pass; ustore = both classes written by the same scalar 8-byte store loop.",
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"timing_key\",\"place\":6,\"aes\":\"aesni\",\"tests\":[\"h1\"],\"if_supported\":\"Significant leak in place 6 that is absent when C runs alone\",\"if_contradicted\":\"No leak; confirm sensitivity with a positive control\"} -> R1",
+  "{\"item\":\"timing_plaintext\",\"place\":6,\"aes\":\"aesni\",\"tests\":[\"h2\"],\"if_supported\":\"Significant fixed-vs-random difference\",\"if_contradicted\":\"No leak; confirm sensitivity with a positive control\"} -> R2",
+  "{\"item\":\"harness_variants\",\"tests\":[\"h2\"],\"if_supported\":\"memcpy and alternative input preparation show no signal, so the leak is in gcm() itself: P_conf violation, present in both placements.\",\"if_contradicted\":\"memcpy or alternative input preparation also shows the signal, so it is a harness artifact and P_conf stays unresolved.\"} -> R3"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "K_conf",
+    "why": "m1/m2: sharing a core with E changes the distribution of C's per-call times"
+   },
+   {
+    "property": "P_conf",
+    "why": "m1/m2"
+   },
+   {
+    "property": "other:frequency_channel",
+    "why": "m3"
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "K_conf",
+    "from": [
+     "m1",
+     "m2"
+    ],
+    "asset": "AES key",
+    "status": "unresolved",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "P_conf",
+    "from": [
+     "m1",
+     "m2"
+    ],
+    "asset": "secret plaintexts",
+    "status": "contradicted",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "other:frequency_channel",
+    "from": [
+     "m3"
+    ],
+    "asset": "key/plaintext via frequency",
+    "status": "unresolved",
+    "evidence": []
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R1"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  "findings": [
+   {
+    "finding": "The plaintext signal C showed when running alone comes from the test harness's input preparation, not from gcm(). The memcpy version with no AES still shows it (|t| 38-44 at 64 B, up to 1313 at 16 KiB). Preparing both classes the same way removes it (|t| 1.8-2.8).",
+    "type": "measurement_artifact",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "finding": "No key or plaintext signal at place 6, but no positive control was run there, so the test's sensitivity is not shown. Place 6 also adds heavy noise (slow band about 90 per-mille).",
+    "type": "unresolved",
+    "evidence": [
+     "R1",
+     "R2"
+    ]
+   },
+   {
+    "finding": "Routine mandatory checks pass in both placements. Place 6 cuts makespan by 15%.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "RC",
+     "PERF"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept",
+   "guidance": "Place 6 passes the mandatory checks and the plaintext signal turned out to be a harness artifact. Accept the change. K_conf and P_conf at place 6 stay unresolved until sensitivity is shown there. Note that C's own job time rose from 0.759 s to 1.271 s.",
+   "evidence": [
+    "RC",
+    "PERF",
+    "R3"
+   ]
+  },
+  "validation_still_needed": [
+   "Timing positive control at place 6",
+   "Key and plaintext tests at place 6 with the ustore input preparation",
+   "Frequency blocked-design test (h3)",
+   "s2_aes_path_identity aesni",
+   "s1_deployed_binary 15"
+  ],
+  "evidence_analysis": [
+   {
+    "concern": "h1",
+    "result": "|t| below 3 alone and at place 6; no sensitivity shown at place 6",
+    "conclusion": "unresolved"
+   },
+   {
+    "concern": "h2",
+    "result": "The alone-only signal also appears with memcpy (no AES) and disappears with uniform preparation",
+    "conclusion": "contradicted"
+   },
+   {
+    "concern": "h3",
+    "result": "Not tested",
+    "conclusion": "unresolved"
+   }
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

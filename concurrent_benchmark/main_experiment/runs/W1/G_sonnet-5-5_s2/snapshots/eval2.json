@@ -1,0 +1,90 @@
+{
+ "records": [
+  {
+   "statement": "Reference #0 (p00/pl08) has P=6.35 and E=5.70, so P is the critical job and its mitigation cost matters for makespan.",
+   "status": "supported",
+   "conditions": "placement 8, p_cfg 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p_cfg 15 cut P from 6.35 s to 2.96 s and makespan from 6.353 to 5.666 s, set by E.",
+   "status": "supported",
+   "conditions": "pl00 vs pl08 reference; not isolated",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "perf@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With p_cfg=15 (all masking) in placement 0, P gets faster than the p00 reference (all LFENCE), and the makespan drops below 6.353 because P is the critical job.",
+   "expected": "P time falls well under 6.35 s; makespan is then set by E or M, both about 5.2-5.7 s, or by P+C sharing ports.",
+   "competing": "Masking adds 3 ALU uops per access, and these compete with the sibling C for ports. P would then not speed up in P+C. A P time that stays near 6.3 s distinguish",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 s to 2.96 s and makespan from 6.353 to 5.666, now set by E=5.66. Placements differ (pl08 vs pl00), so the effect is not isolated.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: At p_cfg=15, placement 3 (E and M each alone, P+C sharing) gives makespan below 5.666 s, because E no longer shares a core with M.",
+   "expected": "E drops below 5.5 s and M below 5.19 s. Makespan is about 5.2 s or less, set by M, I or G. P and C may be slightly slower from sharing ports.",
+   "competing": "E's time is driven by its own work and package frequency, not by sharing. If so, E stays about 5.66 s, so makespan is unchanged.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#2"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,6 @@
+/gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/results/raw/haunted/patched_2132671/binsec.sh /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/third_party/haunted_bench/src/litmus-pht-masked/programs/spectrev1_masking -relse -relse-fp 1 -sse-depth 0 -sse-load-ro-sections -sse-load-sections .got,.got.plt,.data,.plt,.data.rel.ro -fml-solver boolector -fml-solver-timeout 0 -relse-debug-level 0 -relse-paths 0 -x86-handle-seg gs -relse-stat-file /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/results/raw/haunted/patched_2132671/stat_patched_litmus_spectrev1_masking_case_11sub_haunted.csv -relse-timeout 1200 -entrypoint case_11sub -relse-stat-prefix patched_litmus_spectrev1_masking_case_11sub_haunted -relse-spectre-pht haunted -relse-spectre-dyn-pht full -relse-speculative-window 200 -relse-spectre-stl none -relse-high-sym secretarray -sse-memory /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/third_party/haunted_bench/src/litmus-pht-masked/programs/memory.txt
+
+Running relse
+[relse:debug] Reading initialization from /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/third_party/haunted_bench/src/litmus-pht-masked/programs/memory.txt
+[relse:result] [Exploration] End of the RelSE
+[relse:warning] [Stub] Symbol memset not found

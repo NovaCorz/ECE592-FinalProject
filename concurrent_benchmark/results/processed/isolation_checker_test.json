@@ -1,0 +1,31 @@
+{
+ "exhaustive": {
+  "n": 20160,
+  "valid": 4032,
+  "invalid": 16128,
+  "worker_agree": 20160,
+  "independent_agree": 20160
+ },
+ "problem_placements_valid": 48,
+ "malformed": {
+  "cross_domain_P_I_siblings": [
+   "cross-domain SMT sharing P(A)/I(B) on core 0"
+  ],
+  "same_logical_cpu": [
+   "C/P: same logical cpu 1"
+  ],
+  "cpu_outside_allowed": [
+   "P: cpu 9 not in allowed set",
+   "P: cpu 9 has no known physical core"
+  ],
+  "cross_domain_G_M_siblings": [
+   "cross-domain SMT sharing G(B)/M(A) on core 3"
+  ]
+ },
+ "topology_disagreement_detected": true,
+ "monitor_synthetic": {
+  "clean": "no violations",
+  "escape_to_free_core": "affinity+cpu violation, no cross-domain",
+  "escape_to_cross_domain_sibling": "affinity+cpu+cross-domain violation"
+ }
+}

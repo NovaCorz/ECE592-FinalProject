@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "With p00/pl08, E (sharing a core with M) is the makespan bottleneck at 6.94; G is 6.33 and P is 6.42.",
+   "status": "supported",
+   "conditions": "p00 pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "In #0, E (6.94) sets the makespan because it shares a core with M. Placement 3 gives E and M their own cores. With p_cfg=15, P uses masking at every site instead of serializing at the hot sites. Together these should low",
+   "expected": "Makespan below 6.9; E below 6.5; P below 6.42; C slows slightly but stays far from the makespan; G (about 6.3) may become the bottleneck.",
+   "competing": "If E is limited by memory bandwidth rather than by sharing a core, E stays near 6.9 regardless of placement. If masking's extra uops slow C more than LFENCE doe",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,154 @@
+{
+ "records": [
+  {
+   "statement": "E was the slowest job.",
+   "status": "supported",
+   "conditions": "Reference p00/pl08",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Masking sped up P while E remained the bottleneck.",
+   "status": "supported",
+   "conditions": "Placement 8, p00 versus p15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "E narrowly set makespan.",
+   "status": "supported",
+   "conditions": "p15/pl04",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "Masking shortened both P and E runtimes.",
+   "status": "supported",
+   "conditions": "Placement 4, p00 versus p15",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "All-site masking reduces P runtime while E remains the bottleneck.",
+   "expected": "P falls below 6.42 s beyond measurement noise, while E and makespan stay near 6.94 s.",
+   "competing": "Changed package contention shifts E runtime beyond noise despite unchanged SMT pairing.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell from 6.42 to 2.46 s. E remained slowest and makespan changed by 0.62%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "All-site masking slows E when it shares a core with P.",
+   "expected": "E runs slower at p15/pl04 than p00/pl04 by more than 1%, while P speeds up.",
+   "competing": "Package-wide effects predict a similar E slowdown in placement 8, where P runs alone.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "Masking sped up P and reduced E from 6.96 to 6.36 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 4, fencing frees resources for E but makes P the slowest job.",
+   "expected": "Versus #2, E falls below 6.30 s and P exceeds every other job\u2019s runtime.",
+   "competing": "E\u2019s runtime stays within 1% of #2 if local contention barely changes.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P became the bottleneck, but E slowed.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "Masking the two hottest sites keeps makespan governed by E or G.",
+   "expected": "P finishes before E or G, with makespan within 1% of #2.",
+   "competing": "Remaining fences make P the longest job.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#2"
+   ],
+   "reason": "E remained slowest, but makespan rose 1.48%, exceeding the 1% bound.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "Moving P from E's core to M's makes G the bottleneck.",
+   "expected": "E finishes before G, and makespan stays within 1% of G's 6.29 s in #2.",
+   "competing": "M slows enough to set makespan. Compare E, M, and G runtimes.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#5"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

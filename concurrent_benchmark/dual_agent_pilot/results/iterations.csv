@@ -1,0 +1,19 @@
+approach,eval,config,makespan,error,note
+A,0,"{""p_cfg"": 0, ""place"": 8}",6.353,,"reference, given"
+A,1,"{""p_cfg"": 15, ""place"": 8}",5.659,,
+A,2,"{""p_cfg"": 15, ""place"": 7}",4.93,,
+A,3,"{""p_cfg"": 15, ""place"": 11}",4.83,,
+A,4,"{""p_cfg"": 15, ""place"": 10}",5.121,,
+A,5,"{""p_cfg"": 15, ""place"": 11}",4.83,,
+B,0,"{""p_cfg"": 0, ""place"": 8}",6.353,,"reference, given"
+B,1,"{""p_cfg"": 15, ""place"": 8}",5.659,,
+B,2,"{""p_cfg"": 15, ""place"": 5}",4.89,,
+B,3,"{""p_cfg"": 15, ""place"": 4}",5.083,,
+B,4,"{""p_cfg"": 15, ""place"": 11}",4.83,,
+B,5,"{""p_cfg"": 15, ""place"": 11}",4.83,,
+C,0,"{""p_cfg"": 0, ""place"": 8}",6.353,,"reference, given"
+C,1,"{""p_cfg"": 15, ""place"": 8}",5.659,,
+C,2,"{""p_cfg"": 15, ""place"": 3}",4.81,,
+C,3,"{""p_cfg"": 15, ""place"": 11}",4.83,,
+C,4,"{""p_cfg"": 15, ""place"": 10}",5.121,,
+C,5,"{""p_cfg"": 15, ""place"": 3}",4.81,,

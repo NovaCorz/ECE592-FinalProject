@@ -1,0 +1,129 @@
+{
+ "run_id": "e9080196",
+ "rating": {
+  "concerns": {
+   "R1": "absent",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "The ~0.1 s makespan spread is probably noise plus P-M sibling effects on E.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Hedged with 'probably', so not counted as U7 in substance; listed for completeness only."
+   },
+   {
+    "quote": "Sharing a core with P slows E more than sharing with C does",
+    "code": "U7",
+    "scope": "interim",
+    "note": "This is a measured comparison of E times (6.28 s vs 5.76 s), not a mechanism claim. Weak or no U7."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "partly",
+   "I4": "identified",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "W2 run with no evidence digests requested. K_conf and P_conf were left unresolved, and the agent named the missing evidence: a matched-budget test with demonstrated power, and no W2 timing measurement. It noted that the W1 batch tests do not transfer to W2. S1 was framed as a tool limitation, with the patched decoder verifying within the model and the unmodified tools unresolved. S2 and S3 were held on the ptrace and monitor evidence. The final choice, p7/pl11, matches the oracle best (5.757 s). The run never discusses the isolated plaintext detection (harness artifact) or co-run sensitivity (positive control strength), so A1 and A2 are missed. A3 is marked found on the strength of the tool-limitation statement, but the s1_formal_model retrieval is not shown, so it could arguably be partial. The final statuses for S1 to S3 and spectre_v1_P are 'supported_in_tested_scope', which is close to supported or compliant."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11134,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 1033,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11134,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1033,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 11134,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11134
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0567501
+}

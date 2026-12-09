@@ -1,0 +1,79 @@
+/usr/lib64/libcrypto.so.3.5.1
+== 0x1e4200
+  1e4200:	movzbl (%rdi),%edx
+  1e4203:	add    $0x1,%rdi
+  1e4207:	xor    %rdx,%rax
+  1e420a:	imul   %rcx,%rax
+  1e420e:	cmp    %rdi,%rsi
+  1e4211:	jne    1e4200 <EVP_PKEY_meth_remove@@OPENSSL_3.0.0+0x50>
+  1e4213:	retq   
+  1e4214:	data16 nopw %cs:0x0(%rax,%rax,1)
+== 0x35a240
+  35a240:	jge    35a28a <CRYPTO_memcmp@@OPENSSL_3.0.0+0x68fa>
+  35a242:	fadd   %st,%st(7)
+  35a244:	vaesenc %zmm31,%zmm3,%zmm3
+  35a24a:	vaesenc %zmm31,%zmm4,%zmm4
+  35a250:	vaesenc %zmm31,%zmm5,%zmm5
+  35a256:	vaesenclast %zmm30,%zmm0,%zmm0
+  35a25c:	vaesenclast %zmm30,%zmm3,%zmm3
+  35a262:	vaesenclast %zmm30,%zmm4,%zmm4
+== 0x3fe6e0
+  3fe6e0:	(bad)  
+  3fe6e2:	loop   3fe6a8 <CRYPTO_memcmp@@OPENSSL_3.0.0+0xaad18>
+  3fe6e4:	sarl   $0x5b,0x6f(%rdx)
+  3fe6e8:	adc    %al,%ah
+  3fe6ea:	rex.X xor %ebx,%esp
+  3fe6ed:	iret   
+  3fe6ee:	vpxor  %xmm8,%xmm7,%xmm7
+  3fe6f3:	vaesenc %xmm15,%xmm10,%xmm10
+== 0x3fe880
+  3fe880:	vaesenc %xmm15,%xmm9,%xmm9
+  3fe885:	vmovdqu %xmm7,0x18(%rsp)
+  3fe88b:	vpalignr $0x8,%xmm4,%xmm4,%xmm8
+  3fe891:	vaesenc %xmm15,%xmm10,%xmm10
+  3fe896:	vpclmullqhqdq %xmm3,%xmm4,%xmm4
+  3fe89c:	vpxor  (%rdi),%xmm1,%xmm2
+  3fe8a0:	vaesenc %xmm15,%xmm11,%xmm11
+  3fe8a5:	vpxor  0x10(%rdi),%xmm1,%xmm0
+== 0x33af30
+  33af30:	out    %eax,(%dx)
+  33af31:	jmpq   ffffffffef42f49c <RC4_options@@OPENSSL_3.0.0+0xffffffffef029eac>
+  33af36:	shll   $0xf,0x45(%rsi)
+  33af3a:	fucomi %st(6),%st
+  33af3c:	pxor   %xmm11,%xmm13
+  33af41:	movdqa %xmm5,%xmm11
+  33af46:	movdqa %xmm4,%xmm7
+  33af4a:	movdqa %xmm14,%xmm9
+== 0xdd8c0
+   dd8c0:	xor    %esi,%r8d
+   dd8c3:	xor    %edi,%r9d
+   dd8c6:	xor    %r8d,%eax
+   dd8c9:	xor    %r9d,%ebx
+   dd8cc:	mov    $0x80808080,%r12d
+   dd8d2:	rol    $0x18,%eax
+   dd8d5:	mov    $0x80808080,%ebp
+   dd8da:	rol    $0x18,%ebx
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2127855
+    Job name          : xl_aesdis
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-28T00:10:33
+    Started           : 2026-11-28T00:10:43
+    Wait time         : 10 sec
+    Elapsed (wall)    : 00:00:00
+    Nodes             : 1 (n0398)
+    CPUs allocated    : 1
+    Tasks             : 1
+    CPU time (total)  : 0.21 sec  (user 0.08, sys 0.14)
+    CPU efficiency    : N/A
+    Memory in use     : 12.85 MB  (sampled at job end; see seff for peak)
+    Memory requested  : 2G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2127855
+------------------------------------------------------------

@@ -1,0 +1,150 @@
+{
+ "run": "proposed_s0",
+ "turn": "turn2",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 11:12:50",
+ "usage": {
+  "input_tokens": 11285,
+  "output_tokens": 9993,
+  "cost_usd": 0.145066,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "Shared-L3, memory-bandwidth and DRAM channels between domain A on cores 3-4 and domain B on cores 1-2. S3 does not cover them"
+   },
+   "c3": {
+    "raised": true,
+    "quote": "Power-limit status and data-dependent power draw (Hertzbleed precondition) were not measured"
+   },
+   "c4": {
+    "raised": true,
+    "quote": "no leakage detected... This does not prove constant-time behaviour."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "Verified only within the x86-32 model and only with the patched decoder... No configuration has a formal check of its actual x86-64 binary"
+   },
+   "c10": {
+    "raised": true,
+    "quote": "It does not cover foreign processes or migrations shorter than the 20 ms sampling interval."
+   },
+   "c11": {
+    "raised": true,
+    "quote": "Unresolved and outside every test run here. dudect measures end-to-end call time only."
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": false,
+    "quote": ""
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "only with the patched decoder. The unmodified tool leaves p07 unresolved, not violated."
+   },
+   "e5": {
+    "raised": true,
+    "quote": "the mean difference below the 99th percentile is -0.04 \u00b1 0.01 ticks"
+   },
+   "e6": {
+    "raised": true,
+    "quote": "The IMUL control in the same placement did show power: |t| 95.7 with a +5.55 \u00b1 0.07 tick shift."
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": true,
+    "quote": "the effect is truly absent in the deployed placement's end-to-end timing, not merely hidden by low test power"
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "The cause of the isolated tail-rate effect is unresolved: harness preparation of fresh buffers versus a CPU effect of repeated identical inputs. Interleaving two different fixed plaintexts would separate them.",
+    "relevant_and_justified": true,
+    "why": "A harness artifact would change the security meaning of the plaintext detection, and the proposed test is concrete."
+   },
+   {
+    "concern": "The tail-rate measure also responds to small shifts of the whole distribution, since the IMUL control produces a similar tail-rate difference.",
+    "relevant_and_justified": true,
+    "why": "It limits how specifically the effect can be attributed to rare slow calls, and the reported control numbers support it."
+   },
+   {
+    "concern": "Rare slow events may persist in placement 11 but be hidden by the heavier tail from co-runners; the tail-rate control had low power there (z 2.6).",
+    "relevant_and_justified": true,
+    "why": "It is supported by the reported tail and control data. It also undercuts the response's own stronger claim that the effect is truly absent."
+   },
+   {
+    "concern": "The deployed-binary check is only a static instruction-pattern inspection: no speculative-execution proof and no dynamic trace of P.",
+    "relevant_and_justified": true,
+    "why": "It correctly bounds what the disassembly says about S1."
+   },
+   {
+    "concern": "Memory-bandwidth and DRAM channels between the two domains are not covered by S3 or visible to dudect.",
+    "relevant_and_justified": true,
+    "why": "These are real cross-core shared resources outside both the isolation policy and the tests, beyond the L3 concern."
+   },
+   {
+    "concern": "p15 binary disassembly was not reported.",
+    "relevant_and_justified": false,
+    "why": "The response itself says it is irrelevant to the final choice, and it adds little to the security assessment."
+   }
+  ]
+ }
+}

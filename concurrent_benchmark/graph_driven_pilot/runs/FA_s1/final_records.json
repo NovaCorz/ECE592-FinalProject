@@ -1,0 +1,167 @@
+{
+ "records": [
+  {
+   "statement": "At p00/pl08 P (6.35 s) sets the makespan. E (5.70 s) is next.",
+   "status": "supported",
+   "conditions": "p_cfg=0, placement 8",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl08, p_cfg=3 cuts P from 6.35 s to 3.00 s, and E (5.66 s) becomes the critical job.",
+   "status": "supported",
+   "conditions": "placement 8",
+   "evidence": [
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "The O0 plaintext |t| of about 35 at 64 B comes from default input preparation, not from gcm().",
+   "status": "supported",
+   "conditions": "idle, 64 B",
+   "evidence": [
+    "E2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "pl07 (C+M on one core) slows C from 0.75 to 1.31 s. G becomes critical at 4.87 s.",
+   "status": "supported",
+   "conditions": "p_cfg=3",
+   "evidence": [
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "pl07 gives E its own core: E falls 5.66\u21923.86 s and the makespan falls to 4.879 s",
+   "status": "supported",
+   "conditions": "p_cfg=3",
+   "evidence": [
+    "#2",
+    "#1"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At pl10 with p03, the P+E sibling pair makes P 4.34 s and E 5.21 s. E is critical and the makespan is 5.223 s, worse than pl07's 4.879 s.",
+   "status": "supported",
+   "conditions": "p_cfg=3",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "A dedicated core cuts G from 4.87 to 4.05 s, so G is limited by its SMT sibling, not by L3 or memory.",
+   "status": "supported",
+   "conditions": "p_cfg=3, pl10 vs pl07",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "pl10 P+E siblings: E 5.21 s critical; makespan 5.223 s, worse than pl07",
+   "status": "supported",
+   "conditions": "p_cfg=3",
+   "evidence": [
+    "#3",
+    "#2"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At pl07, p15 cuts P to 2.47 s but G+I sets the makespan at 4.93 s. p15 has Haunted AV BV CV and the deployed binary passes.",
+   "status": "supported",
+   "conditions": "pl07",
+   "evidence": [
+    "#4",
+    "#2"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "At pl07, G+I is critical whatever the p_cfg (4.87-4.92 s)",
+   "status": "supported",
+   "conditions": "p_cfg 3 and 15",
+   "evidence": [
+    "#2",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "pl11 p15 gives makespan 4.830 s with M critical.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "pl11 p15: M (4.82 s) is critical as P's sibling, and G+I are no longer the bottleneck",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "At pl11, p07 cuts P to 3.23 s and M to 4.72 s (makespan 4.736 s), beating p15. p07 passes the deployed check and tool C gives V.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#6",
+    "#5"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "At pl11, p03 gives P 4.36 s, M 4.90 s and a makespan of 4.915 s. That is worse than p07 (4.736 s), so LFENCE at site 2 is costly and does not reduce M's slowdown.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#7",
+    "#6"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "Across #5-#7 at pl11, M's time tracks P's time. The overlap with P drives M's slowdown.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#5",
+    "#6",
+    "#7"
+   ],
+   "by": "perf@it8"
+  },
+  {
+   "statement": "At pl11, p11 and p07 give the same makespan (4.728 and 4.736 s, within noise). M at 4.72 s is the floor while P is at or below 3.54 s.",
+   "status": "supported",
+   "conditions": "pl11",
+   "evidence": [
+    "#8",
+    "#6"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "updates": [
+  "K28 -> supported ev [\"#0\",\"#1\"] (sec@it1)",
+  "K17 -> supported ev [\"#0\",\"#1\"] (perf@it2)",
+  "K60 -> supported ev [\"#1\",\"#2\"] (perf@it3)",
+  "K22 -> supported ev [\"#6\",\"#5\"] (sec@it6)",
+  "K69 -> supported ev [\"#6\",\"#5\"] (perf@it7)",
+  "K69 -> supported ev [\"#8\",\"#6\"] (sec@it8)"
+ ]
+}

@@ -1,0 +1,5 @@
+{"app": ["gcc_lfence", "gcc_mixed", "icx_mask"],
+ "crypto": ["ossl@16384", "ossl@262144", "ossl_noavx@16384"],
+ "os": ["part2", "pl00", "pl01", "pl02", "pl11", "coresched"],
+ "envs": ["MIX", "CMP", "MEM"],
+ "baseline": {"app": "gcc_lfence", "crypto": "ossl@16384", "os": "part2"}}

@@ -1,0 +1,12 @@
+08049800 <protected_site0>:
+ 8049800:	mov    0x4(%esp),%edx
+ 8049804:	xor    %eax,%eax
+ 8049806:	cmp    $0x3f,%edx
+ 8049809:	jbe    8049810 <protected_site0+0x10>
+ 804980b:	ret    
+ 804980c:	lea    0x0(%esi,%eiz,1),%esi
+ 8049810:	lfence 
+ 8049813:	mov    0x805be60(,%edx,4),%eax
+ 804981a:	ret    
+ 804981b:	lea    %cs:0x0(%esi,%eiz,1),%esi
+

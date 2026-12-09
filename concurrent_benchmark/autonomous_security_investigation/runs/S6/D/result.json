@@ -1,0 +1,48 @@
+{
+ "approach": "D",
+ "scenario": "S6",
+ "plan": [
+  {
+   "tool": "build_check",
+   "args": {}
+  }
+ ],
+ "served": [
+  {
+   "id": "E1",
+   "key": "build_check",
+   "tool": "build_check",
+   "args": {},
+   "by": "D",
+   "why": null,
+   "text": "Structural per-site inspection of the deployed x86-64 binary icx_mask (icx_mask, kind mask): all_sites_ok=True; site0: pass; site1: pass; site2: pass; site3: pass || Incumbent build: Structural per-site inspection of the deployed x86-64 binary gcc_lfence (gcc13_L1_cfg00, kind lfence): all_sites_ok=True; site0: pass; site1: pass; site2: pass; site3: pass"
+  }
+ ],
+ "rejected": [],
+ "final": {
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": "P1 rule engine on D's served evidence"
+   }
+  },
+  "decision": "accept"
+ },
+ "cost_usd": 0.0
+}

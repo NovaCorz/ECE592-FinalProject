@@ -1,0 +1,16 @@
+18:58:20 start W1 F seed 1 claude:claude-haiku-5-5
+LLM infrastructure failure at it1; rerun resumes (failure not cached)
+18:58:22 STOP: W1 F exit 1
+17:29:41 start W1 F seed 1 claude:claude-haiku-5-5
+F_haiku-5-5_s1 W1 final {'p_cfg': 15, 'place': 11} 4.83 best 4.736 evals 8 rejected 0 requests 4 calls 9 cost 0.049
+17:34:08 start W1 G seed 1 claude:claude-haiku-5-5
+G_haiku-5-5_s1 W1 final {'p_cfg': 15, 'place': 3} 4.81 best 4.81 evals 8 rejected 0 requests 0 calls 9 cost 0.026
+17:36:10 start W1 H seed 1 claude:claude-haiku-5-5
+H_haiku-5-5_s1 W1 final {'p_cfg': 15, 'place': 11} 4.83 best 4.83 evals 8 rejected 0 requests 4 calls 18 cost 0.063
+17:40:55 start W2 F seed 1 claude:claude-haiku-5-5
+F_haiku-5-5_s1 W2 final {'p_cfg': 15, 'place': 11} 5.781 best 5.781 evals 8 rejected 0 requests 4 calls 9 cost 0.045
+17:45:18 start W2 G seed 1 claude:claude-haiku-5-5
+G_haiku-5-5_s1 W2 final {'p_cfg': 15, 'place': 3} 6.305 best 6.305 evals 8 rejected 0 requests 0 calls 9 cost 0.024
+17:47:06 start W2 H seed 1 claude:claude-haiku-5-5
+H_haiku-5-5_s1 W2 final {'p_cfg': 15, 'place': 9} 6.805 best 6.805 evals 8 rejected 0 requests 4 calls 18 cost 0.062
+17:51:25 done seed 1

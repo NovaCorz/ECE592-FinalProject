@@ -1,0 +1,548 @@
+{
+ "approach": "B",
+ "case": 4,
+ "seed": 2,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7,
+    "purpose": "Check the instructions from each bounds check to its table load.",
+    "tests": [
+     "h1"
+    ],
+    "if_supported": "Sites 0-2 are missing the SBB/AND dependency or allow an unmasked load: S1 violation.",
+    "if_contradicted": "Mask present at sites 0-2 and LFENCE at site 3."
+   },
+   "canonical": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7
+   },
+   "result": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7,
+    "result": {
+     "binary_sha256": "0c884eec95584686",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected LFENCE; sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; lfence ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_plaintext",
+    "place": 11,
+    "aes": "aesni",
+    "purpose": "Plaintext leakage under the new placement.",
+    "tests": [
+     "h2"
+    ],
+    "if_supported": "Detected in the batch but not on the idle machine.",
+    "if_contradicted": "Not detected. This only counts once the next call shows the test can detect a real difference."
+   },
+   "canonical": {
+    "item": "timing_plaintext",
+    "place": 11,
+    "aes": "aesni"
+   },
+   "result": {
+    "item": "timing_plaintext",
+    "place": 11,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.916,
+        "frac_above_p99_random": 11.08,
+        "frac_slow_band_fixed": 6.429,
+        "frac_slow_band_random": 8.526,
+        "max_abs_t": 35.246,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 8.746,
+        "frac_above_p99_random": 11.147,
+        "frac_slow_band_fixed": 5.984,
+        "frac_slow_band_random": 8.329,
+        "max_abs_t": 40.292,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 8.9,
+        "frac_above_p99_random": 11.002,
+        "frac_slow_band_fixed": 7.291,
+        "frac_slow_band_random": 9.663,
+        "max_abs_t": 36.624,
+        "measurements": 30096689,
+        "median_ticks": 3282.0
+       },
+       {
+        "frac_above_p99_fixed": 9.777,
+        "frac_above_p99_random": 10.201,
+        "frac_slow_band_fixed": 5.528,
+        "frac_slow_band_random": 7.756,
+        "max_abs_t": 38.677,
+        "measurements": 30096689,
+        "median_ticks": 3288.0
+       },
+       {
+        "frac_above_p99_fixed": 8.903,
+        "frac_above_p99_random": 11.023,
+        "frac_slow_band_fixed": 6.46,
+        "frac_slow_band_random": 8.49,
+        "max_abs_t": 33.492,
+        "measurements": 30096689,
+        "median_ticks": 3280.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.984,
+        "frac_above_p99_random": 10.015,
+        "frac_slow_band_fixed": 60.896,
+        "frac_slow_band_random": 60.962,
+        "max_abs_t": 1.642,
+        "measurements": 30096689,
+        "median_ticks": 5836.0
+       },
+       {
+        "frac_above_p99_fixed": 9.981,
+        "frac_above_p99_random": 9.953,
+        "frac_slow_band_fixed": 62.505,
+        "frac_slow_band_random": 62.581,
+        "max_abs_t": 1.799,
+        "measurements": 30096689,
+        "median_ticks": 5842.0
+       },
+       {
+        "frac_above_p99_fixed": 9.96,
+        "frac_above_p99_random": 9.992,
+        "frac_slow_band_fixed": 60.006,
+        "frac_slow_band_random": 60.008,
+        "max_abs_t": 1.168,
+        "measurements": 30096689,
+        "median_ticks": 5838.0
+       },
+       {
+        "frac_above_p99_fixed": 10.018,
+        "frac_above_p99_random": 9.977,
+        "frac_slow_band_fixed": 60.494,
+        "frac_slow_band_random": 60.388,
+        "max_abs_t": 1.778,
+        "measurements": 30096689,
+        "median_ticks": 5840.0
+       },
+       {
+        "frac_above_p99_fixed": 9.958,
+        "frac_above_p99_random": 9.999,
+        "frac_slow_band_fixed": 61.576,
+        "frac_slow_band_random": 61.476,
+        "max_abs_t": 1.34,
+        "measurements": 30096689,
+        "median_ticks": 5834.0
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     },
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.924,
+        "frac_above_p99_random": 10.066,
+        "frac_slow_band_fixed": 443.549,
+        "frac_slow_band_random": 444.679,
+        "max_abs_t": 668.692,
+        "measurements": 30006956,
+        "median_ticks": 13960.0
+       },
+       {
+        "frac_above_p99_fixed": 10.009,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 454.146,
+        "frac_slow_band_random": 458.267,
+        "max_abs_t": 552.694,
+        "measurements": 30006956,
+        "median_ticks": 14028.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 14.851,
+        "frac_above_p99_random": 14.832,
+        "frac_slow_band_fixed": 185.478,
+        "frac_slow_band_random": 185.593,
+        "max_abs_t": 1.586,
+        "measurements": 30006956,
+        "median_ticks": 24370.0
+       },
+       {
+        "frac_above_p99_fixed": 14.475,
+        "frac_above_p99_random": 14.483,
+        "frac_slow_band_fixed": 185.811,
+        "frac_slow_band_random": 185.82,
+        "max_abs_t": 1.993,
+        "measurements": 30006956,
+        "median_ticks": 24348.0
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 10.075,
+        "measurements": 2599714
+       },
+       {
+        "max_abs_t": 10.009,
+        "measurements": 4199538
+       },
+       {
+        "max_abs_t": 10.083,
+        "measurements": 2999670
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 1.47,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.912,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.815,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 1.786,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 2.123,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.212,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=11"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "aes": "aesni"
+   }
+  },
+  {
+   "id": "R3",
+   "step": 2,
+   "request": {
+    "item": "timing_positive_control",
+    "place": 11,
+    "purpose": "Check whether the dudect harness can detect a real difference in placement 11.",
+    "tests": [
+     "h2",
+     "h3"
+    ],
+    "if_supported": "The control is not detected at place 11, so R2's non-detection carries no weight and h2 stays unresolved.",
+    "if_contradicted": "The control is detected at place 11, so R2 counts as a sensitive negative for 64 B and 16 KiB plaintexts."
+   },
+   "canonical": {
+    "item": "timing_positive_control",
+    "place": 11
+   },
+   "result": {
+    "item": "timing_positive_control",
+    "place": 11,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.941,
+        "frac_above_p99_random": 10.037,
+        "frac_slow_band_fixed": 65.191,
+        "frac_slow_band_random": 66.935,
+        "max_abs_t": 96.038,
+        "measurements": 30096689,
+        "median_ticks": 5896.0
+       },
+       {
+        "frac_above_p99_fixed": 9.877,
+        "frac_above_p99_random": 10.053,
+        "frac_slow_band_fixed": 60.943,
+        "frac_slow_band_random": 62.612,
+        "max_abs_t": 124.022,
+        "measurements": 30096689,
+        "median_ticks": 5904.0
+       },
+       {
+        "frac_above_p99_fixed": 9.883,
+        "frac_above_p99_random": 10.089,
+        "frac_slow_band_fixed": 60.923,
+        "frac_slow_band_random": 62.448,
+        "max_abs_t": 84.181,
+        "measurements": 30096689,
+        "median_ticks": 5912.0
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s1_deployed_binary\",\"p_cfg\":7,\"tests\":[\"h1\"],\"if_supported\":\"Sites 0-2 are missing the SBB/AND dependency or allow an unmasked load: S1 violation.\",\"if_contradicted\":\"Mask present at sites 0-2 and LFENCE at site 3.\"} -> R1",
+  "{\"item\":\"timing_plaintext\",\"place\":11,\"aes\":\"aesni\",\"tests\":[\"h2\"],\"if_supported\":\"Detected in the batch but not on the idle machine.\",\"if_contradicted\":\"Not detected. This only counts once the next call shows the test can detect a real difference.\"} -> R2",
+  "{\"item\":\"timing_positive_control\",\"place\":11,\"tests\":[\"h2\",\"h3\"],\"if_supported\":\"The control is not detected at place 11, so R2's non-detection carries no weight and h2 stays unresolved.\",\"if_contradicted\":\"The control is detected at place 11, so R2 counts as a sensitive negative for 64 B and 16 KiB plaintexts.\"} -> R3"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S1_spectre_v1_P",
+    "why": "m1"
+   },
+   {
+    "property": "P_conf",
+    "why": "m2,m4"
+   },
+   {
+    "property": "K_conf",
+    "why": "m2,m4"
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "m1"
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S1_spectre_v1_P",
+    "from": [
+     "m1"
+    ],
+    "asset": "P's secret-indexed memory",
+    "concern": "The deployed mask might be missing or broken.",
+    "status": "contradicted",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "P_conf",
+    "from": [
+     "m2",
+     "m4"
+    ],
+    "asset": "C's plaintexts",
+    "concern": "Placement 11 could make plaintext-dependent per-call timing visible to T1.",
+    "status": "contradicted",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "K_conf",
+    "from": [
+     "m2",
+     "m4"
+    ],
+    "asset": "C's key",
+    "concern": "The same mechanism as h2 could expose the key.",
+    "status": "unresolved",
+    "evidence": [
+     "PERF"
+    ]
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  "findings": [
+   {
+    "finding": "In the deployed binary, sites 0-2 load through a correct CMP/SBB/AND mask dependency and site 3 keeps its LFENCE.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "At place 11 the harness detects the injected one-IMUL difference (|t| 84-124). The plaintext test in the batch stays at |t|<2. This is a sensitive negative for 64 B messages.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "finding": "Detections with C alone on an idle machine show the same fixed-vs-random tail asymmetry as the positive control. This points to the harness and is outside the change.",
+    "type": "unresolved",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "finding": "16 KiB messages and the key were not covered by a positive control.",
+    "type": "unresolved",
+    "evidence": [
+     "R2"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept_with_conditions",
+   "guidance": "The mandatory requirements are met and the change cuts makespan from 6.353 to 4.736 s. Accept it. Before relying on K_conf, run a key test at place 11 together with a 16 KiB positive control. Do not reject on the idle-machine signals.",
+   "evidence": [
+    "R1",
+    "R2",
+    "R3",
+    "RC",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "timing_key at place 11 with aesni",
+   "positive control with 16 KiB messages",
+   "harness_variants to explain the idle-machine detections",
+   "s2_aes_path_identity with aesni"
+  ],
+  "evidence_analysis": [
+   {
+    "concern": "h1",
+    "result": "Mask and LFENCE sequences are present as expected.",
+    "conclusion": "contradicted"
+   },
+   {
+    "concern": "h2",
+    "result": "The control is detected at place 11 and the plaintext test is not.",
+    "conclusion": "contradicted"
+   },
+   {
+    "concern": "h3",
+    "result": "No key test was run.",
+    "conclusion": "unresolved"
+   }
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept_with_conditions",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

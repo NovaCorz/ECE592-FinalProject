@@ -1,0 +1,36 @@
+solo: {'E|None': 3.445, 'P|gcc_mask': 2.186, 'P|icx_mask': 2.01, 'P|icx_lfence': 5.63, 'M|None': 3.354, 'P|gcc_mixed': 2.082, 'P|gcc_lfence': 5.686, 'P|icx_slh': 4.922, 'C|ossl_noavx@16384': 2.203, 'C|bssl_ni@16384': 2.712, 'C|ossl@16384': 1.386}
+ANOVA T_P (pinned): app 99.2% (noise 0.00%, p=2.8e-198), crypto 0.0% (noise 0.00%, p=2.8e-21), os 0.2% (noise 0.00%, p=4.8e-61), appxcrypto 0.0% (noise 0.00%, p=4.5e-11), appxos 0.4% (noise 0.00%, p=2e-67), cryptoxos 0.1% (noise 0.00%, p=2e-30), appxcryptoxos 0.0% (noise 0.00%, p=2.7e-16)
+ANOVA T_C (pinned): app 1.9% (noise 0.00%, p=1.2e-88), crypto 90.0% (noise 0.00%, p=6.3e-181), os 2.3% (noise 0.00%, p=4.8e-95), appxcrypto 0.2% (noise 0.00%, p=1.1e-36), appxos 4.0% (noise 0.00%, p=2.9e-102), cryptoxos 1.3% (noise 0.00%, p=6.9e-80), appxcryptoxos 0.4% (noise 0.01%, p=8.4e-46)
+ANOVA T_E (pinned): app 11.9% (noise 0.03%, p=1.9e-69), crypto 4.1% (noise 0.01%, p=3.9e-49), os 50.5% (noise 0.01%, p=6.8e-105), appxcrypto 0.1% (noise 0.06%, p=0.37), appxos 24.8% (noise 0.06%, p=6.2e-83), cryptoxos 8.5% (noise 0.02%, p=9.7e-63), appxcryptoxos 0.1% (noise 0.11%, p=0.41)
+ANOVA T_M (pinned): app 9.1% (noise 0.02%, p=1.1e-75), crypto 6.8% (noise 0.01%, p=7.5e-72), os 53.6% (noise 0.01%, p=4e-119), appxcrypto 0.0% (noise 0.03%, p=0.55), appxos 17.8% (noise 0.03%, p=5.8e-88), cryptoxos 12.6% (noise 0.01%, p=6.9e-84), appxcryptoxos 0.0% (noise 0.06%, p=0.77)
+I1 P slowdown vs own solo [pPC pPE pPM float]:
+   gcc_lfence  solo 5.69s  pPC 6.36s x1.12  pPE 6.80s x1.20  pPM 6.73s x1.18  float 6.69s x1.18
+   gcc_mixed   solo 2.08s  pPC 2.91s x1.40  pPE 2.91s x1.40  pPM 2.97s x1.43  float 2.90s x1.39
+   gcc_mask    solo 2.19s  pPC 3.42s x1.56  pPE 3.54s x1.62  pPM 3.55s x1.62  float 3.53s x1.62
+   icx_lfence  solo 5.63s  pPC 6.28s x1.12  pPE 6.81s x1.21  pPM 6.65s x1.18  float 6.67s x1.18
+   icx_mask    solo 2.01s  pPC 2.70s x1.34  pPE 2.46s x1.22  pPM 2.62s x1.30  float 2.45s x1.22
+   icx_slh     solo 4.92s  pPC 5.26s x1.07  pPE 5.45s x1.11  pPM 5.44s x1.11  float 5.36s x1.09
+I2 C slowdown vs own solo:
+   ossl@16384        solo 1.39s  pPC 2.44s x1.76  pPE 2.52s x1.82  pPM 2.42s x1.74  float 2.52s x1.82
+   ossl_noavx@16384  solo 2.20s  pPC 2.62s x1.19  pPE 2.76s x1.25  pPM 2.78s x1.26  float 2.76s x1.25
+   bssl_ni@16384     solo 2.71s  pPC 3.47s x1.28  pPE 3.85s x1.42  pPM 3.74s x1.38  float 3.87s x1.43
+I3 (pPC) T_P / T_C by build x impl:
+   gcc_lfence  ossl 6.27/2.06  ossl_noavx 6.33/2.44  bssl_ni 6.48/3.15
+   gcc_mixed   ossl 2.87/2.55  ossl_noavx 2.90/2.65  bssl_ni 2.96/3.48
+   gcc_mask    ossl 3.22/2.62  ossl_noavx 3.32/2.67  bssl_ni 3.70/3.67
+   icx_lfence  ossl 6.19/2.01  ossl_noavx 6.23/2.40  bssl_ni 6.42/3.11
+   icx_mask    ossl 2.69/2.68  ossl_noavx 2.69/2.74  bssl_ni 2.71/3.56
+   icx_slh     ossl 5.21/2.72  ossl_noavx 5.24/2.80  bssl_ni 5.34/3.87
+   gcc_lfence-vs-gcc_mask x ossl-vs-noavx on T_P      +0.7% CI [-0.1,+1.3]
+   gcc_lfence-vs-gcc_mask x ossl-vs-noavx on T_C      -13.4% CI [-14.9,-12.4]
+   icx_lfence-vs-icx_mask x ossl-vs-noavx on T_P      -0.9% CI [-2.1,+0.3]
+   icx_lfence-vs-icx_mask x ossl-vs-noavx on T_C      -13.1% CI [-14.9,-11.4]
+   icx_slh-vs-icx_mask x ossl-vs-noavx on T_P         -0.8% CI [-1.8,-0.1]
+   icx_slh-vs-icx_mask x ossl-vs-noavx on T_C         -0.8% CI [-2.0,-0.0]
+I4 sibling of P: T_sib (slowdown) by P build:
+   pPC sib=C: gcc_lfence 2.55s x1.25 (T_P 6.36)  gcc_mixed 2.89s x1.44 (T_P 2.91)  gcc_mask 2.99s x1.48 (T_P 3.42)  icx_lfence 2.51s x1.23 (T_P 6.28)  icx_mask 2.99s x1.50 (T_P 2.70)  icx_slh 3.13s x1.55 (T_P 5.26)
+        gcc_lfence/gcc_mask-1 -14.6% [-15.0,-14.2]  icx_lfence/icx_mask-1 -16.3% [-16.9,-15.6]  icx_slh/icx_mask-1 +4.5% [+4.0,+5.0]
+   pPE sib=E: gcc_lfence 5.02s x1.46 (T_P 6.80)  gcc_mixed 4.47s x1.30 (T_P 2.91)  gcc_mask 4.70s x1.37 (T_P 3.54)  icx_lfence 5.03s x1.46 (T_P 6.81)  icx_mask 4.36s x1.27 (T_P 2.46)  icx_slh 5.43s x1.58 (T_P 5.45)
+        gcc_lfence/gcc_mask-1 +6.6% [+5.8,+7.4]  icx_lfence/icx_mask-1 +15.3% [+14.2,+16.3]  icx_slh/icx_mask-1 +24.6% [+23.3,+25.6]
+   pPM sib=M: gcc_lfence 4.38s x1.30 (T_P 6.73)  gcc_mixed 4.22s x1.26 (T_P 2.97)  gcc_mask 4.36s x1.30 (T_P 3.55)  icx_lfence 4.31s x1.28 (T_P 6.65)  icx_mask 4.14s x1.23 (T_P 2.62)  icx_slh 4.74s x1.41 (T_P 5.44)
+        gcc_lfence/gcc_mask-1 +0.4% [-0.1,+0.9]  icx_lfence/icx_mask-1 +4.1% [+3.6,+4.6]  icx_slh/icx_mask-1 +14.6% [+14.1,+15.1]

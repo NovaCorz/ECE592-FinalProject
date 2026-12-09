@@ -1,0 +1,182 @@
+{
+ "records": [
+  {
+   "statement": "Masking-vs-LFENCE makespan delta may depend on whether P shares its core with C (placement 9 vs 8).",
+   "status": "hypothesized",
+   "conditions": "p_cfg 0 vs 15; placements 8 and 9",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At placement 9 (P+C siblings), all-LFENCE (p0) makes P about 2.2x slower than all-masking (p15): 6.56 vs 3.00.",
+   "status": "supported",
+   "conditions": "placement 9; batch trial; median of 2 reps",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 8 (P alone), all-masking p15 cuts P to 2.43 and makespan to 5.66, near E's 5.65.",
+   "status": "supported",
+   "conditions": "placement 8; batch trial; median of 2 reps",
+   "evidence": [
+    "#3",
+    "#0"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "At placement 9 the p_cfg=7 mixed setting gives P=2.72, slightly below all-masking p15 (3.00) and far below p0 (6.56).",
+   "status": "supported",
+   "conditions": "placement 9; batch trial; median of 2 reps",
+   "evidence": [
+    "#4",
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At placement 3 (P+C siblings, E and M alone), all-masking p15 gives P=3.02 and makespan=4.81, below the 5.65 E-bound seen at placement 8/9.",
+   "status": "supported",
+   "conditions": "placement 3; batch trial; median of 2 reps",
+   "evidence": [
+    "#5"
+   ],
+   "by": "perf@it6"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C siblings), makespan with p_cfg=15 (masking at all sites) rises more over p_cfg=0 than the same change does at placement 8 (P alone on its core).",
+   "expected": "makespan(p15,pl9) - makespan(p0,pl9) exceeds makespan(p15,pl8) - makespan(p0,pl8) by a margin above the 0.2-1% noise.",
+   "competing": "Cost is placement-independent (only per-site uop count matters). That predicts similar deltas at pl8 and pl9; the p0 baseline at pl9 must be measured to separat",
+   "verdict": "contradicted",
+   "refs": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "reason": "Makespan change p15 minus p0 is -0.885 at pl9 (5.681 vs 6.566) and -0.694 at pl8 (5.659 vs 6.353). Both drop, and the drop is larger at pl9. No rise was seen.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 9, p_cfg=0 gives a lower P time than p_cfg=15 by more than the same gap at placement 8, so the masking cost is larger when C is the SMT sibling.",
+   "expected": "P(p0,pl9) < P(p15,pl9) with a gap exceeding the gap at placement 8, which requires the p0/pl9 measurement.",
+   "competing": "The P drop in #1 is caused by placement alone (no sibling-driven masking cost). Distinguish by comparing p0/pl9 with p15/pl9 at the same placement.",
+   "verdict": "contradicted",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "P(p0,pl9)=6.56 is higher than P(p15,pl9)=3.00, the opposite of the expected ordering.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 8 (P alone on its core), p_cfg=15 gives a lower P time than p_cfg=0 (6.35), and makespan drops to about the E time (~5.7).",
+   "expected": "P(p15,pl8) well below 6.35 and makespan(p15,pl8) below 6.353, near E's 5.70.",
+   "competing": "If LFENCE costs little when P is alone, P(p15,pl8) stays near 6.35 and the placement-9 gain is due to C's interaction. Distinguish by the P time at pl8 versus p",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#0"
+   ],
+   "reason": "P(p15,pl8)=2.43, well below 6.35. Makespan 5.659 is near E's 5.65 (#3).",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 9, p_cfg=7 (masking at sites 0-2, LFENCE only at cold site 3) gives P time close to p15 (3.00) and well below p0 (6.56).",
+   "expected": "P(p7,pl9) is near 3.0 and far below 6.56; makespan near 5.7.",
+   "competing": "LFENCE at site 3 still serializes P's dispatch enough to lift P materially. This would show as P(p7,pl9) well above 3.0; a value near 3.0 supports the cold-site",
+   "verdict": "supported",
+   "refs": [
+    "#4",
+    "#1",
+    "#2"
+   ],
+   "reason": "p7/pl9 gives P=2.72 vs p15 3.00 and p0 6.56; makespan 5.674, near E's 5.67.",
+   "judged": "perf@it5"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At placement 3, p_cfg=15 gives P near or below 3.0 and makespan within 0.05 s of the E-bound 5.65 or lower.",
+   "expected": "P(p15,pl3) about 2.4-3.0 and makespan(p15,pl3) about 5.6-5.7, with E time near 5.65 since E has no SMT sibling.",
+   "competing": "If P+C sharing on the core elevates P above E, makespan stays above 5.7. Distinguish by checking whether P exceeds E's time at pl3.",
+   "verdict": "supported",
+   "refs": [
+    "#5"
+   ],
+   "reason": "p15/pl3 gave P=3.02 and makespan 4.81, below the 5.65 E-bound. Makespan fell because E and M have no SMT sibling there.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At placement 3, p_cfg=0 (LFENCE at all sites) raises P above the p15 value of 3.02, and makespan rises above 4.81.",
+   "expected": "P(p0,pl3) roughly 2x P(p15,pl3), near 6; makespan(p0,pl3) above 4.81 and driven by P.",
+   "competing": "P's time is dominated by its own dispatch, so the LFENCE penalty may be similar at placements 3 and 9. Distinguish by comparing the p0 gap at pl3 with the p0 ga",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#6"
+   ],
+   "it6"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

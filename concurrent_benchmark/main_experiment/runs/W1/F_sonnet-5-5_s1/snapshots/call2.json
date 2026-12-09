@@ -1,0 +1,138 @@
+{
+ "records": [
+  {
+   "statement": "At p_cfg=0, placement 8, P (6.35 s) is the critical job, followed by E (5.70 s) and M (5.22 s).",
+   "status": "supported",
+   "conditions": "p00/pl08, median of 2",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "At placement 8, p15 cuts P from 6.35 to 2.43 s; E (5.65 s) becomes critical and makespan falls to 5.66 s.",
+   "status": "supported",
+   "conditions": "p00 vs p15, pl08",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Default dudect input preparation produces detections without AES; isolated default-prep plaintext detections cannot be attributed to gcm().",
+   "status": "supported",
+   "conditions": "harness_variants; 64 B and 16 KiB memcpy; 16 KiB also needs ustore prep",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The isolated plaintext detection is largely a harness input-preparation artifact, not gcm() data-dependent timing.",
+   "test": "harness_variants: a signal that persists with memcpy and disappears with alternative preparation supports SH1. A signal specific to gcm() contradicts it.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "Default prep detects with memcpy (64 B |t| 38-44); 64 B gcm with uniform prep gives |t|\u22482. At 16 KiB, uniform prep still flags memcpy; only ustore is quiet.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: At placement 8, P is critical because of LFENCE serialization. Masking all four sites (p_cfg=15) shortens P enough that E (sharing a core with M) becomes the limit.",
+   "expected": "P falls well below 5.7 s, E stays about 5.7 s, and makespan is about 5.7 s.",
+   "competing": "LFENCE cost is small and P's time is mostly lookup work: P stays above E and makespan barely changes. P's time at p15 versus #0 distinguishes the two.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.35\u21922.43 s; E (5.65 s) now sets makespan 5.66 s.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH2: Co-run noise at placement 8 lowers dudect sensitivity, so quiet batch results may be weak evidence.",
+   "test": "timing_positive_control at placement 8: compare detection of the injected IMUL with its idle reference, if provided.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: E is slowed by sharing a core with M; at p15, placement 5 (E alone, P+M) shortens E and makespan.",
+   "expected": "E < 5.55 s and makespan < 5.66 s; M stays below E despite sharing with P until P ends.",
+   "competing": "E is intrinsically bound: E stays about 5.65 s. M could instead slow beside P and become critical; per-job times distinguish these.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#0",
+    "#1"
+   ],
+   "it2"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it2"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#0",
+    "#1"
+   ],
+   "it2"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it2"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it2"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

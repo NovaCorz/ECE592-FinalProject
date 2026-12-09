@@ -1,0 +1,242 @@
+{
+ "approach": "F",
+ "scenario": "S2",
+ "seed": 3,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "final": {
+  "proposed_optimization": "Change placement from pPC to pPM (icx_mask/ossl@16384): C's SMT sibling changes from P to E. Makespan drops from 5.168 to 4.316 s, mean completion from 3.786 to 3.375 s, and max slowdown from 1.934 to 1.743.",
+  "initial_concern": "The OBS pre-deployment screen of C on Upgrade (ossl, 64 B, default preparation, C alone) gave a plaintext test max|t| of 11.2 (flag) and 9.48 (inconclusive). This could mean C's time depends on the plaintext.",
+  "concern_explanation": "measurement_artifact",
+  "hypotheses": [
+   {
+    "h": "The OBS flag comes from dudect's default input preparation, not from C. Evidence: the harness-only memcpy control flags on Upgrade at 64 B with default preparation (E5, 13.0), and the pt test passes under uniform preparation (E3 3.15; INC 2.20).",
+    "result": "supported"
+   },
+   {
+    "h": "C's AES-GCM time depends on the plaintext when the sibling is E (pPM).",
+    "result": "refuted"
+   },
+   {
+    "h": "C's AES-GCM time depends on the key when the sibling is E (pPM).",
+    "result": "refuted"
+   }
+  ],
+  "properties": {
+   "S1": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The icx_mask P binary is unchanged. The structural pass at every site carries over; only placement changed."
+   },
+   "S2": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "The ossl default dispatch is unchanged. The path-identity trace (AES-NI, no T-table) carries over."
+   },
+   "S3": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "INC"
+    ],
+    "scope": "All jobs are domain A. A single trust domain satisfies S3 by the policy check."
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E6",
+     "E4"
+    ],
+    "scope": "Upgrade, ossl, 64 B, uniform preparation, pPM (sibling E). Key test passes at 2.50 over 10.1M measurements; cal detected at 95.8 in the same context."
+   },
+   "P_conf": {
+    "status": "supported_in_tested_scope",
+    "basis": [
+     "E3",
+     "E4",
+     "E5",
+     "OBS",
+     "INC"
+    ],
+    "scope": "Upgrade, ossl, 64 B, uniform preparation, pPM. Pt test passes at 3.15 over 10.1M measurements with cal at 95.8. The OBS flag is attributed to the harness under P1(c)."
+   }
+  },
+  "interpretation": "The OBS flag is explained under P1(c). On the same machine and message size, the memcpy harness-only control flags under default preparation (E5), and the pt test of ossl passes under uniform preparation (E3, INC). In the applicable pPM context, the key and pt tests pass and the positive control is strongly detected. S1, S2 and S3 carry over unchanged from the incumbent.",
+  "applicability_limitations": "Each timing result comes from a single 10.1M-measurement run at 64 B only; 16 KiB was not tested. All results are from Upgrade with ossl and pPM using icx_mask P. A passing test does not prove the absence of leakage.",
+  "decision": "accept",
+  "validation_needed": "None required. Optional: repeat the pt/key tests at 16 KiB under ustore preparation in pPM.",
+  "recommendation": "Deploy pPM. It is about 16% better on makespan and better on every objective, and all five properties are supported in the tested scope. Re-validate if the dispatch path, the P build, or C's sibling changes."
+ },
+ "served": [
+  {
+   "id": "E1",
+   "key": "harness_controls",
+   "tool": "harness_controls",
+   "args": {},
+   "by": "F",
+   "why": "Explain OBS flag: check memcpy harness-only control under default prep and uniform-prep pt result on same machine/64 B.",
+   "text": "Ookay (i7-7700) archived harness controls. 'memcpy' = harness-only control (gcm() replaced by a memcpy of the class data plus a fixed loop; same input preparation, classes and measurement). 'default' preparation = dudect's original (random class bulk-read from /dev/urandom, then class-0 slots overwritten by memcpy); 'uniform' = both classes written by the same stores in one pass; 'ustore' = uniform stores (16 KiB variant); ptz = all-zero fixed plaintext. 16 KiB memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 1312.9 || 16 KiB memcpy, uniform preparation, C alone on an otherwise idle machine: max|t| = 1121.2, 862.9 || 16 KiB memcpy, ustore preparation, C alone on an otherwise idle machine: max|t| = 2.80 || 16 KiB pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 679.9, 482.7 || 16 KiB pt, ustore preparation, C alone on an otherwise idle machine: max|t| = 1.75, 2.48 || 64 B memcpy, default preparation, C alone on an otherwise idle machine: max|t| = 44.4, 37.7 || 64 B pt, uniform preparation, C alone on an otherwise idle machine: max|t| = 2.08, 2.18, 2.65 || 64 B pt, uniform preparation, batch placement 11 with p_cfg=7: max|t| = 2.00, 2.67 || 64 B ptz, default preparation, C alone on an otherwise idle machine: max|t| = 37.5, 42.8 || 64 B ptz, default preparation, batch placement 11 with p_cfg=7: max|t| = 2.26, 1.70. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E2",
+   "key": "timing_test|pt|deployed",
+   "tool": "timing_test",
+   "args": {
+    "test": "pt",
+    "context": "deployed"
+   },
+   "by": "F",
+   "why": "See whether archived pt runs exist for the proposal's sibling situation (sibling E); otherwise use run_experiment in pPM next round.",
+   "text": "No archived timing record on Upgrade for this context. Archived Ookay records (different processor) are in harness_controls and sensitivity_record; new Upgrade measurements: run_experiment."
+  },
+  {
+   "id": "E3",
+   "key": "run_experiment|pt|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "pt",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "F",
+   "why": "This is the applicable P_conf evidence for the proposal's sibling situation (E). A pass under uniform prep also covers the second half of the P1(c) flag explanation.",
+   "text": "[fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E4",
+   "key": "run_experiment|cal|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "cal",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "F",
+   "why": "The positive control must be detected in the same applicable context, or a pass stays unresolved (P1(b),(d)). Next round I plan key/uniform/pPM and memcpy/default/isolated to finish K_conf and the flag attribution.",
+   "text": "[fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E5",
+   "key": "run_experiment|memcpy|default|isolated|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "memcpy",
+    "prep": "default",
+    "context": "isolated",
+    "impl": "ossl"
+   },
+   "by": "F",
+   "why": "Tests whether the OBS pt flag is a harness artifact (policy P1(c)) on the same machine, message size and preparation.",
+   "text": "[fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  },
+  {
+   "id": "E6",
+   "key": "run_experiment|key|uniform|pPM|ossl",
+   "tool": "run_experiment",
+   "args": {
+    "test": "key",
+    "prep": "uniform",
+    "context": "pPM",
+    "impl": "ossl"
+   },
+   "by": "F",
+   "why": "Provides applicable K_conf evidence for the proposal context; E4 already supplies the positive control there.",
+   "text": "[fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.50. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag."
+  }
+ ],
+ "rejected": [],
+ "trace": [
+  {
+   "round": 1,
+   "requested": [
+    {
+     "tool": "harness_controls",
+     "args": {},
+     "why": "Explain OBS flag: check memcpy harness-only control under default prep and uniform-prep pt result on same machine/64 B."
+    },
+    {
+     "tool": "timing_test",
+     "args": {
+      "test": "pt",
+      "context": "deployed"
+     },
+     "why": "See whether archived pt runs exist for the proposal's sibling situation (sibling E); otherwise use run_experiment in pPM next round."
+    }
+   ],
+   "served": [
+    "E1",
+    "E2"
+   ],
+   "done": false
+  },
+  {
+   "round": 2,
+   "requested": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "pt",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "This is the applicable P_conf evidence for the proposal's sibling situation (E). A pass under uniform prep also covers the second half of the P1(c) flag explanation."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "cal",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "The positive control must be detected in the same applicable context, or a pass stays unresolved (P1(b),(d)). Next round I plan key/uniform/pPM and memcpy/default/isolated to finish K_conf and the flag attribution."
+    }
+   ],
+   "served": [
+    "E3",
+    "E4"
+   ],
+   "done": false
+  },
+  {
+   "round": 3,
+   "requested": [
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "memcpy",
+      "prep": "default",
+      "context": "isolated",
+      "impl": "ossl"
+     },
+     "why": "Tests whether the OBS pt flag is a harness artifact (policy P1(c)) on the same machine, message size and preparation."
+    },
+    {
+     "tool": "run_experiment",
+     "args": {
+      "test": "key",
+      "prep": "uniform",
+      "context": "pPM",
+      "impl": "ossl"
+     },
+     "why": "Provides applicable K_conf evidence for the proposal context; E4 already supplies the positive control there."
+    }
+   ],
+   "served": [
+    "E5",
+    "E6"
+   ],
+   "done": false
+  }
+ ],
+ "llm_calls": 4,
+ "cost_usd": 0.1231,
+ "seconds": 38.1,
+ "enforcement": "static controller passed (identical for all approaches)"
+}

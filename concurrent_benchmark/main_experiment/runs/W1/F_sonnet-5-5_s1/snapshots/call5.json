@@ -1,0 +1,284 @@
+{
+ "records": [
+  {
+   "statement": "At p_cfg=0, placement 8, P (6.35 s) is the critical job, followed by E (5.70 s) and M (5.22 s).",
+   "status": "supported",
+   "conditions": "p00/pl08, median of 2",
+   "evidence": [
+    "#0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "At placement 8, p15 cuts P from 6.35 to 2.43 s; E (5.65 s) becomes critical and makespan falls to 5.66 s.",
+   "status": "supported",
+   "conditions": "p00 vs p15, pl08",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Default dudect input preparation produces detections without AES; isolated default-prep plaintext detections cannot be attributed to gcm().",
+   "status": "supported",
+   "conditions": "harness_variants; 64 B and 16 KiB memcpy; 16 KiB also needs ustore prep",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At p15, moving pl8\u2192pl5 cuts E 5.65\u21923.81 s and raises P 2.43\u21923.80 s. M (4.88 s) and G (4.86 s) become near-critical.",
+   "status": "supported",
+   "conditions": "p15, median of 2",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "Batch co-run at pl8 p0 did not materially reduce detection of the injected IMUL difference.",
+   "status": "supported",
+   "conditions": "positive-control harness, 30M measurements, pl8 p0 only",
+   "evidence": [
+    "E2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "At p15, pl11 gives makespan 4.83 s with M (sibling P) critical at 4.82 s. Splitting I and G cuts G from 4.86 to 3.88 s, and E (sibling C) takes 4.26 s.",
+   "status": "supported",
+   "conditions": "p15, pl11 vs pl5, median of 2",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "C's job time rises from 0.76 to 1.26 s when its sibling is E (pl11).",
+   "status": "supported",
+   "conditions": "p15; job time, not a per-call leakage measure",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "single@it4"
+  },
+  {
+   "statement": "At p15, E takes 5.11 s with sibling P (pl10), versus 4.26 s with sibling C (pl11) and 3.81 s alone (pl5). P+E makes E critical.",
+   "status": "supported",
+   "conditions": "p15; other pairings also differ between rows",
+   "evidence": [
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "by": "single@it5"
+  },
+  {
+   "statement": "C takes about 1.3 s with sibling M or E, versus 0.76 s without a sibling.",
+   "status": "supported",
+   "conditions": "p15; job time only",
+   "evidence": [
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "by": "single@it5"
+  }
+ ],
+ "record_updates": [
+  "K60 -> supported ev [\"#1\",\"#2\"] (single@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "SH1: The isolated plaintext detection is largely a harness input-preparation artifact, not gcm() data-dependent timing.",
+   "test": "harness_variants: a signal that persists with memcpy and disappears with alternative preparation supports SH1. A signal specific to gcm() contradicts it.",
+   "verdict": "supported",
+   "refs": [
+    "E1",
+    "O0"
+   ],
+   "reason": "Default prep detects with memcpy (64 B |t| 38-44); 64 B gcm with uniform prep gives |t|\u22482. At 16 KiB, uniform prep still flags memcpy; only ustore is quiet.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "H1: At placement 8, P is critical because of LFENCE serialization. Masking all four sites (p_cfg=15) shortens P enough that E (sharing a core with M) becomes the limit.",
+   "expected": "P falls well below 5.7 s, E stays about 5.7 s, and makespan is about 5.7 s.",
+   "competing": "LFENCE cost is small and P's time is mostly lookup work: P stays above E and makespan barely changes. P's time at p15 versus #0 distinguishes the two.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "P fell 6.35\u21922.43 s; E (5.65 s) now sets makespan 5.66 s.",
+   "judged": "single@it2"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH2: Co-run noise at placement 8 lowers dudect sensitivity, so quiet batch results may be weak evidence.",
+   "test": "timing_positive_control at placement 8: compare detection of the injected IMUL with its idle reference, if provided.",
+   "verdict": "contradicted",
+   "refs": [
+    "E2"
+   ],
+   "reason": "At pl8 p0 the injected IMUL gave |t| 259-273 versus 250-314 idle. This covers only that effect and condition.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "H2: E is slowed by sharing a core with M; at p15, placement 5 (E alone, P+M) shortens E and makespan.",
+   "expected": "E < 5.55 s and makespan < 5.66 s; M stays below E despite sharing with P until P ends.",
+   "competing": "E is intrinsically bound: E stays about 5.65 s. M could instead slow beside P and become critical; per-job times distinguish these.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "E fell 5.65\u21923.81 s and makespan 5.66\u21924.89 s. The side prediction M<E failed (M 4.88 s).",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH3: With ustore preparation, 16 KiB plaintext timing shows no detection in the final batch placement, as it does idle.",
+   "test": "A 16 KiB ustore co-run test with a positive control. Existing idle E1 data do not cover co-run. Hold the 2 remaining requests until the final placement is known",
+   "verdict": "inconclusive",
+   "refs": [
+    "E1",
+    "#3"
+   ],
+   "reason": "No 16 KiB ustore co-run test yet.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "H3: Splitting I and G (pl11, p15) removes their SMT contention. G shortens, leaving M critical.",
+   "expected": "G<4.5 s, I<4.0 s, M within 4.8-5.1 s, E<4.3 s, makespan about M.",
+   "competing": "G is limited by L3/memory bandwidth: G stays near 4.86 s, or G and M both slow as more cores are active.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "G 3.88, I 3.59, E 4.26, M 4.82 and makespan 4.83 all met predictions. The gain over pl5 is only 0.06 s because M barely moved.",
+   "judged": "single@it4"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH4: Detectability of C's timing depends on C's sibling, so pl8 positive-control sensitivity (E2) may not transfer to C+E or C+M placements.",
+   "test": "timing_positive_control at the final placement, then timing_plaintext there. Hold both requests until it is chosen.",
+   "verdict": "inconclusive",
+   "refs": [
+    "E2"
+   ],
+   "reason": "No positive control yet for a C+E or C+M sibling.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "H4: At p15, pl10 (I|G|P+E|C+M) shortens M because C exits early, leaving M the core alone. Masked P and E can share a core without becoming critical.",
+   "expected": "M < 4.7 s, P and E < 4.8 s, makespan < 4.83 s.",
+   "competing": "M is bandwidth-limited, so M stays about 4.8 s whatever its sibling. Alternatively, P+E port contention makes P or E critical. Per-job times distinguish these.",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#4"
+   ],
+   "reason": "M fell to 4.49 s, but E (sibling P) rose to 5.11 s and makespan to 5.12 s, not below 4.83 s.",
+   "judged": "single@it5"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH5: C finishes in about 1.3 s of a roughly 5 s batch, so batch trial conditions and a sustained C+sibling timing test may differ. A co-run result applies only to the co-runners active during measurement.",
+   "test": "At the final placement, request timing_positive_control and timing_plaintext, and check which jobs and preparation they cover.",
+   "verdict": "open"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "H5: At pl11, LFENCE at site 3 only (p_cfg=7) lowers P's port pressure on sibling M. P has about 1 s of slack, so M and makespan can improve.",
+   "expected": "M < 4.78 s, P between 3.9 and 4.8 s, makespan below 4.83 s.",
+   "competing": "M is limited by memory bandwidth rather than its sibling: M stays within 1% of 4.82 s while P rises. If P exceeds M, LFENCE cost under SMT outweighs any relief.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_positive_control place=8: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl8 p0 30M |t| 259.0,271.7,273.0 slow f/r 126.1/129.2,128.6/131.8,148.7/151.9"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it5"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it5"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it5"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

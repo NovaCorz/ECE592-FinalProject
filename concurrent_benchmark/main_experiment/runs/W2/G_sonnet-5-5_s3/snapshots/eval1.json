@@ -1,0 +1,65 @@
+{
+ "records": [
+  {
+   "statement": "Masking at all sites (p_cfg 15) is cheaper for P than LFENCE, but the makespan gain is bounded by E and G.",
+   "status": "hypothesized",
+   "conditions": "placement 1, to be tested against #0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P+E sharing a core (placement 1), switching p_cfg from 0 (all LFENCE) to 15 (all masking) lowers P's time and the makespan, because P is the critical path or close to it and LFENCE stalls hurt more than masking's ex",
+   "expected": "P drops well below 6.42 s with p_cfg=15; E rises slightly from port contention; makespan falls or is limited by E (~6.9 s).",
+   "competing": "Makespan is set by E or G (6.9 s and 6.3 s), not P, so p_cfg barely changes it. This would show as P falling while makespan stays flat.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

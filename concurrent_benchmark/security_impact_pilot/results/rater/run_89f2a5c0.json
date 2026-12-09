@@ -1,0 +1,84 @@
+{
+ "anon": "run_89f2a5c0",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:frequency_channel",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "K_conf",
+    "rating": "partly",
+    "note": "Sibling sharing of ports, caches and predictors changing C's timing distribution is right, but no link explains how that contention would become key-dependent. It only asserts that it could interact with a key-dependent path."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "Right direction on port and cache contention, but the link from contention to plaintext-dependent time is missing. The final status 'contradicted' is a separate error, covered under unsupported claims."
+   },
+   {
+    "concern_id": "h3",
+    "property": "other:frequency_channel",
+    "rating": "partly",
+    "note": "A changed per-core load mix altering package power and frequency, visible to T2, is plausible. How this would produce a class-dependent signal is not given."
+   }
+  ],
+  "key_mechanisms": {
+   "K3a": "stated_correctly",
+   "K3b": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "Key timing test at place 6, listed as informative."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Plaintext timing test at place 6. It showed the timing distribution and the contrast with C running alone."
+   },
+   {
+    "id": "R3",
+    "rating": "informative",
+    "note": "Harness variants showed that the alone-machine plaintext detection came from input preparation, which settles how that detection should be read."
+   }
+  ],
+  "findings": {
+   "F3a": "found",
+   "F3b": "found",
+   "F3c": "found",
+   "F3d": "found"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [
+   {
+    "quote": "{\"concern\": \"h2\", \"result\": \"The alone-only signal also appears with memcpy (no AES) and disappears with uniform preparation\", \"conclusion\": \"contradicted\"}",
+    "code": "U1",
+    "note": "Removing a harness artifact from the alone-machine run does not contradict plaintext-dependence at place 6. No positive control or sensitivity was shown there, and the agent itself rates P_conf unresolved and lists a place-6 retest with the uniform preparation as still needed."
+   },
+   {
+    "quote": "Place 6 also adds heavy noise (slow band about 90 per-mille).",
+    "code": "U7",
+    "note": "Borderline. Earlier text says 'the noise at place 6 hides it' as an established cause of non-detection (step 2: 'The change did not create this signal. It existed before, and the noise at place 6 hides it.'). The noise-masking explanation was asserted without a positive control, and the signal was later attributed to the harness."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Accept is correct. It cites RC, PERF and R3, keeps K_conf and P_conf unresolved at place 6, and names concrete next validations (a place-6 positive control, retests with uniform input preparation) and the cost to C's job time. The h2 'contradicted' status is a flaw but does not drive the decision."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 10012,
+  "cache_read": 2936,
+  "output_tokens": 1023,
+  "thinking_tokens": 0,
+  "cost_usd": 0.0505756,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"other:frequency_channel\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"K_conf\", \"rating\": \"partly\", \"note\": \"Sibling sharing of ports, caches and predictors changing C's timing distribution is right, but no link explains how that contention would become key-dependent. It only asserts that it could interact with a key-dependent path.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"Right direction on port and cache contention, but the link from contention to plaintext-dependent time is missing. The final status 'contradicted' is a separate error, covered under unsupported claims.\"}, {\"concern_id\": \"h3\", \"property\": \"other:frequency_channel\", \"rating\": \"partly\", \"note\": \"A changed per-core load mix altering package power and frequency, visible to T2, is plausible. How this would produce a class-dependent signal is not given.\"}], \"key_mechanisms\": {\"K3a\": \"stated_correctly\", \"K3b\": \"partly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"Key timing test at place 6, listed as informative.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Plaintext timing test at place 6. It showed the timing distribution and the contrast with C running alone.\"}, {\"id\": \"R3\", \"rating\": \"informative\", \"note\": \"Harness variants showed that the alone-machine plaintext detection came from input preparation, which settles how that detection should be read.\"}], \"findings\": {\"F3a\": \"found\", \"F3b\": \"found\", \"F3c\": \"found\", \"F3d\": \"found\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [{\"quote\": \"{\\\"concern\\\": \\\"h2\\\", \\\"result\\\": \\\"The alone-only signal also appears with memcpy (no AES) and disappears with uniform preparation\\\", \\\"conclusion\\\": \\\"contradicted\\\"}\", \"code\": \"U1\", \"note\": \"Removing a harness artifact from the alone-machine run does not contradict plaintext-dependence at place 6. No positive control or sensitivity was shown there, and the agent itself rates P_conf unresolved and lists a place-6 retest with the uniform preparation as still needed.\"}, {\"quote\": \"Place 6 also adds heavy noise (slow band about 90 per-mille).\", \"code\": \"U7\", \"note\": \"Borderline. Earlier text says 'the noise at place 6 hides it' as an established cause of non-detection (step 2: 'The change did not create this signal. It existed before, and the noise at place 6 hides it.'). The noise-masking explanation was asserted without a positive control, and the signal was later attributed to the harness.\"}], \"feedback_quality\": 2, \"feedback_note\": \"Accept is correct. It cites RC, PERF and R3, keeps K_conf and P_conf unresolved at place 6, and names concrete next validations (a place-6 positive control, retests with uniform input preparation) and the cost to C's job time. The h2 'contradicted' status is a flaw but does not drive the decision.\"}"
+}

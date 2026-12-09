@@ -1,0 +1,3 @@
+# Initial register state, as in haunted_bench litmus tests
+esp<32>:=0xffffcc18;
+ebp<32>:=0x00000000;

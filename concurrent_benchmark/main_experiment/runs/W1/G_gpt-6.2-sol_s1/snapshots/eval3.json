@@ -1,0 +1,106 @@
+{
+ "records": [
+  {
+   "statement": "Full masking shifted the bottleneck from P to EP.",
+   "status": "supported",
+   "conditions": "Placement 8.",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 11 shifted the bottleneck from EP to MG and lowered makespan.",
+   "status": "supported",
+   "conditions": "Full masking",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "With P on its own core at placement 8, masking all four sites shifts the batch bottleneck from P to EP.",
+   "expected": "P finishes before EP, and makespan falls below #0 by more than 1%.",
+   "competing": "Masking speeds P up but leaves it last. Compare per-job times with #0.",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "EP overtook P as the longest job, and makespan fell 10.9%.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "Placement 11 reduces makespan with all sites masked.",
+   "expected": "EP and makespan fall over 1% versus #1.",
+   "competing": "P\u2013MG contention offsets EP's gain. Check whether P or MG becomes the longest job.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "EP fell 25% and makespan fell 14.7%.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "Fencing P\u2019s least frequent site reduces contention with MG.",
+   "expected": "MG finishes over 1% sooner than in #2, and P finishes before MG.",
+   "competing": "If MG is limited by package memory bandwidth, MG stays within 1% of #2 even if P slows.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

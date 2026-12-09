@@ -1,0 +1,26 @@
+job=2127479 host=n0405 start=2026-11-27T23:23:28-05:00
+end=2026-11-27T23:34:03-05:00
+
+------------------------------------------------------------
+Resource usage summary:
+
+    Job ID            : 2127479
+    Job name          : xl_plan
+    User / Account    : hlee58 / ece592f26_cpu
+    Partition / QOS   : compute_partners / short
+    Submitted         : 2026-11-27T23:20:18
+    Started           : 2026-11-27T23:23:27
+    Wait time         : 189 sec
+    Elapsed (wall)    : 00:10:38
+    Nodes             : 1 (n0405)
+    CPUs allocated    : 40
+    Tasks             : 1
+    CPU time (total)  : 2032.09 sec  (user 2012.99, sys 19.11)
+    CPU efficiency    : 8.0%
+    Memory in use     : 1.06 GB  (sampled at job end; see seff for peak)
+    Memory requested  : 16G
+    Working directory : /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization
+    Exit code         : 0:0
+
+    For final accounting (Slurm's MaxRSS, billing, etc.):  seff 2127479
+------------------------------------------------------------

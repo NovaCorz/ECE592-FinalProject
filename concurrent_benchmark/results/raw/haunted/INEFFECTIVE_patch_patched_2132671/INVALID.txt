@@ -1,0 +1,1 @@
+sed patch did not match the image's (a3bb479) decoder, which rejects ALL 0F AE instructions; the binary was unpatched. Litmus/site results equal the original tool's. Superseded by head/head_patched runs.

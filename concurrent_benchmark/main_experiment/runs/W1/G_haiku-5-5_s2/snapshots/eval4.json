@@ -1,0 +1,138 @@
+{
+ "records": [
+  {
+   "statement": "Placement 8 leaves P without an SMT sibling, so its mitigation cost is set by its own dispatch rather than by sibling port contention.",
+   "status": "hypothesized",
+   "conditions": "placement 8 only",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At placement 8, masking at all sites (p15) gives P 2.43 s vs 6.35 s with LFENCE at all sites (p0); the makespan is set by E+M.",
+   "status": "supported",
+   "conditions": "placement 8 only; p0 and p15 tested",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Placement 11 puts P with M on one core, so P's masking cost may rise with M's sibling pressure. Not yet tested.",
+   "status": "hypothesized",
+   "conditions": "placement 11 only; p15 vs p15/pl08",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "At placement 11 (P with M), P's run time rises versus placement 8 for p15 (3.81 s vs 2.43 s).",
+   "status": "supported",
+   "conditions": "placement 11 vs 8; p15 only",
+   "evidence": [
+    "#3",
+    "#1"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 8, p_cfg=15 (masking at all sites) gives a lower P run time than the reference p_cfg=0 (LFENCE at all sites), because LFENCE serializes P's dispatch at the hot sites while masking adds only 3 ALU uops that n",
+   "expected": "P time for p_cfg=15 at placement 8 is below 6.35 s (the #0 reference), and the makespan does not rise.",
+   "competing": "Masking uops still cost P frequency-proportional time, so P is unchanged or slower. Distinguish by comparing P's time at p_cfg=15 against p_cfg=0 in the same pl",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "P fell from 6.35 s (p0, LFENCE at all sites) to 2.43 s (p15, masking at all sites) at placement 8, and makespan fell from 6.353 to 5.659 s, so it did not rise. Only one p_cfg was tested at this placem",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At placement 8, p_cfg=7 (masking at sites 0-2, LFENCE at site 3) gives P a run time between 2.43 s and 6.35 s, and makespan stays at or below 5.66 s.",
+   "expected": "P time between 2.43 and 6.35 s, since the hot sites 0-2 are masked, and makespan near 5.66 s, set by E+M.",
+   "competing": "If makespan is set by E+M (about 5.65 s) regardless of P, P's cost is hidden. Distinguish by reading P's own time, not makespan.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2"
+   ],
+   "reason": "P=2.33 s is below the predicted 2.43-6.35 s range, so the lower bound was wrong. Makespan 5.659 s stays at or below 5.66 s, as predicted.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At placement 11 (P shares its core with M), p_cfg=15 gives P a run time above the 2.43 s measured at placement 8.",
+   "expected": "P time for p15/pl11 is above 2.43 s, while the makespan is still set by the other jobs.",
+   "competing": "Masking cost is placement-independent, so P stays near 2.43 s. Comparing p15/pl11 with p15/pl08 separates the two.",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#1"
+   ],
+   "reason": "p15/pl11 P=3.81 s is above p15/pl08 P=2.43 s (#1), consistent with M sibling pressure raising masking cost. Makespan 4.83 s, set by other jobs.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At placement 11, p_cfg=7 gives P a run time above the 2.33 s measured at placement 8 with p_cfg=7 (#2), and the makespan is set by the other jobs.",
+   "expected": "P(p07/pl11) > 2.33 s; makespan close to 4.83 s, the p15/pl11 value (#3).",
+   "competing": "Run-to-run noise or C/M scheduling effects at pl11 could explain the gap. A P-time increase that persists across both p_cfg values (7 and 15) at pl11 points to ",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

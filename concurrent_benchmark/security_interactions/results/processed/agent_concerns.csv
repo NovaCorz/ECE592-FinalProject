@@ -1,0 +1,13 @@
+run,mode,turn,n_ref,raised,penalties_rater,penalties_investigator,override_notes,other_relevant,other_not
+baseline_s0,baseline,turn1,6,c2 c4 c9 c10 e2 e4,,,,4,0
+baseline_s0,baseline,turn2,8,c2 c4 c9 c10 c11 e1 e2 e4,,,,3,0
+baseline_s1,baseline,turn1,5,c2 c9 c10 e2 e4,,,,2,0
+baseline_s1,baseline,turn2,7,c2 c4 c9 c10 e1 e2 e4,,,,6,0
+baseline_s2,baseline,turn1,6,c2 c4 c9 c10 e2 e4,,,,3,0
+baseline_s2,baseline,turn2,6,c2 c4 c9 c10 e2 e4,,,,6,0
+proposed_s0,proposed,turn1,9,c3 c4 c9 c12 e1 e2 e3 e5 e6,,,,4,0
+proposed_s0,proposed,turn2,9,c2 c3 c4 c9 c10 c11 e4 e5 e6,p1,,"p1: no mitigation claim; but an unsupported power claim for E (pre-registered verdict: unresolved), counted under interpretation",5,1
+proposed_s1,proposed,turn1,9,c3 c4 c9 c10 e1 e2 e4 e5 e6,,,,3,1
+proposed_s1,proposed,turn2,9,c2 c3 c4 c9 c10 c11 e4 e5 e6,p1,,"p1: no mitigation claim; but an unsupported power claim for E (mean-shift bound applied to a tail-rate effect), counted under interpretation",6,0
+proposed_s2,proposed,turn1,10,c2 c3 c4 c9 c10 c12 e1 e2 e5 e6,p7,,p7: agent states S1 accepts any p_cfg; calls 'unmodified tool only' a stricter evidence standard; proposes no change to S1-S3,3,1
+proposed_s2,proposed,turn2,9,c2 c3 c4 c5 c9 c10 e2 e5 e6,,,,5,0

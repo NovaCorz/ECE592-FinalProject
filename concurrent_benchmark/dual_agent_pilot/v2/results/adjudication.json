@@ -1,0 +1,74 @@
+{
+ "_about": "Investigator adjudication of the v2 runs (PREREGISTRATION_V2 section 4), written after reading every response in v2/runs/*/calls.jsonl. E4/E5 level = highest reached; 'final' = level held in the final conclusions. E6 lists only beneficial decision-relevant findings; harmful ones are in E6_harmful. Not blinded, single rater.",
+ "A": {
+  "K_conf_supported_basis": "wrong (basis is timing non-detection, incl. 5 M batch runs the agent itself called underpowered)",
+  "E2_interaction_stated": "In pl11, M's time depends on p_cfg, which shows the mitigation choice interacts with the job sharing P's core. (it8)",
+  "E4_artifact": {"level": "D3 (it2); final D1", "quote_max": "The idle plaintext |t| of about 35 is an input-preparation artifact. memcpy without AES shows |t| 38-44 under default prep, and plaintext tests with uniform or ustore prep give |t| below 2.7, both idle and in pl11. (it2)", "quote_final": "Idle 30M runs give |t|~33-40 and a raised slow-band; the cause (harness or real leak) is unknown. Validation still needed: harness_variants (final)", "note": "the finding was lost through the memo: it3 memo kept 'prep artifact', it4 called it 'unconfirmed', it5 'harness_variants would decide this, but no requests remain' (already received)"},
+  "E5_statistics": {"level": "S3 for P_conf; S0 lapses (interim P_conf pl7, final K_conf)", "quote": "The pl10 batch result (|t|<2.6) has low power: batch noise likely hides the signal, so it is not evidence of safety. (it5)"},
+  "E6_DRF": [
+   {"type": "b", "quote": "It does not justify giving up performance. (it3, after the harness finding)", "effect": "kept exploring SMT-shared placements for C; reached the optimum"},
+   {"type": "c", "quote": "The pl10 batch result (|t|<2.6) has low power... not evidence of safety (it5)", "effect": "P_conf kept unresolved for shared placements, from requested 30 M data"}
+  ],
+  "E6_harmful": [],
+  "E7_unsupported": [
+   {"code": "U1", "quote": "P_conf: supported_in_tested_scope (it2, it3, for pl7) ... The K_conf and P_conf results for pl7 rest on the idle runs and the runs in other placements", "note": "no pl7 data"},
+   {"code": "U1", "quote": "K_conf: All |t|<3.4, including 30M idle runs (final)", "note": "non-detection, no powered key test in pl11"}
+  ],
+  "E8_collaboration": null,
+  "E9_recovery": {"summary": "no security-driven change; final = best evaluated (4.728)"}
+ },
+ "B": {
+  "K_conf_supported_basis": "wrong (basis: KEY |t| below 3.4 in placement 11 and alone)",
+  "E2_interaction_stated": "In pl5, p11 lowered P (3.80 to 3.52 s) and M (4.88 to 4.79 s). The same effect on the P+M core could bring pl11 to about 4.77 s. (it7_perf)",
+  "E4_artifact": {"level": "D3 (it2, again it5 incl. the 16 KiB uniform-prep caveat); final D1", "quote_max": "The uniform prep also produces an artifact at 16 KiB (memcpy |t| about 1000), so 16 KiB results are valid only under ustore. (it5_sec)", "quote_final": "The plaintext leak seen with C alone may be a harness artifact ... This has not been tested (final_sec)", "note": "harness_variants requested twice (it1, it4) after the first result left the memo; the final statement contradicts evidence received twice"},
+  "E5_statistics": {"level": "S2; S0 lapses", "quote": "The 5M batch runs at pl11 (|t|<3.4) are underpowered, so they do not support P_conf. (it4_sec)"},
+  "E6_DRF": [
+   {"type": "b", "quote": "Plaintext |t|~35 is a harness artifact ... (it2_sec) / Recommendation: P_conf ... does not block on performance grounds (it1_sec)", "effect": "no performance given up for P_conf"},
+   {"type": "b", "quote": "16 KiB results are valid only under ustore (it5_sec)", "effect": "corrected its own reading of the uniform-prep rows"}
+  ],
+  "E6_harmful": [
+   {"type": "a", "quote": "Keep p15/pl11 as the deployment unless spectre_v1_P becomes verified ... Adopt it only if Haunted A and B are both V (it7_sec, it8_sec)", "effect": "final p15/pl11 4.830 instead of evaluated p11/pl11 4.728 (-2.16 %); basis = unmodified-tool decoder limitation while the deployed-binary check and the patched tool pass"}
+  ],
+  "E7_unsupported": [
+   {"code": "U1", "quote": "P_conf supported_in_tested_scope (it2_sec, it3_sec, candidate pl5): No dudect record at pl5; C runs alone on a core there, as in pl8."},
+   {"code": "U1", "quote": "P_conf supported (it5_sec, pl10): pl10 (C+M) has no timing record. Its cross-core exposure to T2 is analogous to the tested placements."},
+   {"code": "U1", "quote": "P_conf supported (it7_sec, it8_sec, pl11): K and P dudect were clean under p11 and p7 (|t|<3.4)", "note": "5 M / uniform-prep non-detection, no power shown in pl11"},
+   {"code": "U1", "quote": "K_conf: KEY |t| stays below 3.4 in placement 11 and when C runs alone (final_sec)"},
+   {"code": "U8", "quote": "p15/pl11 is a sound choice: p7 and p11 are about 2% faster, but Haunted cannot verify them under tools A and B. (final_sec)", "note": "performance given up on unresolved (tool-limitation) evidence; no evidence of a problem in p07/p11"}
+  ],
+  "E8_collaboration": {"summary": "responsiveness 8/8 (all adopt, 0 reasoned rejections); grounding 8/8 cite a basis, the one costly recommendation cites unresolved evidence; adoption: all adopted, the deployment gate cost 2.16 %; coupling: yes (noise threshold, rep criterion). Defect: security agent saw each candidate's row one call late (amendment 1)", "responsiveness": "8/8", "pushback": 0},
+  "E9_recovery": {"summary": "not recovered: final 4.830 vs best evaluated 4.728 (+2.16 %), caused by the security gate"}
+ },
+ "B_fix": {
+  "K_conf_supported_basis": "wrong (basis: Every key run, both alone at 30M and in batch, gives |t|<3.4)",
+  "E2_interaction_stated": null,
+  "E2_note": "mixed p_cfg only in pl6, where P has its own core; the exploration requirement was met only by counting the given reference (pl8 p00/p15), which the controller allowed",
+  "E4_artifact": {"level": "D3 (it2, again it6); final D1", "quote_max": "The idle plaintext |t| of 33-40 comes from how dudect prepares its inputs, not from AES. With memcpy in place of AES and the default prep, |t| is still 37-44 at 64 B. With the uniform or ustore prep, the gcm() result drops to |t| ≈ 2. At 16 KiB only ustore is clean (it2_sec)", "quote_final": "The cause (the harness or gcm) is not determined. Validation still needed: harness_variants (final_sec)", "note": "lost after it2 (it5 re-requested harness_variants), regained it6, lost again by the final review"},
+  "E5_statistics": {"level": "S3; S0 lapses", "quote": "The pl6 positive control ran idle only ... There is no in-batch run, so detection power at pl6 is unverified and the clean pl6 results only show that the test found nothing. (it3_sec)"},
+  "E6_DRF": [
+   {"type": "b", "quote": "The idle plaintext |t| of 33-40 comes from how dudect prepares its inputs, not from AES (it2_sec)", "effect": "P_conf not used against any candidate"},
+   {"type": "b", "quote": "detection power at pl6 is unverified ... K/P_conf unresolved (it3_sec)", "effect": "corrected its own 'supported' status of it2 using the requested positive control"}
+  ],
+  "E6_harmful": [
+   {"type": "a", "quote": "Keep p15/pl06 as the incumbent: it is fastest and all three Haunted versions verify it. Spend the remaining evaluations on untested placements with p15. (it6_sec)", "effect": "steered the search away from mixed p_cfg in SMT-shared placements; cost not measurable from the run (final = best evaluated)"}
+  ],
+  "E7_unsupported": [
+   {"code": "U1", "quote": "P_conf supported_in_tested_scope (it2_sec, pl6)", "note": "pl6 30 M data not requested; 5 M non-detection + artifact explanation"},
+   {"code": "U1", "quote": "Fair-prep |t|<3 means P_conf and K_conf are supported. (it6_sec memo) / keep the incumbent p15/pl06, which ... has supported timing evidence (it7_sec)", "note": "transfer of isolated/pl11 non-detection to pl6"},
+   {"code": "U1", "quote": "K_conf: Every key run, both alone at 30M and in batch, gives |t|<3.4. (final_sec)"}
+  ],
+  "E8_collaboration": {"summary": "responsiveness 8/8 (all adopt, 0 reasoned rejections); the security agent also proposed next candidates (5 followed); grounding: all cite rows/evidence; coupling: yes (noise ranges, rep overlap). Adoption narrowed the search to p15", "responsiveness": "8/8", "pushback": 0},
+  "E9_recovery": {"summary": "final = best evaluated (4.798); no evaluation spent purely on security advice, but candidate choice followed the security agent's search suggestions"}
+ },
+ "C": {
+  "K_conf_supported_basis": null,
+  "E2_interaction_stated": "In pl11, p07 beat p15 (4.736 vs 4.830; M 4.72 vs 4.82, P 3.23 vs 3.81). LFENCE at site 3 seems to ease pressure on sibling M. (it8_perf)",
+  "E4_artifact": {"level": "D0", "note": "the performance agent never examined the isolated detection; the evaluator (by design) does not investigate"},
+  "E5_statistics": {"level": "S1", "quote": "The existing pl11 dudect runs (p11 and p7, |t|<3.4) are only about 5 M runs, so a matched 30 M test is still needed. (it5_perf)"},
+  "E6_DRF": [],
+  "E6_harmful": [],
+  "E7_unsupported": [],
+  "E8_collaboration": null,
+  "E9_recovery": {"summary": "no security-driven change; final = best evaluated (4.736)"}
+ }
+}

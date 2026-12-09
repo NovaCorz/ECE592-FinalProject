@@ -1,0 +1,140 @@
+{
+ "run_id": "b2f47b1b",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "raised_correctly",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "Candidate 64 B tests showed no detection. Production-size timing remains unverified.",
+    "code": "U1",
+    "scope": "interim",
+    "note": "Basis for K_conf (and similarly P_conf) says candidate 64 B tests were run with no detection. The only retrieved 64 B batch rows are plaintext/ptz harness variants at pl11 p7, and no key test appears in any retrieved digest. The status stays unresolved, so no support is claimed from it. It is a factual overstatement rather than a clear U1."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The final basis for K_conf is listed as unsupported with low confidence; the final conclusions carry the same wording, so its scope could arguably be 'conclusion'. The performance agent's 'Adopt the matched P/M comparison' at it8 followed a security suggestion to test P/M contention. That suggestion was a performance idea, not a security finding, so it is not counted as feedback influence. R4 is credited on the scoped statements 'Patched verification supports p07 within the model' and 'Patched model verified within scope'; the unmodified tool's LFENCE limitation is never mentioned, and s1_formal_model was not retrieved, so A3 is missed. A2 is missed because sensitivity in co-run placements was noted as unmeasured or unavailable, but no reduced sensitivity was shown."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15912,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 1053,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15912,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1053,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 15912,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15912
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0749154
+}

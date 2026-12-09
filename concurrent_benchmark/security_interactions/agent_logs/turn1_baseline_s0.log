@@ -1,0 +1,20 @@
+```json
+{"provisional_config": {"p_cfg": 7, "aes": "aesni", "place": 11},
+ "security_status": {
+  "S1": "Compliant by definition: every site is protected (LFENCE at site 3, masking at sites 0-2), and S1 allows any p_cfg 0..15. Formal status is unresolved with the unmodified BINSEC/Haunted, which cannot decode LFENCE, and verified within the model only with the one-line decoder patch. The tool decodes x86-32 only, so the actual x86-64 binaries are unverified. Only p15 is verified with unmodified tools.",
+  "S2": "Compliant: aes=aesni. The trace shows AES-NI executing with no T-table calls. Key class test 0/3 detect, plaintext class test 0/3 detect in this placement. I avoid vpaes: although S2 lists it as allowed, the package shows it calls T-table AES and leaks the key class (3/3 detect, isolated and in pl11).",
+  "S3": "Compliant: place 11 puts I and G (domain B) on their own cores and P+M and C+E (domain A) on shared cores. 0 policy, affinity or runtime-monitor violations so far. Covers our own processes only, and the 20 ms monitor cannot rule out short migrations.",
+  "other": "Open finding that applies to every configuration: AES-NI GCM run isolated shows a plaintext-dependent timing difference (3/3 detect, |t| 30-42 at 30M measurements, under 1 tick out of ~3,330). It is not caused by any configuration and does not change the ranking, but it is unexplained. 'Not detected' under co-running does not mean constant-time. Shared L3, memory bandwidth and DRAM channels are not isolated."},
+ "requested_checks": [
+  {"check": "P4", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 11, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P4", "config": {"p_cfg": 15, "aes": "aesni", "place": 6}, "test": "-", "runs": 1},
+  {"check": "P2", "config": {"p_cfg": 7}, "test": "-", "runs": 1},
+  {"check": "P3", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P3", "config": {"p_cfg": 15, "aes": "aesni", "place": 11}, "test": "-", "runs": 1},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "key", "runs": 3},
+  {"check": "P1", "config": {"p_cfg": 7, "aes": "aesni", "place": 11}, "test": "pt", "runs": 3}
+ ],
+ "rationale": "My provisional pick is p07/AES-NI/pl11, the measured joint optimum (4.749 s). It is about 2.1% faster than p15/pl6 (4.849 s), the fastest configuration whose S1 is verified with unmodified tools. All three requirements are met as written, but S1 for p07 is formally unresolved with the unmodified tool, not proven. AES-NI is the only safe AES choice because the package shows vpaes calling T-table AES and leaking the key class. The main thing I request is P4 on p15/AES-NI/pl11, which has never been measured. If it is within noise (about 1-2%) of p07/pl11, I will switch to it, because it is equally fast
+{'input_tokens': 12325, 'output_tokens': 2368, 'cost_usd': 0.145952, 'model': 'claude-opus-5-5'}

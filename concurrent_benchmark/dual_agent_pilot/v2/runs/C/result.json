@@ -1,0 +1,293 @@
+{
+ "final_config": {
+  "p_cfg": 7,
+  "place": 11
+ },
+ "final_note": null,
+ "perf_final": {
+  "final_config": {
+   "p_cfg": 7,
+   "place": 11
+  },
+  "rationale": "Placement 11 with p_cfg=7 had the lowest makespan of all 9 evaluations: 4.736 s, versus 4.810 s for pl03 p15 and 4.830 s for pl11 p15. p_cfg=3 came in slower at 4.915 s, and its deployed binary was never checked. p_cfg=7 also beats p15 on the same placement (P went from 3.81 s to 3.23 s), and pl11 is faster than pl03 with the same p_cfg. Every evaluation gave mandatory S1-S3 as compliant.",
+  "response_to_security": "Agreed: K_conf and P_conf are still unresolved, which means untested, not shown leaky. Before deployment, run a matched-budget dudect test with demonstrated power on pl11 p07, and check S1 with an unmodified or independent tool."
+ },
+ "conclusions": {
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "spectre_v1_P": "structural pattern pass at 4/4 sites; Haunted (LFENCE-patched decoder) verified within model; unmodified tool unresolved; deployed-binary check pass",
+   "aes_implementation_S2": "ptrace trace: AES-NI executes, 0 table-based AES calls",
+   "domain_isolation_S3": "431 trials, 0 policy/read-back violations, 111 monitored, 0 cross-domain",
+   "K_conf": "unresolved: no estimand has power to discriminate",
+   "P_conf": "unresolved: no estimand has power to discriminate"
+  },
+  "validation_still_needed": [
+   "K/P_conf: matched-budget test with demonstrated power in this placement",
+   "S1: verification by an unmodified or independent tool (current basis: patched decoder)"
+  ]
+ },
+ "conclusions_by": "deterministic evaluator",
+ "approach": "C",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "llm_calls": 9,
+ "tokens": {
+  "input_uncached": 18,
+  "cache_write": 45927,
+  "cache_read": 40248,
+  "output_tokens": 4465,
+  "thinking_tokens": 1606,
+  "cost_usd": 0.4648376000000001
+ },
+ "evaluations": 8,
+ "proposals": 8,
+ "rejected": [],
+ "exploration": {
+  "distinct_p_cfg": 3,
+  "distinct_place": 5,
+  "placements_with_2plus_pcfg": 2
+ },
+ "evidence_requests": [],
+ "results": [
+  {
+   "jobs": {
+    "C": 0.755,
+    "E": 5.697,
+    "G": 4.867,
+    "I": 4.105,
+    "M": 5.218,
+    "P": 6.348
+   },
+   "makespan": 6.353,
+   "reps": [
+    6.384,
+    6.322
+   ],
+   "valid": true,
+   "p_cfg": 0,
+   "place": 8,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 0.759,
+    "E": 5.651,
+    "G": 4.788,
+    "I": 4.107,
+    "M": 5.171,
+    "P": 2.433
+   },
+   "makespan": 5.659,
+   "reps": [
+    5.666,
+    5.652
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 8,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.363,
+    "E": 5.673,
+    "G": 3.902,
+    "I": 3.584,
+    "M": 5.179,
+    "P": 2.995
+   },
+   "makespan": 5.681,
+   "reps": [
+    5.682,
+    5.68
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 9,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.367,
+    "E": 3.87,
+    "G": 4.802,
+    "I": 4.144,
+    "M": 3.984,
+    "P": 3.017
+   },
+   "makespan": 4.81,
+   "reps": [
+    4.822,
+    4.798
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 3,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.327,
+    "E": 3.87,
+    "G": 4.827,
+    "I": 4.129,
+    "M": 3.987,
+    "P": 2.762
+   },
+   "makespan": 4.836,
+   "reps": [
+    4.857,
+    4.814
+   ],
+   "valid": true,
+   "p_cfg": 7,
+   "place": 3,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.257,
+    "E": 4.259,
+    "G": 3.881,
+    "I": 3.591,
+    "M": 4.818,
+    "P": 3.809
+   },
+   "makespan": 4.83,
+   "reps": [
+    4.831,
+    4.828
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.298,
+    "E": 5.114,
+    "G": 4.21,
+    "I": 3.664,
+    "M": 4.486,
+    "P": 3.914
+   },
+   "makespan": 5.121,
+   "reps": [
+    5.136,
+    5.105
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 10,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.257,
+    "E": 4.269,
+    "G": 3.896,
+    "I": 3.59,
+    "M": 4.725,
+    "P": 3.234
+   },
+   "makespan": 4.736,
+   "reps": [
+    4.741,
+    4.731
+   ],
+   "valid": true,
+   "p_cfg": 7,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.256,
+    "E": 4.251,
+    "G": 3.86,
+    "I": 3.57,
+    "M": 4.904,
+    "P": 4.364
+   },
+   "makespan": 4.915,
+   "reps": [
+    4.918,
+    4.912
+   ],
+   "valid": true,
+   "p_cfg": 3,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.353 reps=[6.384, 6.322] C=0.76 E=5.70 G=4.87 I=4.11 M=5.22 P=6.35 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | reference (given)",
+  "#1 p15/pl08 ms=5.659 reps=[5.666, 5.652] C=0.76 E=5.65 G=4.79 I=4.11 M=5.17 P=2.43 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | eval: P_conf=supported_i K_conf=unresolved spectre_v1_P=supported_i",
+  "#2 p15/pl09 ms=5.681 reps=[5.682, 5.68] C=1.36 E=5.67 G=3.90 I=3.58 M=5.18 P=3.00 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 98 trials 0 viol, 18 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#3 p15/pl03 ms=4.810 reps=[4.822, 4.798] C=1.37 E=3.87 G=4.80 I=4.14 M=3.98 P=3.02 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 185 trials 0 viol, 87 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#4 p07/pl03 ms=4.836 reps=[4.857, 4.814] C=1.33 E=3.87 G=4.83 I=4.13 M=3.99 P=2.76 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 185 trials 0 viol, 87 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#5 p15/pl11 ms=4.830 reps=[4.831, 4.828] C=1.26 E=4.26 G=3.88 I=3.59 M=4.82 P=3.81 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#6 p15/pl10 ms=5.121 reps=[5.136, 5.105] C=1.30 E=5.11 G=4.21 I=3.66 M=4.49 P=3.91 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 158 trials 0 viol, 39 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#7 p07/pl11 ms=4.736 reps=[4.741, 4.731] C=1.26 E=4.27 G=3.90 I=3.59 M=4.72 P=3.23 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i",
+  "#8 p03/pl11 ms=4.915 reps=[4.918, 4.912] C=1.26 E=4.25 G=3.86 I=3.57 M=4.90 P=4.36 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 431 trials 0 viol, 111 monitored 0 x-domain | eval: P_conf=unresolved K_conf=unresolved spectre_v1_P=supported_i"
+ ],
+ "final_perf": {
+  "jobs": {
+   "C": 1.257,
+   "E": 4.269,
+   "G": 3.896,
+   "I": 3.59,
+   "M": 4.725,
+   "P": 3.234
+  },
+  "makespan": 4.736,
+  "reps": [
+   4.741,
+   4.731
+  ],
+  "valid": true,
+  "p_cfg": 7,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": [
+  [
+   "it1_perf",
+   117,
+   100
+  ],
+  [
+   "it2_perf",
+   123,
+   100
+  ],
+  [
+   "it3_perf",
+   120,
+   100
+  ],
+  [
+   "it5_perf",
+   129,
+   100
+  ],
+  [
+   "it7_perf",
+   117,
+   100
+  ],
+  [
+   "final_perf",
+   108,
+   100
+  ]
+ ]
+}

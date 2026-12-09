@@ -1,0 +1,89 @@
+08049800 <protected_site0>:
+ 8049800:	mov    0x4(%esp),%edx
+ 8049804:	xor    %eax,%eax
+ 8049806:	cmp    $0x3f,%edx
+ 8049809:	jbe    8049810 <protected_site0+0x10>
+ 804980b:	ret    
+ 804980c:	lea    0x0(%esi,%eiz,1),%esi
+ 8049810:	lfence 
+ 8049813:	mov    0x805be60(,%edx,4),%eax
+ 804981a:	ret    
+ 804981b:	lea    %cs:0x0(%esi,%eiz,1),%esi
+
+08049820 <protected_site1>:
+ 8049820:	mov    0x4(%esp),%edx
+ 8049824:	xor    %eax,%eax
+ 8049826:	cmp    $0x7f,%edx
+ 8049829:	jbe    8049830 <protected_site1+0x10>
+ 804982b:	ret    
+ 804982c:	lea    0x0(%esi,%eiz,1),%esi
+ 8049830:	lfence 
+ 8049833:	mov    0x805bc60(,%edx,4),%eax
+ 804983a:	ret    
+ 804983b:	lea    %cs:0x0(%esi,%eiz,1),%esi
+
+08049840 <protected_site2>:
+ 8049840:	mov    0x4(%esp),%edx
+ 8049844:	xor    %eax,%eax
+ 8049846:	cmp    $0xff,%edx
+ 804984c:	jbe    8049850 <protected_site2+0x10>
+ 804984e:	ret    
+ 804984f:	nop
+ 8049850:	lfence 
+ 8049853:	mov    0x805b860(,%edx,4),%eax
+ 804985a:	ret    
+ 804985b:	lea    %cs:0x0(%esi,%eiz,1),%esi
+
+08049860 <protected_site3>:
+ 8049860:	mov    0x4(%esp),%edx
+ 8049864:	xor    %eax,%eax
+ 8049866:	cmp    $0x1ff,%edx
+ 804986c:	jbe    8049870 <protected_site3+0x10>
+ 804986e:	ret    
+ 804986f:	nop
+ 8049870:	lfence 
+ 8049873:	mov    0x805b060(,%edx,4),%eax
+ 804987a:	ret    
+ 804987b:	lea    %cs:0x0(%esi,%eiz,1),%esi
+
+08049b50 <m1_fence_before_check>:
+ 8049b50:	mov    0x4(%esp),%edx
+ 8049b54:	xor    %eax,%eax
+ 8049b56:	lfence 
+ 8049b59:	cmp    $0x3f,%edx
+ 8049b5c:	jbe    8049b60 <m1_fence_before_check+0x10>
+ 8049b5e:	ret    
+ 8049b5f:	nop
+ 8049b60:	mov    0x805ff80(,%edx,4),%eax
+ 8049b67:	ret    
+ 8049b68:	lea    %cs:0x0(%esi,%eiz,1),%esi
+
+08049b70 <m2_mask_wrong_bound>:
+ 8049b70:	mov    0x4(%esp),%eax
+ 8049b74:	xor    %edx,%edx
+ 8049b76:	cmp    $0x3f,%eax
+ 8049b79:	ja     8049b89 <m2_mask_wrong_bound+0x19>
+ 8049b7b:	cmp    $0xffffffff,%eax
+ 8049b7e:	sbb    %edx,%edx
+ 8049b80:	and    %edx,%eax
+ 8049b82:	mov    0x805ff80(,%eax,4),%edx
+ 8049b89:	mov    %edx,%eax
+ 8049b8b:	ret    
+ 8049b8c:	lea    0x0(%esi,%eiz,1),%esi
+
+08049b90 <m3_mask_unused>:
+ 8049b90:	sub    $0x10,%esp
+ 8049b93:	xor    %edx,%edx
+ 8049b95:	mov    0x14(%esp),%eax
+ 8049b99:	cmp    $0x3f,%eax
+ 8049b9c:	ja     8049bb2 <m3_mask_unused+0x22>
+ 8049b9e:	cmp    $0x40,%eax
+ 8049ba1:	sbb    %edx,%edx
+ 8049ba3:	mov    %edx,0xc(%esp)
+ 8049ba7:	mov    0xc(%esp),%edx
+ 8049bab:	mov    0x805ff80(,%eax,4),%edx
+ 8049bb2:	mov    %edx,%eax
+ 8049bb4:	add    $0x10,%esp
+ 8049bb7:	ret    
+ 8049bb8:	lea    %cs:0x0(%esi,%eiz,1),%esi
+

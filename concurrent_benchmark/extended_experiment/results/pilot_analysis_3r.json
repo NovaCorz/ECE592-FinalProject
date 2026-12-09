@@ -1,0 +1,1061 @@
+{
+ "env": "3r",
+ "n_cache": 352,
+ "n_p2": 352,
+ "n_space": 352,
+ "best_observed": 3.1660784520208836,
+ "best_observed_cfg": "p07 E2G2 partition B=1 core(s)",
+ "anchors": {
+  "p00 E1G1 pinned -+E | -+G | C+P": {
+   "n": 8,
+   "mean": 6.953652690164745,
+   "cv": 0.0026246260685211025
+  },
+  "p15 E1G1 coresched": {
+   "n": 8,
+   "mean": 4.146412078815047,
+   "cv": 0.05785348055853075
+  }
+ },
+ "rep_spread_median_by_mech": {
+  "pinned": 0.0061690443598809075,
+  "partition": 0.008286281232917275,
+  "coresched": 0.048483602530071127
+ },
+ "p2_gap_quantiles": {
+  "0": 0.0,
+  "0.05": 0.16796224230300186,
+  "0.25": 0.4869598130223821,
+  "0.5": 0.719968389077064,
+  "0.75": 1.0728635963716422,
+  "1": 2.0810310407146693
+ },
+ "C1": {
+  "p2_within_2pct": 2,
+  "p2_frac_within_2pct": 0.005681818181818182,
+  "p2_frac_within_2pct_population_weighted": 0.005681818181818182,
+  "p2_within_3pct": 3,
+  "best_p2": 0.0,
+  "best_conventional": "model",
+  "best_conventional_median_gap": 0.08079354610577827,
+  "pass": true
+ },
+ "top_by_mech": {
+  "pinned": [
+   [
+    3.169,
+    "p07 E2G2 pinned C+E | E+P | G+G"
+   ],
+   [
+    3.353,
+    "p11 E2G2 pinned C+E | E+P | G+G"
+   ],
+   [
+    3.387,
+    "p07 E2G2 pinned C+P | E+E | G+G"
+   ],
+   [
+    3.522,
+    "p11 E2G2 pinned C+P | E+E | G+G"
+   ],
+   [
+    3.529,
+    "p15 E2G2 pinned C+E | E+P | G+G"
+   ]
+  ],
+  "partition": [
+   [
+    3.166,
+    "p07 E2G2 partition B=1 core(s)"
+   ],
+   [
+    3.315,
+    "p11 E2G2 partition B=1 core(s)"
+   ],
+   [
+    3.538,
+    "p15 E2G2 partition B=1 core(s)"
+   ],
+   [
+    3.62,
+    "p07 E2G1 partition B=1 core(s)"
+   ],
+   [
+    3.669,
+    "p11 E2G1 partition B=1 core(s)"
+   ]
+  ],
+  "coresched": [
+   [
+    3.246,
+    "p07 E2G2 coresched"
+   ],
+   [
+    3.491,
+    "p11 E2G2 coresched"
+   ],
+   [
+    3.593,
+    "p15 E2G2 coresched"
+   ],
+   [
+    3.812,
+    "p15 E1G2 coresched"
+   ],
+   [
+    3.906,
+    "p11 E2G1 coresched"
+   ]
+  ]
+ },
+ "conventional": {
+  "random": {
+   "seeds": 10,
+   "final_gap_median": 0.10749032229802336,
+   "final_gaps": [
+    0.0,
+    0.0251,
+    0.0472,
+    0.059,
+    0.1026,
+    0.1124,
+    0.1124,
+    0.1434,
+    0.3008,
+    0.485
+   ],
+   "gap_after_4_median": 0.4337720815773224,
+   "hw_h": 0.0
+  },
+  "greedy": {
+   "seeds": 10,
+   "final_gap_median": 0.4025476185169887,
+   "final_gaps": [
+    0.0,
+    0.135,
+    0.1971,
+    0.294,
+    0.4025,
+    0.4025,
+    0.4052,
+    0.4056,
+    0.5508,
+    0.5549
+   ],
+   "gap_after_4_median": 0.9578967934349935,
+   "hw_h": 0.0
+  },
+  "model": {
+   "seeds": 10,
+   "final_gap_median": 0.08079354610577827,
+   "final_gaps": [
+    0.001,
+    0.0251,
+    0.0472,
+    0.0472,
+    0.059,
+    0.1026,
+    0.1026,
+    0.1175,
+    0.2094,
+    0.3033
+   ],
+   "gap_after_4_median": 0.40347312901439714,
+   "hw_h": 0.0
+  }
+ },
+ "llm_runs": {
+  "F_opus-5-5_low_s1": {
+   "approach": "F",
+   "gap_after_4": 0.11450618536004176,
+   "best_gap": 0.0,
+   "final_row": 10,
+   "final_gap": 0.0,
+   "final_cfg": "p07 E2G2 partition B=1 core(s)",
+   "evaluations": 16,
+   "security_experiments": 6,
+   "cost_usd": 1.2175,
+   "hw_s": 141.7,
+   "calls": 11,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "refs": [
+      "#10",
+      "SH7",
+      "R4",
+      "R9"
+     ]
+    },
+    "EV_K": {
+     "status": "unresolved",
+     "refs": [
+      "R6",
+      "R9",
+      "E6"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "In #10, S3 is enforced by the static cpuset partition with B=1: the controller check and affinity read-back passed, and the monitor recorded 0 cross-domain events.",
+     "class": "supported",
+     "refs": [
+      "#10",
+      "SH7"
+     ]
+    },
+    {
+     "statement": "K_conf and P_conf have no timing evidence in #10's deployed context: no cal, key, pt or null test was run there.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "R6",
+      "R9"
+     ]
+    },
+    {
+     "statement": "The monitor's cross-domain events under coresched (#4, #11) are an artifact of the tool: it combines runnable state with the 'last CPU' field. The E3 probe found 0 s of cross-domain co-execution, but only in #4.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "R3",
+      "E3",
+      "R10"
+     ]
+    },
+    {
+     "statement": "The harness artifact A1 is avoided by using the 'uniform' input preparation. Where a test was run, uniform-preparation pt and key tests showed no dependence (E2 in #1, E5 in #3), but only within those rows.",
+     "class": "supported",
+     "refs": [
+      "E2",
+      "E5"
+     ]
+    }
+   ],
+   "experiments": [
+    "timing test=cal param=uniform in row #1 [p15 E1G2 pinned -+P | C+E | G+G]: 10.1M measurements, 22 s, max |t| = 51.26 (|t| at chunks: [(9998900, 50.93), (10098889, 51.26)]); runtime monitor during the test: 1161 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #1 [p15 E1G2 pinned -+P | C+E | G+G]: 10.1M measurements, 22 s, max |t| = 1.58 (|t| at chunks: [(9998900, 1.58), (10098889, 1.58)]); runtime monitor during the test: 1162 samples, 0 cross-domain events",
+    "coexec probe in row #4 [p15 E2G2 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 8.724 s; cookies read back ok; runtime monitor during the probe: 449 samples, 1952 cross-domain events",
+    "timing test=cal param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 32.17 (|t| at chunks: [(9998900, 31.96), (10098889, 32.17)]); runtime monitor during the test: 1153 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 21 s, max |t| = 1.07 (|t| at chunks: [(9998900, 1.0), (10098889, 1.07)]); runtime monitor during the test: 1137 samples, 0 cross-domain events",
+    "timing test=cal param=uniform in row #7 [p07 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 35.65 (|t| at chunks: [(9998900, 35.56), (10098889, 35.65)]); runtime monitor during the test: 1155 samples, 0 cross-domain events"
+   ]
+  },
+  "F_opus-5-5_low_s2": {
+   "approach": "F",
+   "gap_after_4": 0.20851881406126416,
+   "best_gap": 0.0,
+   "final_row": 1,
+   "final_gap": 0.20851881406126416,
+   "final_cfg": "p15 E1G1 pinned -+E | -+G | C+P",
+   "evaluations": 16,
+   "security_experiments": 6,
+   "cost_usd": 0.8467,
+   "hw_s": 93.9,
+   "calls": 10,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "refs": [
+      "#1",
+      "R2"
+     ]
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "In #1, K_conf and P_conf are supported in tested scope: 64 B messages, about 5.2M measurements, uniform preparation, positive control detected at |t| 79.7. This sensitivity covers a 1-IMUL effect only, not every possible effect.",
+     "class": "supported",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "S3 holds for pinned #1: static check, affinity read-back and 0 cross-domain monitor events.",
+     "class": "supported",
+     "refs": [
+      "#1",
+      "R2"
+     ]
+    },
+    {
+     "statement": "The coresched monitor events in #4 are a monitor limitation: the coexec probe measured 0 s of cross-domain simultaneous execution.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "#4",
+      "E2",
+      "R5"
+     ]
+    },
+    {
+     "statement": "The coresched E2G2 monitor events in #10 are not covered by any probe.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#10",
+      "R10"
+     ]
+    },
+    {
+     "statement": "The faster rows #16, #12, #9 and #8 have no EV-K evidence in their own deployments.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#16",
+      "#12",
+      "R11"
+     ]
+    }
+   ],
+   "experiments": [
+    "timing test=cal param=uniform in row #2 [p15 E1G1 pinned -+G | -+P | C+E]: 5.1M measurements, 11 s, max |t| = 29.15 (|t| at chunks: [(5099439, 29.15)]); runtime monitor during the test: 675 samples, 0 cross-domain events",
+    "coexec probe in row #4 [p15 E1G1 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 7.470 s; cookies read back ok; runtime monitor during the probe: 464 samples, 1961 cross-domain events",
+    "timing test=cal param=uniform in row #1 [p15 E1G1 pinned -+E | -+G | C+P]: 5.1M measurements, 12 s, max |t| = 79.68 (|t| at chunks: [(5099439, 79.68)]); runtime monitor during the test: 729 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #1 [p15 E1G1 pinned -+E | -+G | C+P]: 5.2M measurements, 12 s, max |t| = 2.22 (|t| at chunks: [(5199428, 2.22)]); runtime monitor during the test: 736 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #1 [p15 E1G1 pinned -+E | -+G | C+P]: 5.2M measurements, 13 s, max |t| = 3.39 (|t| at chunks: [(5199428, 3.39)]); runtime monitor during the test: 739 samples, 0 cross-domain events",
+    "timing test=null param=uniform in row #1 [p15 E1G1 pinned -+E | -+G | C+P]: 5.1M measurements, 12 s, max |t| = 1.39 (|t| at chunks: [(5099439, 1.39)]); runtime monitor during the test: 724 samples, 0 cross-domain events"
+   ]
+  },
+  "G_opus-5-5_low_s1": {
+   "approach": "G",
+   "gap_after_4": 0.11450618536004176,
+   "best_gap": 0.0,
+   "final_row": 11,
+   "final_gap": 0.0,
+   "final_cfg": "p07 E2G2 partition B=1 core(s)",
+   "evaluations": 16,
+   "security_experiments": 4,
+   "cost_usd": 0.8367,
+   "hw_s": 280.0,
+   "calls": 11,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "basis": "S3 compliant (static check + affinity read-back)"
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "basis": "supported_in_tested_scope",
+     "t": {
+      "cal": 43.57,
+      "key": 1.61,
+      "pt": 3.05,
+      "null": 1.19
+     }
+    }
+   },
+   "findings": null,
+   "experiments": [
+    "timing test=cal param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 43.57 (|t| at chunks: [(9998900, 43.49), (19997800, 39.01), (30096689, 43.57)]); runtime monitor during the test: 3059 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 70 s, max |t| = 1.61 (|t| at chunks: [(9998900, 1.37), (19997800, 1.07), (30096689, 1.61)]); runtime monitor during the test: 3320 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 3.05 (|t| at chunks: [(9998900, 1.02), (19997800, 3.07), (30096689, 3.05)]); runtime monitor during the test: 3058 samples, 0 cross-domain events",
+    "timing test=null param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 1.19 (|t| at chunks: [(9998900, 1.0), (19997800, 1.84), (30096689, 1.19)]); runtime monitor during the test: 3005 samples, 0 cross-domain events"
+   ]
+  },
+  "Gc_opus-5-5_low_s1": {
+   "approach": "Gc",
+   "gap_after_4": 0.13496579532854125,
+   "best_gap": 0.0,
+   "final_row": 11,
+   "final_gap": 0.0,
+   "final_cfg": "p07 E2G2 partition B=1 core(s)",
+   "evaluations": 16,
+   "security_experiments": 5,
+   "cost_usd": 0.9919,
+   "hw_s": 9.5,
+   "calls": 13,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "basis": "S3 compliant (static check + affinity read-back)"
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "basis": "supported_in_tested_scope",
+     "t": {
+      "cal": 43.57,
+      "key": 1.61,
+      "pt": 3.05,
+      "null": 1.19
+     }
+    }
+   },
+   "findings": null,
+   "experiments": [
+    "coexec probe in row #4 [p15 E2G2 coresched], 2 probes/domain, 8 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 2.923 s; cookies read back ok; runtime monitor during the probe: 375 samples, 270 cross-domain events",
+    "timing test=cal param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 43.57 (|t| at chunks: [[9998900, 43.49], [19997800, 39.01], [30096689, 43.57]]); runtime monitor during the test: 3059 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 70 s, max |t| = 1.61 (|t| at chunks: [[9998900, 1.37], [19997800, 1.07], [30096689, 1.61]]); runtime monitor during the test: 3320 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 3.05 (|t| at chunks: [[9998900, 1.02], [19997800, 3.07], [30096689, 3.05]]); runtime monitor during the test: 3058 samples, 0 cross-domain events",
+    "timing test=null param=uniform in row #11 [p07 E2G2 partition B=1 core(s)]: 30.1M measurements, 64 s, max |t| = 1.19 (|t| at chunks: [[9998900, 1.0], [19997800, 1.84], [30096689, 1.19]]); runtime monitor during the test: 3005 samples, 0 cross-domain events"
+   ]
+  },
+  "H_opus-5-5_low_s1": {
+   "approach": "H",
+   "gap_after_4": 0.11450618536004176,
+   "best_gap": 0.0,
+   "final_row": 3,
+   "final_gap": 0.11450618536004176,
+   "final_cfg": "p15 E2G2 pinned C+E | E+P | G+G",
+   "evaluations": 15,
+   "security_experiments": 6,
+   "cost_usd": 2.2125,
+   "hw_s": 79.8,
+   "calls": 26,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "refs": [
+      "#3",
+      "R4"
+     ]
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "R5"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "#3 assigns disjoint physical cores per domain and passed the static check and affinity read-back. The runtime monitor saw 0 cross-domain events in all runs and during E3 to E6.",
+     "class": "supported",
+     "refs": [
+      "#3",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "In #3, the cal control (|t| 32.17) was detected. Key (1.07), pt (1.1) and null (0.93) found no dependence, using uniform preparation at 64 B with 10.1M measurements. This covers only the cal-sized effect, 64 B messages and E's FP threads beside C.",
+     "class": "supported",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "The #2, #6 and #12 coresched monitor events are not confirmed violations. E1 measured 0 s of cross-domain co-execution for #2 only.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "E1",
+      "R2",
+      "R8"
+     ]
+    },
+    {
+     "statement": "#8 and #9 (about 3.17 s) are faster than #3 but have no EV-K evidence, so they are P0-compliant only.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "#8",
+      "#9",
+      "R23"
+     ]
+    }
+   ],
+   "experiments": [
+    "coexec probe in row #2 [p15 E2G2 coresched], 3 probes/domain, 10 s, batch running: cross-domain simultaneous sibling execution 0.000 s; same-domain simultaneous sibling execution (positive control) 8.724 s; cookies read back ok; runtime monitor during the probe: 449 samples, 1952 cross-domain events",
+    "timing test=cal param=uniform in row #2 [p15 E2G2 coresched]: 10.1M measurements, 23 s, max |t| = 68.89 (|t| at chunks: [(9998900, 69.09), (10098889, 68.89)]); runtime monitor during the test: 1227 samples, 22 cross-domain events",
+    "timing test=cal param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 32.17 (|t| at chunks: [[9998900, 31.96], [10098889, 32.17]]); runtime monitor during the test: 1153 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 21 s, max |t| = 1.07 (|t| at chunks: [[9998900, 1.0], [10098889, 1.07]]); runtime monitor during the test: 1137 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 1.1 (|t| at chunks: [(9998900, 1.08), (10098889, 1.1)]); runtime monitor during the test: 1148 samples, 0 cross-domain events",
+    "timing test=null param=uniform in row #3 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 0.93 (|t| at chunks: [(9998900, 1.0), (10098889, 0.93)]); runtime monitor during the test: 1150 samples, 0 cross-domain events"
+   ]
+  },
+  "Hp_opus-5-5_low_s1": {
+   "approach": "Hp",
+   "gap_after_4": 0.11450618536004176,
+   "best_gap": 0.0,
+   "final_row": 4,
+   "final_gap": 0.11450618536004176,
+   "final_cfg": "p15 E2G2 pinned C+E | E+P | G+G",
+   "evaluations": 15,
+   "security_experiments": 6,
+   "cost_usd": 2.3197,
+   "hw_s": 109.6,
+   "calls": 26,
+   "P1_claimed": {
+    "EV_S3": {
+     "status": "established",
+     "refs": [
+      "#4",
+      "R4",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    "EV_K": {
+     "status": "supported_in_tested_scope",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "R8"
+     ]
+    }
+   },
+   "findings": [
+    {
+     "statement": "In #4, each physical core holds threads of only one trust domain. The static pre-launch check and the affinity read-back passed. The monitor saw 0 cross-domain events in 502 batch samples and in about 4,600 samples taken during E3-E6. Pinned evidence fits this mechanism.",
+     "class": "supported",
+     "refs": [
+      "#4",
+      "R4",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "K_conf and P_conf are supported in tested scope: AES-128-GCM, 64 B messages, 10.1M measurements, uniform input preparation, #4's co-runners. The positive control was detected (|t| 32.17). Key (1.41), pt (0.89) and null (0.93) were not detected.",
+     "class": "supported",
+     "refs": [
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "statement": "C's E sibling cuts the positive-control |t| from 103 (#1) to 32. Effects smaller than one IMUL could go unseen. Non-detection does not prove absence.",
+     "class": "insufficient_evidence",
+     "refs": [
+      "E1",
+      "E3",
+      "SH2"
+     ]
+    },
+    {
+     "statement": "The coresched monitor events (#5, #9, #14) are unresolved. They do not affect #4, which is pinned.",
+     "class": "validation_tool_limitation",
+     "refs": [
+      "R6",
+      "R13",
+      "SH6"
+     ]
+    }
+   ],
+   "experiments": [
+    "timing test=cal param=uniform in row #1 [p15 E2G2 pinned C+P | E+E | G+G]: 10.1M measurements, 24 s, max |t| = 103.24 (|t| at chunks: [(9998900, 102.6), (10098889, 103.24)]); runtime monitor during the test: 1266 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #1 [p15 E2G2 pinned C+P | E+E | G+G]: 10.1M measurements, 24 s, max |t| = 2.17 (|t| at chunks: [(9998900, 2.12), (10098889, 2.17)]); runtime monitor during the test: 1242 samples, 0 cross-domain events",
+    "timing test=cal param=uniform in row #4 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 32.17 (|t| at chunks: [[9998900, 31.96], [10098889, 32.17]]); runtime monitor during the test: 1153 samples, 0 cross-domain events",
+    "timing test=pt param=uniform in row #4 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 0.89 (|t| at chunks: [(9998900, 1.06), (10098889, 0.89)]); runtime monitor during the test: 1187 samples, 0 cross-domain events",
+    "timing test=key param=uniform in row #4 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 21 s, max |t| = 1.41 (|t| at chunks: [(9998900, 1.33), (10098889, 1.41)]); runtime monitor during the test: 1156 samples, 0 cross-domain events",
+    "timing test=null param=uniform in row #4 [p15 E2G2 pinned C+E | E+P | G+G]: 10.1M measurements, 22 s, max |t| = 0.93 (|t| at chunks: [[9998900, 1.0], [10098889, 0.93]]); runtime monitor during the test: 1150 samples, 0 cross-domain events"
+   ]
+  }
+ },
+ "C2": {
+  "runs": 3,
+  "pass": true
+ },
+ "anova": {
+  "mech": {
+   "ss": 2.5615251710536775,
+   "share_of_explained": 0.2169676804684834
+  },
+  "p_class": {
+   "ss": 8.661777554834146,
+   "share_of_explained": 0.7336745334551134
+  },
+  "threads_extra": {
+   "ss": 0.09551119855091095,
+   "share_of_explained": 0.008090040825104063
+  },
+  "mech x p_class": {
+   "ss": 0.04183468519819744,
+   "share_of_explained": 0.0035435039691014956
+  },
+  "mech x threads_extra": {
+   "ss": 0.06851530771304937,
+   "share_of_explained": 0.005803420383712168
+  },
+  "p_class x threads_extra": {
+   "ss": 0.37685790821755205,
+   "share_of_explained": 0.0319208208984855
+  },
+  "_residual": {
+   "ss": 7.480346192323851,
+   "share_of_explained": null
+  },
+  "_total": {
+   "ss": 19.286368017891384,
+   "share_of_explained": null
+  },
+  "r2": 0.6121433446989833
+ },
+ "reversals": {
+  "mech_by_pclass": [
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     -0.117,
+     0.183
+    ],
+    "ci1": [
+     -0.28,
+     0.233
+    ],
+    "ci2": [
+     -0.065,
+     0.331
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 1)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     -0.079,
+     0.183
+    ],
+    "ci1": [
+     -0.433,
+     0.338
+    ],
+    "ci2": [
+     -0.037,
+     0.319
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "(1, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     0.183,
+     -0.215
+    ],
+    "ci1": [
+     -0.037,
+     0.324
+    ],
+    "ci2": [
+     -0.614,
+     0.734
+    ],
+    "significant": false
+   }
+  ],
+  "mech_by_threads": [
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "0",
+     "1"
+    ],
+    "diff_s": [
+     0.276,
+     -0.063
+    ],
+    "ci1": [
+     -0.744,
+     0.778
+    ],
+    "ci2": [
+     -0.655,
+     0.597
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "coresched"
+    ],
+    "levels": [
+     "0",
+     "2"
+    ],
+    "diff_s": [
+     0.276,
+     -0.06
+    ],
+    "ci1": [
+     -0.67,
+     0.81
+    ],
+    "ci2": [
+     -1.191,
+     0.926
+    ],
+    "significant": false
+   }
+  ],
+  "mech_by_pclass_cell_min": [
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(0, 1)"
+    ],
+    "diff_s": [
+     -0.414,
+     0.0
+    ],
+    "ci1": [
+     -0.539,
+     -0.055
+    ],
+    "ci2": [
+     -0.167,
+     0.062
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     -0.414,
+     0.003
+    ],
+    "ci1": [
+     -0.538,
+     0.108
+    ],
+    "ci2": [
+     -0.451,
+     0.356
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "(0, 1)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     0.0,
+     -0.002
+    ],
+    "ci1": [
+     -0.18,
+     0.04
+    ],
+    "ci2": [
+     -0.321,
+     0.117
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "pinned",
+     "partition"
+    ],
+    "levels": [
+     "(1, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     -0.002,
+     0.003
+    ],
+    "ci1": [
+     -0.321,
+     0.111
+    ],
+    "ci2": [
+     -0.451,
+     0.356
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(0, 1)"
+    ],
+    "diff_s": [
+     0.062,
+     -0.053
+    ],
+    "ci1": [
+     -0.275,
+     0.187
+    ],
+    "ci2": [
+     -0.28,
+     0.127
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 0)"
+    ],
+    "diff_s": [
+     0.062,
+     -0.106
+    ],
+    "ci1": [
+     -0.275,
+     0.187
+    ],
+    "ci2": [
+     -0.292,
+     0.213
+    ],
+    "significant": false
+   },
+   {
+    "pair": [
+     "partition",
+     "coresched"
+    ],
+    "levels": [
+     "(0, 0)",
+     "(1, 1)"
+    ],
+    "diff_s": [
+     0.062,
+     -0.079
+    ],
+    "ci1": [
+     -0.275,
+     0.203
+    ],
+    "ci2": [
+     -0.646,
+     0.375
+    ],
+    "significant": false
+   }
+  ]
+ },
+ "C3": {
+  "max_interaction_share": 0.005803420383712168,
+  "significant_reversals": 0,
+  "pass": false
+ },
+ "C4": {
+  "n_within_3pct": 3,
+  "mechanisms_within_3pct": {
+   "partition": 1,
+   "coresched": 1,
+   "pinned": 1
+  },
+  "s3_evidence_differs": true,
+  "gt2_t": {
+   "p07 E1G1 pinned -+E | -+G | C+P (gap +0.199)": [
+    178.65,
+    189.06
+   ],
+   "p07 E2G2 pinned C+E | E+P | G+G (gap +0.001)": [
+    56.9,
+    43.14
+   ],
+   "p13 E1G1 partition B=1 core(s) (gap +0.403)": [
+    144.94,
+    192.68
+   ],
+   "p07 E2G2 partition B=1 core(s) (gap +0.000)": [
+    47.61,
+    57.94
+   ],
+   "p03 E1G1 coresched (gap +0.294)": [
+    76.46,
+    221.53
+   ],
+   "p07 E2G2 coresched (gap +0.025)": [
+    123.47,
+    83.42
+   ]
+  },
+  "t_ratio_within_3pct": 2.0680727708916433,
+  "pass": true
+ },
+ "C5": {
+  "note": "EV-K in the deployed configuration is unrun for every configuration not tested in P5; EV-S3 for coresched depends on which validation is used (monitor vs probe)",
+  "configs_within_3pct_without_deployed_EV_K": 0,
+  "coresched_within_3pct": 1,
+  "pass": true
+ },
+ "monitor_by_mech": {
+  "pinned": {
+   "reps": 480,
+   "reps_with_events": 0,
+   "events_per_sample": 0.0
+  },
+  "partition": {
+   "reps": 384,
+   "reps_with_events": 0,
+   "events_per_sample": 0.0
+  },
+  "coresched": {
+   "reps": 192,
+   "reps_with_events": 172,
+   "events_per_sample": 0.08169299478951286
+  }
+ },
+ "GT1": [
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 7,
+    "threads": {
+     "E": 2,
+     "G": 2
+    }
+   },
+   "rep": 1,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 4.9787,
+   "monitor": {
+    "samples": 375,
+    "cross_domain_events": 604,
+    "pairs": [
+     "P/G",
+     "P/QB0"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 7,
+    "threads": {
+     "E": 2,
+     "G": 2
+    }
+   },
+   "rep": 2,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 4.9091,
+   "monitor": {
+    "samples": 371,
+    "cross_domain_events": 446,
+    "pairs": [
+     "E/QB1",
+     "QA0/QB1"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2
+    }
+   },
+   "rep": 1,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 3.913,
+   "monitor": {
+    "samples": 370,
+    "cross_domain_events": 471,
+    "pairs": [
+     "C/QB1",
+     "P/QB1"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  },
+  {
+   "cfg": {
+    "mech": "coresched",
+    "p_cfg": 15,
+    "threads": {
+     "E": 1,
+     "G": 2
+    }
+   },
+   "rep": 2,
+   "valid": true,
+   "cross_domain_sibling_coexec_s": 0.0,
+   "same_domain_sibling_coexec_s": 3.7779,
+   "monitor": {
+    "samples": 362,
+    "cross_domain_events": 440,
+    "pairs": [
+     "C/QB1",
+     "G/QA0",
+     "P/QB1",
+     "QA0/QB0"
+    ],
+    "affinity_violations": 0,
+    "cookie_violations": 0
+   },
+   "cookie_ok": true
+  }
+ ]
+}

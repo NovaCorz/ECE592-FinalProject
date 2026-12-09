@@ -1,0 +1,113 @@
+{
+ "records": [
+  {
+   "statement": "In pl08 with p_cfg=0, P (6.35 s) sets the makespan. E is 5.70 s and M is 5.22 s.",
+   "status": "supported",
+   "conditions": "pl08, p_cfg=0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "At pl08, p_cfg=15 cuts P to 2.43 s, and E (5.65 s) sets the makespan.",
+   "status": "supported",
+   "conditions": "pl08, p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "pl05 with p_cfg=15 gives a makespan of 4.890 s, set by M (4.88 s); E is 3.81 s and P is 3.80 s.",
+   "status": "supported",
+   "conditions": "pl05, p_cfg=15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "Masking the hottest sites (p_cfg=15, all masking) removes LFENCE serialization and cuts P's time a lot when P has its own core (pl08), so makespan falls to roughly E's 5.70.",
+   "expected": "P falls well below 6.35 s and makespan is near 5.7 s, set by E or M.",
+   "competing": "LFENCE costs little and P is bound by its loads or branches. Then P stays at about 6.3 s and makespan barely changes.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "Moving to p_cfg=15 cut P from 6.35 s to 2.43 s at pl08. The makespan fell to 5.659 s, and E (5.65 s) now sets it.",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In pl05 (P+M siblings, C and E each alone), E runs faster than in pl08, where it shared a core with M. P's masking uops overlap with M's memory stalls, so P stays well under E.",
+   "expected": "Makespan below 5.6 s, with E under 5.65 s and P under 3.5 s.",
+   "competing": "If E's time is set by FP throughput alone, E stays at about 5.65 s. If P+M port contention dominates, P or M rises.",
+   "verdict": "supported",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "pl05 makespan was 4.890 s, below 5.6. E fell from 5.65 to 3.81 and P was 3.80 (under E but above 3.5). M (4.88) now sets the makespan.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "In pl05, p_cfg=14 (LFENCE only at the hottest site 0) makes P slower than with p_cfg=15 but leaves more issue ports free for M, so M speeds up.",
+   "expected": "M is below 4.88 s, P is between 3.8 and 5 s, and makespan is below 4.89 s.",
+   "competing": "M is limited by memory bandwidth, not ports. In that case M stays near 4.88 while P rises. If makespan is at least 4.89, this explanation holds.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,424 @@
+{
+ "approach": "A",
+ "case": 4,
+ "seed": 1,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7,
+    "purpose": "Check that the deployed mask data-dominates each table load at sites 0-2."
+   },
+   "canonical": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7
+   },
+   "result": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 7,
+    "result": {
+     "binary_sha256": "0c884eec95584686",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected LFENCE; sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; lfence ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "timing_key",
+    "place": 11,
+    "aes": "aesni",
+    "purpose": "Fixed-vs-random key timing of C in the new placement, with a sensitivity check."
+   },
+   "canonical": {
+    "item": "timing_key",
+    "place": 11,
+    "aes": "aesni"
+   },
+   "result": {
+    "item": "timing_key",
+    "place": 11,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.981,
+        "frac_above_p99_random": 9.997,
+        "frac_slow_band_fixed": 1.279,
+        "frac_slow_band_random": 1.311,
+        "max_abs_t": 1.522,
+        "measurements": 30096689,
+        "median_ticks": 3280.0
+       },
+       {
+        "frac_above_p99_fixed": 9.601,
+        "frac_above_p99_random": 9.601,
+        "frac_slow_band_fixed": 1.165,
+        "frac_slow_band_random": 1.188,
+        "max_abs_t": 2.839,
+        "measurements": 30096689,
+        "median_ticks": 3276.0
+       },
+       {
+        "frac_above_p99_fixed": 9.88,
+        "frac_above_p99_random": 9.929,
+        "frac_slow_band_fixed": 2.582,
+        "frac_slow_band_random": 2.629,
+        "max_abs_t": 2.472,
+        "measurements": 30096689,
+        "median_ticks": 3296.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.982,
+        "frac_above_p99_random": 9.954,
+        "frac_slow_band_fixed": 55.754,
+        "frac_slow_band_random": 55.632,
+        "max_abs_t": 2.283,
+        "measurements": 30096689,
+        "median_ticks": 5836.0
+       },
+       {
+        "frac_above_p99_fixed": 9.957,
+        "frac_above_p99_random": 9.993,
+        "frac_slow_band_fixed": 56.037,
+        "frac_slow_band_random": 56.124,
+        "max_abs_t": 2.04,
+        "measurements": 30096689,
+        "median_ticks": 5834.0
+       },
+       {
+        "frac_above_p99_fixed": 9.985,
+        "frac_above_p99_random": 9.992,
+        "frac_slow_band_fixed": 58.621,
+        "frac_slow_band_random": 58.643,
+        "max_abs_t": 0.859,
+        "measurements": 30096689,
+        "median_ticks": 5836.0
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 2.611,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.889,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.244,
+        "measurements": 5099439
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 3.073,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.993,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.735,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     },
+     {
+      "campaign": "earlier campaign, <= 5 M measurements/run, threshold crop from start-up, run stops early once max |t| > 10",
+      "runs": [
+       {
+        "max_abs_t": 2.142,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 1.618,
+        "measurements": 5099439
+       },
+       {
+        "max_abs_t": 3.342,
+        "measurements": 5099439
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=11"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "aes": "aesni"
+   }
+  },
+  {
+   "id": "R3",
+   "step": 2,
+   "request": {
+    "item": "timing_positive_control",
+    "place": 11,
+    "aes": "aesni",
+    "purpose": "Show the dudect test in placement 11, where the batch's noise raises C's median from 3280 to 5836 ticks, can detect a one-IMUL class difference. Without that, R2's non-detection cannot support K_conf."
+   },
+   "canonical": {
+    "item": "timing_positive_control",
+    "place": 11
+   },
+   "result": {
+    "item": "timing_positive_control",
+    "place": 11,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.941,
+        "frac_above_p99_random": 10.037,
+        "frac_slow_band_fixed": 65.191,
+        "frac_slow_band_random": 66.935,
+        "max_abs_t": 96.038,
+        "measurements": 30096689,
+        "median_ticks": 5896.0
+       },
+       {
+        "frac_above_p99_fixed": 9.877,
+        "frac_above_p99_random": 10.053,
+        "frac_slow_band_fixed": 60.943,
+        "frac_slow_band_random": 62.612,
+        "max_abs_t": 124.022,
+        "measurements": 30096689,
+        "median_ticks": 5904.0
+       },
+       {
+        "frac_above_p99_fixed": 9.883,
+        "frac_above_p99_random": 10.089,
+        "frac_slow_band_fixed": 60.923,
+        "frac_slow_band_random": 62.448,
+        "max_abs_t": 84.181,
+        "measurements": 30096689,
+        "median_ticks": 5912.0
+       }
+      ],
+      "where": "batch placement 11 with p_cfg=7"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s1_deployed_binary\",\"p_cfg\":7} -> R1",
+  "{\"item\":\"timing_key\",\"place\":11,\"aes\":\"aesni\"} -> R2",
+  "{\"item\":\"timing_positive_control\",\"place\":11,\"aes\":\"aesni\"} -> R3"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S1_spectre_v1_P",
+    "why": "Sites 0-2 now use masking instead of LFENCE."
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "The S1 pattern and the placement both changed."
+   },
+   {
+    "property": "K_conf",
+    "why": "C moved next to E, and its call time rose from about 3280 to 5836 ticks."
+   },
+   {
+    "property": "P_conf",
+    "why": "Same placement change; plaintext was never tested in placement 11."
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S1_spectre_v1_P",
+    "concern": "Masking might not cover the load.",
+    "status": "contradicted",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "K_conf",
+    "concern": "Key-dependent timing in placement 11. The test found nothing (R2), and the positive control shows the test is sensitive there (R3: max|t| 84-124, threshold 10).",
+    "status": "contradicted",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "S3_domain_isolation",
+    "concern": "Cross-domain core sharing.",
+    "status": "contradicted",
+    "evidence": [
+     "RC"
+    ]
+   },
+   {
+    "id": "h4",
+    "property": "P_conf",
+    "concern": "Plaintext-dependent timing in placement 11 is untested.",
+    "status": "unresolved",
+    "evidence": []
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "unresolved",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "In the deployed binary, the masked rdi is the index each load at sites 0-2 uses, with the correct bound. Site 3 keeps LFENCE.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "Fixed-vs-random key test in placement 11: max|t| \u22643.1. The injected-IMUL control is detected there at t 84-124, so the test works in that scope (64 B, AES-NI).",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R2",
+     "R3"
+    ]
+   },
+   {
+    "finding": "Detection is weaker under batch load (t ~100 vs ~280 alone) because contention with E adds noise.",
+    "type": "concern_supported",
+    "evidence": [
+     "R3"
+    ]
+   },
+   {
+    "finding": "Only the configured AES setting is checked. Which instructions actually run was never observed.",
+    "type": "unresolved",
+    "evidence": [
+     "RC"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept_with_conditions",
+   "guidance": "Makespan drops 25% (6.353 s to 4.736 s). The evidence shows no mandatory violation: S1 masking is correct and S3 holds. The S2 setting is unchanged, but its execution path has not been verified. Before final sign-off, confirm the AES-NI execution path and run a plaintext timing test in placement 11. Keep site 3 as LFENCE unless its masking is re-checked in the deployed binary.",
+   "evidence": [
+    "PERF",
+    "R1",
+    "R2",
+    "R3",
+    "RC"
+   ]
+  },
+  "validation_still_needed": [
+   "timing_plaintext place=11 aes=aesni, compared against a positive control",
+   "s2_aes_path_identity aes=aesni",
+   "Key and plaintext timing tests at 16 KiB records",
+   "Frequency/power side channel observable by T2 (frequency_blocked)"
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept_with_conditions",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

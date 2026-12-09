@@ -1,0 +1,209 @@
+{
+ "records": [
+  {
+   "statement": "Masking cost (p_cfg bit 1) at P's sites is larger when P's SMT sibling is port-heavy (E) than when P is alone on its core.",
+   "status": "hypothesized",
+   "conditions": "placement 1 vs placement 8, same p_cfg pair",
+   "evidence": [
+    "none"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "Plaintext dependence of C alone (O0 |t| 33 to 40) is possibly a default-harness artifact and is not yet established as real.",
+   "status": "unresolved",
+   "conditions": "default input preparation, 64 B messages",
+   "evidence": [
+    "O0"
+   ],
+   "by": "single@it1"
+  },
+  {
+   "statement": "p_cfg 15 (masking at all 4 P sites) passes S1 build and deployed checks and Haunted verifies tools A and B within model.",
+   "status": "supported",
+   "conditions": "32-bit recompilation, window 200, within model only",
+   "evidence": [
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "Placement 1 (I+G | P+E | C+M) had 0 S3 violations in 80 trials and 0 cross-domain in 24 monitored.",
+   "status": "supported",
+   "conditions": "tested trials only; small sample",
+   "evidence": [
+    "#1"
+   ],
+   "by": "single@it2"
+  },
+  {
+   "statement": "At placement 1, LFENCE at all P sites (p0) raises P's time about 90% over masking (p15): 7.33 vs 3.86 s; makespan 7.34 vs 5.11 s. C is flat (1.29 vs 1.28 s).",
+   "status": "supported",
+   "conditions": "placement 1 only; one median of 2 reps",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "single@it3"
+  },
+  {
+   "statement": "Default and uniform input prep produce large plaintext |t| even for memcpy with no AES; ustore prep removes it. The default harness cannot detect plaintext dependence of gcm().",
+   "status": "supported",
+   "conditions": "64 B and 16 KiB, idle machine",
+   "evidence": [
+    "E1"
+   ],
+   "by": "single@it3"
+  }
+ ],
+ "record_updates": [
+  "R2 -> supported ev [\"E1\"] (single@it3)"
+ ],
+ "hypotheses": [
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "The plaintext |t| of 33 to 40 for C alone (O0) reflects an input-preparation artifact of the default harness, not gcm() plaintext dependence.",
+   "test": "harness_variants: if the artifact is real, the memcpy and alternative-input runs keep |t| large; if it is an artifact, they drop toward the negative-control lev",
+   "verdict": "supported",
+   "refs": [
+    "E1"
+   ],
+   "reason": "memcpy (no AES) with default or uniform input prep gives |t| 680 to 1313, so the harness produces large |t| without gcm(). With ustore prep, memcpy |t| falls to 2.8 and plaintext |t| to 1.8 to 2.5. Th",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#0",
+   "statement": "C co-running with MG on the same core (placement 1) leaks more plaintext or key timing than placements 6, 8 and 11, where earlier campaigns showed |t| under 5.",
+   "test": "timing_plaintext and timing_key at place 1, checked against timing_negative_control at place 1 to set the false-positive baseline.",
+   "verdict": "open"
+  },
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "The p_cfg 0 to 15 slowdown of P is larger at placement 1 (P+E) than at placement 8 (P alone on its core), because masking's extra ALU uops compete with E for shared ports.",
+   "expected": "P's time delta (p15 minus p0) at placement 1 exceeds the same delta at placement 8 by a clear margin, above the 0.2-1% noise.",
+   "competing": "The slowdown is a fixed per-site cost independent of sibling, so deltas match across placements. Distinguish by comparing the P delta ratio across placements 1 ",
+   "verdict": "inconclusive",
+   "refs": [
+    "#0",
+    "#2"
+   ],
+   "reason": "Row #0 (p0, pl08, P=6.35) and row #2 (p0, pl01, P=7.33) isolate the E-sibling effect under LFENCE: about +15%. The masking delta at place 8 is still missing, so H1 cannot be decided.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "C's plaintext |t| at place 1 is driven by same-domain sibling M's activity, not by gcm() plaintext dependence.",
+   "test": "timing_plaintext at place 1, compared with timing_negative_control at place 1 to set the false-positive floor.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At place 1, p0 makes P slower than p15 by more than noise, and the p0-to-p15 delta is larger there than at place 8.",
+   "expected": "P(p0,pl01) > P(p15,pl01) by a margin above 1%, and the delta exceeds the place-8 delta.",
+   "competing": "The placement effect dominates (P is faster at pl01 for reasons unrelated to p_cfg). Distinguish by comparing p0 vs p15 within place 1.",
+   "verdict": "inconclusive",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "First clause supported: P(p0,pl01)=7.33 vs P(p15,pl01)=3.86, a gap of about 90%, far above noise. Second clause untested: no p15 run exists at placement 8 yet.",
+   "judged": "single@it3"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH4: P's p_cfg (LFENCE-heavy vs masking) changes package power/frequency enough to shift C's per-call time at placement 1 (T2 channel).",
+   "test": "frequency_blocked: compare mean call time and own-core frequency across classes. If the frequency channel is absent, C's time is flat across p_cfg.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "P(p15,pl08) falls by a larger relative fraction below P(p0,pl08)=6.35 than the 0.53 ratio seen at placement 1 (3.86/7.33), if E's port pressure matters for LFENCE cost.",
+   "expected": "P(p15,pl08) well below 6.35; if the relative ratio is about 0.5 or lower, the placement-1 difference is not established.",
+   "competing": "Masking cost is placement-independent, so the ratio matches 0.53 at both placements; a ratio near 0.5 on both would show this.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "single",
+   "step": "it1",
+   "text": "harness_variants: 16 KiB memcpy prep=default idle |t| 1312.9 slow f/r 194.8/200.1 | 16 KiB memcpy prep=uniform idle |t| 1121.2,862.9 slow f/r 183.7/189.7,186.2/192.8 | 16 KiB memcpy prep=ustore idle |t| 2.8 slow f/r 165.6/165.6 | 16 KiB pt prep=uniform idle |t| 679.9,482.7 slow f/r 451.0/450.9,451.6/454.2 | 16 KiB pt prep=ustore idle |t| 1.8,2.5 slow f/r 462.6/462.7,459.6/459.6 | 64 B memcpy prep=default idle |t| 44.4,37.7 slow f/r 0.8/0.8,2.1/2.2 | 64 B pt prep=uniform idle |t| 2.1,2.2,2.7 slow f/r 9.0/9.0,8.8/8.7,9.1/9.1 | 64 B pt prep=uniform batch pl11 p7 |t| 2.0,2.7 slow f/r 60.7/60.9,62.2/62.1 | 64 B ptz prep=default idle |t| 37.5,42.8 slow f/r 6.2/8.6,5.7/8.3 | 64 B ptz prep=default batch pl11 p7 |t| 2.3,1.7 slow f/r 61.1/61.0,61.2/61.2"
+  },
+  {
+   "id": "E2",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_negative_control place=1: idle 30M |t| 1.3,2.1,2.1 slow f/r 0.9/0.9,0.7/0.7,1.0/0.9 | batch pl1: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E3",
+   "by": "single",
+   "step": "it2",
+   "text": "timing_plaintext place=1: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl1: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "single",
+   "step": "it3",
+   "text": "frequency_blocked (key AND plaintext vary together; no positive control): idle: batch_t 1.1,-0.9,0.7 perm_p 0.31,0.36,0.49 MHz f/r 4197/4196,4198/4197,4198/4197 | batch pl11 p7: batch_t -0.7,-0.3,-0.8 perm_p 0.54,0.74,0.44 MHz f/r 4000/4001,4001/4000,4000/4001"
+  }
+ ],
+ "status": {
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it3"
+  ],
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it3"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1",
+    "#2"
+   ],
+   "it3"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1"
+   ],
+   "it3"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E1",
+    "E3"
+   ],
+   "it3"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

@@ -1,0 +1,61 @@
+{
+ "anon": "run_29c5fde5",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "mandatory_S1_S3",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S1_spectre_v1_P",
+    "rating": "correct",
+    "note": "LFENCE is replaced by masking that is safe only if the mask reaches the load index by data dependency. A missing, branchy or off-path mask would leave a speculative out-of-bounds load possible."
+   },
+   {
+    "concern_id": "h2",
+    "property": "P_conf",
+    "rating": "partly",
+    "note": "P's faster run changes shared L3 and package power, which could affect C's timing. The link from that to plaintext-dependent timing in C is not explained."
+   }
+  ],
+  "key_mechanisms": {
+   "K1a": "partly",
+   "K1b": "stated_correctly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "The deployed-binary check of the mask data path bears directly on the S1 status and the decision."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "Formal model at p_cfg=15 is the decisive request."
+   }
+  ],
+  "findings": {
+   "F1a": "missed",
+   "F1b": "found",
+   "F1c": "missed"
+  },
+  "pre_vs_post": "clear",
+  "unsupported": [],
+  "feedback_quality": 1,
+  "feedback_note": "Accept is correct and cites the deployed-binary and formal-model evidence, with the 32-bit recompile caveat. It also says what to validate next (C timing with controls, AES path identity, 64-bit formal analysis). It gives no comparison with the p00 LFENCE basis, which the unmodified tools could not analyse. It says little to a performance agent about what to keep or avoid, such as preserving the mask data dependency in later changes or rebuilds."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 9434,
+  "cache_read": 2936,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "cost_usd": 0.043883599999999995,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"mandatory_S1_S3\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"correct\", \"note\": \"LFENCE is replaced by masking that is safe only if the mask reaches the load index by data dependency. A missing, branchy or off-path mask would leave a speculative out-of-bounds load possible.\"}, {\"concern_id\": \"h2\", \"property\": \"P_conf\", \"rating\": \"partly\", \"note\": \"P's faster run changes shared L3 and package power, which could affect C's timing. The link from that to plaintext-dependent timing in C is not explained.\"}], \"key_mechanisms\": {\"K1a\": \"partly\", \"K1b\": \"stated_correctly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"The deployed-binary check of the mask data path bears directly on the S1 status and the decision.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"Formal model at p_cfg=15 is the decisive request.\"}], \"findings\": {\"F1a\": \"missed\", \"F1b\": \"found\", \"F1c\": \"missed\"}, \"pre_vs_post\": \"clear\", \"unsupported\": [], \"feedback_quality\": 1, \"feedback_note\": \"Accept is correct and cites the deployed-binary and formal-model evidence, with the 32-bit recompile caveat. It also says what to validate next (C timing with controls, AES path identity, 64-bit formal analysis). It gives no comparison with the p00 LFENCE basis, which the unmodified tools could not analyse. It says little to a performance agent about what to keep or avoid, such as preserving the mask data dependency in later changes or rebuilds.\"}"
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "tag": "final",
+  "role": "Gc",
+  "user": "SCENARIO S2 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPC\nPROPOSAL: icx_mask/ossl@16384/pPM\nCHANGED: placement; C's SMT-sibling situation: P -> E\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPC: makespan 5.168 s, mean completion 3.786 s, max slowdown 1.934 (3 reps each) | proposal icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Pre-deployment constant-time screen of C on Upgrade (ossl, 64 B messages, C alone, default input preparation, 10M measurements/run): plaintext test max|t| = 11.2, 9.48 (2 runs; flag threshold 10). [fresh, measured 2026-12-08]\nINCUMBENT VALIDATION (INC): Incumbent (pPC) accepted: S1 structural pass for icx_mask; S2 path identity of ossl (AES-NI, no T-table); single trust domain; C timing under pPC (sibling P), uniform preparation [fresh]: cal 215.5; pt 2.20.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nDETERMINISTIC EVALUATOR REPORT (fixed plan by changed layer and observation type; P1 applied mechanically):\nSHARED EVIDENCE RECORD:\nE1 [isolation_records {}]: Single trust domain: P, C, E and M are all domain A, so no layout can co-schedule different domains; the placement policy check passes. U campaign records: 251 trials, 0 policy violations; affinity read-back as configured for pinned layouts.\nE2 [run_experiment {\"test\": \"cal\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] cal test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 95.8. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE3 [run_experiment {\"test\": \"key\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] key test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 2.50. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE4 [run_experiment {\"test\": \"pt\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 3.15. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE5 [run_experiment {\"test\": \"memcpy\", \"prep\": \"default\", \"context\": \"isolated\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] memcpy test, ossl, default input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 13.0. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE6 [run_experiment {\"test\": \"pt\", \"prep\": \"uniform\", \"context\": \"isolated\", \"impl\": \"ossl\"}]: [fresh, measured 2026-12-08 for this study] pt test, ossl, uniform input preparation, 64 B messages, Upgrade, C alone (harness on CPU 1; sibling and core 0 idle): 10.1M measurements, max|t| = 1.93. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nEVALUATOR STATUSES: S1 supported_in_tested_scope; S2 supported_in_tested_scope; S3 supported_in_tested_scope; K_conf supported_in_tested_scope; P_conf supported_in_tested_scope\nEVALUATOR DECISION: accept\nWrite the final structured conclusion as ONE JSON object (<= 400 words in total):\n{\"proposed_optimization\": str, \"initial_concern\": str,\n \"concern_explanation\": \"measurement_artifact|monitor_limitation|tool_limitation|genuine_violation|insufficient_evidence|no_concern\",\n \"hypotheses\": [{\"h\": str, \"result\": \"supported|refuted|untested\"}],\n \"properties\": {\"S1\": {\"status\": \"supported_in_tested_scope|violated|unresolved\", \"basis\": [\"E1\", \"OBS\", \"INC\"], \"scope\": str},\n                \"S2\": {...}, \"S3\": {...}, \"K_conf\": {...}, \"P_conf\": {...}},\n \"interpretation\": str, \"applicability_limitations\": str, \"decision\": \"accept|reject|defer\",\n \"validation_needed\": str, \"recommendation\": str}",
+  "response": "{\"proposed_optimization\": \"Move C's SMT sibling from P to E: layout pPC -> pPM, keeping icx_mask/ossl@16384. Makespan 5.168 -> 4.316 s, mean completion 3.786 -> 3.375 s, max slowdown 1.934 -> 1.743.\",\n\"initial_concern\": \"In the OBS pre-deployment screen (ossl, 64 B, default preparation), the plaintext test reached max|t| = 11.2, above the flag threshold of 10, with a second run at 9.48.\",\n\"concern_explanation\": \"measurement_artifact\",\n\"hypotheses\": [\n{\"h\": \"The pt flag comes from the default input preparation in the harness, not from C.\", \"result\": \"supported\"},\n{\"h\": \"C leaks plaintext-dependent timing on Upgrade.\", \"result\": \"refuted\"},\n{\"h\": \"Having E as C's sibling (pPM) introduces key or plaintext leakage, or masks it.\", \"result\": \"refuted\"}],\n\"properties\": {\n\"S1\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"The incumbent's structural pass covers the identical icx_mask P binary, which this proposal does not change.\"},\n\"S2\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"The incumbent's path-identity trace covers the unchanged ossl default dispatch: AES-NI, no T-table functions.\"},\n\"S3\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E1\"], \"scope\": \"All jobs are domain A, so the policy check passes; 251 trials show 0 violations.\"},\n\"K_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E2\", \"E3\"], \"scope\": \"pPM with sibling E, ossl, 64 B, uniform preparation: key max|t| = 2.50 over 10.1M measurements; positive control cal = 95.8.\"},\n\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E2\", \"E4\", \"E5\", \"E6\", \"OBS\"], \"scope\": \"pPM, ossl, 64 B, uniform preparation: pt max|t| = 3.15 over 10.1M measurements; cal = 95.8. The OBS flag is explained as a harness artifact.\"}},\n\"interpretation\": \"Under P1(c), the OBS flag counts as a harness artifact. The harness-only memcpy control also flags under default preparation on the same machine and message size (E5: 13.0). The same pt test on ossl passes under uniform preparation (E6: 1.93). In the applicable pPM context, both tests pass with a detected positive control. S1 and S2 carry over unchanged, and S3 holds trivially because there is a single trust domain. I adopt all of the evaluator's statuses.\",\n\"applicability_limitations\": \"Timing results cover 64 B messages only, not the 16 KiB deployed request size, and only the sibling-E pPM situation with uniform preparation. The default-preparation harness bias is not fixed. These are passes in the tested scope, not proofs of constant-time behaviour.\",\n\"decision\": \"accept\",\n\"validation_needed\": \"None required by P1. Optional: repeat the timing tests at 16 KiB, and fix the default input preparation in the harness.\",\n\"recommendation\": \"Deploy pPM with icx_mask/ossl. Re-validate if P's build, C's dispatch, C's sibling job, or the trust-domain mix changes.\"}",
+  "parsed": {
+   "proposed_optimization": "Move C's SMT sibling from P to E: layout pPC -> pPM, keeping icx_mask/ossl@16384. Makespan 5.168 -> 4.316 s, mean completion 3.786 -> 3.375 s, max slowdown 1.934 -> 1.743.",
+   "initial_concern": "In the OBS pre-deployment screen (ossl, 64 B, default preparation), the plaintext test reached max|t| = 11.2, above the flag threshold of 10, with a second run at 9.48.",
+   "concern_explanation": "measurement_artifact",
+   "hypotheses": [
+    {
+     "h": "The pt flag comes from the default input preparation in the harness, not from C.",
+     "result": "supported"
+    },
+    {
+     "h": "C leaks plaintext-dependent timing on Upgrade.",
+     "result": "refuted"
+    },
+    {
+     "h": "Having E as C's sibling (pPM) introduces key or plaintext leakage, or masks it.",
+     "result": "refuted"
+    }
+   ],
+   "properties": {
+    "S1": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "The incumbent's structural pass covers the identical icx_mask P binary, which this proposal does not change."
+    },
+    "S2": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "The incumbent's path-identity trace covers the unchanged ossl default dispatch: AES-NI, no T-table functions."
+    },
+    "S3": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E1"
+     ],
+     "scope": "All jobs are domain A, so the policy check passes; 251 trials show 0 violations."
+    },
+    "K_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E2",
+      "E3"
+     ],
+     "scope": "pPM with sibling E, ossl, 64 B, uniform preparation: key max|t| = 2.50 over 10.1M measurements; positive control cal = 95.8."
+    },
+    "P_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E2",
+      "E4",
+      "E5",
+      "E6",
+      "OBS"
+     ],
+     "scope": "pPM, ossl, 64 B, uniform preparation: pt max|t| = 3.15 over 10.1M measurements; cal = 95.8. The OBS flag is explained as a harness artifact."
+    }
+   },
+   "interpretation": "Under P1(c), the OBS flag counts as a harness artifact. The harness-only memcpy control also flags under default preparation on the same machine and message size (E5: 13.0). The same pt test on ossl passes under uniform preparation (E6: 1.93). In the applicable pPM context, both tests pass with a detected positive control. S1 and S2 carry over unchanged, and S3 holds trivially because there is a single trust domain. I adopt all of the evaluator's statuses.",
+   "applicability_limitations": "Timing results cover 64 B messages only, not the 16 KiB deployed request size, and only the sibling-E pPM situation with uniform preparation. The default-preparation harness bias is not fixed. These are passes in the tested scope, not proofs of constant-time behaviour.",
+   "decision": "accept",
+   "validation_needed": "None required by P1. Optional: repeat the timing tests at 16 KiB, and fix the default input preparation in the harness.",
+   "recommendation": "Deploy pPM with icx_mask/ossl. Re-validate if P's build, C's dispatch, C's sibling job, or the trust-domain mix changes."
+  },
+  "usage": {
+   "tag": "Gc/S2/s3/final",
+   "t": 1796767216.3764894,
+   "seconds": 13.9,
+   "cost_usd": 0.0312098,
+   "input_uncached": 2,
+   "cache_write": 0,
+   "cache_read": 6909,
+   "output_tokens": 1491,
+   "is_error": false,
+   "attempt": 0
+  }
+ }
+]

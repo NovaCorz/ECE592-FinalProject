@@ -1,0 +1,132 @@
+{
+ "records": [
+  {
+   "statement": "Placement 9 keeps P and C (both domain A) on one core, which S3 permits.",
+   "status": "hypothesized",
+   "conditions": "Placement 9 is I | G | P+C | E+M",
+   "evidence": [
+    "none"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "Index masking at all P sites on placement 9 adds ALU pressure that competes with C's AES-NI ports on the shared core.",
+   "status": "hypothesized",
+   "conditions": "placement 9, p_cfg=15",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "Site 0 (hottest, runs every iteration) dominates the LFENCE cost of P; masking it may recover most of the gain.",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg=1",
+   "evidence": [
+    "#3",
+    "#0"
+   ],
+   "by": "perf@it4"
+  }
+ ],
+ "record_updates": [
+  "R2 -> contradicted ev [\"#2\",\"#1\"] (perf@it3)",
+  "R2 -> contradicted ev [\"#2\",\"#1\"] (perf@it4)"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At placement 9 (P+C on one core), p_cfg=0 (LFENCE at all sites) yields a lower makespan than the reference p_cfg=8 at placement 8.",
+   "expected": "Makespan at p00/pl09 is at or below 6.947 s, with P's per-job time rising only modestly versus the reference.",
+   "competing": "If makespan is set by E+M or G rather than P, the p_cfg change will not move makespan. Distinguish by comparing P's per-job time and whether makespan tracks the",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#0"
+   ],
+   "reason": "p0/pl09 makespan 6.877 s is below reference 6.947 s.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At p_cfg=15 (masking at all sites) on placement 9, P's time rises more than at p_cfg=0 on the same placement, because extra ALU uops compete with C's AES-NI ports.",
+   "expected": "P time at p15/pl09 exceeds 6.63 s, and makespan is at or above 6.877 s.",
+   "competing": "Masking has no port cost at cold sites, so P's time may stay flat. Distinguish by comparing P's per-job time at p15 with #1.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#1"
+   ],
+   "reason": "p15/pl09 gives P=3.02 s, well below 6.63 s, and makespan 6.805 is below 6.877. Masking did not erode the gain here.",
+   "judged": "perf@it3"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "On placement 8 (P alone on its core), masking at all sites (p15) gives a lower P time than LFENCE (p0), similar to placement 9.",
+   "expected": "P time at p15/pl08 is below 6.42 s, and the p0/p15 gap on pl08 is similar to pl09.",
+   "competing": "If the gap is set by frequency or power sharing rather than SMT ports, the gap will be similar on both placements; a large difference would point to sibling con",
+   "verdict": "supported",
+   "refs": [
+    "#3",
+    "#0"
+   ],
+   "reason": "p15/pl08 P=2.46 s vs reference p0/pl08 P=6.42 s; masking lowers P's time with no SMT sibling on its core.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "On placement 8, p_cfg=1 (masking at site 0 only) brings P's time most of the way to the p15 level.",
+   "expected": "P time at p01/pl08 well below 6.42 s, close to 2.46 s.",
+   "competing": "Colder sites also carry LFENCE cost, so P stays near 6.4 s; distinguished by whether P's time drops substantially from 6.42 s.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "#4"
+   ],
+   "it4"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

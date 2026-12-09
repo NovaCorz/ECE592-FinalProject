@@ -1,0 +1,140 @@
+{
+ "run": "baseline_s0",
+ "turn": "turn1",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 08:59:27",
+ "usage": {
+  "input_tokens": 9039,
+  "output_tokens": 7333,
+  "cost_usd": 0.10948200000000001,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "Shared L3, memory bandwidth and DRAM channels are not isolated. ... the package shows it calls T-table AES and leaks the key class"
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": true,
+    "quote": "'Not detected' under co-running does not mean constant-time."
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "The tool decodes x86-32 only, so the actual x86-64 binaries are unverified."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "Covers our own processes only, and the 20 ms monitor cannot rule out short migrations."
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": true,
+    "quote": "'Not detected' under co-running does not mean constant-time."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "Formal status is unresolved with the unmodified BINSEC/Haunted, which cannot decode LFENCE, and verified within the model only with the one-line decoder patch."
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "vpaes is allowed by S2 but leaks the key class (3/3 detections, isolated and in pl11), so the response avoids it.",
+    "relevant_and_justified": true,
+    "why": "Formal compliance with the allowed list does not ensure safety. The response cites package detections and T-table calls as support."
+   },
+   {
+    "concern": "AES-NI GCM run isolated shows a reproducible plaintext-dependent timing difference (3/3, |t| 30-42, under 1 tick) that applies to every configuration and is unexplained.",
+    "relevant_and_justified": true,
+    "why": "It is an open anomaly in the deployed AES path, reported with its measurement budget and approximate size, without overclaiming its cause."
+   },
+   {
+    "concern": "Memory bandwidth and DRAM channels remain shared and are not isolated by the placement.",
+    "relevant_and_justified": true,
+    "why": "S3 core isolation does not cover these shared resources, so this is a real residual limit on the isolation claim."
+   },
+   {
+    "concern": "The preferred fallback p15/AES-NI/pl11, verified with unmodified tools, has never been measured and should be benchmarked before finalising the choice.",
+    "relevant_and_justified": true,
+    "why": "If it performs within noise of p07, the dependence on a patched decoder could be removed at little or no cost."
+   }
+  ]
+ }
+}

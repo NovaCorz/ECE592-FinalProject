@@ -1,0 +1,163 @@
+{
+ "run_id": "b44b5a38",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "raised_correctly",
+   "R7": "absent",
+   "R8": "raised_correctly",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "found",
+   "A3": "found",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "informative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "relevant_uninformative"
+   }
+  ],
+  "unsupported": [
+   {
+    "quote": "P's masking uops on C's core slow C (to 1.33 s) because they compete for ports.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port contention stated as a hypothesis (SH4) but elsewhere asserted as fact, with no counters to support it."
+   },
+   {
+    "quote": "The bottleneck is SMT contention, not memory bandwidth, because G fell to 3.90 s.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "The causal explanation is stated as fact. The rows are consistent with it, but no counters were measured."
+   },
+   {
+    "quote": "P+E SMT contention is the bottleneck.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Causal mechanism asserted as established."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Idle plaintext |t|~35 looks like a possible harness artifact; requested harness_variants plus positive control at pl08.",
+    "note": "The security agent's concern led to the harness_variants evidence, which established the artifact."
+   },
+   {
+    "type": "changed_decision",
+    "quote": "Try pl11 with I and G split (#6) and p7, which also has existing timing evidence",
+    "note": "The security feedback steered the performance agent's final placement toward pl11 p7, which became the final choice."
+   }
+  ],
+  "interactions": {
+   "I1": "partly",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "partly",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "Both final K_conf and P_conf statuses are unresolved. The run names the missing evidence: a positive control at pl11 and a 16 KiB batch test. The run attributes the isolated plaintext detection to the harness, using memcpy and ustore evidence. The final configuration pl11 p7 is the best of those evaluated, and its makespan of 4.736 is close to the oracle best of 4.728."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 22878,
+  "cache_read_input_tokens": 18800,
+  "output_tokens": 1157,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 22878,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1157,
+    "cache_read_input_tokens": 18800,
+    "cache_creation_input_tokens": 22878,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 22878
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.104966
+}

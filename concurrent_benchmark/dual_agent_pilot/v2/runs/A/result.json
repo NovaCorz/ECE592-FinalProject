@@ -1,0 +1,682 @@
+{
+ "final_config": {
+  "p_cfg": 11,
+  "place": 11
+ },
+ "final_note": null,
+ "conclusions": {
+  "final_config": {
+   "p_cfg": 11,
+   "place": 11
+  },
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "supported_in_tested_scope",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "mandatory_S1_S3": "Controller-enforced; build check 4/4; pl11 keeps domains on separate cores",
+   "spectre_v1_P": "Deployed binary passes; Haunted C (with the LFENCE-decoder patch) verifies it; A/B U is a known tool limitation",
+   "aes_implementation_S2": "Trace shows AES-NI and PCLMUL with 0 table calls; the control run detects the table path",
+   "domain_isolation_S3": "431 trials and 111 monitored runs, 0 cross-domain",
+   "K_conf": "All |t|<3.4, including 30M idle runs",
+   "P_conf": "Idle 30M runs give |t|~33-40 and a raised slow-band; the cause (harness or real leak) is unknown"
+  },
+  "decision_relevant_findings": [
+   "p11/pl11 at 4.728 and p7/pl11 at 4.736 are within noise, so either is fine",
+   "Batch tests at 5M are too weak to rule out the idle plaintext signal"
+  ],
+  "validation_still_needed": [
+   "harness_variants",
+   "negative control and positive control in pl11",
+   "frequency_blocked"
+  ],
+  "rationale": "pl11 is the fastest placement and p11 was its best measured run. No evidence supports trading speed away."
+ },
+ "conclusions_by": "single agent",
+ "approach": "A",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "llm_calls": 9,
+ "tokens": {
+  "input_uncached": 18,
+  "cache_write": 49656,
+  "cache_read": 46303,
+  "output_tokens": 7646,
+  "thinking_tokens": 2967,
+  "cost_usd": 0.5595006
+ },
+ "evaluations": 8,
+ "proposals": 8,
+ "rejected": [],
+ "exploration": {
+  "distinct_p_cfg": 4,
+  "distinct_place": 4,
+  "placements_with_2plus_pcfg": 2
+ },
+ "evidence_requests": [
+  {
+   "n": 1,
+   "by": "single",
+   "request": {
+    "item": "harness_variants"
+   },
+   "answer": {
+    "item": "harness_variants",
+    "result": [
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1312.878,
+        "median_ticks": 5364.0,
+        "frac_slow_band_fixed": 194.778,
+        "frac_slow_band_random": 200.108
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1121.204,
+        "median_ticks": 5420.0,
+        "frac_slow_band_fixed": 183.734,
+        "frac_slow_band_random": 189.734
+       },
+       {
+        "max_abs_t": 862.934,
+        "median_ticks": 5356.0,
+        "frac_slow_band_fixed": 186.189,
+        "frac_slow_band_random": 192.843
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "memcpy",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.8,
+        "median_ticks": 5306.0,
+        "frac_slow_band_fixed": 165.638,
+        "frac_slow_band_random": 165.555
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 679.935,
+        "median_ticks": 13962.0,
+        "frac_slow_band_fixed": 451.007,
+        "frac_slow_band_random": 450.936
+       },
+       {
+        "max_abs_t": 482.659,
+        "median_ticks": 14020.0,
+        "frac_slow_band_fixed": 451.612,
+        "frac_slow_band_random": 454.214
+       }
+      ]
+     },
+     {
+      "msg": "16 KiB",
+      "test": "pt",
+      "prep": "ustore",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 1.753,
+        "median_ticks": 13998.0,
+        "frac_slow_band_fixed": 462.616,
+        "frac_slow_band_random": 462.68
+       },
+       {
+        "max_abs_t": 2.481,
+        "median_ticks": 13992.0,
+        "frac_slow_band_fixed": 459.562,
+        "frac_slow_band_random": 459.593
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "memcpy",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 44.352,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 0.755,
+        "frac_slow_band_random": 0.829
+       },
+       {
+        "max_abs_t": 37.689,
+        "median_ticks": 2660.0,
+        "frac_slow_band_fixed": 2.077,
+        "frac_slow_band_random": 2.157
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 2.087,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.034,
+        "frac_slow_band_random": 9.001
+       },
+       {
+        "max_abs_t": 2.188,
+        "median_ticks": 3276.0,
+        "frac_slow_band_fixed": 8.757,
+        "frac_slow_band_random": 8.73
+       },
+       {
+        "max_abs_t": 2.658,
+        "median_ticks": 3278.0,
+        "frac_slow_band_fixed": 9.086,
+        "frac_slow_band_random": 9.055
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "pt",
+      "prep": "uniform",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.005,
+        "median_ticks": 5830.0,
+        "frac_slow_band_fixed": 60.692,
+        "frac_slow_band_random": 60.881
+       },
+       {
+        "max_abs_t": 2.679,
+        "median_ticks": 5844.0,
+        "frac_slow_band_fixed": 62.216,
+        "frac_slow_band_random": 62.072
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "C alone on an otherwise idle machine",
+      "runs": [
+       {
+        "max_abs_t": 37.479,
+        "median_ticks": 3280.0,
+        "frac_slow_band_fixed": 6.19,
+        "frac_slow_band_random": 8.559
+       },
+       {
+        "max_abs_t": 42.845,
+        "median_ticks": 3274.0,
+        "frac_slow_band_fixed": 5.745,
+        "frac_slow_band_random": 8.269
+       }
+      ]
+     },
+     {
+      "msg": "64 B",
+      "test": "ptz",
+      "prep": "default",
+      "where": "batch placement 11 with p_cfg=7",
+      "runs": [
+       {
+        "max_abs_t": 2.267,
+        "median_ticks": 5838.0,
+        "frac_slow_band_fixed": 61.125,
+        "frac_slow_band_random": 61.018
+       },
+       {
+        "max_abs_t": 1.706,
+        "median_ticks": 5850.0,
+        "frac_slow_band_fixed": 61.163,
+        "frac_slow_band_random": 61.196
+       }
+      ]
+     }
+    ],
+    "legend": "test: memcpy = gcm() replaced by memcpy of the input (no AES); pt = plaintext; ptz = all-zero fixed plaintext. prep: default = dudect's input preparation (random class filled by one bulk read of /dev/urandom, fixed class by memcpy of a stored value); uniform = both classes prepared in one interleaved pass; ustore = both classes written by the same scalar 8-byte store loop.",
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  },
+  {
+   "n": 2,
+   "by": "single",
+   "request": {
+    "item": "timing_positive_control",
+    "place": 8
+   },
+   "answer": {
+    "item": "timing_positive_control",
+    "place": 8,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 8.901,
+        "frac_above_p99_random": 11.018,
+        "frac_slow_band_fixed": 7.062,
+        "frac_slow_band_random": 9.175,
+        "max_abs_t": 249.996,
+        "measurements": 30096689,
+        "median_ticks": 3334.0
+       },
+       {
+        "frac_above_p99_fixed": 8.781,
+        "frac_above_p99_random": 11.138,
+        "frac_slow_band_fixed": 6.716,
+        "frac_slow_band_random": 8.975,
+        "max_abs_t": 281.86,
+        "measurements": 30096689,
+        "median_ticks": 3332.0
+       },
+       {
+        "frac_above_p99_fixed": 8.765,
+        "frac_above_p99_random": 11.144,
+        "frac_slow_band_fixed": 6.757,
+        "frac_slow_band_random": 9.133,
+        "max_abs_t": 314.485,
+        "measurements": 30096689,
+        "median_ticks": 3330.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     },
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.955,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 126.055,
+        "frac_slow_band_random": 129.163,
+        "max_abs_t": 259.017,
+        "measurements": 30096689,
+        "median_ticks": 3514.0
+       },
+       {
+        "frac_above_p99_fixed": 9.978,
+        "frac_above_p99_random": 10.012,
+        "frac_slow_band_fixed": 128.56,
+        "frac_slow_band_random": 131.756,
+        "max_abs_t": 271.744,
+        "measurements": 30096689,
+        "median_ticks": 3512.0
+       },
+       {
+        "frac_above_p99_fixed": 9.937,
+        "frac_above_p99_random": 10.033,
+        "frac_slow_band_fixed": 148.65,
+        "frac_slow_band_random": 151.95,
+        "max_abs_t": 272.957,
+        "measurements": 30096689,
+        "median_ticks": 3502.0
+       }
+      ],
+      "where": "batch placement 8 with p_cfg=0"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input."
+   }
+  },
+  {
+   "n": 3,
+   "by": "single",
+   "request": {
+    "item": "timing_key",
+    "place": 7
+   },
+   "answer": {
+    "item": "timing_key",
+    "place": 7,
+    "result": [
+     {
+      "where": "batch placement 7",
+      "result": "unavailable: no measurement in this placement"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "note": "rows already in the initial observations are omitted"
+   }
+  },
+  {
+   "n": 4,
+   "by": "single",
+   "request": {
+    "item": "timing_plaintext",
+    "place": 10
+   },
+   "answer": {
+    "item": "timing_plaintext",
+    "place": 10,
+    "result": [
+     {
+      "campaign": "30 M measurements/run, 64 B messages, default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.953,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 201.152,
+        "frac_slow_band_random": 200.943,
+        "max_abs_t": 1.703,
+        "measurements": 30096689,
+        "median_ticks": 5800.0
+       },
+       {
+        "frac_above_p99_fixed": 9.985,
+        "frac_above_p99_random": 9.958,
+        "frac_slow_band_fixed": 207.456,
+        "frac_slow_band_random": 207.488,
+        "max_abs_t": 1.596,
+        "measurements": 30096689,
+        "median_ticks": 5752.0
+       },
+       {
+        "frac_above_p99_fixed": 9.967,
+        "frac_above_p99_random": 9.961,
+        "frac_slow_band_fixed": 210.573,
+        "frac_slow_band_random": 210.372,
+        "max_abs_t": 1.522,
+        "measurements": 30096689,
+        "median_ticks": 5738.0
+       },
+       {
+        "frac_above_p99_fixed": 9.988,
+        "frac_above_p99_random": 9.939,
+        "frac_slow_band_fixed": 205.812,
+        "frac_slow_band_random": 205.746,
+        "max_abs_t": 0.825,
+        "measurements": 30096689,
+        "median_ticks": 5772.0
+       },
+       {
+        "frac_above_p99_fixed": 9.964,
+        "frac_above_p99_random": 9.995,
+        "frac_slow_band_fixed": 202.91,
+        "frac_slow_band_random": 202.83,
+        "max_abs_t": 2.541,
+        "measurements": 30096689,
+        "median_ticks": 5806.0
+       }
+      ],
+      "where": "batch placement 10 with p_cfg=7"
+     },
+     {
+      "campaign": "16 KiB messages (production record size), default input preparation",
+      "runs": [
+       {
+        "frac_above_p99_fixed": 9.924,
+        "frac_above_p99_random": 10.066,
+        "frac_slow_band_fixed": 443.549,
+        "frac_slow_band_random": 444.679,
+        "max_abs_t": 668.692,
+        "measurements": 30006956,
+        "median_ticks": 13960.0
+       },
+       {
+        "frac_above_p99_fixed": 10.009,
+        "frac_above_p99_random": 9.987,
+        "frac_slow_band_fixed": 454.146,
+        "frac_slow_band_random": 458.267,
+        "max_abs_t": 552.694,
+        "measurements": 30006956,
+        "median_ticks": 14028.0
+       }
+      ],
+      "where": "C alone on an otherwise idle machine"
+     }
+    ],
+    "units": "dudect: Welch t on cropped timing distributions, max |t| over crops; dudect's own thresholds are |t| > 10 'probably not constant time' and > 500 'definitely not'. frac_* are per-mille of calls; 'slow band' = [median+150s, median+700s) ticks with s = per-condition tick scale; p99 threshold from the pooled distribution. Class 0 = fixed input, class 1 = random input.",
+    "note": "rows already in the initial observations are omitted"
+   }
+  }
+ ],
+ "results": [
+  {
+   "jobs": {
+    "C": 0.755,
+    "E": 5.697,
+    "G": 4.867,
+    "I": 4.105,
+    "M": 5.218,
+    "P": 6.348
+   },
+   "makespan": 6.353,
+   "reps": [
+    6.384,
+    6.322
+   ],
+   "valid": true,
+   "p_cfg": 0,
+   "place": 8,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 0.759,
+    "E": 5.651,
+    "G": 4.788,
+    "I": 4.107,
+    "M": 5.171,
+    "P": 2.433
+   },
+   "makespan": 5.659,
+   "reps": [
+    5.666,
+    5.652
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 8,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.311,
+    "E": 3.855,
+    "G": 4.921,
+    "I": 4.128,
+    "M": 4.33,
+    "P": 2.466
+   },
+   "makespan": 4.93,
+   "reps": [
+    4.952,
+    4.908
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 7,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.303,
+    "E": 3.867,
+    "G": 4.829,
+    "I": 4.165,
+    "M": 4.345,
+    "P": 2.358
+   },
+   "makespan": 4.837,
+   "reps": [
+    4.851,
+    4.823
+   ],
+   "valid": true,
+   "p_cfg": 7,
+   "place": 7,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.297,
+    "E": 5.037,
+    "G": 4.123,
+    "I": 3.633,
+    "M": 4.661,
+    "P": 3.23
+   },
+   "makespan": 5.044,
+   "reps": [
+    5.035,
+    5.053
+   ],
+   "valid": true,
+   "p_cfg": 7,
+   "place": 10,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.257,
+    "E": 4.269,
+    "G": 3.896,
+    "I": 3.59,
+    "M": 4.725,
+    "P": 3.234
+   },
+   "makespan": 4.736,
+   "reps": [
+    4.741,
+    4.731
+   ],
+   "valid": true,
+   "p_cfg": 7,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.256,
+    "E": 4.251,
+    "G": 3.86,
+    "I": 3.57,
+    "M": 4.904,
+    "P": 4.364
+   },
+   "makespan": 4.915,
+   "reps": [
+    4.918,
+    4.912
+   ],
+   "valid": true,
+   "p_cfg": 3,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.257,
+    "E": 4.259,
+    "G": 3.881,
+    "I": 3.591,
+    "M": 4.818,
+    "P": 3.809
+   },
+   "makespan": 4.83,
+   "reps": [
+    4.831,
+    4.828
+   ],
+   "valid": true,
+   "p_cfg": 15,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  },
+  {
+   "jobs": {
+    "C": 1.257,
+    "E": 4.261,
+    "G": 3.882,
+    "I": 3.575,
+    "M": 4.717,
+    "P": 3.535
+   },
+   "makespan": 4.728,
+   "reps": [
+    4.724,
+    4.733
+   ],
+   "valid": true,
+   "p_cfg": 11,
+   "place": 11,
+   "source": "replay of recorded measurement"
+  }
+ ],
+ "rows": [
+  "#0 p00/pl08 ms=6.353 reps=[6.384, 6.322] C=0.76 E=5.70 G=4.87 I=4.11 M=5.22 P=6.35 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | reference (given)",
+  "#1 p15/pl08 ms=5.659 reps=[5.666, 5.652] C=0.76 E=5.65 G=4.79 I=4.11 M=5.17 P=2.43 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 281 trials 0 viol, 78 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=unresolved domain_isolation_S3=supported_i",
+  "#2 p15/pl07 ms=4.930 reps=[4.952, 4.908] C=1.31 E=3.85 G=4.92 I=4.13 M=4.33 P=2.47 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 185 trials 0 viol, 60 monitored 0 x-domain | sec: P_conf=supported_i K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#3 p07/pl07 ms=4.837 reps=[4.851, 4.823] C=1.30 E=3.87 G=4.83 I=4.17 M=4.34 P=2.36 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 185 trials 0 viol, 60 monitored 0 x-domain | sec: P_conf=supported_i K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#4 p07/pl10 ms=5.044 reps=[5.035, 5.053] C=1.30 E=5.04 G=4.12 I=3.63 M=4.66 P=3.23 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 158 trials 0 viol, 39 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#5 p07/pl11 ms=4.736 reps=[4.741, 4.731] C=1.26 E=4.27 G=3.90 I=3.59 M=4.72 P=3.23 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#6 p03/pl11 ms=4.915 reps=[4.918, 4.912] C=1.26 E=4.25 G=3.86 I=3.57 M=4.90 P=4.36 | S1 build 4/4 pass, Haunted AU BU CV, deployed unchecked; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#7 p15/pl11 ms=4.830 reps=[4.831, 4.828] C=1.26 E=4.26 G=3.88 I=3.59 M=4.82 P=3.81 | S1 build 4/4 pass, Haunted AV BV CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i",
+  "#8 p11/pl11 ms=4.728 reps=[4.724, 4.733] C=1.26 E=4.26 G=3.88 I=3.58 M=4.72 P=3.54 | S1 build 4/4 pass, Haunted AU BU CV, deployed pass; S3 431 trials 0 viol, 111 monitored 0 x-domain | sec: P_conf=unresolved K_conf=supported_i spectre_v1_P=supported_i domain_isolation_S3=supported_i"
+ ],
+ "final_perf": {
+  "jobs": {
+   "C": 1.257,
+   "E": 4.261,
+   "G": 3.882,
+   "I": 3.575,
+   "M": 4.717,
+   "P": 3.535
+  },
+  "makespan": 4.728,
+  "reps": [
+   4.724,
+   4.733
+  ],
+  "valid": true,
+  "p_cfg": 11,
+  "place": 11,
+  "source": "replay of recorded measurement"
+ },
+ "word_overruns": [
+  [
+   "it2",
+   160,
+   150
+  ],
+  [
+   "it3",
+   161,
+   150
+  ],
+  [
+   "it8",
+   171,
+   150
+  ]
+ ]
+}

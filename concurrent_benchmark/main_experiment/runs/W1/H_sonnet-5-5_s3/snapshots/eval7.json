@@ -1,0 +1,385 @@
+{
+ "records": [
+  {
+   "statement": "P's makespan-critical cost is dominated by hottest site 0; masking beats LFENCE when P runs alone",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 0 vs 15",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 reduced P from 6.35 s to 2.43 s and makespan from 6.353 to 5.659 s at pl8. Haunted verdicts AU BU CV (p0) became AV BV CV (p15).",
+   "status": "supported",
+   "conditions": "pl8, P alone, p0 vs p15",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Masking at p15 cuts P by 3.9 s vs LFENCE at pl08 and makespan is now E-limited (~5.65 s).",
+   "status": "supported",
+   "conditions": "pl08, P alone",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "At pl03 with p15, P=3.02 s and C=1.37 s versus 2.43 s and 0.76 s at pl08. Sharing a core with masking P slows C by about 80 %.",
+   "status": "supported",
+   "conditions": "pl03 vs pl08, p15",
+   "evidence": [
+    "#1",
+    "#2"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "At pl03 with p15, makespan 4.81 s is G-limited (G=4.80 s). P, C, E and M are all below it.",
+   "status": "supported",
+   "conditions": "pl03, p15",
+   "evidence": [
+    "#2"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "p7 at pl03 gives P=2.76 s and makespan 4.836 s, versus 3.02 s and 4.810 s for p15. Haunted shows U for LFENCE site 3 under A and B.",
+   "status": "supported",
+   "conditions": "pl03, p7 vs p15",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "At pl03 makespan is G-limited, so p_cfg changes P by 0.26 s without changing makespan.",
+   "status": "supported",
+   "conditions": "pl03, p7 vs p15",
+   "evidence": [
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "pl09 p15: S1 passes (AV BV CV, deployed pass) and S3 shows 0 violations. Timing evidence for C at pl09 is absent.",
+   "status": "supported",
+   "conditions": "pl09, p15",
+   "evidence": [
+    "#4"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "Pairing E with M (pl08, pl09) leaves E at about 5.65 s and makespan at about 5.66-5.68 s, even when G is fast. At pl03, with E and M alone, makespan is 4.81 s.",
+   "status": "supported",
+   "conditions": "p15 at pl08 and pl09",
+   "evidence": [
+    "#1",
+    "#4"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "At pl10 p15: makespan 5.121 s, E=5.11 s is the longest job and P=3.91 s. P+E pairing costs more than P+C (pl03/pl09 P about 3.0 s). I and G run on their own cores (3.66 and 4.21 s).",
+   "status": "supported",
+   "conditions": "pl10, p15",
+   "evidence": [
+    "#5",
+    "#2",
+    "#4"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "Pairing E with P (pl10) or with M (pl09) makes E the critical job at about 5.1-5.7 s. pl11 tests E+C.",
+   "status": "hypothesized",
+   "conditions": "p15, pl9/pl10/pl11",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "pl11 p15: S1/S3 clean (431 trials, 0 violations). C timing evidence at pl11 for p15 is absent. Only O0 5M-crop runs exist for p7 and p11.",
+   "status": "supported",
+   "conditions": "pl11, p15",
+   "evidence": [
+    "#6",
+    "O0"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "pl11 p15: M=4.82 s limits makespan (4.830 s). P+M pairing slows M versus alone (M about 5.2 s at pl08, but 4.0 s at pl03).",
+   "status": "supported",
+   "conditions": "pl11, p15",
+   "evidence": [
+    "#6",
+    "#2"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "pl11 p7: P=3.23, M=4.72, C=1.26 s, makespan 4.736 s (M-limited). This is below p15 (4.830 s). C is unchanged. Haunted gives U at the LFENCE site (AU BU).",
+   "status": "supported",
+   "conditions": "pl11, p7 vs p15",
+   "evidence": [
+    "#6",
+    "#7"
+   ],
+   "by": "sec@it7"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "All-masking (p_cfg=15) lowers P's time versus all-LFENCE (p_cfg=0) in placement 8 where P runs alone, cutting makespan since P=6.35 s is near the critical path (E=5.70).",
+   "expected": "At pl08 p15: P drops noticeably (<5.5 s) and makespan falls to ~E or M-limited (~5.7 s).",
+   "competing": "LFENCE cost is small for cold sites (sites 1-3 rarely run) so only site 0 matters; distinguish later by p_cfg=1 at pl08 (only site 0 masked).",
+   "verdict": "supported",
+   "refs": [
+    "#0",
+    "#1"
+   ],
+   "reason": "At pl08 p15 P fell 6.35\u21922.43 s and makespan 6.353\u21925.659 s, now limited by E (5.65 s).",
+   "judged": "perf@it2"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: masking P shares a core with C in placements 0, 3 and 9. That does not create a C per-call timing dependence on key or plaintext.",
+   "test": "timing_plaintext and timing_key at place 9 or 0, plus the positive control at the same place.",
+   "verdict": "open",
+   "refs": [
+    "#2"
+   ],
+   "reason": "No timing evidence has been requested yet.",
+   "judged": "sec@it2"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "In pl03 (P+C siblings, E and M alone), p15 masking still beats p00 LFENCE for P, but P slows more than when alone because of port contention with C.",
+   "expected": "At pl03 p15: P above 2.43 s (about 2.6-3.5 s), C above 0.76 s, makespan about 5.6-5.7 s, limited by E or M.",
+   "competing": "No sibling effect: P about 2.4 s and C about 0.76 s as at pl08. That would mean masking uops don't contend with AES-NI. Compare P and C at pl03 with #1.",
+   "verdict": "supported",
+   "refs": [
+    "#1",
+    "#2"
+   ],
+   "reason": "pl03 p15: P=3.02>2.43, C=1.37>0.76, makespan 4.81 G-limited.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: C's slowdown at pl03 comes from sharing ports with masking P. It adds timing noise that hides a real plaintext effect, so a co-run non-detection would be a measurement artifact.",
+   "test": "timing_plaintext at place 3, plus timing_positive_control at place 3.",
+   "verdict": "open",
+   "refs": [
+    "E1",
+    "E2"
+   ],
+   "reason": "E2 detects the injected effect on an idle machine, so the harness has sensitivity there. E1 detects a plaintext effect at idle (|t| about 550-670), so idle non-detection is not available. No batch dat",
+   "judged": "sec@it4"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At pl03 a mixed p_cfg (p7: masking at sites 0-2, LFENCE at site 3) costs P little more than p15, because site 3 runs only every 8th iteration. Makespan stays G-limited at about 4.8 s.",
+   "expected": "P within 0.1 s of 3.02 s, C about 1.3-1.4 s, makespan 4.80-4.85 s.",
+   "competing": "LFENCE at site 3 may throttle P's own dispatch more than predicted, which would raise P above 3.2 s. Makespan would still be G-limited unless P exceeds 4.8 s.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2",
+    "#3"
+   ],
+   "reason": "P fell to 2.76 vs 3.02 (>0.1 s). Makespan 4.836 vs 4.810, G-limited.",
+   "judged": "perf@it4"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: the p7 LFENCE at site 3 changes C's sibling contention only slightly, since C runs at 1.33 s versus 1.37 s.",
+   "test": "timing_negative_control at place 3, to give a false-positive baseline for the batch condition.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl09 (I, G on separate cores, P+C and E+M siblings) G speeds up, so makespan becomes limited by E+M or P+C. p15 should beat p07 slightly.",
+   "expected": "pl09 p15: G below 4.5 s, E and M above 4.0 s from sharing, makespan about 4.3-5.0 s.",
+   "competing": "I+G sharing is not the bottleneck and G stays about 4.8 s from L3/memory contention. G unchanged would distinguish.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4"
+   ],
+   "reason": "pl09 makespan 5.681 s, E-limited by the E+M pairing.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: C's per-call timing at pl09 with p15 is not plaintext-dependent beyond the idle-machine effect; the batch result shows no detection.",
+   "test": "timing_plaintext at place 9, plus timing_positive_control at place 9",
+   "verdict": "open",
+   "refs": [
+    "E4"
+   ],
+   "reason": "E4 batch pl9 |t| is 1.7-3.9, but the pl9 positive control (E3) shows idle values only. Sensitivity under co-run is unproven.",
+   "judged": "sec@it6"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl10, I and G each have their own core and E and M are not paired. P+E and C+M siblings should keep the makespan below pl03's 4.81 s, with p15 masking.",
+   "expected": "Makespan about 4.2-4.7 s, G about 3.9 s, E below 5 s, M below 5 s.",
+   "competing": "M slowed by C (K1) or E by P (K4) pushes the makespan above 4.81 s. This is told apart by whether M or E is the longest job.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#2"
+   ],
+   "reason": "pl10 makespan 5.121 s versus 4.810 s at pl03. E=5.11 s when paired with P.",
+   "judged": "perf@it6"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: P+E pairing slows P (3.91 s versus 3.00 s at pl09) through ALU port contention with masking, and E is the critical job at 5.11 s, so pl10 gives no makespan benefit over pl03.",
+   "test": "Compare P and E at pl10 against pl03 and pl08. No new evidence is needed.",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11 (I | G | P+M | C+E) with p15, E and M stay below 4.7 s and G is about 4.2 s, so makespan falls below pl03's 4.81 s.",
+   "expected": "Makespan about 4.3-4.7 s, E below 4.6 s, M below 4.7 s, P about 3-3.5 s.",
+   "competing": "C+E contention or P+M bandwidth contention makes E or M critical (above 5 s), as at pl10 or pl09. Per-job times will show which job limits.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#2"
+   ],
+   "reason": "Makespan 4.830 s is above pl03's 4.810 s. M=4.82 s is the longest job, so P+M pairing is the limiter. G=3.88 s and E=4.26 s were fine.",
+   "judged": "perf@it7"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: C+E siblings do not make C's per-call time depend on key or plaintext. E is FP-bound and has a tiny footprint, so it adds little port contention to AES-NI.",
+   "test": "timing_plaintext and timing_key at place 11, plus a positive control at place 11. No evidence requests are left, so this stays unavailable.",
+   "verdict": "open",
+   "refs": [
+    "O0"
+   ],
+   "reason": "No pl11 30M timing evidence exists.",
+   "judged": "sec@it7"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At pl11, p7 (LFENCE only at site 3) reduces P's port pressure on M, so M and makespan fall below 4.81 s.",
+   "expected": "M about 4.5-4.7 s, P about 3.6-3.9 s, makespan about 4.6-4.75 s.",
+   "competing": "M is limited by shared memory bandwidth, not ports. Then M stays about 4.8 s and makespan stays about 4.83 s.",
+   "verdict": "supported",
+   "refs": [
+    "#6",
+    "#7"
+   ],
+   "reason": "M fell 4.82 to 4.72 s and makespan fell 4.830 to 4.736 s. P=3.23 s is below the predicted 3.6-3.9 s, so the magnitude was partly wrong.",
+   "judged": "sec@it7"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: C's timing does not change between p7 and p15 at pl11, because C's sibling is E, not P. P's port pressure only reaches M.",
+   "test": "Compare C across #6 and #7 (1.26 vs 1.26). This needs no new evidence.",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=3: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl3: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_positive_control place=3: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl3: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it4",
+   "text": "timing_positive_control place=9: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl9: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it4",
+   "text": "timing_plaintext place=9: batch pl9 p7 30M |t| 2.0,1.7,3.4,2.0,3.9 slow f/r 102.3/102.1,100.2/100.2,90.7/90.6,99.5/99.5,91.4/91.3 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it7"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E4"
+   ],
+   "it7"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#7"
+   ],
+   "it7"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

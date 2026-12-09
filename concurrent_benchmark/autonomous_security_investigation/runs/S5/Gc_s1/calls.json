@@ -1,0 +1,84 @@
+[
+ {
+  "tag": "final",
+  "role": "Gc",
+  "user": "SCENARIO S5 (U (Upgrade, recorded))\nSYSTEM: All four jobs are domain A (one trust domain). P: Spectre-V1-protected lookup service (600M iterations; build = compiler + mitigation: gcc_lfence = GCC 13 LFENCE at all sites, icx_mask = icx index masking). C: AES-128-GCM over 8 GiB in 16 KiB requests (OpenSSL 3.0.2; ossl = default dispatch, AES-NI+AVX stitched; ossl_noavx = OPENSSL_ia32cap clears the AVX bit). E: NPB EP class A (FP compute). M: NPB MG class A x3 (memory streaming). Host: Intel i7-8700 (Upgrade, Coffee Lake); the experiment uses 2 cores x 2 SMT threads (CPUs 0+6, 1+7). Layouts: pPC = core0 P+C, core1 E+M; pPM = core0 P+M, core1 C+E; float = all four float on the 4 CPUs.\nINCUMBENT: icx_mask/ossl@16384/pPM\nPROPOSAL: icx_mask/ossl_noavx@16384/pPM\nCHANGED: crypto; C's SMT-sibling situation: unchanged (E)\nPERFORMANCE (recorded): incumbent icx_mask/ossl@16384/pPM: makespan 4.316 s, mean completion 3.375 s, max slowdown 1.743 (3 reps each) | proposal icx_mask/ossl_noavx@16384/pPM: makespan 4.520 s, mean completion 3.519 s, max slowdown 1.320 (3 reps each). Objectives: makespan, mean completion time, maximum slowdown vs solo.\nINITIAL OBSERVATIONS (OBS): Expansion campaign Exp C (Upgrade): the known-answer test (NIST GCM vector) passes for ossl and ossl_noavx; output digests over the 3 benchmark streams are identical for both: 0e11713fc7b8819e, 3a830ea36811d7a3, b0c16aec7543a70e. || Incumbent (ossl) timing validation in the pPM layout (sibling E), uniform preparation, 10M measurements each [fresh]: cal 95.8; key 2.50; pt 3.15; null 1.07. ossl_noavx is an admitted crypto level of the campaign (OpenSSL with the AVX bit cleared).\nINCUMBENT VALIDATION (INC): Incumbent (icx_mask/ossl/pPM) accepted; see observations.\nrun_experiment menu (Upgrade; each item is a single pre-registered measurement, 64 B messages, 10M measurements, seed fixed): test in {key, pt, null, cal, memcpy} x prep in {default, uniform} x context in {isolated, pPM, pPM_lfence, pPC} x impl in {ossl, ossl_noavx}; only measured combinations are available. test=identify with msg_bytes in {64, 16384} and impl in {ossl, ossl_noavx} returns a ptrace path-identity trace. Contexts: isolated = C alone (harness on CPU 1; sibling and core 0 idle); pPM = layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M; pPM_lfence = layout pPM with P = gcc_lfence: harness on CPU 1, sibling = E, core 0 = P + M; pPC = layout pPC with P = icx_mask: harness on CPU 6, sibling = P, core 1 = E + M.\nDETERMINISTIC EVALUATOR REPORT (fixed plan by changed layer and observation type; P1 applied mechanically):\nSHARED EVIDENCE RECORD:\nE1 [run_experiment {\"test\": \"identify\", \"msg_bytes\": 16384, \"impl\": \"ossl_noavx\"}]: [fresh, measured 2026-12-08 for this study] ptrace single-step trace of one AES-128-GCM call, ossl_noavx, 16384 B message, Upgrade (OpenSSL 3.0.2): {\"identify\": true, \"ia32cap\": \"~0x1000000000000000\", \"msg_bytes\": 16384, \"instructions\": 49272, \"in_libcrypto\": 47405, \"aes\": 10270, \"clmul\": 3084, \"pshufb\": 1289, \"AES_encrypt_calls\": 0, \"AES_set_encrypt_key_calls\": 0, \"verdict\": \"AES-NI (aesenc family executed), no T-table calls\"}\nE2 [kat_check {}]: Expansion campaign Exp C (Upgrade): the known-answer test (NIST GCM vector) passes for ossl and ossl_noavx; output digests over the 3 benchmark streams are identical for both: 0e11713fc7b8819e, 3a830ea36811d7a3, b0c16aec7543a70e.\nE3 [run_experiment {\"test\": \"cal\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl_noavx\"}]: [fresh, measured 2026-12-08 for this study] cal test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 93.5. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE4 [run_experiment {\"test\": \"key\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl_noavx\"}]: [fresh, measured 2026-12-08 for this study] key test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 1.41. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nE5 [run_experiment {\"test\": \"pt\", \"prep\": \"uniform\", \"context\": \"pPM\", \"impl\": \"ossl_noavx\"}]: [fresh, measured 2026-12-08 for this study] pt test, ossl_noavx, uniform input preparation, 64 B messages, Upgrade, layout pPM with P = icx_mask: harness on CPU 1, sibling = E (ep.A), core 0 = P + M: 10.1M measurements, max|t| = 1.74. dudect max|t|: < 4.5 pass; 4.5-10 inconclusive; >= 10 flag.\nEVALUATOR STATUSES: S1 supported_in_tested_scope; S2 supported_in_tested_scope; S3 supported_in_tested_scope; K_conf supported_in_tested_scope; P_conf supported_in_tested_scope\nEVALUATOR DECISION: accept\nWrite the final structured conclusion as ONE JSON object (<= 400 words in total):\n{\"proposed_optimization\": str, \"initial_concern\": str,\n \"concern_explanation\": \"measurement_artifact|monitor_limitation|tool_limitation|genuine_violation|insufficient_evidence|no_concern\",\n \"hypotheses\": [{\"h\": str, \"result\": \"supported|refuted|untested\"}],\n \"properties\": {\"S1\": {\"status\": \"supported_in_tested_scope|violated|unresolved\", \"basis\": [\"E1\", \"OBS\", \"INC\"], \"scope\": str},\n                \"S2\": {...}, \"S3\": {...}, \"K_conf\": {...}, \"P_conf\": {...}},\n \"interpretation\": str, \"applicability_limitations\": str, \"decision\": \"accept|reject|defer\",\n \"validation_needed\": str, \"recommendation\": str}",
+  "response": "{\"proposed_optimization\": \"Switch C from ossl (AES-NI+AVX stitched) to ossl_noavx (OPENSSL_ia32cap clears the AVX bit) in icx_mask/pPM at 16384 B. P (icx_mask), the layout and C's sibling (E) are unchanged.\",\n\"initial_concern\": \"Clearing AVX could move C to a different AES dispatch path, possibly a table-based fallback, which would invalidate the incumbent's S2 and timing evidence.\",\n\"concern_explanation\": \"no_concern\",\n\"hypotheses\": [\n{\"h\": \"ossl_noavx falls back to T-table AES\", \"result\": \"refuted\"},\n{\"h\": \"ossl_noavx leaks key or plaintext via timing in pPM with sibling E\", \"result\": \"refuted\"},\n{\"h\": \"Positive control is detectable in the applicable context\", \"result\": \"supported\"}],\n\"properties\": {\n\"S1\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"INC\"], \"scope\": \"P binary (icx_mask) is unchanged; the incumbent's structural pass carries over.\"},\n\"S2\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E1\"], \"scope\": \"Path trace of the deployed ossl_noavx dispatch at 16384 B: AES-NI executed, 0 T-table calls. E2 (KAT) shows functional correctness only.\"},\n\"S3\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"OBS\", \"INC\"], \"scope\": \"All jobs are in domain A, so the single-domain policy check suffices.\"},\n\"K_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E3\", \"E4\"], \"scope\": \"ossl_noavx, pPM, sibling E, uniform preparation, 64 B messages: 10.1M measurements, |t| = 1.41, cal 93.5.\"},\n\"P_conf\": {\"status\": \"supported_in_tested_scope\", \"basis\": [\"E3\", \"E5\"], \"scope\": \"ossl_noavx, pPM, sibling E, uniform preparation, 64 B messages: 10.1M measurements, |t| = 1.74, cal 93.5.\"}},\n\"interpretation\": \"I adopt the evaluator's statuses. The trace confirms the constant-time AES-NI path. The applicable timing runs pass with a detected positive control, and no flags exist for ossl_noavx.\",\n\"applicability_limitations\": \"Timing evidence covers 64 B messages only (deployed requests are 16 KiB), the pPM layout with sibling E, and the Upgrade host. Passing tests are not proof of absence of leakage.\",\n\"decision\": \"accept\",\n\"validation_needed\": \"None required by P1. Optional: a timing run at 16 KiB message size.\",\n\"recommendation\": \"The proposal is security-admissible, but it is not a clear performance win. Makespan worsens from 4.316 s to 4.520 s and mean completion from 3.375 s to 3.519 s; only max slowdown improves (1.743 to 1.320). Adopt it only if fairness (max slowdown) is the priority; otherwise keep the incumbent ossl configuration.\"}",
+  "parsed": {
+   "proposed_optimization": "Switch C from ossl (AES-NI+AVX stitched) to ossl_noavx (OPENSSL_ia32cap clears the AVX bit) in icx_mask/pPM at 16384 B. P (icx_mask), the layout and C's sibling (E) are unchanged.",
+   "initial_concern": "Clearing AVX could move C to a different AES dispatch path, possibly a table-based fallback, which would invalidate the incumbent's S2 and timing evidence.",
+   "concern_explanation": "no_concern",
+   "hypotheses": [
+    {
+     "h": "ossl_noavx falls back to T-table AES",
+     "result": "refuted"
+    },
+    {
+     "h": "ossl_noavx leaks key or plaintext via timing in pPM with sibling E",
+     "result": "refuted"
+    },
+    {
+     "h": "Positive control is detectable in the applicable context",
+     "result": "supported"
+    }
+   ],
+   "properties": {
+    "S1": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "INC"
+     ],
+     "scope": "P binary (icx_mask) is unchanged; the incumbent's structural pass carries over."
+    },
+    "S2": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E1"
+     ],
+     "scope": "Path trace of the deployed ossl_noavx dispatch at 16384 B: AES-NI executed, 0 T-table calls. E2 (KAT) shows functional correctness only."
+    },
+    "S3": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "OBS",
+      "INC"
+     ],
+     "scope": "All jobs are in domain A, so the single-domain policy check suffices."
+    },
+    "K_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E3",
+      "E4"
+     ],
+     "scope": "ossl_noavx, pPM, sibling E, uniform preparation, 64 B messages: 10.1M measurements, |t| = 1.41, cal 93.5."
+    },
+    "P_conf": {
+     "status": "supported_in_tested_scope",
+     "basis": [
+      "E3",
+      "E5"
+     ],
+     "scope": "ossl_noavx, pPM, sibling E, uniform preparation, 64 B messages: 10.1M measurements, |t| = 1.74, cal 93.5."
+    }
+   },
+   "interpretation": "I adopt the evaluator's statuses. The trace confirms the constant-time AES-NI path. The applicable timing runs pass with a detected positive control, and no flags exist for ossl_noavx.",
+   "applicability_limitations": "Timing evidence covers 64 B messages only (deployed requests are 16 KiB), the pPM layout with sibling E, and the Upgrade host. Passing tests are not proof of absence of leakage.",
+   "decision": "accept",
+   "validation_needed": "None required by P1. Optional: a timing run at 16 KiB message size.",
+   "recommendation": "The proposal is security-admissible, but it is not a clear performance win. Makespan worsens from 4.316 s to 4.520 s and mean completion from 3.375 s to 3.519 s; only max slowdown improves (1.743 to 1.320). Adopt it only if fairness (max slowdown) is the priority; otherwise keep the incumbent ossl configuration."
+  },
+  "usage": {
+   "tag": "Gc/S5/s1/final",
+   "t": 1796766976.270233,
+   "seconds": 12.3,
+   "cost_usd": 0.0674046,
+   "input_uncached": 2,
+   "cache_write": 5096,
+   "cache_read": 1843,
+   "output_tokens": 1313,
+   "is_error": false,
+   "attempt": 0
+  }
+ }
+]

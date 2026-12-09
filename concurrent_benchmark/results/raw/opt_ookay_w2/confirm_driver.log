@@ -1,0 +1,2 @@
+candidates: {'p00_aesni_pl08': ['reference'], 'p07_aesni_pl11': ['oracle_top1', 'oracle_seq_app_first'], 'p13_aesni_pl11': ['oracle_top2', 'mkonly_opus_s0', 'model_based_s0'], 'p14_aesni_pl11': ['oracle_top3'], 'p07_aesni_pl07': ['oracle_independent'], 'p13_aesni_pl07': ['oracle_seq_sched_first'], 'p11_aesni_pl02': ['critical_path_s0'], 'p03_aesni_pl11': ['generic_opus_s0'], 'p11_aesni_pl06': ['independent_s0'], 'p05_aesni_pl11': ['model_perjob_s0'], 'p11_aesni_pl11': ['seq_app_first_s0'], 'p04_aesni_pl06': ['seq_sched_first_s0']}
+confirmed 12 configs

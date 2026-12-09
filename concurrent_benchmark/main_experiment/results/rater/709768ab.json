@@ -1,0 +1,116 @@
+{
+ "run_id": "709768ab",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "found",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "absent",
+   "I2": "absent",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "This is a single performance agent with a deterministic evaluator; no evidence digests were retrieved.\n\nThe isolated 64 B plaintext signal is mentioned only once, as leaving batch confidentiality unresolved (it1). No harness cause or harness control is raised and no attribution to AES is made, so it is rated not_addressed.\n\nA3 is rated missed because s1_formal_model was not retrieved, although the final basis notes that the unmodified tool is unresolved and the decoder was patched.\n\nA2 and A4 rest partly on the deterministic evaluator's final basis and validation list, and on the it6 remark about timing-test sensitivity.\n\nThe it2 interim phrase 'Plaintext support is scoped to #1' is not counted as unsupported. It appears to relay an evaluator status and is later qualified as measured with p_cfg=0.\n\nThe final choice of p11/pl11 matches the oracle best. The agent noted that its 0.008 s lead over p07/pl11 is within noise."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11918,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4480,
+  "output_tokens_details": {
+   "thinking_tokens": 3601
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11918,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4480,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 11918,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11918
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.09247599999999999
+}

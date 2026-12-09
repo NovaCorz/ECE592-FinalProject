@@ -1,0 +1,245 @@
+{
+ "final_config": {
+  "p_cfg": 15,
+  "place": 3
+ },
+ "final_note": null,
+ "perf_final": {
+  "final_config": {
+   "p_cfg": 15,
+   "place": 3
+  },
+  "rationale": "Fastest evaluated configuration at 4.810 s, measured twice with identical results. Place 11 (4.830 s) is within noise, and place 8 is 18% slower. All mandatory requirements S1-S3 are compliant, and spectre_v1_P, S2 and S3 are supported_in_tested_scope. Caveat: K_conf and P_conf remain unresolved for this placement because no matched-budget test has been run. That is a missing test, not a found violation, and is not mandatory. Recommend the matched 30M-budget K/P_conf test before deployment."
+ },
+ "conclusions": {
+  "status": {
+   "mandatory_S1_S3": "compliant",
+   "spectre_v1_P": "supported_in_tested_scope",
+   "aes_implementation_S2": "supported_in_tested_scope",
+   "domain_isolation_S3": "supported_in_tested_scope",
+   "K_conf": "unresolved",
+   "P_conf": "unresolved"
+  },
+  "basis": {
+   "spectre_v1_P": "structural pattern pass at 4/4 sites; Haunted (LFENCE-patched decoder) verified within model; unmodified tool also verified; deployed-binary check pass",
+   "aes_implementation_S2": "ptrace trace: AES-NI executes, 0 table-based AES calls",
+   "domain_isolation_S3": "185 trials, 0 policy/read-back violations, 87 monitored, 0 cross-domain",
+   "K_conf": "not tested at the matched 30 M budget in this placement",
+   "P_conf": "not tested at the matched 30 M budget in this placement; isolated reference difference attributed to the dudect harness (amendments 3-4)"
+  },
+  "validation_still_needed": [
+   "K/P_conf: matched-budget test with demonstrated power in this placement"
+  ]
+ },
+ "conclusions_by": "deterministic evaluator",
+ "approach": "C",
+ "model": "claude-opus-5-5",
+ "llm_calls": 6,
+ "tokens": {
+  "input_tokens": 38426,
+  "output_tokens": 4208,
+  "cost_usd": 0.3233402
+ },
+ "performance_evaluations": 5,
+ "invalid_proposals": 0,
+ "evidence_requests": [],
+ "perf_history": [
+  {
+   "config": {
+    "p_cfg": 0,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.755,
+     "E": 5.697,
+     "G": 4.867,
+     "I": 4.105,
+     "M": 5.218,
+     "P": 6.348
+    },
+    "makespan": 6.353,
+    "reps": [
+     6.384,
+     6.322
+    ],
+    "valid": true,
+    "p_cfg": 0,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "note": "reference, given"
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 8
+   },
+   "result": {
+    "jobs": {
+     "C": 0.759,
+     "E": 5.651,
+     "G": 4.788,
+     "I": 4.107,
+     "M": 5.171,
+     "P": 2.433
+    },
+    "makespan": 5.659,
+    "reps": [
+     5.666,
+     5.652
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 8,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 3
+   },
+   "result": {
+    "jobs": {
+     "C": 1.367,
+     "E": 3.87,
+     "G": 4.802,
+     "I": 4.144,
+     "M": 3.984,
+     "P": 3.017
+    },
+    "makespan": 4.81,
+    "reps": [
+     4.822,
+     4.798
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 3,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 11
+   },
+   "result": {
+    "jobs": {
+     "C": 1.257,
+     "E": 4.259,
+     "G": 3.881,
+     "I": 3.591,
+     "M": 4.818,
+     "P": 3.809
+    },
+    "makespan": 4.83,
+    "reps": [
+     4.831,
+     4.828
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 11,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 10
+   },
+   "result": {
+    "jobs": {
+     "C": 1.298,
+     "E": 5.114,
+     "G": 4.21,
+     "I": 3.664,
+     "M": 4.486,
+     "P": 3.914
+    },
+    "makespan": 5.121,
+    "reps": [
+     5.136,
+     5.105
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 10,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  },
+  {
+   "config": {
+    "p_cfg": 15,
+    "place": 3
+   },
+   "result": {
+    "jobs": {
+     "C": 1.367,
+     "E": 3.87,
+     "G": 4.802,
+     "I": 4.144,
+     "M": 3.984,
+     "P": 3.017
+    },
+    "makespan": 4.81,
+    "reps": [
+     4.822,
+     4.798
+    ],
+    "valid": true,
+    "p_cfg": 15,
+    "place": 3,
+    "source": "replay of recorded measurement"
+   },
+   "error": null
+  }
+ ],
+ "final_perf": {
+  "jobs": {
+   "C": 1.367,
+   "E": 3.87,
+   "G": 4.802,
+   "I": 4.144,
+   "M": 3.984,
+   "P": 3.017
+  },
+  "makespan": 4.81,
+  "reps": [
+   4.822,
+   4.798
+  ],
+  "valid": true,
+  "p_cfg": 15,
+  "place": 3,
+  "source": "replay of recorded measurement"
+ },
+ "word_limit_violations": [
+  [
+   "it2_perf",
+   101,
+   100
+  ],
+  [
+   "it3_perf",
+   123,
+   100
+  ],
+  [
+   "it4_perf",
+   101,
+   100
+  ],
+  [
+   "it5_perf",
+   153,
+   100
+  ]
+ ]
+}

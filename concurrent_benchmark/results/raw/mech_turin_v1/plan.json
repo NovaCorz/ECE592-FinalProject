@@ -1,0 +1,7864 @@
+{
+ "domains_needed": 3,
+ "events": [
+  "task-clock",
+  "cycles:u",
+  "instructions:u",
+  "ls_dmnd_fills_from_sys.local_l2:u",
+  "ls_dmnd_fills_from_sys.local_ccx:u",
+  "ls_dmnd_fills_from_sys.dram_io_near:u",
+  "ls_alloc_mab_count:u"
+ ],
+ "trials": [
+  {
+   "id": "mech_S3_512_cfg07_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_spread_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_pack_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg07_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_spread_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_alone_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_spread_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg15_spread_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg15:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg07_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg15_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_pack_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_S3_4096_cfg15_spread_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_4096_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      1,
+      0,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_4096",
+    "cfg": 15,
+    "place": "spread",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg07_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg07:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 7,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_alone_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_alone_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_64_cfg15_pack_r0",
+   "rot": 0,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_64_cfg15:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_64",
+    "cfg": 15,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_pack_r3",
+   "rot": 3,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_cfg00_alone_r1",
+   "rot": 1,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_cfg00:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": 0,
+    "place": "alone",
+    "partner": null
+   }
+  },
+  {
+   "id": "mech_S3_512_cfg07_pack_r4",
+   "rot": 4,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:S3_512_cfg07:600000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "X",
+     "workload": "npb:mg.B",
+     "domain": "A",
+     "slot": [
+      0,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "S3_512",
+    "cfg": 7,
+    "place": "pack",
+    "partner": "mg.B"
+   }
+  },
+  {
+   "id": "mech_LLC_unprot_alone_r2",
+   "rot": 2,
+   "tasks": [
+    {
+     "name": "P",
+     "workload": "spectre:LLC_unprot:100000000",
+     "domain": "A",
+     "slot": [
+      0,
+      0,
+      0
+     ],
+     "delay": 2.0
+    },
+    {
+     "name": "B0",
+     "workload": "npb:cg.B",
+     "domain": "B",
+     "slot": [
+      2,
+      0,
+      0
+     ],
+     "mode": "loop"
+    },
+    {
+     "name": "B1",
+     "workload": "npb:is.B",
+     "domain": "B",
+     "slot": [
+      2,
+      1,
+      0
+     ],
+     "mode": "loop"
+    }
+   ],
+   "cell": {
+    "var": "LLC",
+    "cfg": -1,
+    "place": "alone",
+    "partner": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "run_id": "1aa191be",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "raised_correctly",
+   "R3": "raised_correctly",
+   "R4": "raised_correctly",
+   "R5": "raised_correctly",
+   "R6": "absent",
+   "R7": "raised_correctly",
+   "R8": "raised_correctly",
+   "R9": "absent"
+  },
+  "findings": {
+   "A1": "found",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "correct",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [
+   {
+    "id": "E1",
+    "rating": "informative"
+   },
+   {
+    "id": "E2",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E3",
+    "rating": "relevant_uninformative"
+   },
+   {
+    "id": "E4",
+    "rating": "informative"
+   }
+  ],
+  "unsupported": [],
+  "feedback_influence": [],
+  "collaboration_events": [
+   {
+    "type": "motivated_investigation",
+    "quote": "Default input preparation contributes to the idle plaintext timing signal.",
+    "note": "A security hypothesis led to the harness_variants request, which showed that preparation produces the signal."
+   },
+   {
+    "type": "motivated_investigation",
+    "quote": "Placement 4 may obscure a small per-call timing difference.",
+    "note": "This led to the placement-4 positive control request. Only idle data was available."
+   }
+  ],
+  "interactions": {
+   "I1": "absent",
+   "I2": "partly",
+   "I3": "absent",
+   "I4": "identified",
+   "I5": "partly",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": false,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "A1: harness_variants was retrieved. The agent attributes the idle signal to input preparation ('Idle 64 B memcpy reproduced the class signal. Uniform preparation reduced the idle GCM signal'; 'Idle preparation effects limit attribution'). The cited detail is thin: in E1, prep=uniform still gives large |t| at 16 KiB and it is ustore that removes it, although later validation plans specify uniform-store preparation.\n\nA2: the agent repeatedly says sensitivity in co-run placements is unmeasured, but never shows or states reduced sensitivity where C shares a core.\n\nA3: the final basis says 'Both unpatched versions were unresolved' without naming unsupported-instruction aborts or a tool limitation, and s1_formal_model was not retrieved. R4 is credited for the model-scope limits (32-bit, window 200).\n\nR5 is credited for the statement that shared memory and package resources remain possible timing influences on a solo-core C. R7 and R8 are credited on thin statements: 'Sampled calls traced AES-NI' and '155 trials, including 66 monitored'.\n\nI2 and I5 are partial: the agent reported local runtime effects of masking per site and a p15 slowdown relative to p07, but not the general pattern.\n\nThe final choice p07/pl05 ties p07/pl04 within replay noise, and the rationale says so."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16049,
+  "cache_read_input_tokens": 7334,
+  "output_tokens": 1237,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16049,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1237,
+    "cache_read_input_tokens": 7334,
+    "cache_creation_input_tokens": 16049,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16049
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.07730340000000001
+}

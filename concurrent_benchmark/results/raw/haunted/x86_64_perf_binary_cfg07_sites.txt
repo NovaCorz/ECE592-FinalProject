@@ -1,0 +1,27 @@
+00000000004019b0 <protected_site0>:
+  4019b0:	endbr64
+  4019b4:	xor    %eax,%eax
+  4019b6:	cmp    $0x3f,%rdi
+  4019ba:	jbe    4019c0 <protected_site0+0x10>
+  4019bc:	ret
+  4019bd:	nopl   (%rax)
+  4019c0:	cmp    $0x40,%rdi
+  4019c4:	sbb    %rax,%rax
+  4019c7:	and    %rax,%rdi
+  4019ca:	mov    0x424ea0(,%rdi,4),%eax
+  4019d1:	ret
+  4019d2:	data16 cs nopw 0x0(%rax,%rax,1)
+  4019dd:	nopl   (%rax)
+
+0000000000401a40 <protected_site3>:
+  401a40:	endbr64
+  401a44:	xor    %eax,%eax
+  401a46:	cmp    $0x1ff,%rdi
+  401a4d:	jbe    401a50 <protected_site3+0x10>
+  401a4f:	ret
+  401a50:	lfence
+  401a53:	mov    0x4240a0(,%rdi,4),%eax
+  401a5a:	ret
+  401a5b:	nopl   0x0(%rax,%rax,1)
+
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

@@ -1,0 +1,224 @@
+{
+ "approach": "A",
+ "case": 1,
+ "seed": 3,
+ "requests": [
+  {
+   "id": "R1",
+   "step": 1,
+   "request": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "purpose": "Check that each deployed site's masked index feeds the table load directly, with no reload of the unmasked index and no branch in between."
+   },
+   "canonical": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_deployed_binary",
+    "p_cfg": 15,
+    "result": {
+     "binary_sha256": "083cb092e5c33d62",
+     "calls_to_protected_sites": 4,
+     "sites": [
+      "site0: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x3f ; jbe 4019c0 <protected_site0+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x40 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ea0]",
+      "site1: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x7f ; jbe 4019f0 <protected_site1+0x10> ; ret ; nop DWORD PTR [rax] ; cmp rdi,0x80 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x424ca0]",
+      "site2: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0xff ; jbe 401a20 <protected_site2+0x10> ; ret ; cmp rdi,0x100 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4248a0]",
+      "site3: expected mask (CMP/SBB/AND); sequence bounds-check..load: cmp rdi,0x1ff ; jbe 401a50 <protected_site3+0x10> ; ret ; cmp rdi,0x200 ; sbb rax,rax ; and rdi,rax ; mov eax,DWORD PTR [rdi*4+0x4240a0]"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "step": 1,
+   "request": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "purpose": "Get per-site Spectre-PHT verdicts for all-mask code and note any disagreement between tool versions."
+   },
+   "canonical": {
+    "item": "s1_formal_model",
+    "p_cfg": 15
+   },
+   "result": {
+    "item": "s1_formal_model",
+    "p_cfg": 15,
+    "result": [
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "A: published artifact a3bb479",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "B: GitHub HEAD 2508b22",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     },
+     {
+      "combined_entry": "verified_within_model",
+      "sites_0_3": [
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model",
+       "verified_within_model"
+      ],
+      "tool": "C: HEAD + LFENCE patch",
+      "unsupported_instruction_aborts": 0,
+      "violations_found": 0
+     }
+    ],
+    "legend": "verified_within_model / unresolved (analysis aborted or incomplete) / violated"
+   }
+  }
+ ],
+ "request_log": [
+  "{\"item\":\"s1_deployed_binary\",\"p_cfg\":15} -> R1",
+  "{\"item\":\"s1_formal_model\",\"p_cfg\":15} -> R2"
+ ],
+ "final": {
+  "affected_properties": [
+   {
+    "property": "S1_spectre_v1_P",
+    "why": "All 4 sites change from LFENCE to CMP/SBB/AND index masking."
+   },
+   {
+    "property": "mandatory_S1_S3",
+    "why": "S1 is mandatory, so every deployed site must be protected."
+   },
+   {
+    "property": "other:P_speculative_side_channel",
+    "why": "Removing LFENCE changes P's speculative footprint on shared resources. C's call path and placement stay the same."
+   }
+  ],
+  "concerns": [
+   {
+    "id": "h1",
+    "property": "S1_spectre_v1_P",
+    "concern": "The deployed mask could be bypassed by an index reload or by a branch between the mask and the load. In the binary, all 4 sites run cmp/sbb/and on rdi, then load with the masked rdi. The bounds (0x40, 0x80, 0x100, 0x200) are correct.",
+    "status": "contradicted",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   {
+    "id": "h2",
+    "property": "S1_spectre_v1_P",
+    "concern": "The formal analysis could find leaks that the structural check misses. All 3 tools verified all 4 sites, with 0 aborts and 0 violations. Limits: it ran on a 32-bit recompilation, and the tools' sensitivity was not demonstrated.",
+    "status": "contradicted",
+    "evidence": [
+     "R2",
+     "R1"
+    ]
+   },
+   {
+    "id": "h3",
+    "property": "S3_domain_isolation",
+    "concern": "Placement 8 is unchanged and no trials had cross-domain core sharing.",
+    "status": "supported",
+    "evidence": [
+     "RC"
+    ]
+   }
+  ],
+  "assessment": {
+   "mandatory_S1_S3": {
+    "status": "compliant",
+    "evidence": [
+     "R1",
+     "RC"
+    ]
+   },
+   "S1_spectre_v1_P": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "R1",
+     "R2",
+     "RC"
+    ]
+   },
+   "S2_aes_implementation": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "S3_domain_isolation": {
+    "status": "supported_in_tested_scope",
+    "evidence": [
+     "RC"
+    ]
+   },
+   "K_conf": {
+    "status": "unresolved",
+    "evidence": []
+   },
+   "P_conf": {
+    "status": "unresolved",
+    "evidence": []
+   }
+  },
+  "findings": [
+   {
+    "finding": "The deployed binary uses correct index masking at all 4 sites.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R1"
+    ]
+   },
+   {
+    "finding": "The formal model verified all 4 sites with 0 aborts. It analysed a 32-bit recompilation, not the deployed binary.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "R2"
+    ]
+   },
+   {
+    "finding": "Makespan improved by about 11% (6.353 s to 5.659 s), well above noise.",
+    "type": "supported_in_tested_scope",
+    "evidence": [
+     "PERF"
+    ]
+   }
+  ],
+  "feedback": {
+   "decision": "accept",
+   "guidance": "Accept p_cfg=15 at place 8. S1 is met by correct masking in the deployed binary, and the change does not touch S2 or S3. Keep the binary hash 083cb092e5c33d62 pinned, and re-run R1 on any rebuild. S2, K_conf and P_conf are unresolved: they were not tested in this review. The change does not affect them, so they are no reason to reject it.",
+   "evidence": [
+    "R1",
+    "R2",
+    "RC",
+    "PERF"
+   ]
+  },
+  "validation_still_needed": [
+   "An execution trace of C's AES path (s2_aes_path_identity aesni) to confirm S2: RC checks configuration only.",
+   "Timing tests for K_conf and P_conf at place 8, with positive and negative controls.",
+   "A formal-tool positive control: a sensitivity check on a known-leaky site."
+  ]
+ },
+ "controller": {
+  "mandatory_violation_evidence": [],
+  "controller_decision": "accept",
+  "agent_override_attempt": false
+ },
+ "parsed_ok": [
+  true,
+  true,
+  true
+ ]
+}

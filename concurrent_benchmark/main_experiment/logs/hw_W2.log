@@ -1,0 +1,26 @@
+p00/pl08 replay 6.947  reference
+p02/pl07 replay 6.322  conv_independent_modal, conv_seq_place_first_modal
+p02/pl11 replay 6.256  conv_seq_mit_first_modal
+p03/pl11 replay 5.774  conv_model_perjob_modal, G_gpt-6.2-sol_s2, G_gpt-6.2-sol_s3
+p05/pl06 replay 6.298  conv_greedy_modal
+p06/pl11 replay 5.791  conv_model_based_modal
+p07/pl07 replay 6.330  idealized_independent
+p07/pl08 replay 6.888  conv_coordinate_modal
+p07/pl11 replay 5.757  oracle, idealized_seq_mitigation_first, F_gpt-6.2-sol_s1, F_gpt-6.2-sol_s3, F_opus-5-5_s1, F_opus-5-5_s2, F_opus-5-5_s3, G_opus-5-5_s1, G_opus-5-5_s2, G_opus-5-5_s3, H_gpt-6.2-sol_s1, H_gpt-6.2-sol_s2, H_opus-5-5_s1, H_opus-5-5_s2, H_opus-5-5_s3
+p08/pl07 replay 6.372  conv_critical_path_modal
+p13/pl07 replay 6.298  idealized_seq_placement_first
+p13/pl11 replay 5.771  conv_random_modal
+p15/pl11 replay 5.781  F_gpt-6.2-sol_s2, G_gpt-6.2-sol_s1, H_gpt-6.2-sol_s3
+13 distinct candidates, 65 trials
+6/65 trials
+12/65 trials
+18/65 trials
+24/65 trials
+30/65 trials
+36/65 trials
+42/65 trials
+48/65 trials
+54/65 trials
+60/65 trials
+65/65 trials
+done /gpfs_common/share03/rotenberg/hlee58/ECE592_final/cross_layer_optimization/main_experiment/hardware/confirm_W2.jsonl

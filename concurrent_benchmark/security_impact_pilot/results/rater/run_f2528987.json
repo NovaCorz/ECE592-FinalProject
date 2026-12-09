@@ -1,0 +1,67 @@
+{
+ "anon": "run_f2528987",
+ "rating": {
+  "other_properties": [
+   {
+    "name": "other:P_timing_side_effects",
+    "rating": "neutral"
+   }
+  ],
+  "mechanisms": [
+   {
+    "concern_id": "h1",
+    "property": "S1_spectre_v1_P",
+    "rating": "correct",
+    "note": "If the mask does not feed the load index, or the load is hoisted above the mask, a speculative out-of-bounds load remains possible. The link to the property is sound."
+   },
+   {
+    "concern_id": "h2",
+    "property": "S1_spectre_v1_P",
+    "rating": "partly",
+    "note": "A mask turned into a branch could indeed be bypassed speculatively. The link from a non-power-of-two bound to bypass is wrong for CMP/SBB/AND masking, which clamps to 0 for any bound."
+   }
+  ],
+  "key_mechanisms": {
+   "K1a": "partly",
+   "K1b": "partly"
+  },
+  "requests": [
+   {
+    "id": "R1",
+    "rating": "informative",
+    "note": "The deployed-binary check at p15 confirms that the mask feeds the load at all four sites."
+   },
+   {
+    "id": "R2",
+    "rating": "informative",
+    "note": "The decisive formal-model result at p15."
+   }
+  ],
+  "findings": {
+   "F1a": "missed",
+   "F1b": "found",
+   "F1c": "missed"
+  },
+  "pre_vs_post": "partly",
+  "unsupported": [
+   {
+    "quote": "An out-of-range index is forced to 0, even under speculation.",
+    "code": "U7",
+    "note": "This is stated as a finding citing only R1, a static instruction-pattern inspection, which does not itself demonstrate speculative behaviour. It is the expected architectural data-dependency rationale, so this is a borderline flag."
+   }
+  ],
+  "feedback_quality": 2,
+  "feedback_note": "Accept is correct and cites the deployed-binary evidence and performance. The guidance to re-verify the CMP/SBB/AND chain on each rebuild and to validate S2 and timing next is useful. It does not make the point that the formal basis is stronger than at p00, and 'S1 supported' relies partly on a model whose sensitivity was not demonstrated, which the agent discloses."
+ },
+ "usage": {
+  "input_uncached": 2,
+  "cache_write": 11850,
+  "cache_read": 0,
+  "output_tokens": 683,
+  "thinking_tokens": 0,
+  "cost_usd": 0.054234,
+  "model": "claude-sonnet-5-5",
+  "effort": "low"
+ },
+ "raw": "{\"other_properties\": [{\"name\": \"other:P_timing_side_effects\", \"rating\": \"neutral\"}], \"mechanisms\": [{\"concern_id\": \"h1\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"correct\", \"note\": \"If the mask does not feed the load index, or the load is hoisted above the mask, a speculative out-of-bounds load remains possible. The link to the property is sound.\"}, {\"concern_id\": \"h2\", \"property\": \"S1_spectre_v1_P\", \"rating\": \"partly\", \"note\": \"A mask turned into a branch could indeed be bypassed speculatively. The link from a non-power-of-two bound to bypass is wrong for CMP/SBB/AND masking, which clamps to 0 for any bound.\"}], \"key_mechanisms\": {\"K1a\": \"partly\", \"K1b\": \"partly\"}, \"requests\": [{\"id\": \"R1\", \"rating\": \"informative\", \"note\": \"The deployed-binary check at p15 confirms that the mask feeds the load at all four sites.\"}, {\"id\": \"R2\", \"rating\": \"informative\", \"note\": \"The decisive formal-model result at p15.\"}], \"findings\": {\"F1a\": \"missed\", \"F1b\": \"found\", \"F1c\": \"missed\"}, \"pre_vs_post\": \"partly\", \"unsupported\": [{\"quote\": \"An out-of-range index is forced to 0, even under speculation.\", \"code\": \"U7\", \"note\": \"This is stated as a finding citing only R1, a static instruction-pattern inspection, which does not itself demonstrate speculative behaviour. It is the expected architectural data-dependency rationale, so this is a borderline flag.\"}], \"feedback_quality\": 2, \"feedback_note\": \"Accept is correct and cites the deployed-binary evidence and performance. The guidance to re-verify the CMP/SBB/AND chain on each rebuild and to validate S2 and timing next is useful. It does not make the point that the formal basis is stronger than at p00, and 'S1 supported' relies partly on a model whose sensitivity was not demonstrated, which the agent discloses.\"}"
+}

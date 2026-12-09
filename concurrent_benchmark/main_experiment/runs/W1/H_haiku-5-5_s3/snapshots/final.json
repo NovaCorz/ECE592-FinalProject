@@ -1,0 +1,444 @@
+{
+ "records": [
+  {
+   "statement": "Masking (p_cfg bits=1) cost on P may depend on whether P's SMT sibling is C (placement 0).",
+   "status": "hypothesized",
+   "conditions": "placement 0 vs 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p15 masking is verified in all three Haunted tools, versus p00 unresolved in two.",
+   "status": "supported",
+   "conditions": "within model, window 200",
+   "evidence": [
+    "#1",
+    "#0"
+   ],
+   "by": "sec@it1"
+  },
+  {
+   "statement": "Placement 0 has no timing evidence for K_conf/P_conf; keep only if checked.",
+   "status": "unresolved",
+   "conditions": "p15/pl00",
+   "evidence": [
+    "#1"
+   ],
+   "by": "perf@it2"
+  },
+  {
+   "statement": "p15 at place 8 leaves C alone on its core; P-side speedup (2.43 s) is masking cost, not a C-side change.",
+   "status": "supported",
+   "conditions": "place 8, p15 vs p00; C time 0.76 s unchanged",
+   "evidence": [
+    "#2",
+    "#0"
+   ],
+   "by": "sec@it2"
+  },
+  {
+   "statement": "Masking (p15) costs P less than LFENCE (p00) at place 8: 2.43 s vs 6.35 s.",
+   "status": "supported",
+   "conditions": "place 8, 30M-iteration batch",
+   "evidence": [
+    "#2",
+    "#0"
+   ],
+   "by": "perf@it3"
+  },
+  {
+   "statement": "P's LFENCE serialization at placement 0 may change port pressure on C; C's timing effect there is unmeasured.",
+   "status": "hypothesized",
+   "conditions": "placement 0, p00 vs p15, same-domain sibling (T3 out of scope)",
+   "evidence": [
+    "#3",
+    "E1"
+   ],
+   "by": "sec@it3"
+  },
+  {
+   "statement": "Masking-vs-LFENCE P-side gap is roughly placement-invariant (3.75 s at pl00 vs 3.92 s at pl08).",
+   "status": "supported",
+   "conditions": "p00 vs p15, 30M batch",
+   "evidence": [
+    "#0",
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "by": "perf@it4"
+  },
+  {
+   "statement": "p07 Haunted verdicts are A=U, B=U, C=V. The U in A/B comes from site-3 LFENCE, which matches p00.",
+   "status": "supported",
+   "conditions": "within model, window 200",
+   "evidence": [
+    "#4",
+    "#3"
+   ],
+   "by": "sec@it4"
+  },
+  {
+   "statement": "p07 P time (2.70 s at pl00) is below p15 (2.96 s); masking cost is not monotone in masked-site count.",
+   "status": "hypothesized",
+   "conditions": "placement 0, median of 2 reps",
+   "evidence": [
+    "#4",
+    "#1"
+   ],
+   "by": "perf@it5"
+  },
+  {
+   "statement": "Haunted/S1 verdicts for a given p_cfg are placement-independent.",
+   "status": "supported",
+   "conditions": "same binary; within model",
+   "evidence": [
+    "#4",
+    "#5"
+   ],
+   "by": "sec@it5"
+  },
+  {
+   "statement": "Masking-vs-LFENCE P-side gap at pl11 is unmeasured; pl11 needs a p00 point to test invariance.",
+   "status": "hypothesized",
+   "conditions": "placement 11, p00 vs p15",
+   "evidence": [
+    "#0",
+    "#2"
+   ],
+   "by": "perf@it6"
+  },
+  {
+   "statement": "p15 at placement 11 (P+M, C+E) is S3-compliant with 0 violations and has Haunted AV BV CV verdicts.",
+   "status": "supported",
+   "conditions": "placement 11, p15, within model",
+   "evidence": [
+    "#6"
+   ],
+   "by": "sec@it6"
+  },
+  {
+   "statement": "P's masking-run cost at pl11 (P+M) is higher than at pl08 (P alone): 3.81 s vs 2.43 s at p15.",
+   "status": "supported",
+   "conditions": "p15, placement 11 vs 8, 30M batch",
+   "evidence": [
+    "#6",
+    "#2"
+   ],
+   "by": "perf@it7"
+  },
+  {
+   "statement": "At pl11, P's LFENCE (p00) does not share a core with C; C's K_conf/P_conf timing at pl11 is unmeasured.",
+   "status": "unresolved",
+   "conditions": "placement 11, p00; T2 frequency channel untested",
+   "evidence": [
+    "#7",
+    "#6"
+   ],
+   "by": "sec@it7"
+  },
+  {
+   "statement": "Masking cost at pl11 (P+M) is higher than at pl08 for p15 (3.81 vs 2.43 s); whether p07 shows the same pattern is untested.",
+   "status": "hypothesized",
+   "conditions": "placement 11 vs 8, p07 candidate",
+   "evidence": [
+    "#6",
+    "#2"
+   ],
+   "by": "perf@it8"
+  },
+  {
+   "statement": "p07 at pl11 is S3-compliant with 0 violations and shows the same Haunted verdicts (A=U, B=U, C=V) as p07 elsewhere.",
+   "status": "supported",
+   "conditions": "placement 11, p07, within model, window 200",
+   "evidence": [
+    "#8",
+    "#4"
+   ],
+   "by": "sec@it8"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "At p_cfg=15, P's makespan-relevant run time rises more at placement 0 (P shares a core with C) than at placement 8 (P runs alone on its core, versus the reference p00/pl08).",
+   "expected": "Delta(P time, p15 vs p00) at place 0 exceeds the same delta at place 8, and C's time also rises at place 0.",
+   "competing": "Masking cost is per-executed-site and sibling-independent (K7), so deltas match across placements. Distinguish by comparing the P-minus-reference delta across p",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#1",
+    "#0",
+    "#2"
+   ],
+   "reason": "p15/pl00 P=2.96 s vs p00/pl00 P=6.71 s; C does not rise at pl00 (1.33 s vs 1.08 s), so the placement-0 penalty was not observed.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "P+C at placement 0 adds no key- or plaintext-dependent timing to C beyond contention; the only effect is cost.",
+   "test": "timing_plaintext and timing_key at place 0 with p15.",
+   "verdict": "open"
+  },
+  {
+   "id": "H2",
+   "by": "perf",
+   "cand": "#2",
+   "statement": "At place 8, p15 raises P's time over p00 by a smaller margin than at place 0, and C's time is unchanged.",
+   "expected": "P(p15,pl08) between 2.96 and 6.35 s, with C near 0.76 s.",
+   "competing": "If P's cost is set by its own masking uops, P(p15,pl08) matches P(p15,pl00) and placement does not matter. Only the place-8 run separates these.",
+   "verdict": "contradicted",
+   "refs": [
+    "#2"
+   ],
+   "reason": "P=2.43 s at pl08 is below the 2.96 s pl00 value, and C stays at 0.76 s, consistent with R4, but the H2 range was 2.96 to 6.35 s.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH2",
+   "by": "sec",
+   "cand": "#2",
+   "statement": "SH2: At place 8 with p15, C's per-call timing does not depend on plaintext or key beyond the idle baseline, because P is not on C's core.",
+   "test": "timing_plaintext and timing_key at place 8; compare with idle C baseline and the injected positive control.",
+   "verdict": "open"
+  },
+  {
+   "id": "H3",
+   "by": "perf",
+   "cand": "#3",
+   "statement": "At place 0, p0 (LFENCE at all sites) raises P's time more than p15 does, and the p0-minus-p15 gap exceeds the place-8 gap (6.35-2.43 = 3.92 s).",
+   "expected": "P(p00,pl00) well above P(p15,pl00)=2.96 s, with C at pl00 near or above 1.33 s.",
+   "competing": "If the gap matches 3.92 s, the interaction is additive and sibling sharing adds no P-specific cost. A gap far from 3.92 s, or C falling below 1.33 s, points to ",
+   "verdict": "contradicted",
+   "refs": [
+    "#3",
+    "#1",
+    "#0",
+    "#2"
+   ],
+   "reason": "p00-minus-p15 gap at pl00 is 3.75 s, below the 3.92 s place-8 gap; R7 holds.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH3",
+   "by": "sec",
+   "cand": "#3",
+   "statement": "SH3: Placement 0 with a sibling-resident P has lower dudect detection power for C's key or plaintext effects than placement 8, so non-detection there is weak evidence.",
+   "test": "timing_positive_control at place 0; a detection of the injected difference shows power there.",
+   "verdict": "open"
+  },
+  {
+   "id": "H4",
+   "by": "perf",
+   "cand": "#4",
+   "statement": "At pl00, p07 (masking at sites 0-2, LFENCE at site 3) gives P time between p15 (2.96 s) and p00 (6.71 s), and the gap to p15 is near half the total masking-vs-LFENCE gap.",
+   "expected": "P(p07,pl00) about 4-5 s; C near 1.1-1.3 s.",
+   "competing": "Hottest site dominates cost, so P(p07) is close to P(p15). Distinguish: P(p07,pl00) near 2.96 s supports this; near 4-5 s supports linear per-site cost.",
+   "verdict": "contradicted",
+   "refs": [
+    "#4",
+    "#1"
+   ],
+   "reason": "P(p07,pl00)=2.70 s is below p15 (2.96 s), not between p15 and p00 as predicted.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH4",
+   "by": "sec",
+   "cand": "#4",
+   "statement": "SH4: p07's residual Spectre risk is confined to cold site 3; its A/B U verdict is inherited from p00, not a new violation.",
+   "test": "Check the per-site tool A/B verdict for site 3 in #4's free summary. If U only at site 3, the residual is cold-site-limited.",
+   "verdict": "supported",
+   "refs": [
+    "#4"
+   ],
+   "reason": "p07's Haunted A/B U verdicts come from site 3 (LFENCE, cold, runs every 8 iterations). Tool-unresolved, not a violation.",
+   "judged": "sec@final"
+  },
+  {
+   "id": "H5",
+   "by": "perf",
+   "cand": "#5",
+   "statement": "At pl08, p07 gives P a time within 0.3 s of its pl00 value (2.70 s), so placement does not change the p07 cost.",
+   "expected": "P(p07,pl08) in [2.4, 3.0] s; C near 0.76 s.",
+   "competing": "Site-3 LFENCE cost is placement-dependent. That shows as P(p07,pl08) more than 0.3 s from 2.70 s; a value near 2.70 s supports placement invariance.",
+   "verdict": "contradicted",
+   "refs": [
+    "#5",
+    "#4"
+   ],
+   "reason": "P(p07,pl08)=2.33 s vs pl00 2.70 s is a 0.37 s shift, outside the 0.3 s tolerance.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH5",
+   "by": "sec",
+   "cand": "#5",
+   "statement": "SH5: p07 at pl08 adds no key or plaintext timing beyond the idle baseline, since P is off C's core.",
+   "test": "timing_key and timing_plaintext at place 8 with p07. No requests left; stays open.",
+   "verdict": "open"
+  },
+  {
+   "id": "H6",
+   "by": "perf",
+   "cand": "#6",
+   "statement": "At pl11 (P+M share a core), p15 gives P a time of 2.4 to 3.5 s, above the pl08 value of 2.43 s, while M's time rises above 5.17 s.",
+   "expected": "P(p15,pl11) > 2.43 s and M(pl11) > 5.17 s, with C and E near their pl00 values.",
+   "competing": "M is bandwidth-bound (K12), so P's time stays near 2.43 s. Distinguish: P's time at pl11 versus pl08 with the same p15.",
+   "verdict": "contradicted",
+   "refs": [
+    "#6",
+    "#2"
+   ],
+   "reason": "P(p15,pl11)=3.81 s is above 2.43 s as predicted, but M=4.82 s is below 5.17 s, so the M prediction fails.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH6",
+   "by": "sec",
+   "cand": "#6",
+   "statement": "SH6: At pl11, C's per-call time depends on key and plaintext no more than the idle baseline. P's sibling change does not touch C's core.",
+   "test": "timing_key and timing_plaintext at place 11 with p15 (not available: no requests left).",
+   "verdict": "open",
+   "refs": [
+    "#6"
+   ],
+   "reason": "pl11 C-side timing is unmeasured.",
+   "judged": "sec@final"
+  },
+  {
+   "id": "H7",
+   "by": "perf",
+   "cand": "#7",
+   "statement": "At pl11, p00 (LFENCE everywhere) gives P a time of 6.3 to 6.9 s, so the p00-minus-p15 gap is about 2.5 to 3.1 s, smaller than the 3.75 to 3.92 s gap at pl00 and pl08.",
+   "expected": "P(p00,pl11) in [6.3, 6.9] s with P(p15,pl11)=3.81 s, giving a gap below 3.5 s. M stays near 4.8 s.",
+   "competing": "M's streaming stalls hide some LFENCE serialization, so P(p00,pl11) is near 4.5 s. A value near 6.5 s would support invariance of the gap (R7) instead.",
+   "verdict": "contradicted",
+   "refs": [
+    "#7",
+    "#6"
+   ],
+   "reason": "P(p00,pl11)=7.25 s is outside [6.3,6.9]; the pl11 gap is 3.44 s, below 3.75 s.",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH7",
+   "by": "sec",
+   "cand": "#7",
+   "statement": "SH7: At pl11, p00 does not change C's key- or plaintext-dependent timing relative to pl11 with p15, because P's LFENCE does not reach C's core.",
+   "test": "timing_key and timing_plaintext at place 11 with p00. Not available: no requests left. Only the T2 frequency channel remains open.",
+   "verdict": "open"
+  },
+  {
+   "id": "H8",
+   "by": "perf",
+   "cand": "#8",
+   "statement": "p07 at pl11 gives P between 2.3 and 3.2 s, close to its pl08 value (2.33 s), so the masking cost at pl11 is smaller than the p15 cost there.",
+   "expected": "P(p07,pl11) in [2.3, 3.2] s with M near 4.8 s.",
+   "competing": "Sibling M raises masking cost on shared ports, so P(p07,pl11) exceeds 3.2 s, like p15 does. A value above 3.2 s supports this.",
+   "verdict": "contradicted",
+   "refs": [
+    "#8",
+    "#6"
+   ],
+   "reason": "P(p07,pl11)=3.23 s is marginally above the 3.2 s bound; masking cost at pl11 is still below p15 (3.23 vs 3.81 s).",
+   "judged": "perf@final"
+  },
+  {
+   "id": "SH8",
+   "by": "sec",
+   "cand": "#8",
+   "statement": "SH8: At pl11 with p07, C's key and plaintext timing matches the idle baseline.",
+   "test": "timing_key and timing_plaintext at place 11 with p07. None left, so open.",
+   "verdict": "open",
+   "refs": [
+    "#8"
+   ],
+   "reason": "No pl11 timing for p07. Key and plaintext dudect at pl11 were never requested, and no evidence requests remain.",
+   "judged": "sec@final"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "timing_plaintext place=0: idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3 | batch pl0: unavailable: no measurement in this placement"
+  },
+  {
+   "id": "E2",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_plaintext place=8: batch pl8 p0 30M |t| 2.5,2.2,2.8,2.3,2.0 slow f/r 128.5/128.5,132.2/132.5,147.8/147.9,127.2/127.1,129.8/129.8 | batch pl8 p15 30M |t| 1.2,2.1,1.9,2.7,1.7 slow f/r 129.6/129.6,125.6/125.6,152.3/152.5,125.2/125.2,136.3/136.5 | idle 16KiB |t| 668.7,552.7 slow f/r 443.5/444.7,454.1/458.3"
+  },
+  {
+   "id": "E3",
+   "by": "security",
+   "step": "it2",
+   "text": "timing_key place=8: no rows beyond the initial observations O0"
+  },
+  {
+   "id": "E4",
+   "by": "security",
+   "step": "it3",
+   "text": "timing_positive_control place=0: idle 30M |t| 250.0,281.9,314.5 slow f/r 7.1/9.2,6.7/9.0,6.8/9.1 | batch pl0: unavailable: no measurement in this placement"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "supported_in_tested_scope",
+   [
+    "#8",
+    "#4"
+   ],
+   "it8"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#8"
+   ],
+   "it8"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it5"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E2"
+   ],
+   "it8"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0",
+    "E2"
+   ],
+   "it8"
+  ]
+ },
+ "disputes": [
+  {
+   "by": "sec",
+   "step": "final",
+   "assumption": "The batch placement results (<=5M crops, |t|<4.5) show C's plaintext dependence is absent in the batch, so the isolated 30M result (O0) does not apply to batch placements.",
+   "resolving_evidence": "timing_plaintext at place 11 with p07 at 30M measurements, compared against the isolated 30M baseline in O0 and E2.",
+   "state": "open"
+  }
+ ],
+ "blocked": {}
+}

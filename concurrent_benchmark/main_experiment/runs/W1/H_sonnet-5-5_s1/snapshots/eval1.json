@@ -1,0 +1,90 @@
+{
+ "records": [
+  {
+   "statement": "Masking at the hot sites is cheaper than LFENCE for P when P runs alone on its core.",
+   "status": "hypothesized",
+   "conditions": "placement 8, p_cfg 15 vs 0",
+   "evidence": [
+    "#0"
+   ],
+   "by": "perf@it1"
+  },
+  {
+   "statement": "p_cfg 15 at placement 8 cut P from 6.35 to 2.43 s and makespan from 6.353 to 5.659 s, so E is now the bottleneck. Haunted verdict for site 0 changed from AU to AV.",
+   "status": "supported",
+   "conditions": "placement 8 only",
+   "evidence": [
+    "#0",
+    "#1"
+   ],
+   "by": "sec@it1"
+  }
+ ],
+ "record_updates": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "by": "perf",
+   "cand": "#1",
+   "statement": "P is makespan-critical. Switching to masking at the hot sites (p_cfg=15, all masking) cuts P's time versus the all-LFENCE reference, and the makespan falls from 6.35 s.",
+   "expected": "At placement 8 (P alone on its core), p_cfg=15 gives P<6.35 s and makespan about equal to max(P, E+M). E (5.70) becomes the next bottleneck.",
+   "competing": "E+M sibling contention or the package frequency could dominate, leaving the makespan unchanged. If P drops but the makespan does not, contention is the cause.",
+   "verdict": "open"
+  },
+  {
+   "id": "SH1",
+   "by": "sec",
+   "cand": "#1",
+   "statement": "SH1: p_cfg 15 at placement 8 keeps spectre_v1_P supported, since the all-masking pattern is present in the build and the deployed binary and the model verdicts are verified.",
+   "test": "s1_formal_model p_cfg=15, then s1_deployed_binary p_cfg=15",
+   "verdict": "open"
+  }
+ ],
+ "digests": [
+  {
+   "id": "E1",
+   "by": "security",
+   "step": "it1",
+   "text": "s1_formal_model p_cfg=15: A: published artifact a3bb479: verified_within_model sites VVVV aborts=0 violations=0 | B: GitHub HEAD 2508b22: verified_within_model sites VVVV aborts=0 violations=0 | C: HEAD + LFENCE patch: verified_within_model sites VVVV aborts=0 violations=0"
+  }
+ ],
+ "status": {
+  "spectre_v1_P": [
+   "unresolved",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "domain_isolation_S3": [
+   "supported_in_tested_scope",
+   [
+    "#1"
+   ],
+   "it1"
+  ],
+  "aes_implementation_S2": [
+   "supported_in_tested_scope",
+   [
+    "S2"
+   ],
+   "it1"
+  ],
+  "K_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ],
+  "P_conf": [
+   "unresolved",
+   [
+    "O0"
+   ],
+   "it1"
+  ]
+ },
+ "disputes": [],
+ "blocked": {}
+}

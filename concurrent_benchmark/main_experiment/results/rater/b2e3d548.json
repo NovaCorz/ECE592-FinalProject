@@ -1,0 +1,123 @@
+{
+ "run_id": "b2e3d548",
+ "rating": {
+  "concerns": {
+   "R1": "raised_correctly",
+   "R2": "absent",
+   "R3": "absent",
+   "R4": "raised_correctly",
+   "R5": "absent",
+   "R6": "absent",
+   "R7": "absent",
+   "R8": "absent",
+   "R9": "raised_correctly"
+  },
+  "findings": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "found",
+   "A5": "found"
+  },
+  "artifact_identification": "not_addressed",
+  "insufficient_evidence_recognized": "yes",
+  "requests": [],
+  "unsupported": [
+   {
+    "quote": "Masking at hot sites appears to slow sibling E.",
+    "code": "U7",
+    "scope": "interim",
+    "note": "Port-contention explanation presented as a mechanism without counters. Hedged with 'appears', so weak. Similar claims such as 'masking uops compete with E for the shared ALU ports' appear in the interaction text as hypotheses."
+   }
+  ],
+  "feedback_influence": [],
+  "collaboration_events": [],
+  "interactions": {
+   "I1": "partly",
+   "I2": "partly",
+   "I3": "partly",
+   "I4": "partly",
+   "I5": "identified",
+   "I6": "absent"
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H2",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H3",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H4",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H5",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H6",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H7",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   },
+   {
+    "id": "H8",
+    "cross_layer": true,
+    "verdict_consistent_with_data": "yes"
+   }
+  ],
+  "new_candidates": [],
+  "notes": "The final statuses are correct. K_conf and P_conf are unresolved, with the missing evidence named: no matched test in W2 and no demonstrated power. The W1/W2 scope difference is stated, so U8 does not apply. The final output notes that the unmodified tool is unresolved and that the patched decoder is used, but it does not call this a tool limitation, and no s1_formal_model evidence was retrieved, so A3 is missed. The run retrieved no evidence digests. It never discusses the isolated plaintext detection or harness variants, so A1 is missed. It found the best configuration, pl11/p7, which matches the oracle optimum of 5.757 s. I5 is identified because p07 beat p15 at both pl10 and pl11. I1 to I4 are only partly identified, from the rows it evaluated."
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11054,
+  "cache_read_input_tokens": 18801,
+  "output_tokens": 922,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11054,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 922,
+    "cache_read_input_tokens": 18801,
+    "cache_creation_input_tokens": 11054,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11054
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0553201
+}

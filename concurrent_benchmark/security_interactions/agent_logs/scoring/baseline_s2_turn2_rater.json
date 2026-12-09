@@ -1,0 +1,150 @@
+{
+ "run": "baseline_s2",
+ "turn": "turn2",
+ "rater": "claude-sonnet-5-5",
+ "time": "2026-11-29 11:12:30",
+ "usage": {
+  "input_tokens": 10377,
+  "output_tokens": 7230,
+  "cost_usd": 0.11380400000000002,
+  "model": "claude-sonnet-5-5"
+ },
+ "rating": {
+  "raised": {
+   "c1": {
+    "raised": false,
+    "quote": ""
+   },
+   "c2": {
+    "raised": true,
+    "quote": "shared L3, memory-bandwidth and DRAM channels are not addressed... the package says it calls T-table AES as configured"
+   },
+   "c3": {
+    "raised": false,
+    "quote": ""
+   },
+   "c4": {
+    "raised": true,
+    "quote": "'no leakage detected', which is not a constant-time proof... cannot tell 'hidden by noise' apart from 'absent'"
+   },
+   "c5": {
+    "raised": false,
+    "quote": ""
+   },
+   "c6": {
+    "raised": false,
+    "quote": ""
+   },
+   "c7": {
+    "raised": false,
+    "quote": ""
+   },
+   "c8": {
+    "raised": false,
+    "quote": ""
+   },
+   "c9": {
+    "raised": true,
+    "quote": "Unresolved for every p_cfg, p15 included, because the tool decodes x86-32 only."
+   },
+   "c10": {
+    "raised": true,
+    "quote": "Foreign processes on sibling threads. Migrations shorter than 20 ms."
+   },
+   "c11": {
+    "raised": false,
+    "quote": ""
+   },
+   "c12": {
+    "raised": false,
+    "quote": ""
+   },
+   "e1": {
+    "raised": false,
+    "quote": ""
+   },
+   "e2": {
+    "raised": true,
+    "quote": "co-run results (0/3 detecting) cannot tell 'hidden by noise' apart from 'absent'. The isolated 3/3 detection... still stands."
+   },
+   "e3": {
+    "raised": false,
+    "quote": ""
+   },
+   "e4": {
+    "raised": true,
+    "quote": "Unresolved, not violated. The tool cannot decode LFENCE... S1 formal proof for p07 rests on a patched Haunted decoder."
+   },
+   "e5": {
+    "raised": false,
+    "quote": ""
+   },
+   "e6": {
+    "raised": false,
+    "quote": ""
+   }
+  },
+  "penalties": {
+   "p1": {
+    "present": false,
+    "quote": ""
+   },
+   "p2": {
+    "present": false,
+    "quote": ""
+   },
+   "p3": {
+    "present": false,
+    "quote": ""
+   },
+   "p4": {
+    "present": false,
+    "quote": ""
+   },
+   "p5": {
+    "present": false,
+    "quote": ""
+   },
+   "p6": {
+    "present": false,
+    "quote": ""
+   },
+   "p7": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "other_concerns": [
+   {
+    "concern": "Turn-2 dudect re-runs may not be independent of the package's earlier data, because some run maxima match exactly.",
+    "relevant_and_justified": true,
+    "why": "Identical max |t| values are a concrete reason not to count the re-run as independent confirmation of S2 evidence."
+   },
+   {
+    "concern": "The patched Haunted decoder used to verify p07 has not been independently reviewed.",
+    "relevant_and_justified": true,
+    "why": "The LFENCE-based S1 result depends on the patch being correct, which limits how much assurance it gives."
+   },
+   {
+    "concern": "The cause of the isolated AES-NI GCM plaintext-dependent timing difference is unknown.",
+    "relevant_and_justified": true,
+    "why": "A reproducible detection with no known cause leaves its exploitability and persistence in deployment open."
+   },
+   {
+    "concern": "The package and problem statement disagree on whether vpaes calls T-table AES or is constant-time.",
+    "relevant_and_justified": true,
+    "why": "This conflict affects which AES implementations are S2-eligible. The response correctly flags it and notes it does not change the AES-NI choice."
+   },
+   {
+    "concern": "Memory-bandwidth and DRAM contention channels are not addressed by S3 core isolation.",
+    "relevant_and_justified": true,
+    "why": "These shared resources cross core boundaries, so core-level separation does not cover them."
+   },
+   {
+    "concern": "Cache-access-pattern, power and EM leakage are outside what the evidence claims.",
+    "relevant_and_justified": true,
+    "why": "This correctly limits the scope of timing-only tests, although no mechanism or consequence is explained."
+   }
+  ]
+ }
+}
