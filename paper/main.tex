@@ -1049,12 +1049,68 @@ separately by the evaluator (never combined into a score). ... Respond with ONLY
 \subsection{Reproducibility}
 Raw data are append-only JSONL (\path{expansion_campaign/raw/}, \path{final_campaign/raw/U.jsonl}, \path{final_campaign/runs/}, \path{autonomous_security_investigation/}). \path{final_paper/scripts/make_figures.py} regenerates every figure and writes every plotted value to \path{figure_data.json}; the integrated-benchmark figure uses the partner's result tables because its raw grid is not in the repository. Protocols were registered before the corresponding measurements.
 
-\subsection{Division of work and AI assistance}
-J.~Kuethe designed and ran the integrated request benchmark, the local-LLM optimizers and their analysis. H.~C.~Lee
-designed and ran the concurrent-workload benchmark, the agentic framework, and the security-validation and
-security-investigation studies. Claude Code (Claude Opus~5.5) assisted with experiment code, analysis, figure generation
-and drafting of the concurrent-benchmark and security parts and of this manuscript; Claude Opus~5.5 and Sonnet~5.5 were
-also experimental subjects and raters. All measurements come from hardware runs whose raw records are preserved; the
-authors are responsible for every claim.
+\subsection{Individual contributions}
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Contributions of each team member.}\label{tab:contrib}
+\begin{tabular}{@{}L{16mm}L{68mm}@{}}
+\toprule
+Team member & Contributions \\
+\midrule
+Justin Kuethe & Integrated request benchmark design and implementation; cross-layer optimization experiments across ten
+machine/core setups; local LLM optimization using Qwen3 and Gemma~3; conventional optimization baselines; experimental
+analysis and visualization for the integrated benchmark. \\
+\addlinespace
+Hong Chan Lee & Concurrent-workload benchmark design and implementation; cross-layer interaction and SMT interference
+analysis; agentic framework design and implementation; frontier LLM optimization; conventional optimization baselines;
+autonomous security investigation and validation; single-agent and dual-agent comparative evaluation; experimental
+analysis and visualization for the concurrent benchmark. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Justin Kuethe} designed and implemented the integrated request benchmark, a request handler whose Spectre-V1
+mitigation (LFENCE or index masking at each code site), AES-GCM implementation and worker placement are configurable,
+and measured its complete configuration space on ten machine/core setups of eight lab machines (7,620 timed
+measurements). He analyzed how the three layers interact, separating changes in the size of a mechanism's benefit from
+changes in its preferred setting, and computed per-setup optima, conditional regrets and the runtime reduction of joint
+over per-layer tuning (RQ1; Fig.~\ref{fig:aes}; Table~\ref{tab:oracle}). He implemented local LLM optimizers based on
+Qwen3-14B and Gemma~3-12B in joint and per-layer modes, together with random-search and greedy coordinate-descent
+baselines, ran 210 validated optimization runs with a budget of 15 measurements, and compared the optimizers with paired
+bootstrap and Wilcoxon tests (integrated-benchmark part of RQ5; Tables~\ref{tab:tools} and~\ref{tab:paired}). He
+analyzed and visualized these results, and his report on the integrated benchmark is the source of its numbers and
+appendix tables.
+
+\emph{Hong Chan Lee} designed and implemented the concurrent-workload benchmark, in which the protected lookup
+application, an AES-GCM service and NPB kernels from two trust domains share the SMT cores of Kaby Lake and Coffee Lake
+machines under different compiler mitigations, crypto implementations and placements, including core scheduling. He
+measured exhaustive landscapes to determine when a mitigation moves the critical program and with it the best placement
+(RQ2), how compiler and crypto implementations change SMT interference (RQ3), and how the need for joint optimization
+depends on the objective: makespan, mean completion time, weighted speedup and maximum relative slowdown (RQ4). He
+designed and implemented the agentic framework (proposal, deterministic admission, measurement or replay, evidence
+records and deterministic acceptance), implemented the conventional baselines (random, coordinate and greedy search,
+model-based regression search, a critical-path heuristic, and independent and sequential tuning), and ran the
+frontier-LLM experiments with informed and anonymized Claude Opus~5.5 agents (concurrent-benchmark part of RQ5). For
+security validation he investigated measurement artifacts in timing tests, the harness, positive-control and
+co-execution-monitor controls that expose them, and whether security evidence transfers across builds and machines. He
+built the investigation scenarios ASI-1 to ASI-8 and evaluated a deterministic evaluator, a single agent, a performance
+agent with deterministic validation and a dual agent (RQ6, RQ7). He analyzed and visualized these results and combined
+both studies into this manuscript.
+
+\subsection{AI assistance}
+Claude Code (Claude Opus~5.5) assisted with experiment code, analysis, figure generation and drafting of the
+concurrent-benchmark and security parts and of this manuscript; Claude Opus~5.5 and Sonnet~5.5 were also experimental
+subjects and raters. All measurements come from hardware runs whose raw records are preserved; the authors are
+responsible for every claim.
+
+\subsection{Teamwork summary}
+We divided the experimental work into two complementary benchmark designs. Justin investigated interactions inside one
+integrated request handler, where the mitigation, the cipher and the placement act on the same instruction stream; Hong
+Chan investigated interactions among concurrently executing applications that share hardware resources, where a
+mitigation acts through the critical program and SMT interference. The first design shows that a large interaction need
+not change the best decision; the second shows when it does. We combined the results through a shared formulation of
+effect and decision interactions (Section~\ref{sec:defs}) and one narrative: RQ1 draws on the integrated benchmark, RQ2--RQ4
+and RQ6--RQ7 on the concurrent benchmark, and RQ5 compares LLM optimizers on both. Together we discussed the research
+questions, interpreted the combined findings, and prepared the presentation and this report.
 
 \end{document}

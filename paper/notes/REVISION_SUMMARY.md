@@ -60,3 +60,15 @@ v5 is preserved in `versions/v5_2026-12-09/`. The paper is now 17 pages: main te
 5. **Proofreading.**
    - No duplicate words (other than table cells), no "??" markers, and no old scenario labels.
    - All cross-references and citations resolve.
+
+# Appendix contribution section (v7, 2026-12-10)
+
+v6 is preserved in `versions/v6_2026-12-09/`.
+
+The appendix's "Division of work and AI assistance" section was replaced, following the professor's instruction, by:
+
+- **Individual contributions:** Table XIII (one row per member), then one paragraph per member. Each paragraph names the experiments, RQs, figures and tables taken from the manuscript.
+- **AI assistance:** the disclosure, unchanged.
+- **Teamwork summary:** placed last, so the appendix ends with it.
+
+The paper is now 18 pages: main text pp. 1–13, references p. 14, appendix pp. 15–18 (4 pages). The build has 0 overfull boxes and 0 undefined references. No other section changed.
